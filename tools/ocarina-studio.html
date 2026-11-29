@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="author" content="Michael Eskin">
+<meta name="description" content="Play a virtual four-hole ocarina with a three-octave chromatic range, seven soundfonts, selectable instruments, five reverb rooms and customizable fingerings and keyboard mappings.">
+<title>Ocarina Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cellipse cx=%2732%27 cy=%2730%27 rx=%2728%27 ry=%2725%27 fill=%27%23c28d60%27/%3E%3Crect x=%2725%27 y=%2748%27 width=%2714%27 height=%2712%27 rx=%274%27 fill=%27%23c28d60%27/%3E%3Cg fill=%27%23352a20%27%3E%3Ccircle cx=%2720%27 cy=%2720%27 r=%276%27/%3E%3Ccircle cx=%2744%27 cy=%2720%27 r=%274%27/%3E%3Ccircle cx=%2720%27 cy=%2740%27 r=%277%27/%3E%3Ccircle cx=%2744%27 cy=%2740%27 r=%275%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="canonical" href="https://michaeleskin.com/tools/ocarina-studio.html">
+<!-- Open Graph metadata -->
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ocarina Studio">
+<meta property="og:title" content="Ocarina Studio">
+<meta property="og:description" content="Play a virtual four-hole ocarina with a three-octave chromatic range, seven soundfonts, selectable instruments, five reverb rooms and customizable fingerings and keyboard mappings.">
+<meta property="og:url" content="https://michaeleskin.com/tools/ocarina-studio.html">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/ocarina-studio-og1.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/ocarina-studio-og1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Ocarina Studio — virtual four-hole ocarina with keyboard and touchscreen playing">
+<!-- Social media sharing -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ocarina Studio">
+<meta name="twitter:description" content="Play a virtual four-hole ocarina with a three-octave chromatic range, seven soundfonts, selectable instruments, five reverb rooms and customizable fingerings and keyboard mappings.">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/ocarina-studio-og1.jpg">
+<meta name="twitter:image:alt" content="Ocarina Studio — virtual four-hole ocarina with keyboard and touchscreen playing">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VM0N9HL3MK');
+  </script>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark;overscroll-behavior:none}
+body{margin:0;background:#171512;color:#f5ecdc;font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;min-height:100dvh}
+button,select,input{font:inherit;color:inherit} button,select{cursor:pointer}
+button,a,input,select{ -webkit-tap-highlight-color:transparent }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e8ca86;outline-offset:2px}
+header{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:10px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left));max-width:1100px;margin:auto}
+h1{font-size:23px;text-align:center;margin:0;line-height:1.15}
+.standard,select,input[type=number]{background:#3b3329;border:1px solid #806d54;border-radius:7px;padding:7px 12px;color:#f5ecdc;min-height:38px}
+.standard{appearance:none;-webkit-appearance:none;text-decoration:none;text-align:center;line-height:1.35}
+header .standard{width:120px;max-width:100%;font-size:14px}header .tip{justify-self:start;background:#39483d}header #help{justify-self:end;background:#38434d}
+main{max-width:740px;margin:auto;padding:0 12px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px}
+#board{width:min(100%,420px);display:block;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#board text{pointer-events:none;fill:#f8e9d9;font-family:system-ui,sans-serif;text-anchor:middle;font-weight:600}
+.hit{fill:transparent;cursor:pointer;touch-action:none}.halfHit{fill:#4d2f1c;fill-opacity:.55;stroke:#f0d1a1;stroke-opacity:.6;stroke-width:1.5}
+.hole{fill:#241710;stroke:#e1b58e;stroke-width:2;pointer-events:none}.hole.full{fill:#4e8a72}.hole.half{fill:#231910}.halfFill{fill:#d3a04c;pointer-events:none;display:none}.halfFill.on{display:block}.halfHit.on{fill:#b78432;fill-opacity:1}
+.note-row{display:flex;align-items:center;justify-content:center;gap:12px;min-height:37px;flex-wrap:wrap;text-align:center}
+#note{font-size:25px;font-weight:650;min-width:80px;color:#f3d69d;font-variant-numeric:tabular-nums}
+#status{font-size:13px;color:#d7c9b4;text-align:center;min-height:19px;overflow-wrap:anywhere}#status.error{color:#f4ba9c}
+.play-row{display:grid;grid-template-columns:1fr 1.65fr 1fr;gap:8px;width:min(100%,520px)}
+.play{touch-action:none;user-select:none;-webkit-user-select:none;min-height:54px;line-height:1.15;padding:7px 3px}
+.play small{display:block;font-size:11px;margin-top:3px;opacity:.8}
+.play.active{background:#557d69;border-color:#a0c6a8;color:white}.oct.active{background:#536d92;border-color:#a3b9df}
+#blow{background:#394b40}#blow.active{background:#548575}
+.settings{width:100%;border-top:1px solid #514538;margin-top:4px;padding-top:11px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.setting{display:grid;gap:5px;min-width:0}.setting label{display:flex;justify-content:space-between;gap:6px;font-size:14px;color:#e1d4c0}.setting output{color:#f3d69d;font-variant-numeric:tabular-nums}
+select{appearance:none;-webkit-appearance:none;width:100%;min-width:0;background:#3b3329 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23e1d4c0' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 11px center;padding-right:30px;-webkit-text-fill-color:#f5ecdc}
+input[type=range]{width:100%;margin:0;min-height:30px;accent-color:#d7b77d;touch-action:pan-y}
+.wide{grid-column:1/-1}.sound-row{width:100%}.sound-row button{width:100%;min-width:0;overflow-wrap:anywhere}
+.actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;width:100%;margin:0}.actions .standard{min-height:34px;padding:5px 12px;font-size:14px}.danger{background:#593830;border-color:#a87562}.primary{background:#e4be75;color:#211a12;font-weight:600}
+.overlay{position:fixed;inset:0;z-index:10;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.overlay[hidden]{display:none}
+.panel{width:min(560px,100%);background:#29251f;border:1px solid #806d54;border-radius:12px;padding:20px;max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 10px 50px #0008}
+.panel h2{text-align:center;margin:0 0 12px;font-size:22px}.panel p{margin:0 0 12px}.panel footer{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;flex-shrink:0}.panel footer button,#managePane .standard{min-width:100px}
+#helpOverlay .panel,#chartOverlay .panel{max-height:60dvh;display:flex;flex-direction:column;overflow:hidden;width:min(644px,100%)}
+.help-scroll{overflow:auto;min-height:0;padding-right:8px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#helpOverlay h2{margin-bottom:3px} .panel h3{font-size:17px;margin:0 0 10px}.version{text-align:center;color:#a99c89;font-size:14px}.panel a{color:#8ed6ff}.panel hr{border:0;border-top:1px solid #806d54;margin:18px 0}.about{text-align:center}
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 5px;text-align:center;margin:12px 0}.chart svg{display:block;width:min(100%,65px);margin:auto}.chart small{display:block;font-size:11px;color:#d7c9b4}.chart b{font-size:15px}.chart-note{font-size:13px;color:#d7c9b4}.chart-cell{padding:7px 3px;border-radius:8px;min-width:0}
+#mappingOverlay .panel{display:flex;flex-direction:column;overflow:hidden;width:min(810px,100%)}
+#mappingOverlay .mapping-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+#mappingOverlay .mapping-grid .wide{grid-column:1/-1}
+#mappingError{color:#f4ba9c;margin:8px 0 0}#mappingError:empty{display:none}
+.mapping-row{display:flex;gap:6px}.mapping-row select{flex:1;min-width:0}.mapping-row button{flex:0 0 auto;padding-inline:9px}
+.check{display:flex;align-items:flex-start;gap:8px;font-size:14px}.check input{margin-top:4px;accent-color:#d7b77d}
+#enableOverlay{text-align:center;z-index:20}#enable{width:100%;min-height:48px}#enableError{color:#f4ba9c}
+@media(min-width:760px){main{max-width:840px}.settings{gap:9px 16px}#board{width:min(100%,400px)}}
+@media(min-width:760px) and (max-height:820px){#board{width:min(100%,330px)}main{gap:5px}.settings{gap:7px 16px;padding-top:7px}.setting{gap:3px}}
+@media(max-width:500px){header{grid-template-columns:80px minmax(0,1fr) 80px;padding-inline:8px;gap:4px}header .standard{width:80px;padding:5px 3px;font-size:12px;min-height:34px}h1{font-size:17px}main{gap:7px}.settings{gap:10px 12px}.sound-row button{font-size:13px;padding-inline:7px}.play{font-size:14px}.panel{padding:15px}#helpOverlay .panel,#chartOverlay .panel{max-height:78dvh}}
+@media(max-width:500px){.settings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){.chart{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:560px){#board{width:min(100%,calc((100dvh - 155px)*1.28),420px)}header{padding-block:4px}main{gap:5px}.play{min-height:42px}#helpOverlay .panel,#chartOverlay .panel{max-height:88dvh}}
+/* Performance layout and explicitly styled controls. */
+[hidden]{display:none!important}
+.range-row{width:min(100%,520px);display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;color:#d7c9b4;font-size:14px}
+#note{font-size:36px;line-height:1.15}
+.note-row{min-height:42px}
+#controls{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#status:empty{display:none}
+#status{min-height:0}
+.settings{gap:18px 20px;padding-top:18px;margin-top:5px;align-items:start}
+.setting{gap:7px}
+select{appearance:none;-webkit-appearance:none;-moz-appearance:none;display:block;min-height:42px;line-height:1.3;padding:9px 32px 9px 12px;background-color:#3b3329;color:#f5ecdc;-webkit-text-fill-color:#f5ecdc;box-shadow:none;text-shadow:none;letter-spacing:normal;border:1px solid #806d54;border-radius:7px;font:inherit}
+select::-ms-expand{display:none}
+.overlay{align-items:flex-start;justify-content:center;padding:12px;}
+.panel{padding:26px;max-height:calc(100dvh - 24px);}
+.panel h2{margin-bottom:20px}
+.panel footer{margin-top:22px;gap:12px}
+.panel footer button,#managePane .standard{min-height:42px}
+#instrumentPane>p:first-of-type{margin:0 0 26px}
+#instrumentPane .setting{margin-bottom:26px;gap:10px}
+#instrumentPane .check{margin-top:8px;margin-bottom:8px;line-height:1.5}
+#instrumentPane .room-setting{margin-top:24px;}
+#mappingOverlay .mapping-grid{gap:16px 18px}
+@media(min-width:760px){.settings{gap:18px 20px}.setting{gap:7px}}
+@media(max-width:500px){.settings{gap:16px 12px}.panel{padding:18px}.panel footer{gap:8px}.panel footer button,#managePane .standard{min-width:82px}.range-row{gap:8px}#note{font-size:33px}.note-row{min-height:38px}}
+@media(orientation:landscape) and (max-height:560px){#board{width:min(100%,calc(max(110px,100dvh - 220px)*1.4),420px)}#controls{gap:6px}.range-row{font-size:12px}#note{font-size:28px}.note-row{min-height:32px}}
+/* Window-corner actions stay available while the main content scrolls. */
+header{position:sticky;top:0;z-index:5;max-width:none;width:100%;margin:0;background:#171512;padding-top:max(10px,env(safe-area-inset-top,0px))}
+#cornerFooter{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#171512;padding:6px max(10px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+#cornerFooter .standard{background:#38434d;font-size:14px;min-width:120px;white-space:nowrap}
+main{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+@media(max-width:500px){header{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}#cornerFooter{padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}#cornerFooter .standard{font-size:12px;min-height:34px;min-width:110px;padding:5px 8px}}
+@media(orientation:landscape) and (max-height:560px){header{padding-top:max(4px,env(safe-area-inset-top,0px))}#cornerFooter{padding-top:4px}#cornerFooter .standard{min-height:34px;padding-block:5px}}
+/* Settings-only visibility: retain all performance controls. */
+#performanceFooter{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
+#loadState{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+#board{width:min(100%,360px);height:auto;aspect-ratio:420/460;flex-shrink:0}
+@media(min-width:760px){#board{width:min(100%,370px)}}
+@media(min-width:760px) and (max-height:820px){#board{width:min(100%,300px)}}
+@media(orientation:landscape) and (max-height:560px){#board{width:min(100%,calc(max(110px,100dvh - 220px)*0.913043),360px)}#performanceFooter{gap:5px}}
+/* Custom settings tabs and editable fingering pitches. */
+.mapping-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;flex-shrink:0;margin:0 0 20px;border:1px solid #806d54;border-radius:8px;overflow:hidden}
+.mapping-tabs button{appearance:none;-webkit-appearance:none;background:#3b3329;color:#e1d4c0;border:0;padding:12px 6px;min-height:44px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4;height:calc(2.8em + 24px);text-align:center}
+.mapping-tabs button span{display:block;white-space:nowrap}
+.mapping-tabs button+button{border-left:1px solid #806d54}
+.mapping-tabs button[aria-selected="true"]{background:#e4be75;color:#211a12;font-weight:600}
+.mapping-tabs button:focus-visible{outline-offset:-4px}
+#mappingOverlay .help-scroll{flex:0 1 auto;min-height:0}
+#mappingOverlay .panel footer{margin-top:20px}
+#pitchGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 12px}
+.pitch-card{display:grid;gap:8px;align-content:start;min-width:0;padding:12px 8px;background:#51463a;border-radius:8px;text-align:center}
+.pitch-card svg{display:block;width:min(100%,72px);margin:auto}
+.pitch-card label{font-size:13px;color:#f5ecdc}
+.pitch-card select{padding-left:8px;font-size:15px}
+.chart-cell.silent-fingering b{font-size:.78em;white-space:nowrap}
+.pitch-card select{padding-right:23px;background-position:right 7px center}
+@media(max-width:620px){.pitch-card select{font-size:13px}}
+@media(max-width:620px){#pitchGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mapping-tabs button{font-size:14px}}
+@media(max-width:370px){#pitchGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Fit the standalone fingering chart to the viewport; leave Instructions unchanged. */
+#chartOverlay .panel{
+    width:min(820px,100%);max-height:calc(100dvh - 24px);padding:18px 22px;
+}
+#chartOverlay .panel h2{margin:0 0 8px;flex-shrink:0}
+#chartOverlay .help-scroll{overflow:auto;padding:0;flex:0 1 auto}
+#chartOverlay .help-scroll p{margin:0 0 5px;text-align:center;font-size:13px;line-height:1.3}
+#chartOverlay .panel footer{margin-top:8px}
+#chartGrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 5px;margin:6px 0 8px}
+#chartGrid .chart-cell{padding:3px 2px;line-height:1.2}
+#chartGrid svg{width:min(100%,56px)}
+#chartGrid b{font-size:15px}
+#chartGrid small{font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+@media(max-width:600px){
+    #chartOverlay .panel{padding:12px}
+    #chartGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 4px}
+    #chartGrid svg{width:min(100%,44px)}
+    #chartGrid b{font-size:14px}
+    #chartGrid small{font-size:10px}
+}
+@media(max-width:420px) and (max-height:590px){
+    #chartGrid{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:6px}
+    #chartGrid svg{width:min(100%,34px)}
+    #chartGrid .chart-cell{padding:2px 1px}
+    #chartOverlay .help-scroll p{font-size:12px}
+}
+@media(max-width:420px) and (max-height:510px){
+    #chartGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+    #chartGrid svg{width:min(100%,30px)}
+}
+@media(orientation:landscape) and (max-height:550px){
+    #chartOverlay .panel{width:min(100%,960px);padding:8px 12px}
+    #chartOverlay .panel h2{font-size:18px;margin-bottom:4px}
+    #chartOverlay .help-scroll p{font-size:12px;margin-bottom:3px}
+    #chartGrid{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 3px;margin:4px 0}
+    #chartGrid svg{width:min(100%,36px)}
+    #chartGrid b{font-size:13px}
+    #chartGrid small{font-size:10px}
+    #chartGrid .chart-cell{padding:2px 1px}
+    #chartOverlay .panel footer{margin-top:5px}
+    #chartOverlay .panel footer button{min-height:34px;padding-block:5px}
+}
+/* Center the complete playing area, independently of the fixed window corners.
+   Symmetric reserves make the center the viewport center, not the header/footer center.
+   Auto margins collapse to zero on short screens, leaving the full page scrollable. */
+body{
+    --corner-reserve:max(62px,calc(env(safe-area-inset-top,0px) + 52px),calc(env(safe-area-inset-bottom,0px) + 52px));
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;
+    padding-block:var(--corner-reserve);
+}
+header{position:fixed;left:0;right:0;top:0;}
+main{
+    --main-gap:9px;
+    width:100%;margin:auto;flex:0 0 auto;
+    padding:0 12px;gap:var(--main-gap);
+}
+.range-row{line-height:1.2;}
+.note-row{min-height:0;line-height:1;}
+#note{line-height:1;}
+/* Keep the same responsive instrument size whether settings are shown or hidden. */
+body #board{
+    width:min(100%,420px,calc(max(110px,100dvh - 2 * var(--corner-reserve) - 155px)*0.913043));
+}
+@media(min-width:760px) and (min-height:561px) and (max-height:850px){
+    main{--main-gap:7px;}
+    body:not(.focus-mode) .settings{gap:10px 20px;padding-top:10px;}
+    body:not(.focus-mode) .setting{gap:5px;}
+    body:not(.focus-mode) .settings select{min-height:38px;padding-block:6px;}
+}
+@media(max-width:500px){main{--main-gap:7px;}}
+@media(orientation:landscape) and (max-height:560px){
+    body{--corner-reserve:max(50px,calc(env(safe-area-inset-top,0px) + 44px),calc(env(safe-area-inset-bottom,0px) + 44px));}
+    main{--main-gap:5px;}
+    body #board{width:min(100%,360px,calc(max(95px,100dvh - 2 * var(--corner-reserve) - 116px)*0.913043));}
+}
+/* The instrument range belongs to the fixed title, not the playing area. */
+header .header-title{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0;}
+@media(min-width:501px){header .header-title h1{font-size:28px;}}
+@media(orientation:landscape) and (max-height:560px){header .header-title h1{font-size:23px;}}
+header .range-row{width:100%;font-size:20px;}
+@media(min-width:851px) and (min-height:561px){header .header-title{gap:10px;}}
+@media(max-width:500px), (orientation:landscape) and (max-height:560px){header .range-row{font-size:18px;}}
+header .standard{align-self:start;}
+body{--corner-reserve:max(82px,calc(env(safe-area-inset-top,0px) + 72px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+@media(max-width:500px){
+    body{--corner-reserve:max(94px,calc(env(safe-area-inset-top,0px) + 84px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+}
+@media(max-width:360px){
+    body{--corner-reserve:max(100px,calc(env(safe-area-inset-top,0px) + 90px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+}
+@media(orientation:landscape) and (max-height:560px){
+    body{--corner-reserve:max(70px,calc(env(safe-area-inset-top,0px) + 66px),calc(env(safe-area-inset-bottom,0px) + 44px));}
+}
+/* Center every dialog; the existing viewport height limits preserve access to its footer. */
+.overlay{align-items:center;justify-content:center;}
+/* Fixed header status slot: never reflow the centered playing area when loading changes. */
+header{row-gap:4px;}
+header #loadState{grid-column:1/-1;display:flex;flex-direction:row;justify-content:center;align-items:center;gap:8px;height:30px;min-height:30px;max-width:100%;margin:0;}
+header #status{font-size:13px;line-height:1.2;min-width:0;max-width:720px;overflow-wrap:anywhere;}
+header #retry{width:auto;min-height:25px;padding:3px 8px;font-size:12px;align-self:center;white-space:nowrap;}
+body{--corner-reserve:max(116px,calc(env(safe-area-inset-top,0px) + 106px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+/* Ceramic color previews, using the same artwork and palette as the playing surface. */
+#colorPane>p{text-align:center;margin-bottom:14px;}
+#colorGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:560px;margin:0 auto 4px;padding:3px;}
+.color-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px 4px;background:#302a23;border:1px solid #625442;border-radius:8px;color:#e1d4c0;font-size:13px;line-height:1.2;text-align:center;appearance:none;-webkit-appearance:none;}
+.color-choice svg{width:86px;max-width:100%;height:auto;display:block;pointer-events:none;}
+.color-choice[aria-pressed="true"]{border-color:#e4be75;box-shadow:inset 0 0 0 1px #e4be75;background:#40372b;color:#f5ecdc;}
+@media(hover:hover){.color-choice:hover{background:#40372b;}}
+@media(max-width:500px){#colorGrid{gap:7px}.color-choice{padding:7px 2px;font-size:12px}.color-choice svg{width:66px}.mapping-tabs button{font-size:12px;line-height:1.2;}}
+@media(max-height:560px) and (orientation:landscape){#colorGrid{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;gap:6px}.color-choice{padding:4px 2px;gap:3px;font-size:11px}.color-choice svg{width:49px}#colorPane>p{margin-bottom:5px;}}
+@media(max-width:500px){
+    header #loadState{height:38px;min-height:38px;gap:5px;}
+    header #status{font-size:12px;}
+    header #retry{font-size:11px;padding-inline:5px;}
+    body{--corner-reserve:max(126px,calc(env(safe-area-inset-top,0px) + 116px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+}
+@media(max-width:360px){body{--corner-reserve:max(140px,calc(env(safe-area-inset-top,0px) + 130px),calc(env(safe-area-inset-bottom,0px) + 52px));}}
+@media(orientation:landscape) and (max-height:560px){
+    header .header-title{gap:8px;}
+    header #loadState{height:24px;min-height:24px;}
+    body{--corner-reserve:max(92px,calc(env(safe-area-inset-top,0px) + 88px),calc(env(safe-area-inset-bottom,0px) + 44px));}
+}
+
+/* Independent octave controls, settings dialog and balanced sound/breath row. */
+header{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);}
+header .tip{grid-column:1;grid-row:1;}
+header .header-title{grid-column:2;grid-row:1;}
+header #help,header #settingsButton{grid-column:3;grid-row:1;justify-self:end;background:#38434d;}
+header #settingsButton{margin-right:128px;}
+header #loadState{grid-row:2;}
+.mapping-hint{font-size:14px;color:#d7c9b4;margin-top:12px!important;}
+#customMappingGrid select:disabled{opacity:.65;cursor:default;}
+#mappingPane>.setting:last-of-type{margin-bottom:14px;}
+@media(max-width:850px){
+ header{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;}
+ header .tip{grid-column:1;grid-row:1;}
+ header #settingsButton{grid-column:2;grid-row:1;margin-right:0;}
+ header #help{grid-column:3;grid-row:1;}
+ header .header-title{grid-column:1/-1;grid-row:2;gap:7px;}
+ header #loadState{grid-row:3;}
+ body{--corner-reserve:max(170px,calc(env(safe-area-inset-top,0px) + 160px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+}
+@media(orientation:landscape) and (max-height:560px) and (max-width:850px){
+ header .header-title{gap:4px;}body{--corner-reserve:max(130px,calc(env(safe-area-inset-top,0px) + 126px));}
+}
+/* Two settings rows: three selectors, then two equally sized sliders. */
+.settings{grid-template-columns:repeat(6,minmax(0,1fr));}
+.settings>.setting{grid-column:span 2;}
+.settings>.slider-setting{grid-column:span 3;}
+#instrumentPane .instrument-reset{display:flex;justify-content:center;margin:28px 0 6px;}
+@media(max-width:500px){
+ .settings{gap:14px 8px;}
+ .settings select{font-size:13px;padding-inline:7px 23px;background-position:right 6px center;}
+ .settings label{font-size:12px;}
+ .mapping-tabs button{padding:10px 3px;overflow-wrap:anywhere;}
+ #mappingPane #mapping{font-size:clamp(12px,3.2vw,16px);}
+}
+/* Narrow the controls on larger screens for better balance with the instrument. */
+@media(min-width:760px){
+    #controls{max-width:640px;}
+    #performanceFooter .play-row{max-width:440px;}
+}
+/* Manage tab and explicit silent-fingering display. */
+#managePane{text-align:center;padding:22px 2px;}
+#restoreAllSettings{max-width:100%;white-space:normal;}
+#resetConfirmation p{margin:0 0 16px;}
+#resetConfirmation .reset-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;}
+#confirmRestore{background:#75443e;border-color:#b47b70;color:#fff0e8;}
+#confirmRestore:hover{background:#8b5048;}
+#managePane .standard{max-width:100%;}
+@media(max-width:500px){#resetConfirmation .reset-actions{gap:8px;}}
+#note.silent-note{font-size:24px;line-height:1;min-height:36px;display:inline-flex;align-items:center;justify-content:center;}
+@media(max-width:500px){.mapping-tabs button{font-size:11px;padding-inline:2px;line-height:1.2;height:calc(2.4em + 20px);}#note.silent-note{min-height:33px;}}
+@media(max-width:380px){.mapping-tabs button{font-size:clamp(8px,2.55vw,10px);padding-inline:1px;}}
+/* Keep the title, diagrams, explanatory text and footer visually distinct. */
+#chartOverlay .panel h2{margin-bottom:14px;}
+#chartOverlay .panel footer{margin-top:20px;}
+@media(min-width:601px) and (min-height:650px), (min-height:760px){
+    #chartOverlay .panel h2{margin-bottom:20px;}
+    #chartGrid{margin-top:24px;margin-bottom:26px;}
+    #chartOverlay .panel footer{margin-top:28px;}
+    #chartOverlay .help-scroll p{margin-bottom:7px;}
+}
+@media(max-height:550px){
+    #chartOverlay .panel h2{margin-bottom:8px;}
+    #chartOverlay .panel footer{margin-top:12px;}
+}
+@media(max-width:420px) and (min-height:591px) and (max-height:759px){
+    #chartGrid{grid-template-columns:repeat(5,minmax(0,1fr));}
+    #chartGrid svg{width:min(100%,38px);}
+}
+
+/* Keep the three playing selectors aligned if their labels wrap on narrow phones. */
+@media(max-width:500px){
+    .settings>.setting:not(.slider-setting)>label{min-height:2.8em;align-items:end;}
+}
+/* Give the Instructions more reading room on larger screens. */
+@media (min-width:760px){
+    #helpOverlay .panel{width:min(780px,100%);}
+}
+</style>
+</head>
+<body>
+<header><a class="tip standard" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a><div class="header-title"><h1>Ocarina Studio</h1><div class="range-row"><span id="rangeInfo"></span></div></div><button id="settingsButton" class="standard">Settings</button><button id="help" class="standard">Instructions</button>
+<div id="loadState"><div id="status" role="status" aria-live="polite">Loading sounds…</div><button id="retry" class="standard" hidden>Retry loading sounds</button></div>
+</header>
+<main id="main">
+<div class="note-row" id="noteRow"><span id="note">C6</span></div>
+<svg id="board" viewBox="0 0 420 460" role="img" aria-label="Four-hole pendant ocarina with two half-hole touch regions">
+<defs>
+<radialGradient id="clay" cx=".35" cy=".2" r=".85"><stop stop-color="#e9c6a2"/><stop offset=".55" stop-color="#b9845b"/><stop offset="1" stop-color="#805033"/></radialGradient>
+<linearGradient id="rim" x2="0" y2="1"><stop stop-color="#efc7a1"/><stop offset="1" stop-color="#79482c"/></linearGradient>
+</defs>
+<path id="ocarinaBody" d="M210 12 C171 12 91 48 50 96 C15 139 19 207 46 249 C77 300 147 325 174 359 C183 373 185 406 185 433 Q185 445 195 447 Q210 450 225 447 Q235 445 235 433 C235 406 237 373 246 359 C273 325 343 300 374 249 C401 207 405 139 370 96 C329 48 249 12 210 12Z" fill="url(#clay)" stroke="#b78a63" stroke-width="2"/>
+<path d="M60 108 Q119 36 210 27 Q301 36 360 108" stroke="#fff1dc" stroke-opacity=".29" stroke-width="3" fill="none"/>
+<ellipse cx="210" cy="39" rx="9" ry="5" fill="#543622" stroke="#e0b38a" stroke-width="2"/>
+<rect x="199" y="347" width="22" height="7" rx="2" fill="#4d2e1b"/>
+<!-- Full and half-hole hit areas are separate, with ample touch targets. -->
+<g transform="translate(0 20)">
+<rect class="hit" data-key="UL" x="47" y="50" width="137" height="92" rx="15"/>
+<rect class="hit" data-key="LL" x="47" y="145" width="137" height="92" rx="15"/>
+<rect class="hit" data-key="UR" x="224" y="50" width="91" height="92" rx="15"/>
+<rect class="hit" data-key="LR" x="224" y="145" width="91" height="92" rx="15"/>
+<rect id="hitO" class="hit halfHit" data-key="HalfUR" x="317" y="60" width="57" height="72" rx="12"/>
+<rect id="hitK" class="hit halfHit" data-key="HalfLR" x="317" y="155" width="57" height="72" rx="12"/>
+<g pointer-events="none">
+<circle id="holeR" class="hole" cx="117" cy="96" r="30"/><circle id="holeF" class="hole" cx="117" cy="191" r="35"/>
+<circle id="holeI" class="hole" cx="267" cy="96" r="20"/><circle id="holeJ" class="hole" cx="267" cy="191" r="25"/>
+<path id="halfI" class="halfFill" d="M267 76 A20 20 0 0 1 267 116Z"/><path id="halfJ" class="halfFill" d="M267 166 A25 25 0 0 1 267 216Z"/>
+<g class="key-label" font-size="17"><text id="labelUL" x="117" y="102">5</text><text id="labelLL" x="117" y="197">T</text><text id="labelUR" x="267" y="102">8</text><text id="labelLR" x="267" y="197">U</text></g>
+<text x="345.5" y="91" font-size="22">½</text><text x="345.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text id="labelHalfUR" x="345.5" y="115">9</text><text id="labelHalfLR" x="345.5" y="210">I</text></g>
+</g>
+</g>
+</svg>
+<div id="performanceFooter">
+<div class="play-row"><button class="standard play oct" id="octLeft" type="button">Octave −1<small id="octLeftLabel">V</small></button><button class="standard play" id="blow" type="button">Blow<small>Space</small></button><button class="standard play oct" id="octRight" type="button">Octave +1<small id="octRightLabel">B</small></button></div>
+
+</div>
+<div id="controls">
+<section class="settings" aria-label="Settings">
+<div class="setting"><label for="key">Ocarina Key</label><select id="key"></select></div>
+<div class="setting"><label for="baseOctave">Base Octave</label><select id="baseOctave"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option></select></div>
+<div class="setting"><label for="octaveMode">Octave Shift Mode</label><select id="octaveMode"><option value="momentary">Momentary</option><option value="toggle">Toggle</option></select></div>
+<div class="setting slider-setting"><label for="volume">Volume <output id="volumeValue"></output></label><input id="volume" type="range" min="0" max="100" step="1"></div>
+<div class="setting slider-setting"><label for="reverb">Reverb <output id="reverbValue"></output></label><input id="reverb" type="range" min="0" max="100" step="1"></div>
+</section>
+</div>
+</main>
+<footer id="cornerFooter" aria-label="Instrument controls">
+<button id="chartButton" class="standard" type="button">Fingering Chart</button>
+<button id="toggleControls" class="standard" type="button" aria-controls="controls" aria-expanded="true">Hide Controls</button>
+</footer>
+<div id="mappingOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="mappingTitle"><h2 id="mappingTitle">Settings</h2>
+<div class="mapping-tabs" role="tablist" aria-label="Settings tabs">
+<button id="instrumentTab" type="button" role="tab" aria-selected="true" aria-controls="instrumentPane" tabindex="0">Instruments</button>
+<button id="colorTab" type="button" role="tab" aria-selected="false" aria-controls="colorPane" tabindex="-1">Colors</button>
+<button id="mappingTab" type="button" role="tab" aria-selected="false" aria-controls="mappingPane" tabindex="-1"><span>Keyboard</span><span>Mapping</span></button>
+<button id="pitchTab" type="button" role="tab" aria-selected="false" aria-controls="pitchPane" tabindex="-1"><span>Fingering</span><span>Pitches</span></button>
+<button id="manageTab" type="button" role="tab" aria-selected="false" aria-controls="managePane" tabindex="-1">Defaults</button>
+</div>
+<div id="instrumentPane" class="help-scroll" role="tabpanel" aria-labelledby="instrumentTab">
+<p>Choose the playback soundfont and MIDI instrument.</p><div class="setting"><label for="fontSelect">Soundfont:</label><select id="fontSelect"></select></div><div class="setting"><label for="programSelect">Instrument:</label><select id="programSelect"></select></div><label class="check"><input id="customSounds" type="checkbox">Use ABC Transcription Tools custom GM sounds where available</label>
+<div class="setting room-setting"><label for="reverbRoom">Reverb Room:</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
+<div class="setting"><label for="overallGain">Volume Gain <output id="overallGainValue" for="overallGain">2.0</output></label><input id="overallGain" type="range" min="0" max="4" step="0.1" value="2.0"></div>
+<div class="instrument-reset"><button id="resetSoundDialog" class="standard" type="button">Restore Default Ocarina Sound</button></div>
+</div>
+<div id="colorPane" class="help-scroll" role="tabpanel" aria-labelledby="colorTab" hidden>
+<p>Choose an ocarina color.</p>
+<div id="colorGrid" role="group" aria-label="Ocarina color"></div>
+</div>
+<div id="mappingPane" class="help-scroll" role="tabpanel" aria-labelledby="mappingTab" hidden><div class="setting"><label for="mapping">Keyboard Mapping</label><select id="mapping"><option value="5t8u">5 T / 8 U · 9 / I · V / B</option><option value="dfjk">D F / J K · L / ; · Left Shift / Right Shift</option><option value="custom">Custom</option></select></div><p class="mapping-hint" id="customMappingHint">Select Custom to show and edit individual key assignments.</p><div id="customMappingSection" hidden><div class="mapping-grid" id="customMappingGrid"><div class="setting"><label for="mapUL">Upper-left hole</label><select id="mapUL"></select></div><div class="setting"><label for="mapUR">Upper-right hole</label><select id="mapUR"></select></div><div class="setting"><label for="mapLL">Lower-left hole</label><select id="mapLL"></select></div><div class="setting"><label for="mapLR">Lower-right hole</label><select id="mapLR"></select></div><div class="setting"><label for="mapHalfUR">Upper-right half-hole</label><select id="mapHalfUR"></select></div><div class="setting"><label for="mapHalfLR">Lower-right half-hole</label><select id="mapHalfLR"></select></div><div class="setting"><label for="mapOctaveDown">Octave −1 key</label><select id="mapOctaveDown"></select></div><div class="setting"><label for="mapOctaveUp">Octave +1 key</label><select id="mapOctaveUp"></select></div></div>
+<p>Choose eight distinct keys; Space is always reserved for breath.</p></div><hr><h3>Keyboard Rollover</h3><p>Many keyboards cannot detect certain combinations of simultaneous key presses, even when each key works individually.</p><p>If you have trouble playing, use the <a href="https://michaeleskin.com/tools/keyboard-rollover-tester.html" target="_blank" rel="noopener noreferrer">Keyboard Rollover Tester</a> to find four hole keys and two half-hole keys that work with Space and your chosen octave keys (one at a time).</p><p>Test both half-hole fingerings and note transitions as well as holding all four holes.</p></div>
+<div id="pitchPane" class="help-scroll" role="tabpanel" aria-labelledby="pitchTab" hidden>
+<p>Choose the note for each fingering, relative to a C ocarina.</p><p>Select Don't Play to silence a fingering until a playable fingering is detected.</p>
+<p>The assigned pitches follow the selected Ocarina Key, Base Octave and octave shift.</p>
+<div id="pitchGrid"></div>
+</div>
+<div id="managePane" class="help-scroll" role="tabpanel" aria-labelledby="manageTab" hidden>
+<button id="restoreAllSettings" class="standard" type="button">Restore All Settings to Defaults</button>
+<div id="resetConfirmation" hidden><p>Restore all settings to their defaults?<br><br>This will replace all saved settings and custom assignments.<br><br></p><div class="reset-actions"><button id="cancelRestore" class="standard" type="button">Cancel</button><button id="confirmRestore" class="standard primary" type="button">Restore Defaults</button></div></div>
+</div>
+<p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
+<div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
+<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.2</p><div class="help-scroll">
+<h3>Getting Started</h3>
+<p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
+<p>If prompted, click or tap Enable Playback before playing.</p>
+<hr>
+<h3>Playing with the Computer Keyboard</h3>
+<p>Hold the keys shown on the ocarina to cover or half-cover the holes, and hold Space to blow.</p>
+<p>Release Space to stop the note.</p>
+<p>Open Settings → Keyboard Mapping to choose one of these presets or Custom:</p>
+<p>5 T / 8 U · 9 / I · V / B (default)</p>
+<p>D F / J K · L / ; · Left Shift / Right Shift</p>
+<p>The groups show the full-hole keys, half-hole keys and octave down/up keys.</p>
+<p id="activeMappingHelp"></p>
+<p>Use a half-hole key in place of the corresponding full-hole key.</p>
+<p>Press Escape to stop playing and clear the octave shift.</p>
+<hr>
+<h3>Playing on a Touch Screen</h3>
+<p>Touch and hold the holes or the marked ½ areas, and hold Blow to play.</p>
+<p>Slide between a full-hole area and its half-hole area without lifting your finger.</p>
+<p>Release Blow to stop the note.</p>
+<hr>
+<h3>Changing Octaves</h3>
+<p>Use the octave keys or the on-screen Octave −1 and Octave +1 buttons to play an octave lower or higher.</p>
+<p>With Octave Shift Mode set to Momentary, hold an octave control to shift the pitch and release it to return to normal.</p>
+<p>With Octave Shift Mode set to Toggle, press an octave control to select that octave, press it again to return to normal, or press the other control to change direction.</p>
+<hr>
+<h3>Fingering Chart</h3>
+<p>These fingerings are shown relative to a C ocarina and apply to every instrument key.</p>
+<div id="helpChart" class="chart"></div>
+<p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p>
+<p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p>
+<p>Click Fingering Chart in the bottom-left corner to see the sounding notes for your selected key and base octave.</p>
+<hr>
+<h3>Keyboard Rollover and Custom Mappings</h3>
+<p>Some computer keyboards cannot detect certain combinations of keys held at the same time.</p>
+<p>If notes do not play as expected, use the <a href="https://michaeleskin.com/tools/keyboard-rollover-tester.html" target="_blank" rel="noopener noreferrer">Keyboard Rollover Tester</a> to find compatible hole, half-hole and octave keys that work with Space.</p>
+<p>Test both half-hole fingerings, all four covered holes and transitions between notes, with each octave key separately.</p>
+<p>In Settings → Keyboard Mapping, choose Custom and assign eight different keys using the selectors or by pressing the desired key in a selected field.</p>
+<p>Space is always reserved for blowing.</p>
+<hr>
+<h3>Instrument Sounds</h3>
+<p>In Settings → Instruments, choose a Soundfont and Instrument, then click OK.</p>
+<p>Use Restore Default Ocarina Sound and click OK to return to the original Arachno ocarina sound.</p>
+<p>Wait for the loading message below the title to disappear before playing.</p>
+<p>Some sounds naturally end even when you continue to hold a note.</p>
+<hr>
+<h3>Customizing the Instrument</h3>
+<p>Use Ocarina Key and Base Octave (2–6, default 5) to change the pitch range without changing the fingerings.</p>
+<p>The selected octave is the pitch octave of the lowest note in the normal playing range, before using the octave shift buttons or keys.</p>
+<p>Adjust the Volume and Reverb sliders to taste.</p>
+<p>In Settings → Instruments, choose Reverb Room to change the acoustic space (default Chamber).</p>
+<p>Use Volume Gain in Settings → Instruments to adjust the overall sound level from 0.0 to 4.0 (default 2.0), then click OK.</p>
+<p>Choose a different ocarina color in Settings → Colors.</p>
+<p>In Settings → Fingering Pitches, choose a pitch relative to C for each highlighted fingering, or select Don't Play to silence it.</p>
+<p>A silent fingering displays a dash (-), and playback resumes when you return to a playable fingering while still blowing.</p>
+<p>Use Hide Controls to hide the settings below the ocarina and Show Controls to bring them back.</p>
+<p>Click OK in Settings to save changes or Cancel to discard them.</p>
+<p>Your saved settings are restored when you reopen the tool.</p>
+<p>To reset everything, open Settings → Defaults, click Restore All Settings to Defaults and confirm.</p>
+<hr>
+<div class="about"><h3>About</h3><p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a></p><p>If you find it useful,<br>please consider a contribution via</p><p><a href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a></p></div><hr>
+</div><footer><button id="closeHelp" class="standard">OK</button></footer></section></div>
+<div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">Enable Playback</h2><p>Click or tap to enable audio playback.</p><button id="enable" class="standard primary">Enable Playback</button><p id="enableError"></p></section></div>
+<script>
+'use strict';
+const VIEWER_MIDI_PROGRAM_NAMES = [
+  "Mute",
+  "Acoustic Grand Piano",
+  "Bright Acoustic Piano",
+  "Electric Grand Piano",
+  "Honky-tonk Piano",
+  "Electric Piano 1",
+  "Electric Piano 2",
+  "Harpsichord",
+  "Clavi",
+  "Celesta",
+  "Glockenspiel",
+  "Music Box",
+  "Vibraphone",
+  "Marimba",
+  "Xylophone",
+  "Tubular Bells",
+  "Dulcimer",
+  "Drawbar Organ",
+  "Percussive Organ",
+  "Rock Organ",
+  "Church Organ",
+  "Reed Organ",
+  "Accordion",
+  "Harmonica",
+  "Tango Accordion",
+  "Acoustic Guitar (nylon)",
+  "Acoustic Guitar (steel)",
+  "Electric Guitar (jazz)",
+  "Electric Guitar (clean)",
+  "Electric Guitar (muted)",
+  "Overdriven Guitar",
+  "Distortion Guitar",
+  "Guitar Harmonics",
+  "Acoustic Bass",
+  "Electric Bass (finger)",
+  "Electric Bass (pick)",
+  "Fretless Bass",
+  "Slap Bass 1",
+  "Slap Bass 2",
+  "Synth Bass 1",
+  "Synth Bass 2",
+  "Violin",
+  "Viola",
+  "Cello",
+  "Contrabass",
+  "Tremolo Strings",
+  "Pizzicato Strings",
+  "Orchestral Harp",
+  "Timpani",
+  "String Ensemble 1",
+  "String Ensemble 2",
+  "SynthStrings 1",
+  "SynthStrings 2",
+  "Choir Aahs",
+  "Voice Oohs",
+  "Synth Voice",
+  "Orchestra Hit",
+  "Trumpet",
+  "Trombone",
+  "Tuba",
+  "Muted Trumpet",
+  "French Horn",
+  "Brass Section",
+  "SynthBrass 1",
+  "SynthBrass 2",
+  "Soprano Sax",
+  "Alto Sax",
+  "Tenor Sax",
+  "Baritone Sax",
+  "Oboe",
+  "English Horn",
+  "Bassoon",
+  "Clarinet",
+  "Piccolo",
+  "Flute",
+  "Recorder",
+  "Pan Flute",
+  "Blown Bottle",
+  "Shakuhachi",
+  "Tin Whistle",
+  "Ocarina",
+  "Lead 1 (square)",
+  "Lead 2 (sawtooth)",
+  "Lead 3 (calliope)",
+  "Lead 4 (chiff)",
+  "Lead 5 (charang)",
+  "Lead 6 (voice)",
+  "Lead 7 (fifths)",
+  "Lead 8 (bass + lead)",
+  "Pad 1 (new age)",
+  "Pad 2 (warm)",
+  "Pad 3 (polysynth)",
+  "Pad 4 (choir)",
+  "Pad 5 (bowed)",
+  "Pad 6 (metallic)",
+  "Pad 7 (halo)",
+  "Pad 8 (sweep)",
+  "FX 1 (rain)",
+  "FX 2 (soundtrack)",
+  "FX 3 (crystal)",
+  "FX 4 (atmosphere)",
+  "FX 5 (brightness)",
+  "FX 6 (goblins)",
+  "FX 7 (echoes)",
+  "FX 8 (sci-fi)",
+  "Sitar",
+  "Banjo",
+  "Shamisen",
+  "Koto",
+  "Kalimba",
+  "Bagpipe",
+  "Fiddle",
+  "Shanai",
+  "Tinkle Bell",
+  "Agogo",
+  "Steel Drums",
+  "Woodblock",
+  "Taiko Drum",
+  "Bodhran",
+  "Synth Drum",
+  "Reverse Cymbal",
+  "Guitar Fret Noise",
+  "Breath Noise",
+  "Seashore",
+  "Bird Tweet",
+  "Telephone Ring",
+  "Helicopter",
+  "Applause",
+  "Gunshot",
+  //
+  // Expanded GM sounds, specific to this tool
+  //
+  "abcjs Percussion", // 128
+  "Uilleann Pipes", // 129
+  "Smallpipes (D)", // 130
+  "Smallpipes (A)", // 131
+  "Säckpipa", // 132
+  "Concertina", // 133
+  "Melodica", // 134
+  "Cajun Accordion", // 135
+  "Solfège", // 136
+  "Chorused Guitar (nylon)", // 137
+  "Chorused Guitar (steel)", // 138
+  "Irish Bouzouki", // 139
+  "Irish Bouzouki 2", // 140
+  "Mandolin", // 141
+  "Marching Drums", // 142
+  "Border Pipes", // 143
+  "Soprano Recorder", // 144
+  "Alto Recorder", // 145
+  "Tenor Recorder", // 146
+  "Bass Recorder", // 147
+  "Mountain Dulcimer (Solo)", // 148
+  "Mountain Dulcimer (DAD)" // 149
+];
+const VIEWER_SOUNDFONTS = [
+  {name:'Fluid',token:'fluid',url:'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/'},
+  {name:'Musyng Kite',token:'musyng',url:'https://paulrosen.github.io/midi-js-soundfonts/MusyngKite/'},
+  {name:'FatBoy',token:'fatboy',url:'https://michaeleskin.com/abctools/soundfonts/fatboy_4/'},
+  {name:'Canvas',token:'canvas',url:'https://michaeleskin.com/abctools/soundfonts/canvas/'},
+  {name:'MScore',token:'mscore',url:'https://michaeleskin.com/abctools/soundfonts/mscore_2/'},
+  {name:'Arachno',token:'arachno',url:'https://michaeleskin.com/abctools/soundfonts/arachno_3/'},
+  {name:'FluidHQ',token:'fluidhq',url:'https://michaeleskin.com/abctools/soundfonts/fluidhq_1/'}
+];
+const SAMPLE_NAMES = ["acoustic_grand_piano", "bright_acoustic_piano", "electric_grand_piano", "honkytonk_piano", "electric_piano_1", "electric_piano_2", "harpsichord", "clavinet", "celesta", "glockenspiel", "music_box", "vibraphone", "marimba", "xylophone", "tubular_bells", "dulcimer", "drawbar_organ", "percussive_organ", "rock_organ", "church_organ", "reed_organ", "accordion", "harmonica", "tango_accordion", "acoustic_guitar_nylon", "acoustic_guitar_steel", "electric_guitar_jazz", "electric_guitar_clean", "electric_guitar_muted", "overdriven_guitar", "distortion_guitar", "guitar_harmonics", "acoustic_bass", "electric_bass_finger", "electric_bass_pick", "fretless_bass", "slap_bass_1", "slap_bass_2", "synth_bass_1", "synth_bass_2", "violin", "viola", "cello", "contrabass", "tremolo_strings", "pizzicato_strings", "orchestral_harp", "timpani", "string_ensemble_1", "string_ensemble_2", "synth_strings_1", "synth_strings_2", "choir_aahs", "voice_oohs", "synth_choir", "orchestra_hit", "trumpet", "trombone", "tuba", "muted_trumpet", "french_horn", "brass_section", "synth_brass_1", "synth_brass_2", "soprano_sax", "alto_sax", "tenor_sax", "baritone_sax", "oboe", "english_horn", "bassoon", "clarinet", "piccolo", "flute", "recorder", "pan_flute", "blown_bottle", "shakuhachi", "whistle", "ocarina", "lead_1_square", "lead_2_sawtooth", "lead_3_calliope", "lead_4_chiff", "lead_5_charang", "lead_6_voice", "lead_7_fifths", "lead_8_bass_lead", "pad_1_new_age", "pad_2_warm", "pad_3_polysynth", "pad_4_choir", "pad_5_bowed", "pad_6_metallic", "pad_7_halo", "pad_8_sweep", "fx_1_rain", "fx_2_soundtrack", "fx_3_crystal", "fx_4_atmosphere", "fx_5_brightness", "fx_6_goblins", "fx_7_echoes", "fx_8_scifi", "sitar", "banjo", "shamisen", "koto", "kalimba", "bagpipe", "fiddle", "shanai", "tinkle_bell", "agogo", "steel_drums", "woodblock", "taiko_drum", "melodic_tom", "synth_drum", "reverse_cymbal", "guitar_fret_noise", "breath_noise", "seashore", "bird_tweet", "telephone_ring", "helicopter", "applause", "gunshot", "percussion", "uilleann", "smallpipesd", "smallpipesa", "sackpipa", "concertina", "melodica", "cajun", "solfege", "chorus_guitar_nylon","chorus_guitar_steel","bouzouki","bouzouki2","mandolin","marchingdrums","borderpipes","soprano_recorder","alto_recorder","tenor_recorder","bass_recorder","mountain_dulcimer_s","mountain_dulcimer","custom1","custom2","custom3","custom4","custom5","custom6","custom7","custom8","silence"];
+const CUSTOM = {
+  "accordion": "accordion_2",
+  "concertina": "concertina_1",
+  "melodica": "melodica_1",
+  "cajun": "cajun_1",
+  "dulcimer": "dulcimer_1",
+  "smallpipesd": "smallpipesd_1",
+  "smallpipesa": "smallpipesa_1",
+  "sackpipa": "sackpipa_1",
+  "uilleann": "uilleann_6",
+  "melodic_tom": "bodhran_a_2",
+  "chorus_guitar_nylon": "chorus-guitar-nylon",
+  "chorus_guitar_steel": "chorus-guitar-steel",
+  "flute": "",
+  "whistle": "",
+  "solfege": "",
+  "banjo": "banjo_2b",
+  "bagpipe": "bagpipe_8",
+  "fiddle": "fiddle_2",
+  "bouzouki": "bouzouki_2",
+  "bouzouki2": "bouzouki2_6",
+  "mandolin": "mandolin_6",
+  "marchingdrums": "marchingdrums_2",
+  "borderpipes": "borderpipes_1",
+  "soprano_recorder": "soprano_recorder_4",
+  "alto_recorder": "alto_recorder_1",
+  "tenor_recorder": "tenor_recorder_1",
+  "bass_recorder": "bass_recorder_2",
+  "mountain_dulcimer_s": "mds_1",
+  "mountain_dulcimer": "md_1",
+  "percussion": "percussion_1"
+};
+// The table is ordered upper-left, upper-right, lower-left, lower-right.
+const FINGERINGS = [
+ ['1111','C',0],['1h11','C♯',1],['1011','D',2],
+ ['111h','D♯',3],['1110','E',4],['1010','F',5],
+ ['0111','F♯',6],['0011','G',7],['0110','G♯',8],
+ ['0010','A',9],['0001','B♭',10],['0100','B',11],['0000','C′',12]
+];
+// Five remaining binary fingerings, estimated from a Helmholtz-resonator
+// model fitted to the 11 standard full-hole/open-hole notes above.
+// The model assumes f^2/f_closed^2 = 1 + sum(open-hole conductances).
+// Round to the nearest equal-tempered semitone; actual pendants vary.
+// No additional half-hole combinations are assigned.
+const ALTERNATE_FINGERINGS = [
+ ['1101','F♯',6],['1001','G',7],['1100','G♯',8],
+ ['1000','A',9],['0101','B♭',10]
+];
+const STANDARD_LOOKUP = new Map(FINGERINGS.map(f=>[f[0],f[2]]));
+const ALTERNATE_INDEX = new Map(ALTERNATE_FINGERINGS.map(([pattern],i)=>[pattern,i]));
+const DEFAULT_PITCHES=ALTERNATE_FINGERINGS.map(f=>f[2]);
+// A recognized but deliberately silent fingering, distinct from an undefined half-hole.
+const DONT_PLAY=-1;
+const RELATIVE_NAMES=['C','C♯','D','D♯ / E♭','E','F','F♯','G','G♯ / A♭','A','B♭','B','C′'];
+function normalizePitches(raw){
+ return DEFAULT_PITCHES.map((fallback,i)=>Array.isArray(raw)&&Number.isInteger(raw[i])&&raw[i]>=DONT_PLAY&&raw[i]<=12?raw[i]:fallback);
+}
+function fingeringPitch(pattern){
+ if(ALTERNATE_INDEX.has(pattern))return settings.fingeringPitches[ALTERNATE_INDEX.get(pattern)];
+ return STANDARD_LOOKUP.get(pattern);
+}
+const $ = id => document.getElementById(id);
+const flatNames=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+const displayNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const DEFAULT_PROGRAM=VIEWER_MIDI_PROGRAM_NAMES.indexOf('Ocarina');
+const STORAGE='PendantOcarina.web.settings.v8';
+// Ceramic body tints: highlight, middle tone, shade and outline.
+// The first entry preserves the original artwork colors exactly.
+const OCARINA_COLORS=[
+ {id:'original',name:'Original Tan',colors:['#e9c6a2','#b9845b','#805033','#b78a63']},
+ {id:'sand',name:'Sand',colors:['#e5d5b5','#b4a07d','#796749','#b2a081']},
+ {id:'terracotta',name:'Terracotta',colors:['#dcb29c','#ac7964','#784d40','#ad8270']},
+ {id:'rose',name:'Dusty Rose',colors:['#dec0bf','#ad8589','#78565f','#ad8c90']},
+ {id:'sage',name:'Sage Green',colors:['#ced7b9','#8e9e7d','#58694d','#99a889']},
+ {id:'teal',name:'Muted Teal',colors:['#b7d6d0','#78a39a','#456c67','#83aaa3']},
+ {id:'blue',name:'Slate Blue',colors:['#c1d0dd','#839bad','#506777','#90a6b6']},
+ {id:'lavender',name:'Lavender Gray',colors:['#d1c7dd','#9b90ae','#665b79','#a59ab6']},
+ {id:'stone',name:'Warm Gray',colors:['#d7d1c8','#a49b90','#69635d','#aca398']}
+];
+function getOcarinaColor(id){return OCARINA_COLORS.find(c=>c.id===id)||OCARINA_COLORS[0];}
+const PRESETS={
+ '5t8u':['Digit5','Digit8','KeyT','KeyU','Digit9','KeyI','KeyV','KeyB'],
+ 'dfjk':['KeyD','KeyJ','KeyF','KeyK','KeyL','Semicolon','ShiftLeft','ShiftRight']
+};
+// Mapping order is upper-left, upper-right, lower-left, lower-right, upper-right half-hole, lower-right half-hole.
+const MAP_FIELDS=['mapUL','mapUR','mapLL','mapLR','mapHalfUR','mapHalfLR','mapOctaveDown','mapOctaveUp'];
+const ASSIGNABLE=new Map();
+for(const k of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')ASSIGNABLE.set('Key'+k,k);
+for(const k of '0123456789')ASSIGNABLE.set('Digit'+k,k);
+for(const [code,label] of Object.entries({Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Backslash:'\\',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',IntlBackslash:'Intl \\',IntlRo:'Intl Ro',IntlYen:'Intl Yen',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Insert:'Insert',Home:'Home',End:'End',PageUp:'Page Up',PageDown:'Page Down',Delete:'Delete',Backspace:'Backspace',NumpadAdd:'Num +',NumpadSubtract:'Num −',NumpadMultiply:'Num ×',NumpadDivide:'Num ÷',NumpadDecimal:'Num .',NumpadEqual:'Num =',NumpadEnter:'Num Enter'}))ASSIGNABLE.set(code,label);
+for(const k of '0123456789')ASSIGNABLE.set('Numpad'+k,'Num '+k);
+const OCTAVE_OPTIONS=new Map([...ASSIGNABLE,['ShiftLeft','Left Shift'],['ShiftRight','Right Shift']]);
+function validMapping(m){return Array.isArray(m)&&m.length===8&&new Set(m).size===8&&m.slice(0,6).every(k=>ASSIGNABLE.has(k))&&m.slice(6).every(k=>OCTAVE_OPTIONS.has(k));}
+function octaveCodes(){return activeMapping().slice(6);}
+function octaveLabel(direction){return keyLabel(activeMapping()[direction<0?6:7]);}
+function activeMapping(){return settings.mapping==='custom'?settings.customMapping:PRESETS[settings.mapping];}
+function keyLabel(code){return OCTAVE_OPTIONS.get(code)||code;}
+function chartKeys(pattern){const m=activeMapping();return [...pattern].flatMap((state,i)=>state==='1'?[keyLabel(m[i])]:state==='h'?[keyLabel(m[i===1?4:5])]:[]).join(' ')||'—';}
+// Synthetic stereo room responses: duration (seconds), decay rate and onset rate.
+// Chamber retains the original reverb response exactly.
+const REVERB_ROOMS=Object.freeze({
+ 'small-room':Object.freeze([.48,16,180]),
+ 'large-room':Object.freeze([.90,9,140]),
+ chamber:Object.freeze([1.65,4.8,100]),
+ hall:Object.freeze([2.45,3.2,80]),
+ church:Object.freeze([3.5,2.2,65])
+});
+function normalizeRoom(value){return typeof value==='string'&&Object.prototype.hasOwnProperty.call(REVERB_ROOMS,value)?value:'chamber';}
+const defaults={ocarinaColor:'original',fingeringPitches:[...DEFAULT_PITCHES],mapping:'5t8u',customMapping:[...PRESETS['5t8u']],key:0,baseOctave:5,volume:80,reverb:30,reverbRoom:'chamber',overallGain:2.0,controlsVisible:true,octaveMode:'momentary',font:'arachno',program:DEFAULT_PROGRAM,custom:true};
+const num=(value,min,max,fallback)=>Number.isFinite(Number(value))&&value!==null&&value!==''?Math.max(min,Math.min(max,Number(value))):fallback;
+function normalize(raw){
+ const r=raw&&typeof raw==='object'?raw:{};
+ return {ocarinaColor:getOcarinaColor(r.ocarinaColor).id,fingeringPitches:normalizePitches(r.fingeringPitches),mapping:['5t8u','dfjk','custom'].includes(r.mapping)?r.mapping:'5t8u',customMapping:validMapping(r.customMapping)?[...r.customMapping]:[...defaults.customMapping],key:Math.round(num(r.key,0,11,defaults.key)),baseOctave:Math.round(num(r.baseOctave,2,6,defaults.baseOctave)),volume:Math.round(num(r.volume,0,100,80)),reverb:Math.round(num(r.reverb,0,100,defaults.reverb)),reverbRoom:normalizeRoom(r.reverbRoom),overallGain:Math.round(num(r.overallGain,0,4,defaults.overallGain)*10)/10,controlsVisible:r.controlsVisible!==false,octaveMode:r.octaveMode==='toggle'?'toggle':'momentary',font:VIEWER_SOUNDFONTS.some(f=>f.token===r.font)?r.font:defaults.font,program:Math.round(num(r.program,0,VIEWER_MIDI_PROGRAM_NAMES.length-1,DEFAULT_PROGRAM)),custom:typeof r.custom==='boolean'?r.custom:true};
+}
+let settings={...defaults};
+try{settings=normalize(JSON.parse(localStorage.getItem(STORAGE)));}catch(_){ }
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(settings));}catch(_){ }}
+function addOption(select,label,value){const o=document.createElement('option');o.textContent=label;o.value=value;select.append(o);}
+displayNames.forEach((n,i)=>addOption($('key'),n,i));
+for(const id of MAP_FIELDS)for(const [code,label] of (id.startsWith('mapOctave')?OCTAVE_OPTIONS:ASSIGNABLE))addOption($(id),label,code);
+VIEWER_SOUNDFONTS.forEach(f=>addOption($('fontSelect'),f.name,f.token));
+VIEWER_MIDI_PROGRAM_NAMES.forEach((n,i)=>addOption($('programSelect'),n,i));
+function baseMidi(){return (settings.baseOctave+1)*12+settings.key;}
+function fileNote(m){return flatNames[m%12]+(Math.floor(m/12)-1);}
+function noteName(m){return displayNames[m%12]+(Math.floor(m/12)-1);}
+function currentFont(){return VIEWER_SOUNDFONTS.find(f=>f.token===settings.font);}
+function renderOcarinaColor(){
+ const [light,mid,dark,outline]=getOcarinaColor(settings.ocarinaColor).colors;
+ const stops=$('clay').querySelectorAll('stop');
+ [light,mid,dark].forEach((color,i)=>stops[i].setAttribute('stop-color',color));
+ $('ocarinaBody').setAttribute('stroke',outline);
+}
+let draftOcarinaColor=settings.ocarinaColor;
+function renderColorSelection(){
+ for(const button of $('colorGrid').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.color===draftOcarinaColor));
+}
+function buildColorPreviews(){
+ const grid=$('colorGrid');grid.replaceChildren();
+ const bodyPath=$('ocarinaBody').getAttribute('d');
+ for(const {id,name,colors:[light,mid,dark,outline]} of OCARINA_COLORS){
+  const button=document.createElement('button');button.type='button';button.className='color-choice';button.dataset.color=id;
+  const gradient='preview-clay-'+id;
+  button.innerHTML=`<svg viewBox="0 0 420 460" aria-hidden="true" focusable="false"><defs><radialGradient id="${gradient}" cx=".35" cy=".2" r=".85"><stop stop-color="${light}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${dark}"/></radialGradient></defs><path d="${bodyPath}" fill="url(#${gradient})" stroke="${outline}" stroke-width="2"/><path d="M60 108 Q119 36 210 27 Q301 36 360 108" stroke="#fff1dc" stroke-opacity=".29" stroke-width="3" fill="none"/><ellipse cx="210" cy="39" rx="9" ry="5" fill="#543622" stroke="#e0b38a" stroke-width="2"/><rect x="199" y="347" width="22" height="7" rx="2" fill="#4d2e1b"/><g transform="translate(0 20)" fill="#241710" stroke="#e1b58e" stroke-width="2"><circle cx="117" cy="96" r="30"/><circle cx="117" cy="191" r="35"/><circle cx="267" cy="96" r="20"/><circle cx="267" cy="191" r="25"/></g></svg><span></span>`;
+  button.querySelector('span').textContent=name;
+  button.onclick=()=>{draftOcarinaColor=id;renderColorSelection();};
+  grid.append(button);
+ }
+ renderColorSelection();
+}
+function renderSettings(){
+ renderOcarinaColor();
+ for(const id of ['key','baseOctave','volume','reverb','octaveMode']) $(id).value=settings[id];
+ renderMapping();
+ $('volumeValue').textContent=settings.volume+'%';$('reverbValue').textContent=settings.reverb+'%';
+ renderControls();
+ $('rangeInfo').textContent=noteName(baseMidi()-12)+'–'+noteName(baseMidi()+24);
+}
+function renderControls(){
+ $('controls').hidden=!settings.controlsVisible;
+ document.body.classList.toggle('focus-mode',!settings.controlsVisible);
+ $('toggleControls').textContent=settings.controlsVisible?'Hide Controls':'Show Controls';
+ $('toggleControls').setAttribute('aria-expanded',String(settings.controlsVisible));
+}
+function renderMapping(){
+ const m=activeMapping().map(keyLabel);
+ ['UL','UR','LL','LR','HalfUR','HalfLR'].forEach((id,i)=>{const el=$('label'+id),label=m[i];el.textContent=label;el.style.fontSize=label.length>5?'9px':label.length>3?'12px':'';});
+ $('activeMappingHelp').textContent=`Current mapping: ${m[0]} / ${m[2]} for the left hand, ${m[1]} / ${m[3]} for the right hand, and ${m[4]} / ${m[5]} for the upper-right / lower-right half-holes.`;
+ $('octLeftLabel').textContent=octaveLabel(-1);
+ $('octRightLabel').textContent=octaveLabel(1);
+ $('chartOctaveKey').textContent=octaveLabel(-1)+' (octave down) / '+octaveLabel(1)+' (octave up)';
+ $('activeMappingHelp').textContent+=' Octave down: '+octaveLabel(-1)+'; octave up: '+octaveLabel(1)+'.';
+ drawChart('helpChart',72,true);
+}
+function fingeringSVG(pattern,name,alternate=false){
+ const circles=[...pattern].map((state,i)=>{const x=i%2?51:25,y=i<2?25:51;
+  return `<circle cx="${x}" cy="${y}" r="8" fill="${state==='1'?'#e4be75':'none'}" stroke="#e4be75" stroke-width="1.6"/>`+(state==='h'?`<path d="M${x} ${y-8} A8 8 0 0 1 ${x} ${y+8}Z" fill="#e4be75"/>`:'');}).join('');
+ return `<svg viewBox="0 0 76 76" role="img" aria-label="${name} fingering"><circle cx="38" cy="38" r="34" fill="${alternate?'#766047':'#3b3329'}" stroke="${alternate?'#b49b72':'#806d54'}"/>${circles}</svg>`;
+}
+function drawChart(id,base,relative){
+ const grid=$(id);grid.replaceChildren();
+ const rows=[...FINGERINGS.map(([pattern,name,offset])=>({pattern,name,offset,alternate:false})),
+  ...ALTERNATE_FINGERINGS.map(([pattern],i)=>({pattern,name:settings.fingeringPitches[i]===DONT_PLAY?"Don't Play":RELATIVE_NAMES[settings.fingeringPitches[i]],offset:settings.fingeringPitches[i],alternate:true}))];
+ // Keep silent fingerings in the same chart, after the pitched entries.
+ rows.sort((a,b)=>(a.offset===DONT_PLAY?13:a.offset)-(b.offset===DONT_PLAY?13:b.offset)||Number(a.alternate)-Number(b.alternate));
+ for(const {pattern,name,offset,alternate} of rows){
+  const cell=document.createElement('div');cell.className='chart-cell'+(alternate?' alternate':'');
+  const pitch=offset===DONT_PLAY?"Don't Play":relative?name:noteName(base+offset);
+  cell.classList.toggle('silent-fingering',offset===DONT_PLAY);
+  cell.innerHTML=fingeringSVG(pattern,pitch,alternate)+'<b></b><small></small>';
+  cell.querySelector('b').textContent=pitch;
+  cell.querySelector('small').textContent=chartKeys(pattern);
+  grid.append(cell);
+ }
+}
+function buildPitchFields(){
+ const grid=$('pitchGrid');grid.replaceChildren();
+ ALTERNATE_FINGERINGS.forEach(([pattern],i)=>{
+  const card=document.createElement('div');card.className='pitch-card';
+  card.innerHTML=fingeringSVG(pattern,'Editable '+(i+1),true);
+  const label=document.createElement('label');label.htmlFor='fingeringPitch'+i;label.textContent='Pitch';
+  const select=document.createElement('select');select.id=label.htmlFor;select.setAttribute('aria-label','Pitch for fingering '+(i+1));
+  addOption(select,"Don't Play",DONT_PLAY);
+  RELATIVE_NAMES.forEach((name,offset)=>addOption(select,name,offset));
+  select.value=String(settings.fingeringPitches[i]);card.append(label,select);grid.append(card);
+ });
+}
+// Audio: a single active sampled note, short envelopes, and the same
+// deterministic stereo convolution design used by Uilleann Pipes Keyboard.
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_SAFARI=/Safari\//.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|OPR|FxiOS|Android/.test(navigator.userAgent);
+let ctx,master,bus,dry,wet,convolver,impulse,activeReverbRoom,ready=false,loading=false,enabled=!(IS_IOS||IS_SAFARI),generation=0,controller=null,bank=new Map(),desired=null,lastValid=null,transitionTimer=null;
+// Byte-bounded decoded PCM LRU; the renderer owns the live playing bank.
+const cache=new Map(); // exact sample URL -> {buffer,bytes}
+const DECODED_CACHE_LIMIT=(IS_IOS?32:64)*1024*1024;
+let cacheBytes=0;
+function rememberSample(url,buffer){
+ const bytes=buffer.length*buffer.numberOfChannels*Float32Array.BYTES_PER_ELEMENT;
+ if(cache.has(url)){cacheBytes-=cache.get(url).bytes;cache.delete(url);}
+ if(bytes>DECODED_CACHE_LIMIT)return;
+ while(cacheBytes+bytes>DECODED_CACHE_LIMIT&&cache.size){
+  const oldest=cache.keys().next().value;cacheBytes-=cache.get(oldest).bytes;cache.delete(oldest);
+ }
+ cache.set(url,{buffer,bytes});cacheBytes+=bytes;
+}
+const ROOT='https://michaeleskin.com/abctools/soundfonts/';
+const OGG_CUSTOM=new Set(['accordion','concertina','melodica','cajun','dulcimer','smallpipesd','smallpipesa','sackpipa','uilleann','melodic_tom']);
+function makeRoomImpulse(room){
+ const [duration,decay,onset]=REVERB_ROOMS[normalizeRoom(room)];
+ const impulse=ctx.createBuffer(2,Math.round(ctx.sampleRate*duration),ctx.sampleRate);let seed=123456;
+ for(let ch=0;ch<2;ch++){const d=impulse.getChannelData(ch);for(let i=0;i<d.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const t=i/ctx.sampleRate;d[i]=(seed/4294967296*2-1)*Math.exp(-decay*t)*(1-Math.exp(-t*onset));}}
+ return impulse;
+}
+function makeConvolver(){const c=ctx.createConvolver();c.buffer=impulse;bus.connect(c);c.connect(wet);return c;}
+function applyReverbRoom(){
+ const room=normalizeRoom(settings.reverbRoom);
+ if(convolver&&activeReverbRoom===room)return;
+ // Settings confirmation already stops playback and clears the old reverb tail.
+ // Replace only the wet path; retain the original dry/wet mix and renderer.
+ const nextImpulse=makeRoomImpulse(room);
+ if(convolver){bus.disconnect(convolver);convolver.disconnect();}
+ impulse=nextImpulse;convolver=makeConvolver();activeReverbRoom=room;
+}
+function engine(){
+ if(ctx)return;
+ const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');
+ if(IS_IOS)try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(_){ }
+ ctx=new C({latencyHint:'interactive'});master=ctx.createGain();master.gain.value=.7;bus=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();
+ bus.connect(dry);dry.connect(master);wet.connect(master);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);applyAudio();
+ ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')clearInput(true);});
+}
+// Gain balance from the portable abcjs CreateSynth and placeNote implementation.
+// Normalize to Arachno's 2.0 multiplier to preserve the original ocarina level.
+const SOUNDFONT_GAIN={fluid:2.0,musyng:3.0,fatboy:3.25,canvas:2.0,mscore:2.5,arachno:2.0,fluidhq:2.0};
+const CUSTOM_GAIN={
+ dulcimer:2.0,accordion:2.0,flute:1.8,whistle:1.8,
+ banjo:2.0,bagpipe:3.0,fiddle:5.0,melodic_tom:3.25,
+ uilleann:1.75,smallpipesd:1.75,smallpipesa:1.75,sackpipa:1.75,
+ concertina:2.0,melodica:2.0,cajun:2.0,solfege:2.0,
+ chorus_guitar_nylon:3.0,chorus_guitar_steel:3.0,bouzouki:2.0,bouzouki2:2.0,
+ mandolin:2.0,marchingdrums:2.5,borderpipes:2.5,percussion:2.0,
+ soprano_recorder:3.5,alto_recorder:3.5,tenor_recorder:5.8,bass_recorder:3.1,
+ mountain_dulcimer_s:1.5,mountain_dulcimer:2.6
+};
+function instrumentGain(s){
+ if(s.program===0)return 1;
+ const loc=sampleLocation(s);
+ // abcjs placeNote applies a separate final percussion override (default 2.5).
+ const multiplier=loc.instrument==='percussion'?2.5:
+  loc.custom&&Object.prototype.hasOwnProperty.call(CUSTOM_GAIN,loc.instrument)?CUSTOM_GAIN[loc.instrument]:SOUNDFONT_GAIN[s.font];
+ return multiplier/SOUNDFONT_GAIN.arachno;
+}
+function applyAudio(){if(!ctx)return;applyReverbRoom();const t=ctx.currentTime,r=settings.reverb/100;bus.gain.setTargetAtTime(settings.volume/100*instrumentGain(settings)*settings.overallGain,t,.015);dry.gain.setTargetAtTime(1-r,t,.015);wet.gain.setTargetAtTime(r,t,.015);}
+function resumeAudio(){if(!ctx)engine();if(ctx.state!=='running')return ctx.resume();return Promise.resolve();}
+function sampleLocation(s){
+ const instrument=SAMPLE_NAMES[s.program-1];
+ const custom=instrument&&Object.prototype.hasOwnProperty.call(CUSTOM,instrument)&&(s.custom||s.program>=129);
+ const dir=custom?ROOT+(CUSTOM[instrument]?CUSTOM[instrument]+'/':''):VIEWER_SOUNDFONTS.find(f=>f.token===s.font).url;
+ return {instrument,dir,custom,ogg:custom&&OGG_CUSTOM.has(instrument)&&!IS_SAFARI&&!IS_IOS};
+}
+function sampleURL(loc,m,ext){return loc.dir+loc.instrument+'-'+ext+'/'+fileNote(m)+'.'+ext;}
+async function fetchSample(url,signal){
+ if(signal.aborted)throw new DOMException('Aborted','AbortError');
+ if(cache.has(url)){const entry=cache.get(url);cache.delete(url);cache.set(url,entry);return entry.buffer;}
+ const local=new AbortController(), abort=()=>local.abort();signal.addEventListener('abort',abort,{once:true});const timeout=setTimeout(abort,8000);
+ try{const response=await fetch(url,{signal:local.signal});if(!response.ok)throw Error('HTTP '+response.status);const bytes=await response.arrayBuffer();const b=await ctx.decodeAudioData(bytes);if(signal.aborted)throw new DOMException('Aborted','AbortError');rememberSample(url,b);return b;}
+ finally{clearTimeout(timeout);signal.removeEventListener('abort',abort);}
+}
+function setStatus(message,error=false,retry=false){$('status').textContent=message;$('status').classList.toggle('error',error);$('retry').hidden=!retry;// The header status row always reserves the same space.
+}
+async function loadBank(){
+ const token=++generation;if(controller)controller.abort();controller=new AbortController();const signal=controller.signal;
+ clearInput(true);ready=false;loading=true;bank=new Map();
+ // Cancel any previous upload immediately and release its obsolete render bank.
+ settleRendererAck(false);clearRendererBank();
+ if(settings.program===0){ready=true;loading=false;setStatus('Muted');return;}
+ if(!enabled){loading=false;setStatus('Enable playback to load sounds.');return;}
+ try{engine();applyAudio();}catch(e){loading=false;setStatus(e.message,true,true);return;}
+ const snapshot={...settings},loc=sampleLocation(snapshot),start=baseMidi()-12;
+ const exact=new Map(),attempted=new Set();let done=0;
+ // An abandoned generation must not retain decoded PCM while its fetches settle.
+ const discardExact=()=>exact.clear();signal.addEventListener('abort',discardExact,{once:true});
+ setStatus('Loading sounds… 0 / 37');
+ async function get(m){
+  if(signal.aborted||attempted.has(m))return;attempted.add(m);
+  const exts=loc.ogg?['ogg','mp3']:['mp3'];
+  for(const ext of exts){try{const b=await fetchSample(sampleURL(loc,m,ext),signal);if(signal.aborted)return;
+   // Outside the target range only the nearest pitch on either side can win.
+   if(m<start||m>start+36){
+    for(const n of exact.keys()){
+     if(m<start&&n<start||m>start+36&&n>start+36){
+      if(Math.abs(n-start-18)<=Math.abs(m-start-18))return;
+      exact.delete(n);
+     }
+    }
+   }
+   exact.set(m,b);return;}catch(e){if(signal.aborted)return;}}
+ }
+ async function batch(notes,progress){let i=0;await Promise.all(Array.from({length:Math.min(5,notes.length)},async()=>{while(i<notes.length&&!signal.aborted){const m=notes[i++];await get(m);if(progress&&token===generation)setStatus('Loading sounds… '+(++done)+' / 37');}}));}
+ await batch(Array.from({length:37},(_,i)=>start+i),true);
+ if(token!==generation||signal.aborted)return;
+ // Probe outside the selected range only when required, including limited-range
+ // custom instruments. Prefer the nearest available decoded pitch, never another instrument.
+ if(exact.size<37){
+  setStatus('Checking available sample range…');
+  const probes=[];for(let d=1;d<=12;d++){if(start-d>=21)probes.push(start-d);if(start+36+d<=120)probes.push(start+36+d);}
+  // If no note loaded, try common native octaves before giving up.
+  if(!exact.size)probes.push(60,62,64,65,67,69,71,72,74,76,77,79,81,83,84,48,50,55,57,36,96);
+  await batch([...new Set(probes)].filter(m=>!attempted.has(m)),false);
+ }
+ if(token!==generation||signal.aborted)return;
+ signal.removeEventListener('abort',discardExact);
+ if(!exact.size){loading=false;setStatus('No playable samples found for this sound and range. Try another instrument or retry.',true,true);return;}
+ const decodedBank=new Map();
+ for(let m=start;m<=start+36;m++){
+  const source=[...exact.keys()].sort((a,b)=>Math.abs(a-m)-Math.abs(b-m)||a-b)[0];
+  decodedBank.set(m,{buffer:exact.get(source),source});
+ }
+ exact.clear();
+ setStatus('Preparing audio renderer…');
+ try{if(!await uploadRendererBank(token,decodedBank)||token!==generation||!renderer)return;}catch(e){if(token===generation){loading=false;ready=false;bank.clear();setStatus(String(e.message||e),true,true);}return;}
+ finally{decodedBank.clear();}
+ loading=false;ready=true;clearInput(false);
+ setStatus('');
+}
+// Sample playback and release are processed together on the audio rendering thread.
+let renderer=null,rendererInit=null,rendererModuleContext=null,rendererEpoch=0,rendererAck=null;
+const RENDERER_ACK_TIMEOUT=12000;
+function settleRendererAck(ok,error){
+ const ack=rendererAck;if(!ack)return;
+ rendererAck=null;clearTimeout(ack.timer);
+ if(error)ack.reject(error);else ack.resolve(ok);
+}
+function discardRenderer(node){
+ if(!node||renderer!==node)return;
+ renderer=null;rendererInit=null;
+ // Release the previous bank if the processor is still responsive.
+ try{node.port.postMessage({type:'bank',epoch:++rendererEpoch,notes:[],samples:[]});}catch(_){}
+ try{node.disconnect();}catch(_){}
+ node.onprocessorerror=null;node.port.onmessage=null;
+ try{node.port.close();}catch(_){}
+}
+function clearRendererBank(){
+ const node=renderer;if(!node)return;
+ try{node.port.postMessage({type:'bank',epoch:++rendererEpoch,notes:[],samples:[]});}
+ catch(_){discardRenderer(node);}
+}
+const RENDERER_WORKLET = `class PendantSampleRenderer extends AudioWorkletProcessor {
+ constructor(){
+  super();this.bank=new Map();this.active=null;this.pending=null;this.request=null;this.epoch=0;
+  this.port.onmessage=e=>{
+   const a=e.data;
+   if(a.type==='bank'){
+    this.active=null;this.pending=null;this.request=null;this.epoch=a.epoch;
+    this.bank=new Map(a.notes.map(n=>[n.midi,{...n,...a.samples[n.index]}]));
+    this.port.postMessage({type:'bank-ready',epoch:a.epoch});
+   }else if(a.type==='note'){
+    if(a.hard){this.request=null;this.pending=null;this.end(currentFrame,'hard-stop');}
+    else this.request={m:a.m,hard:false};
+   }
+  };
+ }
+ start(m,frame){
+  const b=this.bank.get(m);if(!b)return;
+  this.active={...b,start:frame,pos:0,step:b.sampleRate/sampleRate*Math.pow(2,(m-b.source)/12),fade:null};
+ }
+ gain(v){
+  if(!v.fade)return 1;
+  const f=v.fade;return f.gain*Math.max(0,.5+.5*Math.cos(Math.PI*Math.min(1,f.elapsed/f.frames)));
+ }
+ release(v,frame,seconds,shorten=false){
+  const frames=Math.max(2,Math.round(seconds*sampleRate));
+  if(v.fade&&v.fade.frames-v.fade.elapsed<=frames)return;
+  const g=this.gain(v);v.fade={gain:g,elapsed:0,frames};
+ }
+ end(frame,reason){
+  if(!this.active)return;
+  this.active=null;
+ }
+ process(inputs,outputs){
+  const o=outputs[0];if(!o||!o.length)return true;
+  const L=o[0],R=o[1]||L;L.fill(0);if(R!==L)R.fill(0);
+  // Commands are consumed at a render block boundary. Only the most recent
+  // request matters if several arrive before the next block.
+  if(this.request){
+   const {m,hard}=this.request;this.request=null;
+   if(hard){this.pending=null;this.end(currentFrame,'hard-stop');}
+   else if(!this.active){this.pending=null;if(m!==null)this.start(m,currentFrame);}
+   else if(this.active.midi!==m||this.active.fade){
+    this.pending=m;
+    if(!this.active.fade)this.release(this.active,currentFrame,m===null?.024:.008);
+    else if(m!==null)this.release(this.active,currentFrame,.008,true);
+   }
+  }
+  for(let i=0;i<L.length;i++){
+   const frame=currentFrame+i;
+   if(this.active&&(this.active.pos>=this.active.left.length||(this.active.fade&&this.active.fade.elapsed>this.active.fade.frames)))this.end(frame,this.active.fade?'release-complete':'sample-complete');
+   if(!this.active&&this.pending!==null){const m=this.pending;this.pending=null;this.start(m,frame);}
+   const v=this.active;if(!v)continue;
+   const j=Math.floor(v.pos),f=v.pos-j,g=this.gain(v),k=Math.min(j+1,v.left.length-1);
+   L[i]=(v.left[j]+(v.left[k]-v.left[j])*f)*g;
+   if(R!==L)R[i]=(v.right[j]+(v.right[k]-v.right[j])*f)*g;
+   v.pos+=v.step;if(v.fade)v.fade.elapsed++;
+  }
+  return true;
+ }
+}
+registerProcessor('pendant-sample-renderer',PendantSampleRenderer);`;
+async function prepareRenderer(){
+ if(renderer)return;
+ if(!ctx.audioWorklet||typeof AudioWorkletNode==='undefined')throw Error('This tool requires AudioWorklet. Open it in a current browser over HTTPS or localhost.');
+ if(!rendererInit)rendererInit=(async()=>{
+  if(rendererModuleContext!==ctx){const url=URL.createObjectURL(new Blob([RENDERER_WORKLET],{type:'application/javascript'}));
+  try{await ctx.audioWorklet.addModule(url);rendererModuleContext=ctx;}finally{URL.revokeObjectURL(url);}}
+  const node=new AudioWorkletNode(ctx,'pendant-sample-renderer',{numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2]});
+  node.port.onmessage=e=>{
+   const a=e.data;
+   if(a.type==='bank-ready'&&renderer===node&&rendererAck?.node===node&&a.epoch===rendererAck.epoch)settleRendererAck(true);
+  };
+  node.onprocessorerror=()=>{
+   if(renderer!==node)return;
+   const uploading=rendererAck?.node===node;
+   if(uploading)settleRendererAck(false,Error('Audio renderer failed. Retry loading sounds.'));
+   discardRenderer(node);ready=false;desired=null;
+   // During sample fetching, a fresh renderer can still be created for this load.
+   if(uploading||!loading){loading=false;bank.clear();setStatus('Audio renderer failed. Retry loading sounds.',true,true);}
+  };
+  node.connect(bus);renderer=node;
+ })().catch(e=>{rendererInit=null;throw e;});
+ await rendererInit;
+}
+async function uploadRendererBank(token,decodedBank){
+ const signal=controller.signal;
+ const discard=()=>decodedBank.clear();signal.addEventListener('abort',discard,{once:true});
+ try{await prepareRenderer();}finally{signal.removeEventListener('abort',discard);}
+ if(token!==generation||signal.aborted)return false;
+ const node=renderer;if(!node)throw Error('Audio renderer unavailable. Retry loading sounds.');
+ const samples=[],notes=[],transfers=[],index=new Map();
+ for(const [m,b] of decodedBank){
+  let i=index.get(b.buffer);
+  if(i===undefined){
+   const left=new Float32Array(b.buffer.getChannelData(0));
+   const right=b.buffer.numberOfChannels>1?new Float32Array(b.buffer.getChannelData(1)):left;
+   i=samples.length;index.set(b.buffer,i);
+   samples.push({left,right,sampleRate:b.buffer.sampleRate});
+   transfers.push(left.buffer);if(right!==left)transfers.push(right.buffer);
+  }
+  notes.push({midi:m,source:b.source,index:i});
+ }
+ // Keep only pitch metadata on the main thread once the PCM copies are made.
+ decodedBank.clear();index.clear();
+ settleRendererAck(false);
+ const epoch=++rendererEpoch;
+ const ok=await new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>{
+   if(rendererAck?.epoch!==epoch||rendererAck.node!==node)return;
+   settleRendererAck(false,Error('Audio renderer did not respond. Retry loading sounds.'));
+   discardRenderer(node);
+  },RENDERER_ACK_TIMEOUT);
+  rendererAck={epoch,node,resolve,reject,timer};
+  try{node.port.postMessage({type:'bank',epoch,notes,samples},transfers);}
+  catch(e){settleRendererAck(false,e);discardRenderer(node);}
+ });
+ if(!ok||token!==generation||renderer!==node)return false;
+ bank=new Map(notes.map(n=>[n.midi,{source:n.source}]));
+ return true;
+}
+function stopVoice(immediate=false){
+ if(renderer)try{renderer.port.postMessage({type:'note',m:null,hard:immediate});}catch(_){ /* A failed renderer is replaced by the loading recovery path. */ }
+}
+function hardSilence(){
+ if(!ctx)return;stopVoice(true);
+ if(convolver){try{bus.disconnect(convolver);convolver.disconnect();}catch(_){}convolver=makeConvolver();}
+}
+function playMidi(m){
+ if(m===desired)return;
+ if(m===null){desired=null;stopVoice();return;}
+ if(!ready||!enabled||settings.program===0||!renderer||!ctx||ctx.state!=='running'||!bank.has(m))return;
+ desired=m;
+ renderer.port.postMessage({type:'note',m});
+}
+
+// Physical key and pointer states are independent, so releasing one input
+// source cannot inadvertently release a hole still held by another source.
+function validCode(code){return code==='Space'||octaveCodes().includes(code)||activeMapping().slice(0,6).includes(code);}
+const keys=new Set(),pointers=new Map();let octaveLatch=0,resumePending=false;
+function held(code){return keys.has(code)||[...pointers.values()].some(p=>p.code===code);}
+function fingering(){
+ const m=activeMapping();
+ const f=['UL','UR','LL','LR'].map((zone,i)=>held(zone)||keys.has(m[i])?'1':'0');
+ // Half-hole keys override the corresponding full-hole keys.
+ if(keys.has(m[4])||held('HalfUR'))f[1]='h';
+ if(keys.has(m[5])||held('HalfLR'))f[3]='h';
+ return f.join('');
+}
+function octave(){
+ if(settings.octaveMode==='toggle')return octaveLatch;
+ const [down,up]=octaveCodes();
+ return Number(held('TouchOctaveUp')||keys.has(up))-Number(held('TouchOctaveDown')||keys.has(down));
+}
+function toggleOctave(direction){octaveLatch=octaveLatch===direction?0:direction;}
+function octaveDirection(code){const [down,up]=octaveCodes();return code===down?-1:code===up?1:0;}
+function blowing(){return held('Space');}
+function blocked(){return !enabled||!$('helpOverlay').hidden||!$('chartOverlay').hidden||!$('mappingOverlay').hidden||!$('enableOverlay').hidden;}
+function renderPlay(){
+ const f=fingering();['R','I','F','J'].forEach((k,i)=>{const h=$('hole'+k);h.classList.toggle('full',f[i]==='1');h.classList.toggle('half',f[i]==='h');if(k==='I'||k==='J')$('half'+k).classList.toggle('on',f[i]==='h');});
+ $('hitO').classList.toggle('on',f[1]==='h');$('hitK').classList.toggle('on',f[3]==='h');
+ for(const [id,direction] of [['octLeft',-1],['octRight',1]]){const active=octave()===direction;$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
+ $('blow').classList.toggle('active',blowing());$('blow').setAttribute('aria-pressed',String(blowing()));
+ const offset=fingeringPitch(f);const silent=offset===DONT_PLAY;
+ $('note').classList.toggle('silent-note',silent);$('note').textContent=silent?"-":offset===undefined?'—':noteName(baseMidi()+offset+(12*octave()));
+}
+function reconcile(){
+ renderPlay();clearTimeout(transitionTimer);
+ if(blocked()||!ready||!blowing()){lastValid=null;playMidi(null);return;}
+ const offset=fingeringPitch(fingering());
+ if(offset===DONT_PLAY){lastValid=null;playMidi(null);return;}
+ if(offset===undefined){transitionTimer=setTimeout(()=>{if(fingeringPitch(fingering())===undefined){lastValid=null;playMidi(null);}},35);return;}
+ const m=baseMidi()+offset+(12*octave());lastValid=m;
+ // Coalesce closely spaced changes without adding perceptible delay to the initial attack.
+ if(desired===null){playMidi(m);return;}
+ if(desired===m)return;
+ transitionTimer=setTimeout(()=>{
+  const next=fingeringPitch(fingering());
+  if(!blocked()&&ready&&blowing()&&next!==undefined&&next!==DONT_PLAY)playMidi(baseMidi()+next+(12*octave()));
+ },7);
+}
+function clearInput(hard=false){
+ keys.clear();pointers.clear();octaveLatch=0;clearTimeout(transitionTimer);desired=null;lastValid=null;
+ if(hard)hardSilence();else stopVoice();renderPlay();
+}
+function gesture(){if(!enabled||ctx?.state==='running'||resumePending)return;try{resumePending=true;resumeAudio().then(()=>{if(ctx.state==='running'&&desired===null){reconcile();}}).catch(e=>setStatus('Audio could not start: '+e.message,true)).finally(()=>{resumePending=false;});}catch(e){resumePending=false;setStatus(e.message,true);}}
+function editable(el){return el instanceof Element&&!!el.closest('input,select,textarea,[contenteditable=true]');}
+window.addEventListener('keydown',e=>{
+ if(e.code==='Escape'){e.preventDefault();if(!$('mappingOverlay').hidden&&!$('resetConfirmation').hidden){resetRestoreConfirmation();$('restoreAllSettings').focus();return;}clearInput(true);for(const id of ['helpOverlay','chartOverlay','mappingOverlay'])if(!$(id).hidden)closeOverlay(id);return;}
+ if(blocked()||editable(e.target)||!validCode(e.code)||e.metaKey||e.ctrlKey||e.altKey)return;
+ e.preventDefault();if(e.repeat||keys.has(e.code))return;
+ gesture();keys.add(e.code);const direction=octaveDirection(e.code);if(direction&&settings.octaveMode==='toggle')toggleOctave(direction);reconcile();
+});
+window.addEventListener('keyup',e=>{if(keys.has(e.code)){e.preventDefault();keys.delete(e.code);reconcile();}});
+window.addEventListener('blur',()=>clearInput(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(true);});
+function boardCode(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('#board [data-key]')?.dataset.key||null;}
+const board=$('board');
+board.addEventListener('pointerdown',e=>{if(blocked()||e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();document.activeElement?.blur();gesture();const code=boardCode(e.clientX,e.clientY);if(!code)return;pointers.set(e.pointerId,{type:'board',code});try{board.setPointerCapture(e.pointerId);}catch(_){ }reconcile();});
+board.addEventListener('pointermove',e=>{const p=pointers.get(e.pointerId);if(p?.type!=='board')return;e.preventDefault();const code=boardCode(e.clientX,e.clientY);if(p.code!==code){p.code=code;reconcile();}});
+function releasePointer(e){if(pointers.delete(e.pointerId))reconcile();}
+for(const el of [board,$('octLeft'),$('octRight'),$('blow')])for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,releasePointer);
+for(const [id,code] of [['octLeft','TouchOctaveDown'],['octRight','TouchOctaveUp'],['blow','Space']]){
+ const el=$(id);el.addEventListener('pointerdown',e=>{if(blocked()||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();document.activeElement?.blur();gesture();
+  if(code!=='Space'&&settings.octaveMode==='toggle')toggleOctave(code==='TouchOctaveDown'?-1:1);
+  else{pointers.set(e.pointerId,{type:'control',code});try{el.setPointerCapture(e.pointerId);}catch(_){ }}
+  reconcile();
+ });
+ // Assistive-technology activation (pointer clicks are already handled above).
+ el.addEventListener('click',e=>{if(e.detail!==0||blocked())return;gesture();if(code!=='Space'&&settings.octaveMode==='toggle')toggleOctave(code==='TouchOctaveDown'?-1:1);reconcile();});
+}
+// UI and persistence.
+let overlayTrigger=null;
+function openOverlay(id,trigger){clearInput(true);overlayTrigger=trigger;document.querySelector('header').inert=true;$('main').inert=true;$('cornerFooter').inert=true;$(id).hidden=false;$(id).querySelector('button,select')?.focus({preventScroll:true});}
+function closeOverlay(id){if(id==='mappingOverlay')$('mapping').value=settings.mapping;$(id).hidden=true;document.querySelector('header').inert=false;$('main').inert=false;$('cornerFooter').inert=false;overlayTrigger?.focus();overlayTrigger=null;document.activeElement?.blur();renderPlay();}
+$('toggleControls').onclick=()=>{settings.controlsVisible=!settings.controlsVisible;save();renderControls();window.scrollTo(0,0);$('toggleControls').blur();};
+$('help').onclick=()=>openOverlay('helpOverlay',$('help'));$('closeHelp').onclick=()=>closeOverlay('helpOverlay');
+$('chartButton').onclick=()=>{drawChart('chartGrid',baseMidi(),false);$('chartIntro').textContent=noteName(baseMidi())+' · '+$('rangeInfo').textContent;openOverlay('chartOverlay',$('chartButton'));};$('closeChart').onclick=()=>closeOverlay('chartOverlay');
+const SETTINGS_TABS=['instrumentTab','colorTab','mappingTab','pitchTab','manageTab'];
+let lastSettingsTab='instrumentTab';
+const SETTINGS_PANES=['instrumentPane','colorPane','mappingPane','pitchPane','managePane'];
+function selectMappingTab(tab,focus=false){
+ lastSettingsTab=tab;
+ resetRestoreConfirmation();
+ SETTINGS_TABS.forEach((id,i)=>{
+  const selected=id===tab;
+  $(id).setAttribute('aria-selected',String(selected));$(id).tabIndex=selected?0:-1;
+  $(SETTINGS_PANES[i]).hidden=!selected;
+ });
+ if(focus)$(tab).focus();
+}
+for(const id of SETTINGS_TABS){
+ $(id).onclick=()=>selectMappingTab(id);
+ $(id).addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.code))return;
+  const i=SETTINGS_TABS.indexOf(id),n=SETTINGS_TABS.length;
+  const next=e.code==='Home'?0:e.code==='End'?n-1:(i+(e.code==='ArrowRight'?1:-1)+n)%n;
+  e.preventDefault();selectMappingTab(SETTINGS_TABS[next],true);
+ });
+}
+let draftCustomMapping;
+function updateMappingFields(){
+ const choice=$('mapping').value,custom=choice==='custom';
+ const m=custom?draftCustomMapping:PRESETS[choice];
+ MAP_FIELDS.forEach((id,i)=>{const field=$(id);field.value=m[i];field.disabled=!custom;});
+ $('customMappingSection').hidden=!custom;
+ $('customMappingHint').hidden=custom;
+ $('mappingError').textContent='';
+}
+function showMapping(trigger){
+ draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;updateMappingFields();
+ draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();
+ buildPitchFields();soundFields(settings);gainField(settings);selectMappingTab(lastSettingsTab);openOverlay('mappingOverlay',trigger);$(lastSettingsTab).focus({preventScroll:true});
+}
+$('mapping').addEventListener('change',updateMappingFields);
+$('settingsButton').onclick=()=>showMapping($('settingsButton'));
+$('cancelMapping').onclick=()=>closeOverlay('mappingOverlay');
+function resetRestoreConfirmation(){
+ $('resetConfirmation').hidden=true;$('restoreAllSettings').hidden=false;
+}
+$('restoreAllSettings').onclick=()=>{
+ $('restoreAllSettings').hidden=true;$('resetConfirmation').hidden=false;$('cancelRestore').focus();
+};
+$('cancelRestore').onclick=()=>{resetRestoreConfirmation();$('restoreAllSettings').focus();};
+$('confirmRestore').onclick=()=>{
+ const next=normalize(defaults);
+ const reload=next.key!==settings.key||next.baseOctave!==settings.baseOctave||next.font!==settings.font||next.program!==settings.program||next.custom!==settings.custom||!ready;
+ clearInput(true);settings=next;save();renderSettings();applyAudio();
+ draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;updateMappingFields();
+ draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();buildPitchFields();soundFields(settings);gainField(settings);
+ resetRestoreConfirmation();$('restoreAllSettings').focus({preventScroll:true});
+ if(reload)loadBank();
+};
+$('applyMapping').onclick=()=>{
+ const choice=$('mapping').value;const m=choice==='custom'?MAP_FIELDS.map(id=>$(id).value):draftCustomMapping;
+ if(choice==='custom'&&!validMapping(m)){selectMappingTab('mappingTab');$('mappingError').textContent='Choose eight distinct keys. Space is reserved for breath.';return;}
+ const pitches=ALTERNATE_FINGERINGS.map((_,i)=>Number($('fingeringPitch'+i).value));
+ const font=$('fontSelect').value,program=Number($('programSelect').value),custom=$('customSounds').checked;
+ const soundChanged=font!==settings.font||program!==settings.program||custom!==settings.custom;
+ clearInput(true);Object.assign(settings,{font,program,custom,reverbRoom:normalizeRoom($('reverbRoom').value),overallGain:Math.round(num($('overallGain').value,0,4,defaults.overallGain)*10)/10});settings.mapping=choice;if(validMapping(m))settings.customMapping=[...m];settings.ocarinaColor=getOcarinaColor(draftOcarinaColor).id;settings.fingeringPitches=normalizePitches(pitches);save();renderSettings();applyAudio();closeOverlay('mappingOverlay');if(soundChanged)loadBank();
+};
+for(const id of MAP_FIELDS)$(id).addEventListener('change',()=>{draftCustomMapping=MAP_FIELDS.map(field=>$(field).value);$('mappingError').textContent='';});
+for(const id of MAP_FIELDS)$(id).addEventListener('keydown',e=>{
+ // Leave native select navigation and dialog dismissal available.
+ if(e.ctrlKey||e.metaKey||e.altKey||e.code.startsWith('Arrow')||!(id.startsWith('mapOctave')?OCTAVE_OPTIONS:ASSIGNABLE).has(e.code))return;
+ e.preventDefault();e.stopPropagation();$(id).value=e.code;draftCustomMapping=MAP_FIELDS.map(field=>$(field).value);$('mappingError').textContent='';
+});
+function soundFields(s){$('fontSelect').value=s.font;$('programSelect').value=s.program;$('customSounds').checked=s.custom;}
+function gainField(s){$('reverbRoom').value=s.reverbRoom;$('overallGain').value=s.overallGain;$('overallGainValue').textContent=s.overallGain.toFixed(1);}
+$('overallGain').addEventListener('input',()=>{$('overallGainValue').textContent=Number($('overallGain').value).toFixed(1);});
+$('resetSoundDialog').onclick=()=>soundFields(defaults);
+for(const id of ['key','baseOctave','octaveMode'])$(id).addEventListener('change',()=>{
+ const old=settings[id];settings[id]=id==='key'||id==='baseOctave'?Number($(id).value):$(id).value;save();renderSettings();document.activeElement?.blur();
+ if(old===settings[id])return;if(id==='key'||id==='baseOctave')loadBank();else if(id==='octaveMode')clearInput(true);else renderPlay();
+});
+for(const id of ['volume','reverb']){
+ $(id).addEventListener('input',()=>{settings[id]=Number($(id).value);$(id+'Value').textContent=settings[id]+'%';applyAudio();save();});
+ $(id).addEventListener('change',()=>$(id).blur());
+}
+$('retry').onclick=()=>{gesture();loadBank();};
+$('enable').onclick=async()=>{try{$('enable').disabled=true;await resumeAudio();if(ctx.state!=='running')throw Error('Playback is not running.');enabled=true;closeOverlay('enableOverlay');loadBank();}catch(e){$('enableError').textContent=e.message;$('enable').disabled=false;}};
+renderSettings();renderPlay();
+if(enabled)loadBank();else{setStatus('Enable playback to load sounds.');openOverlay('enableOverlay',null);}
+</script>
+</body>
+</html>
