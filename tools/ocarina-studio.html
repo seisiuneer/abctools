@@ -345,6 +345,23 @@ header #loadState{grid-row:2;}
 @media (min-width:760px){
     #helpOverlay .panel{width:min(780px,100%);}
 }
+
+/* Welcome uses the same scrollable dialog layout as Instructions. */
+#welcomeOverlay{z-index:15;}
+#welcomeOverlay .panel{width:min(780px,100%);max-height:70dvh;display:flex;flex-direction:column;overflow:hidden;}
+#welcomeOverlay .panel h2{flex-shrink:0;margin-bottom:16px;}
+#welcomeOverlay .help-scroll{flex:0 1 auto;min-height:0;}
+#welcomeOverlay .panel footer{flex-shrink:0;}
+#welcomeOverlay .welcome-diagram{margin:18px auto 22px;text-align:center;width:min(100%,440px);}
+#welcomeOverlay .welcome-diagram figcaption{font-weight:600;margin-bottom:8px;color:#f3d69d;}
+#welcomeBoard{display:block;width:min(100%,340px);height:auto;margin:0 auto 10px;}
+#welcomeBoard text{fill:#f8e9d9;font-family:system-ui,sans-serif;text-anchor:middle;font-weight:600;}
+#welcomeOverlay .welcome-keys{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:6px;}
+#welcomeOverlay .welcome-key{background:#3b3329;border:1px solid #806d54;border-radius:7px;padding:6px 2px;font-size:12px;line-height:1.25;}
+#welcomeOverlay .welcome-key b{display:block;font-size:15px;margin-top:3px;}
+#helpOverlay .welcome-launch{text-align:center;margin:12px 0 20px;}
+@media(max-width:500px){#welcomeOverlay .panel{max-height:78dvh;}}
+@media(orientation:landscape) and (max-height:560px){#welcomeOverlay .panel{max-height:88dvh;}}
 </style>
 </head>
 <body>
@@ -429,8 +446,11 @@ header #loadState{grid-row:2;}
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
 <div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.2</p><div class="help-scroll">
+<div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
 <p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
+<p>The four-hole design with extended octaves was chosen deliberately because most standard computer keyboards can detect only certain combinations of simultaneous key presses.</p>
+<p>A six-hole or larger ocarina would require too many simultaneous keys to be practical on many keyboards.</p>
 <p>If prompted, click or tap Enable Playback before playing.</p>
 <hr>
 <h3>Playing with the Computer Keyboard</h3>
@@ -488,8 +508,64 @@ header #loadState{grid-row:2;}
 <p>Your saved settings are restored when you reopen the tool.</p>
 <p>To reset everything, open Settings → Defaults, click Restore All Settings to Defaults and confirm.</p>
 <hr>
+<h3>Finding Four-Hole Ocarina Tabs</h3>
+<p>For tunes to play on Ocarina Studio, visit <a href="https://ocarinatabs.com" target="_blank" rel="noopener noreferrer">OcarinaTabs.com</a> and look for four-hole ocarina tablature.</p>
+<hr>
 <div class="about"><h3>About</h3><p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a></p><p>If you find it useful,<br>please consider a contribution via</p><p><a href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a></p></div><hr>
 </div><footer><button id="closeHelp" class="standard">OK</button></footer></section></div>
+<div id="welcomeOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><h2 id="welcomeTitle">Welcome to Ocarina Studio!</h2><div class="help-scroll" id="welcomeScroll">
+<p>Ocarina Studio is a virtual four-hole ocarina with a three-octave chromatic range, a large library of instrument sounds and customizable settings.</p>
+<p>The choice of four holes and extended octaves is deliberate: most standard computer keyboards can detect only certain combinations of simultaneous key presses, making a six-hole or larger ocarina impractical to play reliably.</p>
+<hr>
+<h3>How to Play</h3>
+<p>Hold the keys shown below to cover the holes, and hold Space to blow.</p>
+<p>Release Space to stop playing.</p>
+<p>Use 9 or I instead of the corresponding full-hole key to half-cover a hole.</p>
+<p>Hold V to play an octave lower or B to play an octave higher.</p>
+<figure class="welcome-diagram"><figcaption>Default Settings — Keyboard Layout</figcaption>
+<svg id="welcomeBoard" viewBox="0 0 420 460" role="img" aria-label="Default keys: upper left 5, lower left T, upper right 8, lower right U, upper half-hole 9, lower half-hole I">
+<defs>
+<radialGradient id="welcomeClay" cx=".35" cy=".2" r=".85"><stop stop-color="#e9c6a2"/><stop offset=".55" stop-color="#b9845b"/><stop offset="1" stop-color="#805033"/></radialGradient>
+<linearGradient id="welcomeRim" x2="0" y2="1"><stop stop-color="#efc7a1"/><stop offset="1" stop-color="#79482c"/></linearGradient>
+</defs>
+<path d="M210 12 C171 12 91 48 50 96 C15 139 19 207 46 249 C77 300 147 325 174 359 C183 373 185 406 185 433 Q185 445 195 447 Q210 450 225 447 Q235 445 235 433 C235 406 237 373 246 359 C273 325 343 300 374 249 C401 207 405 139 370 96 C329 48 249 12 210 12Z" fill="url(#welcomeClay)" stroke="#b78a63" stroke-width="2"/>
+<path d="M60 108 Q119 36 210 27 Q301 36 360 108" stroke="#fff1dc" stroke-opacity=".29" stroke-width="3" fill="none"/>
+<ellipse cx="210" cy="39" rx="9" ry="5" fill="#543622" stroke="#e0b38a" stroke-width="2"/>
+<rect x="199" y="347" width="22" height="7" rx="2" fill="#4d2e1b"/>
+<!-- Full and half-hole hit areas are separate, with ample touch targets. -->
+<g transform="translate(0 20)">
+
+
+
+
+<rect class="halfHit" x="317" y="60" width="57" height="72" rx="12"/>
+<rect class="halfHit" x="317" y="155" width="57" height="72" rx="12"/>
+<g pointer-events="none">
+<circle class="hole" cx="117" cy="96" r="30"/><circle class="hole" cx="117" cy="191" r="35"/>
+<circle class="hole" cx="267" cy="96" r="20"/><circle class="hole" cx="267" cy="191" r="25"/>
+<path class="halfFill" d="M267 76 A20 20 0 0 1 267 116Z"/><path class="halfFill" d="M267 166 A25 25 0 0 1 267 216Z"/>
+<g class="key-label" font-size="17"><text x="117" y="102">5</text><text x="117" y="197">T</text><text x="267" y="102">8</text><text x="267" y="197">U</text></g>
+<text x="345.5" y="91" font-size="22">½</text><text x="345.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text x="345.5" y="115">9</text><text x="345.5" y="210">I</text></g>
+</g>
+</g>
+</svg>
+<div class="welcome-keys" aria-label="Default octave and breath keys"><div class="welcome-key">Octave −1<b>V</b></div><div class="welcome-key">Blow<b>Space</b></div><div class="welcome-key">Octave +1<b>B</b></div></div></figure>
+<p>On a multitouch screen, hold the holes or half-hole areas and touch and hold Blow to play.</p>
+<p>Open Fingering Chart to see the notes produced by the different hole combinations.</p>
+<hr>
+<h3>Computer Keyboard Compatibility</h3>
+<p>Different computer keyboards have different capabilities when several keys are held at the same time (known as keyboard rollover).</p>
+<p>We've done our best to choose a workable default keyboard mapping, but some combinations may not work on your particular keyboard.</p>
+<p>If the default keys do not work reliably, open Settings → Keyboard Mapping and try the alternative preset.</p>
+<p>If neither preset works well, choose Custom in the same dialog to assign your own keys.</p>
+<p>If needed, use the <a href="https://michaeleskin.com/tools/keyboard-rollover-tester.html" target="_blank" rel="noopener noreferrer">Keyboard Rollover Tester</a> to find combinations that work on your keyboard, including Space and the octave keys.</p>
+<hr>
+<h3>Settings and Instructions</h3>
+<p>Any settings you change are saved automatically when applied and restored the next time you open the tool.</p>
+<p>To return to the original settings, open Settings → Defaults and choose Restore All Settings to Defaults.</p>
+<p>Click Instructions for a complete guide to playing and customizing Ocarina Studio.</p>
+<p>You can return to this welcome screen at any time from Instructions.</p>
+</div><footer><button id="closeWelcome" class="standard" type="button">OK</button></footer></section></div>
 <div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">Enable Playback</h2><p>Click or tap to enable audio playback.</p><button id="enable" class="standard primary">Enable Playback</button><p id="enableError"></p></section></div>
 <script>
 'use strict';
@@ -725,6 +801,7 @@ const flatNames=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const displayNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const DEFAULT_PROGRAM=VIEWER_MIDI_PROGRAM_NAMES.indexOf('Ocarina');
 const STORAGE='PendantOcarina.web.settings.v8';
+const WELCOME_STORAGE='OcarinaStudio.web.welcomeSeen.v1';
 // Ceramic body tints: highlight, middle tone, shade and outline.
 // The first entry preserves the original artwork colors exactly.
 const OCARINA_COLORS=[
@@ -1181,7 +1258,7 @@ function octave(){
 function toggleOctave(direction){octaveLatch=octaveLatch===direction?0:direction;}
 function octaveDirection(code){const [down,up]=octaveCodes();return code===down?-1:code===up?1:0;}
 function blowing(){return held('Space');}
-function blocked(){return !enabled||!$('helpOverlay').hidden||!$('chartOverlay').hidden||!$('mappingOverlay').hidden||!$('enableOverlay').hidden;}
+function blocked(){return !enabled||!$('welcomeOverlay').hidden||!$('helpOverlay').hidden||!$('chartOverlay').hidden||!$('mappingOverlay').hidden||!$('enableOverlay').hidden;}
 function renderPlay(){
  const f=fingering();['R','I','F','J'].forEach((k,i)=>{const h=$('hole'+k);h.classList.toggle('full',f[i]==='1');h.classList.toggle('half',f[i]==='h');if(k==='I'||k==='J')$('half'+k).classList.toggle('on',f[i]==='h');});
  $('hitO').classList.toggle('on',f[1]==='h');$('hitK').classList.toggle('on',f[3]==='h');
@@ -1212,7 +1289,7 @@ function clearInput(hard=false){
 function gesture(){if(!enabled||ctx?.state==='running'||resumePending)return;try{resumePending=true;resumeAudio().then(()=>{if(ctx.state==='running'&&desired===null){reconcile();}}).catch(e=>setStatus('Audio could not start: '+e.message,true)).finally(()=>{resumePending=false;});}catch(e){resumePending=false;setStatus(e.message,true);}}
 function editable(el){return el instanceof Element&&!!el.closest('input,select,textarea,[contenteditable=true]');}
 window.addEventListener('keydown',e=>{
- if(e.code==='Escape'){e.preventDefault();if(!$('mappingOverlay').hidden&&!$('resetConfirmation').hidden){resetRestoreConfirmation();$('restoreAllSettings').focus();return;}clearInput(true);for(const id of ['helpOverlay','chartOverlay','mappingOverlay'])if(!$(id).hidden)closeOverlay(id);return;}
+ if(e.code==='Escape'){e.preventDefault();if(!$('welcomeOverlay').hidden){closeWelcome();return;}if(!$('mappingOverlay').hidden&&!$('resetConfirmation').hidden){resetRestoreConfirmation();$('restoreAllSettings').focus();return;}clearInput(true);for(const id of ['helpOverlay','chartOverlay','mappingOverlay'])if(!$(id).hidden)closeOverlay(id);return;}
  if(blocked()||editable(e.target)||!validCode(e.code)||e.metaKey||e.ctrlKey||e.altKey)return;
  e.preventDefault();if(e.repeat||keys.has(e.code))return;
  gesture();keys.add(e.code);const direction=octaveDirection(e.code);if(direction&&settings.octaveMode==='toggle')toggleOctave(direction);reconcile();
@@ -1240,6 +1317,33 @@ function openOverlay(id,trigger){clearInput(true);overlayTrigger=trigger;documen
 function closeOverlay(id){if(id==='mappingOverlay')$('mapping').value=settings.mapping;$(id).hidden=true;document.querySelector('header').inert=false;$('main').inert=false;$('cornerFooter').inert=false;overlayTrigger?.focus();overlayTrigger=null;document.activeElement?.blur();renderPlay();}
 $('toggleControls').onclick=()=>{settings.controlsVisible=!settings.controlsVisible;save();renderControls();window.scrollTo(0,0);$('toggleControls').blur();};
 $('help').onclick=()=>openOverlay('helpOverlay',$('help'));$('closeHelp').onclick=()=>closeOverlay('helpOverlay');
+// Welcome has its own persistence flag and can sit above Instructions.
+// Keep Instructions and its original opener intact when the welcome is nested.
+function welcomeSeen(){try{return localStorage.getItem(WELCOME_STORAGE)==='1';}catch(_){return false;}}
+let welcomeFromHelp=false;
+function showWelcome(fromHelp=false){
+ if(!$('welcomeOverlay').hidden)return;
+ welcomeFromHelp=fromHelp;
+ $('welcomeScroll').scrollTop=0;
+ if(fromHelp){
+  clearInput(true);$('helpOverlay').inert=true;$('helpOverlay').setAttribute('aria-hidden','true');
+  $('welcomeOverlay').hidden=false;$('closeWelcome').focus({preventScroll:true});
+ }else openOverlay('welcomeOverlay',null);
+}
+function closeWelcome(){
+ if($('welcomeOverlay').hidden)return;
+ try{localStorage.setItem(WELCOME_STORAGE,'1');}catch(_){ }
+ if(welcomeFromHelp){
+  $('welcomeOverlay').hidden=true;$('helpOverlay').inert=false;$('helpOverlay').removeAttribute('aria-hidden');
+  welcomeFromHelp=false;$('showWelcome').focus({preventScroll:true});
+ }else{
+  closeOverlay('welcomeOverlay');
+  if(!enabled)openOverlay('enableOverlay',null);
+ }
+}
+$('showWelcome').onclick=()=>showWelcome(true);
+$('closeWelcome').onclick=closeWelcome;
+
 $('chartButton').onclick=()=>{drawChart('chartGrid',baseMidi(),false);$('chartIntro').textContent=noteName(baseMidi())+' · '+$('rangeInfo').textContent;openOverlay('chartOverlay',$('chartButton'));};$('closeChart').onclick=()=>closeOverlay('chartOverlay');
 const SETTINGS_TABS=['instrumentTab','colorTab','mappingTab','pitchTab','manageTab'];
 let lastSettingsTab='instrumentTab';
@@ -1325,7 +1429,9 @@ for(const id of ['volume','reverb']){
 $('retry').onclick=()=>{gesture();loadBank();};
 $('enable').onclick=async()=>{try{$('enable').disabled=true;await resumeAudio();if(ctx.state!=='running')throw Error('Playback is not running.');enabled=true;closeOverlay('enableOverlay');loadBank();}catch(e){$('enableError').textContent=e.message;$('enable').disabled=false;}};
 renderSettings();renderPlay();
-if(enabled)loadBank();else{setStatus('Enable playback to load sounds.');openOverlay('enableOverlay',null);}
+const firstWelcome=!welcomeSeen();
+if(firstWelcome)showWelcome();
+if(enabled)loadBank();else{setStatus('Enable playback to load sounds.');if(!firstWelcome)openOverlay('enableOverlay',null);}
 </script>
 </body>
 </html>
