@@ -401,6 +401,43 @@ body.is-mobile-touch input:not([type]),body.is-mobile-touch input[type=text],bod
 html.is-ios,html.is-ios body,html.is-ios body *{touch-action:pan-x pan-y!important;}
 html.is-ios #board,html.is-ios #board *,html.is-ios .play,html.is-ios .play *,html.is-ios #stopAllSounds{touch-action:none!important;}
 html.is-ios input[type=range]{touch-action:pan-y!important;}
+
+/* Portrait touchscreen focus mode: enlarge upward, with no movement of the
+   board's bottom or the performance buttons. The SVG has blank side margins. */
+@media (orientation:portrait) {
+    body.focus-mode {--portrait-zoom:1;}
+    body.focus-mode.is-mobile-touch {--portrait-zoom:1.15;}
+    body.focus-mode main {
+        --board-original:min(calc(100vw - 24px),420px,calc(max(110px,100dvh - 2 * var(--corner-reserve) - 155px)*0.913043));
+        --board-width-limit:calc(100vw - 24px);
+        --board-enlarged:min(var(--board-width-limit),calc(var(--board-original) * var(--portrait-zoom)),calc(var(--board-original) + var(--portrait-growth-limit,0px) * 420 / 460));
+        --board-growth:calc((var(--board-enlarged) - var(--board-original)) * 460 / 420);
+    }
+    body.focus-mode.is-mobile-touch header:has(#status:empty):has(#retry[hidden]) #loadState {display:none;}
+    body.focus-mode.is-mobile-touch #board {width:var(--board-enlarged);margin-top:calc(0px - var(--board-growth));}
+    body.focus-mode.is-mobile-touch #noteRow {position:relative;top:calc(0px - var(--board-growth));}
+}
+@media (orientation:portrait) and (pointer:coarse) {
+    body.focus-mode {--portrait-zoom:1.15;}
+    body.focus-mode header:has(#status:empty):has(#retry[hidden]) #loadState {display:none;}
+    body.focus-mode #board {width:var(--board-enlarged);margin-top:calc(0px - var(--board-growth));}
+    body.focus-mode #noteRow {position:relative;top:calc(0px - var(--board-growth));}
+}
+@media (orientation:portrait) and (max-width:599px) {
+    body.focus-mode.is-mobile-touch:not(.is-ipad) {--portrait-zoom:1.20;}
+}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:599px) {
+    body.focus-mode:not(.is-ipad) {--portrait-zoom:1.20;}
+}
+/* Allow only the invisible SVG side padding to extend beyond the viewport. */
+@supports (overflow-x:clip) {
+    @media (orientation:portrait) {
+        body.focus-mode.is-mobile-touch main {overflow-x:clip;--board-width-limit:max(var(--board-original),calc((100vw - 8px) * 420 / 378));}
+    }
+    @media (orientation:portrait) and (pointer:coarse) {
+        body.focus-mode main {overflow-x:clip;--board-width-limit:max(var(--board-original),calc((100vw - 8px) * 420 / 378));}
+    }
+}
 </style>
 </head>
 <body>
@@ -954,7 +991,19 @@ function renderControls(){
  document.body.classList.toggle('focus-mode',!settings.controlsVisible);
  $('toggleControls').textContent=settings.controlsVisible?'Hide Controls':'Show Controls';
  $('toggleControls').setAttribute('aria-expanded',String(settings.controlsVisible));
+ updatePortraitClearance();
 }
+// The focus-mode board keeps its original flow height. Measure the actual
+// title/header clearance so the note label stays visible even on short phones.
+function updatePortraitClearance(){
+ if(!document.body.classList.contains('focus-mode')||!matchMedia('(orientation: portrait)').matches||
+    !(document.body.classList.contains('is-mobile-touch')||matchMedia('(pointer: coarse)').matches))return;
+ const main=$('main'),header=document.querySelector('header');
+ const room=Math.max(0,main.getBoundingClientRect().top+window.scrollY-header.getBoundingClientRect().bottom-4);
+ const value=Math.floor(room)+'px';
+ if(main.style.getPropertyValue('--portrait-growth-limit')!==value)main.style.setProperty('--portrait-growth-limit',value);
+}
+
 function renderMapping(){
  const m=activeMapping().map(keyLabel);
  ['UL','UR','LL','LR','HalfUR','HalfLR'].forEach((id,i)=>{const el=$('label'+id),label=m[i];el.textContent=label;el.style.fontSize=label.length>5?'9px':label.length>3?'12px':'';});
@@ -1554,6 +1603,12 @@ for(const id of ['volume','reverb']){
 $('retry').onclick=()=>{gesture();loadBank();};
 $('enable').onclick=async()=>{try{$('enable').disabled=true;await resumeAudio();if(ctx.state!=='running')throw Error('Playback is not running.');enabled=true;closeOverlay('enableOverlay');loadBank();}catch(e){$('enableError').textContent=e.message;$('enable').disabled=false;}};
 renderSettings();renderPlay();
+window.addEventListener('resize',updatePortraitClearance);
+if(typeof ResizeObserver==='function'){
+ const portraitLayoutObserver=new ResizeObserver(updatePortraitClearance);
+ portraitLayoutObserver.observe(document.querySelector('header'));
+ portraitLayoutObserver.observe($('main'));
+}
 if(IS_IPHONE&&!phoneWarningSuppressed())openOverlay('phoneWarningOverlay',null);
 else showStartupDialog();
 if(enabled)loadBank();else setStatus('Enable playback to load sounds.');
