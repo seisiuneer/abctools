@@ -46,7 +46,7 @@ header{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:cente
 h1{font-size:23px;text-align:center;margin:0;line-height:1.15}
 .standard,select,input[type=number]{background:#3b3329;border:1px solid #806d54;border-radius:7px;padding:7px 12px;color:#f5ecdc;min-height:38px}
 .standard{appearance:none;-webkit-appearance:none;text-decoration:none;text-align:center;line-height:1.35}
-header .standard{width:120px;max-width:100%;font-size:14px}header .tip{justify-self:start;background:#39483d}header #help{justify-self:end;background:#38434d}
+header .standard{width:120px;max-width:100%;font-size:14px}header .tip{justify-self:start;background:#38434d;display:flex;align-items:center;justify-content:center}header #help{justify-self:end;background:#38434d}
 main{max-width:740px;margin:auto;padding:0 12px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:9px}
 #board{width:min(100%,420px);display:block;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #board text{pointer-events:none;fill:#f8e9d9;font-family:system-ui,sans-serif;text-anchor:middle;font-weight:600}
@@ -482,6 +482,13 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
     }
     body.is-mobile-touch:not(.is-ipad):not(.phone-portrait-board).focus-mode #noteRow {top:0;}
 }
+/* The demo is visible through a transparent input shield. */
+.demo-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;}
+.demo-buttons .standard{min-height:42px;}
+#demoShield,#demoShield *{touch-action:none!important;}
+#demoShield{position:fixed;inset:0;z-index:30;touch-action:none!important;cursor:pointer;outline:none;}
+#demoNotice{position:absolute;bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 58px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:8px 14px;background:#29251f;border:1px solid #806d54;border-radius:8px;text-align:center;box-shadow:0 3px 16px #0007;font-size:13px;}
+#demoNotice strong{display:block;color:#f3d69d;}
 </style>
 </head>
 <body>
@@ -535,6 +542,7 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <button id="stopAllSounds" class="standard" type="button">Stop All Sounds</button>
 <button id="toggleControls" class="standard" type="button" aria-controls="controls" aria-expanded="true">Hide Controls</button>
 </footer>
+<div id="demoShield" hidden tabindex="-1" role="region" aria-label="Demo playback; press any key or touch anywhere to stop"><div id="demoNotice" role="status" aria-live="polite"><strong id="demoTitle"></strong>Press any key, click or touch to stop</div></div>
 <div id="mappingOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="mappingTitle"><h2 id="mappingTitle">Settings</h2>
 <div class="mapping-tabs" role="tablist" aria-label="Settings tabs">
 <button id="instrumentTab" type="button" role="tab" aria-selected="true" aria-controls="instrumentPane" tabindex="0">Instruments</button>
@@ -566,13 +574,19 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 </div>
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
-<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.4</p><div class="help-scroll">
+<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.5</p><div class="help-scroll">
 <div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
 <p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
 <p>The four-hole design with extended octaves was chosen deliberately because most standard computer keyboards can detect only certain combinations of simultaneous key presses.</p>
 <p>A six-hole or larger ocarina would require too many simultaneous keys to be practical on many keyboards.</p>
 <p>If prompted, click or tap Enable Playback before playing.</p>
+<hr>
+<h3>Listen to a Demo</h3>
+<p>Choose a tune to watch and hear Ocarina Studio play it using the default key and Arachno soundfont Ocarina instrument:</p>
+<div class="demo-buttons"><button id="demoAmazingGrace" class="standard" type="button">Amazing Grace</button><button id="demoJoy" class="standard" type="button">Joy to the World</button></div>
+<p>Press any key, click or touch anywhere to stop the demo and return to normal playing.</p>
+<p>The demo's key, base octave, soundfont and instrument settings will be the current settings afterward.</p>
 <hr>
 <h3>Playing with the Computer Keyboard</h3>
 <p>Hold the keys shown on the ocarina to cover or half-cover the holes, and hold Space to blow.</p>
@@ -1217,9 +1231,9 @@ async function fetchSample(url,signal){
 }
 function setStatus(message,error=false,retry=false){$('status').textContent=message;$('status').classList.toggle('error',error);$('retry').hidden=!retry;// The header status row always reserves the same space.
 }
-async function loadBank(){
+async function loadBank(keepDemo=false){
  const token=++generation;if(controller)controller.abort();controller=new AbortController();const signal=controller.signal;
- clearInput(true);ready=false;loading=true;bank=new Map();
+ clearInput(true,keepDemo);ready=false;loading=true;bank=new Map();
  // Cancel any previous upload immediately and release its obsolete render bank.
  settleRendererAck(false);clearRendererBank();
  if(settings.program===0){ready=true;loading=false;setStatus('Muted');return;}
@@ -1269,7 +1283,7 @@ async function loadBank(){
  setStatus('Preparing audio renderer…');
  try{if(!await uploadRendererBank(token,decodedBank)||token!==generation||!renderer)return;}catch(e){if(token===generation){loading=false;ready=false;bank.clear();setStatus(String(e.message||e),true,true);}return;}
  finally{decodedBank.clear();}
- loading=false;ready=true;clearInput(false);
+ loading=false;ready=true;clearInput(false,keepDemo);
  setStatus('');
 }
 // Sample playback and release are processed together on the audio rendering thread.
@@ -1476,7 +1490,127 @@ function reconcile(){
   if(!blocked()&&ready&&blowing()&&next!==undefined&&next!==DONT_PLAY)playMidi(baseMidi()+next+(12*octave()));
  },7);
 }
-function clearInput(hard=false){
+// Demo playback uses the normal fingering and audio path, never synthetic DOM events.
+const DEMO_TUNES = {
+ amazingGrace: {bpm:50, notes: [[62,6],[67,12],[71,2],[69,2],[67,2],[71,12],[69,6],[67,12],[64,6],[62,12],[62,6],[67,12],[71,2],[69,2],[67,2],[71,12],[69,3],[71,3],[74,18],[74,12],[71,6],[74,12],[71,2],[69,2],[67,2],[71,12],[69,6],[67,12],[64,6],[62,12],[62,6],[67,12],[71,2],[69,2],[67,2],[71,12],[69,6],[67,18],[67,12]]},
+ joy: {bpm:100, notes: [[79,12],[78,9],[76,3],[74,18],[72,6],[71,12],[69,12],[67,18],[74,6],[76,18],[76,6],[78,18],[78,6],[79,42],[79,6],[79,6],[78,6],[76,6],[74,6],[74,9],[72,3],[71,6],[79,6],[79,6],[78,6],[76,6],[74,6],[74,9],[72,3],[71,6],[71,6],[71,6],[71,6],[71,6],[71,3],[72,3],[74,18],[72,3],[71,3],[69,6],[69,6],[69,6],[69,3],[71,3],[72,18],[71,3],[69,3],[67,6],[79,12],[76,6],[74,9],[72,3],[71,6],[72,6],[71,12],[69,12],[67,24]]}
+};
+let demoActive=false,demoTimer=null,demoGeneration=0,demoDelayResolve=null;
+const demoCanceledKeys=new Set();
+let demoSuppressClick=false;
+function demoLock(active){
+ for(const el of [document.querySelector('header'),$('main'),$('cornerFooter')])el.inert=active||!$('helpOverlay').hidden;
+ $('helpOverlay').inert=active&&!$('helpOverlay').hidden;
+ $('demoShield').hidden=!active;
+ if(active)$('demoShield').focus({preventScroll:true});
+ else { $('demoShield').blur();if(!$('helpOverlay').hidden)$('closeHelp').focus({preventScroll:true}); }
+}
+function cancelDemo(){
+ demoGeneration++;clearTimeout(demoTimer);demoTimer=null;
+ if(demoDelayResolve){demoDelayResolve();demoDelayResolve=null;}
+ if(demoActive){demoActive=false;demoLock(false);}
+}
+function demoPlan(tune,base){
+ // Preserve the ABC's absolute pitch wherever the entire tune fits the current bank.
+ // Otherwise choose the nearest whole-octave transposition; never alter its key.
+ const shifts=[0,-12,12,-24,24,-36,36,-48,48,-60,60];
+ const shift=shifts.find(s=>tune.notes.every(([m])=>m+s>=base-12&&m+s<=base+24));
+ if(shift===undefined)return null;
+ let previousOctave=0;
+ return tune.notes.map(([m,ticks])=>{
+  const pitch=m+shift;
+  const candidates=[];
+  for(const oct of [-1,0,1]){
+   const f=FINGERINGS.find(row=>row[2]===pitch-base-12*oct);
+   if(f)candidates.push({pattern:f[0],oct});
+  }
+  candidates.sort((a,b)=>Math.abs(a.oct-previousOctave)-Math.abs(b.oct-previousOctave)||Math.abs(a.oct)-Math.abs(b.oct));
+  const choice=candidates[0];previousOctave=choice.oct;
+  return {...choice,pitch,ticks};
+ });
+}
+function demoFinger(note){
+ const m=activeMapping();keys.clear();
+ for(let i=0;i<4;i++){
+  if(note.pattern[i]==='1')keys.add(m[i]);
+  else if(note.pattern[i]==='h')keys.add(m[i===1?4:5]);
+ }
+ if(settings.octaveMode==='toggle')octaveLatch=note.oct;
+ else if(note.oct)keys.add(m[note.oct<0?6:7]);
+ keys.add('Space');reconcile();
+}
+async function startDemo(name){
+ if(demoActive||$('helpOverlay').hidden||!enabled||!$('welcomeOverlay').hidden||!Object.prototype.hasOwnProperty.call(DEMO_TUNES,name))return;
+ clearInput(true);
+ const changed=settings.key!==0||settings.baseOctave!==4||settings.font!==defaults.font||settings.program!==defaults.program||settings.custom!==defaults.custom;
+ Object.assign(settings,{key:0,baseOctave:4,font:defaults.font,program:defaults.program,custom:defaults.custom});
+ save();renderSettings();applyAudio();
+ const tune=DEMO_TUNES[name],plan=demoPlan(tune,baseMidi());
+ if(!plan)return;
+ demoActive=true;const token=++demoGeneration;
+ const current=()=>demoActive&&token===demoGeneration;
+ const title=name==='amazingGrace'?'Amazing Grace':'Joy to the World';
+ closeOverlay('helpOverlay');
+ window.scrollTo(0,0);
+ $('demoTitle').textContent='Preparing '+title+'…';demoLock(true);
+ const delay=new Promise(resolve=>{
+  demoDelayResolve=resolve;
+  demoTimer=setTimeout(()=>{
+   demoDelayResolve=null;demoTimer=null;
+   resolve();
+  },2000);
+ });
+ try{
+  // Resume directly from the button gesture; do not wait for network loading first.
+  const resumed=resumeAudio();
+  const loaded=changed||!ready||!renderer?loadBank(true):Promise.resolve();
+  await Promise.all([resumed,loaded,delay]);
+  if(!current())return;
+  if(!ready||!renderer||ctx.state!=='running'||!plan.every(note=>bank.has(note.pitch))){clearInput(true);return;}
+ }catch(e){if(current()){clearInput(true);setStatus('Demo could not start: '+(e.message||e),true,true);}return;}
+ $('demoTitle').textContent='Playing '+title;
+ const tickMs=60000/tune.bpm/6,start=performance.now();let index=0,tick=0;
+ function schedule(when,fn){demoTimer=setTimeout(()=>{if(current())fn();},Math.max(0,when-performance.now()));}
+ function next(){
+  if(!current())return;
+  if(blocked()||!ready||ctx.state!=='running'){clearInput(true);return;}
+  if(index===plan.length){clearInput(false);return;}
+  const note=plan[index++];demoFinger(note);tick+=note.ticks;
+  const end=start+tick*tickMs;
+  // Preserve the original demo articulation and score timing.
+  if(index<plan.length&&plan[index].pitch===note.pitch){
+   schedule(end-Math.min(45,note.ticks*tickMs*.25),()=>{keys.delete('Space');reconcile();schedule(end,next);});
+  }else schedule(end,next);
+ }
+ next();
+}
+// Consume the cancelling gesture before it can reach any instrument/UI handler.
+// A cancelled key's autorepeats and release must not become live input.
+function consumeDemoEvent(e){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
+window.addEventListener('keydown',e=>{
+ if(demoActive){demoCanceledKeys.add(e.code);consumeDemoEvent(e);clearInput(true);return;}
+ if(demoCanceledKeys.has(e.code)){
+  if(e.repeat){consumeDemoEvent(e);return;}
+  demoCanceledKeys.delete(e.code);
+ }
+ demoSuppressClick=false;
+},true);
+window.addEventListener('keyup',e=>{if(demoCanceledKeys.delete(e.code))consumeDemoEvent(e);},true);
+window.addEventListener('pointerdown',e=>{
+ demoSuppressClick=demoActive;
+ if(demoActive){consumeDemoEvent(e);clearInput(true);}
+},true);
+window.addEventListener('touchstart',e=>{
+ if(demoActive){demoSuppressClick=true;consumeDemoEvent(e);clearInput(true);}
+},{capture:true,passive:false});
+window.addEventListener('click',e=>{
+ if(demoActive||demoSuppressClick){demoSuppressClick=false;consumeDemoEvent(e);if(demoActive)clearInput(true);}
+},true);
+window.addEventListener('contextmenu',e=>{if(demoActive||demoSuppressClick){consumeDemoEvent(e);if(demoActive)clearInput(true);}},true);
+$('demoAmazingGrace').onclick=()=>startDemo('amazingGrace');
+$('demoJoy').onclick=()=>startDemo('joy');
+function clearInput(hard=false,keepDemo=false){
+ if(!keepDemo)cancelDemo();
  keys.clear();pointers.clear();octaveLatch=0;clearTimeout(transitionTimer);desired=null;lastValid=null;
  if(hard)hardSilence();else stopVoice();renderPlay();
 }
