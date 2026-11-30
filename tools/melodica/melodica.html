@@ -14,14 +14,14 @@
 <meta property="og:title" content="Melodica">
 <meta property="og:description" content="Play a virtual Melodica with authentic sampled instrument sounds, a two-octave keyboard, range shifting, touch expression bars, and adjustable volume and reverb.">
 <meta property="og:url" content="https://michaeleskin.com/tools/melodica/melodica.html">
-<meta property="og:image" content="https://michaeleskin.com/tools/img/melodica-og1.jpg">
-<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/melodica-og1.jpg">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Melodica — virtual Melodica with a two-octave keyboard and touch expression bars">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Melodica">
 <meta name="twitter:description" content="Play a virtual Melodica with authentic sampled instrument sounds, a two-octave keyboard, range shifting, touch expression bars, and adjustable volume and reverb.">
-<meta name="twitter:image" content="https://michaeleskin.com/tools/img/melodica-og1.jpg">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
 <meta name="twitter:image:alt" content="Melodica — virtual Melodica with a two-octave keyboard and touch expression bars">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
 <script>
@@ -173,6 +173,15 @@ main{gap:clamp(10px,2.4vh,24px);padding-inline:max(12px,env(safe-area-inset-left
 @media(max-width:500px){header{column-gap:4px;}h1{font-size:20px;}main{padding-inline:8px;}#instrumentRow{gap:5px;}.touch-bar{flex-basis:22px;}.touch-bar .fill{left:3px;right:3px;}}
 @media(orientation:landscape) and (max-height:620px){header{padding-block:5px;}.header-title{gap:2px;}h1{font-size:21px;}main{gap:8px;padding-block:4px;}#instrumentRow{width:min(100%,1440px,calc(max(150px,100dvh - 150px - env(safe-area-inset-bottom,0px)) * 2.95));}#rangeButtons{width:min(100%,420px);}#rangeButtons .range-button{min-height:40px;padding:4px 8px;font-size:16px;}#rangeButtons .range-button small{font-size:12px;margin-top:2px;}#cornerFooter{padding-block:4px max(4px,env(safe-area-inset-bottom));}}
 
+/* Demo playback shield: never changes the normal playing layout. */
+.demo-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;}
+.demo-buttons .standard{min-height:42px;}
+#demoShield,#demoShield *{touch-action:none!important;}
+#demoShield{position:fixed;inset:0;z-index:30;cursor:pointer;outline:none;}
+#demoNotice{position:absolute;bottom:max(8px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:5px 12px;background:#29251f;border:1px solid #806d54;border-radius:8px;text-align:center;box-shadow:0 3px 16px #0007;font-size:12px;}
+#demoNotice strong{display:block;color:#f3d69d;}
+@media(max-width:500px){#demoNotice{bottom:max(48px,calc(env(safe-area-inset-bottom,0px) + 42px));}}
+
 /* Mobile: suppress native touch callouts and selection; iOS zoom is blocked separately below. */
 body.is-mobile-touch,body.is-mobile-touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
 body.is-mobile-touch{touch-action:manipulation;}
@@ -248,6 +257,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
   <button id="defaultsButton" class="standard" type="button">Defaults</button>
   <button id="settingsButton" class="standard" type="button">Settings</button>
 </footer>
+<div id="demoShield" hidden tabindex="-1" role="region" aria-label="Demo playback; press any key, click or touch to stop"><div id="demoNotice" role="status" aria-live="polite"><strong id="demoTitle"></strong>Press any key, click or touch to stop</div></div>
 <div id="loadOverlay" class="overlay">
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="loadTitle">
     <h2 id="loadTitle">Loading Melodica</h2>
@@ -311,6 +321,12 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
       <p>Touch or click the keyboard to play the Melodica.</p>
       <p>You can play several notes at once for simple chords.</p>
       <p>Slide across the keys without lifting your finger or releasing the mouse button to move between notes.</p>
+      <hr>
+      <h3>Listen to a Demo</h3>
+      <p>Watch and hear the Melodica play The Rolling Waves, a traditional Irish jig in D major.</p>
+      <div class="demo-buttons"><button id="demoRollingWaves" class="standard" type="button">The Rolling Waves</button></div>
+      <p>The demo begins after a two-second delay.</p>
+      <p>Press any key, click or touch anywhere to stop the demo and return to normal playing.</p>
       <hr>
       <h3>Range Shift</h3>
       <p>Use the Low and High buttons below the instrument to switch the displayed and sounding range.</p>
@@ -779,6 +795,7 @@ function sync() {
   renderHeld();
 }
 function clear() {
+  cancelDemo();
   held.clear();
   for (const note of voices.keys()) stopVoice(note);
   for (const id of notePointers) { try { if(instrument.hasPointerCapture(id)) instrument.releasePointerCapture(id); } catch (_) {} }
@@ -990,9 +1007,161 @@ function renderHelpKeyboard() {
   $('helpKeyboardDiagram').replaceChildren(diagram);
 }
 $('help').onclick = () => {
+  $('demoRollingWaves').disabled = !ready || loading || unlockPending;
   renderHelpKeyboard();
   openOverlay('helpOverlay');
 };
+// Dotted quarter = 85; preserve the 25% swing and 35 ms grace notes.
+const rollingWavesEighth = 60000 / 85 / 3;
+const rollingWavesGrace = 35;
+const rollingWavesA = [
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[2,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[2,rollingWavesEighth]], // FEF DED
+  [[2,rollingWavesEighth * 2],[14,rollingWavesEighth],[14,rollingWavesGrace],[13,rollingWavesEighth * 1.25 - rollingWavesGrace],[9,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // D2d {d}cAG
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[2,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[2,rollingWavesEighth]], // FEF DED
+  [[9,rollingWavesEighth * 2],[6,rollingWavesEighth],[7,rollingWavesEighth * 1.25],[6,rollingWavesEighth * 0.75],[4,rollingWavesEighth]], // A2F GFE
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[2,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[2,rollingWavesEighth]], // FEF DED
+  [[2,rollingWavesEighth * 2],[14,rollingWavesEighth],[14,rollingWavesGrace],[13,rollingWavesEighth * 1.25 - rollingWavesGrace],[9,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // D2d {d}cAG
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[7,rollingWavesEighth * 1.25],[6,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // FEF GFG
+  [[9,rollingWavesEighth * 2],[6,rollingWavesEighth],[7,rollingWavesEighth * 1.25],[6,rollingWavesEighth * 0.75],[4,rollingWavesEighth]] // A2F GFE
+];
+const rollingWavesB = [
+  [[2,rollingWavesEighth * 2],[14,rollingWavesEighth],[14,rollingWavesGrace],[13,rollingWavesEighth * 1.25 - rollingWavesGrace],[9,rollingWavesEighth * 0.75],[14,rollingWavesEighth]], // D2d {d}cAd
+  [[13,rollingWavesEighth * 1.25],[9,rollingWavesEighth * 0.75],[14,rollingWavesEighth],[13,rollingWavesEighth * 1.25],[9,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // cAd cAG
+  [[6,rollingWavesEighth * 2],[14,rollingWavesEighth],[14,rollingWavesGrace],[13,rollingWavesEighth * 1.25 - rollingWavesGrace],[9,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // F2d {d}cAG
+  [[9,rollingWavesEighth * 2],[6,rollingWavesEighth],[7,rollingWavesEighth * 1.25],[6,rollingWavesEighth * 0.75],[4,rollingWavesEighth]], // A2F GFE
+  [[2,rollingWavesEighth * 2],[14,rollingWavesEighth],[14,rollingWavesGrace],[13,rollingWavesEighth * 1.25 - rollingWavesGrace],[14,rollingWavesEighth * 0.75],[16,rollingWavesEighth]], // D2d {d}cde
+  [[18,rollingWavesEighth * 1.25],[16,rollingWavesEighth * 0.75],[14,rollingWavesEighth],[13,rollingWavesEighth * 1.25],[9,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // fed cAG
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[9,rollingWavesGrace],[7,rollingWavesEighth * 1.25 - rollingWavesGrace],[6,rollingWavesEighth * 0.75],[7,rollingWavesEighth]], // FEF {A}GFG
+  [[9,rollingWavesEighth * 2],[6,rollingWavesEighth],[7,rollingWavesEighth * 1.25],[6,rollingWavesEighth * 0.75],[4,rollingWavesEighth]] // A2F GFE
+];
+const rollingWavesCoda = [
+  [[6,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[6,rollingWavesEighth],[2,rollingWavesEighth * 1.25],[4,rollingWavesEighth * 0.75],[2,rollingWavesEighth]], // FEF DED
+  [[2,rollingWavesEighth * 9]] // D9
+];
+// D major, high-range semitone offsets from C4. Each row is a bar.
+// Three-eighth groups use 125% / 75% / 100% of the straight eighth duration.
+// Grace notes borrow 35 ms from the following note; the final D lasts nine eighths.
+const rollingWaves = [...rollingWavesA, ...rollingWavesA, ...rollingWavesB, ...rollingWavesB, ...rollingWavesCoda].flat();
+const DEMO_NOTE = 'demo:rolling-waves';
+let demoSession = null;
+let demoSuppressClick = false;
+const demoCanceledKeys = new Set();
+function cancelDemo() {
+  const session = demoSession;
+  if (!session) return;
+  demoSession = null;
+  clearTimeout(session.timer);
+  // Use the normal release envelope; do not touch unrelated settings or voices.
+  if (held.delete(DEMO_NOTE)) sync();
+  if (settings.range !== session.originalRange) {
+    settings.range = session.originalRange;
+    render();
+  }
+  setExpression(session.originalExpression, false);
+  $('demoShield').hidden = true;
+  $('demoShield').blur();
+  inert(!ready || loading || unlockPending);
+}
+async function startRollingWaves() {
+  if (demoSession || $('helpOverlay').hidden || !ready || loading || unlockPending) return;
+  clear();
+  clearExpression();
+  // Keys already held before the demo must not retrigger through auto-repeat.
+  // Their next physical release is consumed by the demo keyboard guard.
+  for (const code of noteKeyState) demoCanceledKeys.add(code);
+  noteKeyState.clear();
+  closeOverlay('helpOverlay');
+  const session = {originalRange:settings.range, originalExpression:barExpression, timer:null};
+  demoSession = session;
+  // Full expression during the countdown and demo, without changing master volume.
+  setExpression(1, false);
+  const startAt = performance.now() + 2000;
+  $('demoTitle').textContent = 'Preparing The Rolling Waves…';
+  $('demoShield').hidden = false;
+  inert(true);
+  $('demoShield').focus({preventScroll:true});
+  function current() { return demoSession === session; }
+  function schedule(when, fn) {
+    session.timer = setTimeout(() => { if (current()) fn(); }, Math.max(0, when - performance.now()));
+  }
+  try {
+    // Resume within the original user gesture, not after the countdown.
+    await resume();
+    if (!current()) return;
+    schedule(startAt, () => {
+      if (!ready || unlockPending || ctx.state !== 'running') { cancelDemo(); return; }
+      // Temporary range only: leave the stored range preference untouched.
+      settings.range = 'high';
+      render();
+      $('demoTitle').textContent = 'Playing The Rolling Waves';
+      const start = performance.now();
+      let index = 0, elapsed = 0;
+      function next() {
+        if (!current()) return;
+        if (ctx.state !== 'running' || document.hidden || index === rollingWaves.length) { cancelDemo(); return; }
+        const [note, duration] = rollingWaves[index++];
+        setNote(DEMO_NOTE, note);
+        elapsed += duration;
+        const end = start + elapsed;
+        // Brief separation gives repeated notes distinct attacks, without changing tempo.
+        const gap = Math.min(22, duration * .18);
+        schedule(end - gap, () => {
+          setNote(DEMO_NOTE, null);
+          schedule(end, next);
+        });
+      }
+      next();
+    });
+  } catch (error) {
+    if (!current()) return;
+    cancelDemo();
+    $('status').textContent = 'Demo could not start. Try again or play a note to enable audio.';
+  }
+}
+// Capture the cancelling gesture before it can trigger normal input or UI actions.
+function consumeDemoEvent(event) {
+  if (event.cancelable) event.preventDefault();
+  event.stopImmediatePropagation();
+}
+window.addEventListener('keydown', event => {
+  if (demoSession) {
+    demoCanceledKeys.add(event.code);
+    noteKeyState.delete(event.code);
+    consumeDemoEvent(event);
+    cancelDemo();
+    return;
+  }
+  if (demoCanceledKeys.has(event.code)) {
+    if (event.repeat) { consumeDemoEvent(event); return; }
+    demoCanceledKeys.delete(event.code);
+  }
+  demoSuppressClick = false;
+}, true);
+window.addEventListener('keyup', event => {
+  if (demoCanceledKeys.delete(event.code)) {
+    // The normal keyup handler will not see this event.
+    noteKeyState.delete(event.code);
+    consumeDemoEvent(event);
+  }
+}, true);
+window.addEventListener('pointerdown', event => {
+  demoSuppressClick = !!demoSession;
+  if (demoSession) { consumeDemoEvent(event); cancelDemo(); }
+}, true);
+window.addEventListener('touchstart', event => {
+  if (demoSession) { demoSuppressClick = true; consumeDemoEvent(event); cancelDemo(); }
+}, {capture:true,passive:false});
+window.addEventListener('click', event => {
+  if (demoSession || demoSuppressClick) {
+    demoSuppressClick = false;
+    consumeDemoEvent(event);
+    cancelDemo();
+  }
+}, true);
+window.addEventListener('contextmenu', event => {
+  if (demoSession || demoSuppressClick) { consumeDemoEvent(event); cancelDemo(); }
+}, true);
+$('demoRollingWaves').onclick = startRollingWaves;
 $('closeHelp').onclick = () => closeOverlay('helpOverlay');
 $('settingsButton').onclick = () => openOverlay('settingsOverlay');
 $('closeSettings').onclick = () => closeOverlay('settingsOverlay');
