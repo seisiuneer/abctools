@@ -362,6 +362,45 @@ header #loadState{grid-row:2;}
 #helpOverlay .welcome-launch{text-align:center;margin:12px 0 20px;}
 @media(max-width:500px){#welcomeOverlay .panel{max-height:78dvh;}}
 @media(orientation:landscape) and (max-height:560px){#welcomeOverlay .panel{max-height:88dvh;}}
+/* Mirrored octave controls: compact Blow button, preserving octave button widths. */
+#performanceFooter .play-row{width:min(calc(100% - 56.96px),572.04px);max-width:none;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,170.88px) repeat(2,minmax(0,1fr));}
+#performanceFooter .oct{min-width:0;white-space:nowrap;padding-inline:2px;}
+#performanceFooter .oct small{white-space:normal;overflow-wrap:anywhere;}
+@media(min-width:760px){#performanceFooter .play-row{width:min(calc(100% - 47.9175px),486.0825px);grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,143.7525px) repeat(2,minmax(0,1fr));}}
+@media(max-width:543px){#performanceFooter .play-row{width:calc(100% - (100% - 16px) * 0.1130136986);gap:4px;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,min(170.88px,calc((100% - 16px) * 1.2375 / 3.2375))) repeat(2,minmax(0,1fr));}}
+@media(max-width:360px){#performanceFooter .play-row{gap:3px;}#performanceFooter .oct{padding-inline:1px;}}
+#welcomeOverlay .welcome-keys{width:calc(100% - (100% - 24px) * 0.0775862069);margin-inline:auto;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.35fr) repeat(2,minmax(0,1fr));}
+#welcomeOverlay .welcome-key{min-width:0;white-space:nowrap;}
+#phoneWarningOverlay .panel{width:min(470px,100%);}
+#phoneWarningOverlay .check{margin:20px 0 0;align-items:center;}
+#phoneWarningOverlay .check input{margin:0 5px 0 0;width:19px;height:19px;flex-shrink:0;}
+/* Match taller reading dialogs on desktop and iPad; retain phone and short-landscape sizing. */
+@media(min-height:561px){
+    body.is-ipad #helpOverlay .panel,body.is-ipad #welcomeOverlay .panel{max-height:80dvh;}
+}
+@media(min-width:760px) and (min-height:561px) and (pointer:fine){
+    #helpOverlay .panel,#welcomeOverlay .panel{max-height:80dvh;}
+}
+/* Three footer actions, with Stop All Sounds centered independently of the side labels. */
+#cornerFooter{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;}
+#chartButton{justify-self:start;}
+#stopAllSounds{justify-self:center;touch-action:manipulation;}
+#toggleControls{justify-self:end;}
+@media(max-width:500px){
+    #cornerFooter{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;}
+    #cornerFooter .standard{width:100%;min-width:0;white-space:normal;padding-inline:4px;}
+}
+/* Mobile: suppress native touch callouts and selection; iOS zoom is blocked separately below. */
+body.is-mobile-touch,body.is-mobile-touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+body.is-mobile-touch{touch-action:manipulation;}
+body.is-mobile-touch button:not(.play),body.is-mobile-touch a,body.is-mobile-touch select,body.is-mobile-touch input[type=checkbox]{touch-action:manipulation;}
+body.is-mobile-touch input:not([type]),body.is-mobile-touch input[type=text],body.is-mobile-touch input[type=search],body.is-mobile-touch textarea,body.is-mobile-touch [contenteditable=true]{-webkit-user-select:text;user-select:text;}
+
+/* iOS: allow one-finger panning but never browser pinch/double-tap zoom.
+   Preserve the pointer-driven playing surface and range-slider behavior. */
+html.is-ios,html.is-ios body,html.is-ios body *{touch-action:pan-x pan-y!important;}
+html.is-ios #board,html.is-ios #board *,html.is-ios .play,html.is-ios .play *,html.is-ios #stopAllSounds{touch-action:none!important;}
+html.is-ios input[type=range]{touch-action:pan-y!important;}
 </style>
 </head>
 <body>
@@ -397,7 +436,7 @@ header #loadState{grid-row:2;}
 </g>
 </svg>
 <div id="performanceFooter">
-<div class="play-row"><button class="standard play oct" id="octLeft" type="button">Octave −1<small id="octLeftLabel">V</small></button><button class="standard play" id="blow" type="button">Blow<small>Space</small></button><button class="standard play oct" id="octRight" type="button">Octave +1<small id="octRightLabel">B</small></button></div>
+<div class="play-row"><button class="standard play oct" id="octLeft" type="button" aria-label="Octave down, left side">8va ↓<small id="octLeftLabel">V</small></button><button class="standard play oct" id="octUpLeft" type="button" aria-label="Octave up, left side">8va ↑<small id="octUpLeftLabel">B</small></button><button class="standard play" id="blow" type="button">Blow<small>Space</small></button><button class="standard play oct" id="octRight" type="button" aria-label="Octave up, right side">8va ↑<small id="octRightLabel">B</small></button><button class="standard play oct" id="octDownRight" type="button" aria-label="Octave down, right side">8va ↓<small id="octDownRightLabel">V</small></button></div>
 
 </div>
 <div id="controls">
@@ -412,6 +451,7 @@ header #loadState{grid-row:2;}
 </main>
 <footer id="cornerFooter" aria-label="Instrument controls">
 <button id="chartButton" class="standard" type="button">Fingering Chart</button>
+<button id="stopAllSounds" class="standard" type="button">Stop All Sounds</button>
 <button id="toggleControls" class="standard" type="button" aria-controls="controls" aria-expanded="true">Hide Controls</button>
 </footer>
 <div id="mappingOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="mappingTitle"><h2 id="mappingTitle">Settings</h2>
@@ -445,7 +485,7 @@ header #loadState{grid-row:2;}
 </div>
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
-<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.2</p><div class="help-scroll">
+<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.3</p><div class="help-scroll">
 <div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
 <p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
@@ -462,15 +502,18 @@ header #loadState{grid-row:2;}
 <p>The groups show the full-hole keys, half-hole keys and octave down/up keys.</p>
 <p id="activeMappingHelp"></p>
 <p>Use a half-hole key in place of the corresponding full-hole key.</p>
-<p>Press Escape to stop playing and clear the octave shift.</p>
+<p>Press Escape or click Stop All Sounds at the bottom center of the screen to stop all sounds and clear all held holes, breath and octave shifts.</p>
 <hr>
 <h3>Playing on a Touch Screen</h3>
 <p>Touch and hold the holes or the marked ½ areas, and hold Blow to play.</p>
 <p>Slide between a full-hole area and its half-hole area without lifting your finger.</p>
 <p>Release Blow to stop the note.</p>
+<p>Tap Stop All Sounds to silence the instrument, including any remaining reverb, and clear all playing highlights.</p>
+<p>Use either pair of 8va ↓ and 8va ↑ buttons beside Blow to shift octaves with either hand.</p>
 <hr>
 <h3>Changing Octaves</h3>
-<p>Use the octave keys or the on-screen Octave −1 and Octave +1 buttons to play an octave lower or higher.</p>
+<p>Use the octave keys or the on-screen 8va ↓ and 8va ↑ buttons to play an octave lower or higher.</p>
+<p>Both sides of Blow have an identical pair of octave controls, so you can use whichever side is most comfortable.</p>
 <p>With Octave Shift Mode set to Momentary, hold an octave control to shift the pitch and release it to return to normal.</p>
 <p>With Octave Shift Mode set to Toggle, press an octave control to select that octave, press it again to return to normal, or press the other control to change direction.</p>
 <hr>
@@ -511,6 +554,12 @@ header #loadState{grid-row:2;}
 <h3>Finding Four-Hole Ocarina Tabs</h3>
 <p>For tunes to play on Ocarina Studio, visit <a href="https://ocarinatabs.com" target="_blank" rel="noopener noreferrer">OcarinaTabs.com</a> and look for four-hole ocarina tablature.</p>
 <hr>
+<h3>iOS / Android Touchscreen Compatibility</h3>
+<p>Ocarina Studio works well on iPad, but iPhone touchscreen limitations prevent reliable playing of fingerings that require many simultaneous touches.</p>
+<p>You can still use the tool on iPhone, but some combinations of holes, Blow and octave controls may not respond reliably.</p>
+<p>For full touchscreen operation on iOS or Android, ideally use a device that supports at least six simultaneous touches: four holes, Blow and one octave shift button.</p>
+<p>The two pairs of octave buttons let you choose the more convenient side of Blow; only one octave button is needed at a time.</p>
+<hr>
 <div class="about"><h3>About</h3><p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a></p><p>If you find it useful,<br>please consider a contribution via</p><p><a href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a></p></div><hr>
 </div><footer><button id="closeHelp" class="standard">OK</button></footer></section></div>
 <div id="welcomeOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><h2 id="welcomeTitle">Welcome to Ocarina Studio!</h2><div class="help-scroll" id="welcomeScroll">
@@ -549,8 +598,13 @@ header #loadState{grid-row:2;}
 </g>
 </g>
 </svg>
-<div class="welcome-keys" aria-label="Default octave and breath keys"><div class="welcome-key">Octave −1<b>V</b></div><div class="welcome-key">Blow<b>Space</b></div><div class="welcome-key">Octave +1<b>B</b></div></div></figure>
+<div class="welcome-keys" aria-label="Default octave and breath keys"><div class="welcome-key">8va ↓<b>V</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">Blow<b>Space</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">8va ↓<b>V</b></div></div></figure>
 <p>On a multitouch screen, hold the holes or half-hole areas and touch and hold Blow to play.</p>
+<p>Use either pair of octave buttons beside Blow to shift up or down.</p>
+<p>Click or tap Stop All Sounds at the bottom center to silence the instrument immediately and clear all playing highlights.</p>
+<p>You can also press Escape on a computer keyboard.</p>
+<p>For full touchscreen playing, ideally use a device that supports six simultaneous touches (four holes, Blow and one octave shift).</p>
+<p>iPad works well, but iPhone touchscreen limitations make some fingerings unreliable; see the iOS / Android section in Instructions for details.</p>
 <p>Open Fingering Chart to see the notes produced by the different hole combinations.</p>
 <hr>
 <h3>Computer Keyboard Compatibility</h3>
@@ -566,6 +620,7 @@ header #loadState{grid-row:2;}
 <p>Click Instructions for a complete guide to playing and customizing Ocarina Studio.</p>
 <p>You can return to this welcome screen at any time from Instructions.</p>
 </div><footer><button id="closeWelcome" class="standard" type="button">OK</button></footer></section></div>
+<div id="phoneWarningOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="phoneWarningTitle"><h2 id="phoneWarningTitle">iPhone Touchscreen Limitations</h2><p>The iPhone touchscreen cannot reliably register all the simultaneous touches needed to play Ocarina Studio.</p><p>For full touchscreen playing, ideally use a device that supports at least six simultaneous touches: four holes, Blow and one octave shift button.</p><p>Ocarina Studio works well on iPad, and you can still try it on your iPhone, but some fingerings may not work reliably.</p><label class="check"><input id="suppressPhoneWarning" type="checkbox">Don't show me this again</label><footer><button id="closePhoneWarning" class="standard" type="button">OK</button></footer></section></div>
 <div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">Enable Playback</h2><p>Click or tap to enable audio playback.</p><button id="enable" class="standard primary">Enable Playback</button><p id="enableError"></p></section></div>
 <script>
 'use strict';
@@ -802,6 +857,7 @@ const displayNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','
 const DEFAULT_PROGRAM=VIEWER_MIDI_PROGRAM_NAMES.indexOf('Ocarina');
 const STORAGE='PendantOcarina.web.settings.v8';
 const WELCOME_STORAGE='OcarinaStudio.web.welcomeSeen.v1';
+const PHONE_WARNING_STORAGE='OcarinaStudio.web.iphoneWarningDismissed.v1';
 // Ceramic body tints: highlight, middle tone, shade and outline.
 // The first entry preserves the original artwork colors exactly.
 const OCARINA_COLORS=[
@@ -903,8 +959,7 @@ function renderMapping(){
  const m=activeMapping().map(keyLabel);
  ['UL','UR','LL','LR','HalfUR','HalfLR'].forEach((id,i)=>{const el=$('label'+id),label=m[i];el.textContent=label;el.style.fontSize=label.length>5?'9px':label.length>3?'12px':'';});
  $('activeMappingHelp').textContent=`Current mapping: ${m[0]} / ${m[2]} for the left hand, ${m[1]} / ${m[3]} for the right hand, and ${m[4]} / ${m[5]} for the upper-right / lower-right half-holes.`;
- $('octLeftLabel').textContent=octaveLabel(-1);
- $('octRightLabel').textContent=octaveLabel(1);
+ for(const [id,direction] of OCTAVE_BUTTONS)$(id+'Label').textContent=octaveLabel(direction);
  $('chartOctaveKey').textContent=octaveLabel(-1)+' (octave down) / '+octaveLabel(1)+' (octave up)';
  $('activeMappingHelp').textContent+=' Octave down: '+octaveLabel(-1)+'; octave up: '+octaveLabel(1)+'.';
  drawChart('helpChart',72,true);
@@ -944,7 +999,49 @@ function buildPitchFields(){
 }
 // Audio: a single active sampled note, short envelopes, and the same
 // deterministic stereo convolution design used by Uilleann Pipes Keyboard.
+const IS_IPHONE=/\biPhone\b/.test(navigator.userAgent)&&!/iPad|iPod/.test(navigator.userAgent);
+const IS_IPAD=/iPad/.test(navigator.userAgent)||(!IS_IPHONE&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+document.body.classList.toggle('is-ipad',IS_IPAD);
+const IS_MOBILE_TOUCH=IS_IOS||/Android/i.test(navigator.userAgent);
+document.body.classList.toggle('is-mobile-touch',IS_MOBILE_TOUCH);
+if(IS_MOBILE_TOUCH){
+ const textEntry=el=>el instanceof Element&&!!el.closest('input:not([type]),input[type=text],input[type=search],textarea,[contenteditable=true]');
+ document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
+ document.addEventListener('selectstart',e=>{if(!textEntry(e.target))e.preventDefault();},{capture:true});
+}
+// Safari may ignore viewport zoom limits; combine them with touch-action and
+// non-passive gesture handlers on the entire document, including every dialog.
+if(IS_IOS){
+ document.documentElement.classList.add('is-ios');
+ document.querySelector('meta[name="viewport"]').setAttribute('content','width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no');
+ const captureTouch={capture:true,passive:false};
+ const preventZoom=e=>{if(e.cancelable)e.preventDefault();};
+ for(const type of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(type,preventZoom,captureTouch);
+ // Never cancel touchstart: additional fingers must reach the instrument's
+ // pointer handlers. Cancel native multi-finger movement, not single-finger scrolling.
+ let tapStart=null,lastTap=null;
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1){tapStart=null;lastTap=null;return;}
+  const t=e.touches[0];tapStart={id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now()};
+ },captureTouch);
+ document.addEventListener('touchmove',e=>{
+  if(e.touches.length>1){tapStart=null;lastTap=null;preventZoom(e);return;}
+  if(tapStart&&e.touches.length===1){const t=e.touches[0];if(t.identifier!==tapStart.id||Math.hypot(t.clientX-tapStart.x,t.clientY-tapStart.y)>12){tapStart=null;lastTap=null;}}
+ },captureTouch);
+ document.addEventListener('touchcancel',()=>{tapStart=null;lastTap=null;},captureTouch);
+ // Fallback for WebKit double-tap recognition. Suppress the second tap's
+ // default action only when two short, nearby single-finger taps occur.
+ // Instrument and stop controls act on pointerdown, independently of this.
+ document.addEventListener('touchend',e=>{
+  const start=tapStart;tapStart=null;
+  if(!start||e.touches.length!==0||e.changedTouches.length!==1){lastTap=null;return;}
+  const t=e.changedTouches[0],now=performance.now();
+  if(t.identifier!==start.id||now-start.time>350||Math.hypot(t.clientX-start.x,t.clientY-start.y)>12){lastTap=null;return;}
+  if(lastTap&&now-lastTap.time<=350&&Math.hypot(t.clientX-lastTap.x,t.clientY-lastTap.y)<=30){preventZoom(e);lastTap=null;}
+  else lastTap={x:t.clientX,y:t.clientY,time:now};
+ },captureTouch);
+}
 const IS_SAFARI=/Safari\//.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|OPR|FxiOS|Android/.test(navigator.userAgent);
 let ctx,master,bus,dry,wet,convolver,impulse,activeReverbRoom,ready=false,loading=false,enabled=!(IS_IOS||IS_SAFARI),generation=0,controller=null,bank=new Map(),desired=null,lastValid=null,transitionTimer=null;
 // Byte-bounded decoded PCM LRU; the renderer owns the live playing bank.
@@ -1240,6 +1337,8 @@ function playMidi(m){
 // Physical key and pointer states are independent, so releasing one input
 // source cannot inadvertently release a hole still held by another source.
 function validCode(code){return code==='Space'||octaveCodes().includes(code)||activeMapping().slice(0,6).includes(code);}
+const OCTAVE_BUTTONS=[['octLeft',-1],['octUpLeft',1],['octRight',1],['octDownRight',-1]];
+const PLAY_BUTTONS=[...OCTAVE_BUTTONS.map(([id,direction])=>[id,direction<0?'TouchOctaveDown':'TouchOctaveUp']),['blow','Space']];
 const keys=new Set(),pointers=new Map();let octaveLatch=0,resumePending=false;
 function held(code){return keys.has(code)||[...pointers.values()].some(p=>p.code===code);}
 function fingering(){
@@ -1258,11 +1357,11 @@ function octave(){
 function toggleOctave(direction){octaveLatch=octaveLatch===direction?0:direction;}
 function octaveDirection(code){const [down,up]=octaveCodes();return code===down?-1:code===up?1:0;}
 function blowing(){return held('Space');}
-function blocked(){return !enabled||!$('welcomeOverlay').hidden||!$('helpOverlay').hidden||!$('chartOverlay').hidden||!$('mappingOverlay').hidden||!$('enableOverlay').hidden;}
+function blocked(){return !enabled||!$('phoneWarningOverlay').hidden||!$('welcomeOverlay').hidden||!$('helpOverlay').hidden||!$('chartOverlay').hidden||!$('mappingOverlay').hidden||!$('enableOverlay').hidden;}
 function renderPlay(){
  const f=fingering();['R','I','F','J'].forEach((k,i)=>{const h=$('hole'+k);h.classList.toggle('full',f[i]==='1');h.classList.toggle('half',f[i]==='h');if(k==='I'||k==='J')$('half'+k).classList.toggle('on',f[i]==='h');});
  $('hitO').classList.toggle('on',f[1]==='h');$('hitK').classList.toggle('on',f[3]==='h');
- for(const [id,direction] of [['octLeft',-1],['octRight',1]]){const active=octave()===direction;$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
+ for(const [id,direction] of OCTAVE_BUTTONS){const active=octave()===direction;$(id).classList.toggle('active',active);$(id).setAttribute('aria-pressed',String(active));}
  $('blow').classList.toggle('active',blowing());$('blow').setAttribute('aria-pressed',String(blowing()));
  const offset=fingeringPitch(f);const silent=offset===DONT_PLAY;
  $('note').classList.toggle('silent-note',silent);$('note').textContent=silent?"-":offset===undefined?'—':noteName(baseMidi()+offset+(12*octave()));
@@ -1289,7 +1388,7 @@ function clearInput(hard=false){
 function gesture(){if(!enabled||ctx?.state==='running'||resumePending)return;try{resumePending=true;resumeAudio().then(()=>{if(ctx.state==='running'&&desired===null){reconcile();}}).catch(e=>setStatus('Audio could not start: '+e.message,true)).finally(()=>{resumePending=false;});}catch(e){resumePending=false;setStatus(e.message,true);}}
 function editable(el){return el instanceof Element&&!!el.closest('input,select,textarea,[contenteditable=true]');}
 window.addEventListener('keydown',e=>{
- if(e.code==='Escape'){e.preventDefault();if(!$('welcomeOverlay').hidden){closeWelcome();return;}if(!$('mappingOverlay').hidden&&!$('resetConfirmation').hidden){resetRestoreConfirmation();$('restoreAllSettings').focus();return;}clearInput(true);for(const id of ['helpOverlay','chartOverlay','mappingOverlay'])if(!$(id).hidden)closeOverlay(id);return;}
+ if(e.code==='Escape'){e.preventDefault();if(!$('phoneWarningOverlay').hidden){closePhoneWarning();return;}if(!$('welcomeOverlay').hidden){closeWelcome();return;}if(!$('mappingOverlay').hidden&&!$('resetConfirmation').hidden){resetRestoreConfirmation();$('restoreAllSettings').focus();return;}clearInput(true);for(const id of ['helpOverlay','chartOverlay','mappingOverlay'])if(!$(id).hidden)closeOverlay(id);return;}
  if(blocked()||editable(e.target)||!validCode(e.code)||e.metaKey||e.ctrlKey||e.altKey)return;
  e.preventDefault();if(e.repeat||keys.has(e.code))return;
  gesture();keys.add(e.code);const direction=octaveDirection(e.code);if(direction&&settings.octaveMode==='toggle')toggleOctave(direction);reconcile();
@@ -1301,8 +1400,8 @@ const board=$('board');
 board.addEventListener('pointerdown',e=>{if(blocked()||e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();document.activeElement?.blur();gesture();const code=boardCode(e.clientX,e.clientY);if(!code)return;pointers.set(e.pointerId,{type:'board',code});try{board.setPointerCapture(e.pointerId);}catch(_){ }reconcile();});
 board.addEventListener('pointermove',e=>{const p=pointers.get(e.pointerId);if(p?.type!=='board')return;e.preventDefault();const code=boardCode(e.clientX,e.clientY);if(p.code!==code){p.code=code;reconcile();}});
 function releasePointer(e){if(pointers.delete(e.pointerId))reconcile();}
-for(const el of [board,$('octLeft'),$('octRight'),$('blow')])for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,releasePointer);
-for(const [id,code] of [['octLeft','TouchOctaveDown'],['octRight','TouchOctaveUp'],['blow','Space']]){
+for(const el of [board,...PLAY_BUTTONS.map(([id])=>$(id))])for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,releasePointer);
+for(const [id,code] of PLAY_BUTTONS){
  const el=$(id);el.addEventListener('pointerdown',e=>{if(blocked()||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();document.activeElement?.blur();gesture();
   if(code!=='Space'&&settings.octaveMode==='toggle')toggleOctave(code==='TouchOctaveDown'?-1:1);
   else{pointers.set(e.pointerId,{type:'control',code});try{el.setPointerCapture(e.pointerId);}catch(_){ }}
@@ -1311,6 +1410,18 @@ for(const [id,code] of [['octLeft','TouchOctaveDown'],['octRight','TouchOctaveUp
  // Assistive-technology activation (pointer clicks are already handled above).
  el.addEventListener('click',e=>{if(e.detail!==0||blocked())return;gesture();if(code!=='Space'&&settings.octaveMode==='toggle')toggleOctave(code==='TouchOctaveDown'?-1:1);reconcile();});
 }
+// Stop immediately on contact, including a secondary touch while playing.
+// Keyboard and assistive-technology clicks also use the same emergency reset.
+const stopAllButton=$('stopAllSounds');
+function stopAllSounds(){clearInput(true);stopAllButton.blur();}
+stopAllButton.addEventListener('pointerdown',e=>{
+ if(e.button!==0&&e.pointerType==='mouse')return;
+ e.preventDefault();stopAllSounds();
+});
+stopAllButton.addEventListener('keydown',e=>{
+ if(e.code==='Space'||e.code==='Enter')e.stopPropagation();
+});
+stopAllButton.addEventListener('click',e=>{if(e.detail===0)stopAllSounds();});
 // UI and persistence.
 let overlayTrigger=null;
 function openOverlay(id,trigger){clearInput(true);overlayTrigger=trigger;document.querySelector('header').inert=true;$('main').inert=true;$('cornerFooter').inert=true;$(id).hidden=false;$(id).querySelector('button,select')?.focus({preventScroll:true});}
@@ -1343,6 +1454,18 @@ function closeWelcome(){
 }
 $('showWelcome').onclick=()=>showWelcome(true);
 $('closeWelcome').onclick=closeWelcome;
+// The warning is iPhone-only, separate from the welcome and instrument settings.
+function phoneWarningSuppressed(){try{return localStorage.getItem(PHONE_WARNING_STORAGE)==='1';}catch(_){return false;}}
+function showStartupDialog(){
+ if(!welcomeSeen())showWelcome();
+ else if(!enabled)openOverlay('enableOverlay',null);
+}
+function closePhoneWarning(){
+ if($('phoneWarningOverlay').hidden)return;
+ if($('suppressPhoneWarning').checked)try{localStorage.setItem(PHONE_WARNING_STORAGE,'1');}catch(_){ }
+ closeOverlay('phoneWarningOverlay');showStartupDialog();
+}
+$('closePhoneWarning').onclick=closePhoneWarning;
 
 $('chartButton').onclick=()=>{drawChart('chartGrid',baseMidi(),false);$('chartIntro').textContent=noteName(baseMidi())+' · '+$('rangeInfo').textContent;openOverlay('chartOverlay',$('chartButton'));};$('closeChart').onclick=()=>closeOverlay('chartOverlay');
 const SETTINGS_TABS=['instrumentTab','colorTab','mappingTab','pitchTab','manageTab'];
@@ -1394,7 +1517,9 @@ $('cancelRestore').onclick=()=>{resetRestoreConfirmation();$('restoreAllSettings
 $('confirmRestore').onclick=()=>{
  const next=normalize(defaults);
  const reload=next.key!==settings.key||next.baseOctave!==settings.baseOctave||next.font!==settings.font||next.program!==settings.program||next.custom!==settings.custom||!ready;
- clearInput(true);settings=next;save();renderSettings();applyAudio();
+ clearInput(true);settings=next;save();
+ if(IS_IPHONE){try{localStorage.removeItem(PHONE_WARNING_STORAGE);}catch(_){ }$('suppressPhoneWarning').checked=false;}
+ renderSettings();applyAudio();
  draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;updateMappingFields();
  draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();buildPitchFields();soundFields(settings);gainField(settings);
  resetRestoreConfirmation();$('restoreAllSettings').focus({preventScroll:true});
@@ -1429,9 +1554,9 @@ for(const id of ['volume','reverb']){
 $('retry').onclick=()=>{gesture();loadBank();};
 $('enable').onclick=async()=>{try{$('enable').disabled=true;await resumeAudio();if(ctx.state!=='running')throw Error('Playback is not running.');enabled=true;closeOverlay('enableOverlay');loadBank();}catch(e){$('enableError').textContent=e.message;$('enable').disabled=false;}};
 renderSettings();renderPlay();
-const firstWelcome=!welcomeSeen();
-if(firstWelcome)showWelcome();
-if(enabled)loadBank();else{setStatus('Enable playback to load sounds.');if(!firstWelcome)openOverlay('enableOverlay',null);}
+if(IS_IPHONE&&!phoneWarningSuppressed())openOverlay('phoneWarningOverlay',null);
+else showStartupDialog();
+if(enabled)loadBank();else setStatus('Enable playback to load sounds.');
 </script>
 </body>
 </html>
