@@ -438,6 +438,50 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
         body.focus-mode main {overflow-x:clip;--board-width-limit:max(var(--board-original),calc((100vw - 8px) * 420 / 378));}
     }
 }
+
+/* Phone portrait: use the larger playing surface in both control states.
+   Allow the page to scroll instead of shrinking the instrument for the settings. */
+body.phone-portrait-board main {
+    --phone-board-base:min(calc(100vw - 24px),420px,calc(max(110px,100dvh - 2 * var(--corner-reserve) - 155px)*0.913043));
+    --phone-board-height:calc(min(calc(var(--phone-board-base) * 1.20),max(var(--phone-board-base),calc((100vw - 8px) * 420 / 378))) * 460 / 420);
+}
+body.phone-portrait-board #board,body.phone-portrait-board.focus-mode #board {
+    width:calc(100vw - 12px);
+    height:var(--phone-board-height);
+    aspect-ratio:auto;
+    margin-top:0;
+}
+body.phone-portrait-board.focus-mode #noteRow {top:0;}
+/* Raise the two outer octave-down buttons into the space beside the mouthpiece.
+   The existing five columns retain the exact lower-row widths and alignment. */
+#performanceFooter .play-row {--octave-gap:8px;gap:var(--octave-gap);}
+@media(max-width:543px){#performanceFooter .play-row{--octave-gap:4px;}}
+@media(max-width:360px){#performanceFooter .play-row{--octave-gap:3px;}}
+#octLeft {transform:translate(calc(50% + var(--octave-gap)),calc(-100% - var(--octave-gap)));}
+#octDownRight {transform:translate(calc(-50% - var(--octave-gap)),calc(-100% - var(--octave-gap)));}
+/* On unusually short phones keep the raised buttons clear of the lower touch zones. */
+body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var(--phone-board-height) * .23));}
+/* The welcome diagram always uses the standard artwork and the same staggered keys. */
+#welcomeOverlay .welcome-keys .welcome-key:first-child {transform:translate(calc(50% + 6px),calc(-100% - 6px));}
+#welcomeOverlay .welcome-keys .welcome-key:last-child {transform:translate(calc(-50% - 6px),calc(-100% - 6px));}
+#welcomeOverlay .welcome-key:nth-child(3) {background:#394b40;}
+/* Tablet portrait: retain the full 15% enlargement with or without settings.
+   Keep the board in normal flow so shorter viewports can scroll safely. */
+@media (orientation:portrait) {
+    body.is-ipad #board,body.is-ipad.focus-mode #board {
+        width:min(100%,calc(min(calc(100vw - 24px),420px,calc(max(110px,100dvh - 2 * var(--corner-reserve) - 155px)*0.913043)) * 1.15));
+        margin-top:0;
+    }
+    body.is-ipad.focus-mode #noteRow {top:0;}
+}
+@media (orientation:portrait) and (min-width:600px) {
+    body.is-mobile-touch:not(.is-ipad):not(.phone-portrait-board) #board,
+    body.is-mobile-touch:not(.is-ipad):not(.phone-portrait-board).focus-mode #board {
+        width:min(100%,calc(min(calc(100vw - 24px),420px,calc(max(110px,100dvh - 2 * var(--corner-reserve) - 155px)*0.913043)) * 1.15));
+        margin-top:0;
+    }
+    body.is-mobile-touch:not(.is-ipad):not(.phone-portrait-board).focus-mode #noteRow {top:0;}
+}
 </style>
 </head>
 <body>
@@ -460,15 +504,15 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 <rect class="hit" data-key="UL" x="47" y="50" width="137" height="92" rx="15"/>
 <rect class="hit" data-key="LL" x="47" y="145" width="137" height="92" rx="15"/>
 <rect class="hit" data-key="UR" x="224" y="50" width="91" height="92" rx="15"/>
-<rect class="hit" data-key="LR" x="224" y="145" width="91" height="92" rx="15"/>
+<rect class="hit" data-key="LR" x="224" y="145" width="81" height="92" rx="15"/>
 <rect id="hitO" class="hit halfHit" data-key="HalfUR" x="317" y="60" width="57" height="72" rx="12"/>
-<rect id="hitK" class="hit halfHit" data-key="HalfLR" x="317" y="155" width="57" height="72" rx="12"/>
+<rect id="hitK" class="hit halfHit" data-key="HalfLR" x="305" y="155" width="57" height="72" rx="12"/>
 <g pointer-events="none">
 <circle id="holeR" class="hole" cx="117" cy="96" r="30"/><circle id="holeF" class="hole" cx="117" cy="191" r="35"/>
 <circle id="holeI" class="hole" cx="267" cy="96" r="20"/><circle id="holeJ" class="hole" cx="267" cy="191" r="25"/>
 <path id="halfI" class="halfFill" d="M267 76 A20 20 0 0 1 267 116Z"/><path id="halfJ" class="halfFill" d="M267 166 A25 25 0 0 1 267 216Z"/>
 <g class="key-label" font-size="17"><text id="labelUL" x="117" y="102">5</text><text id="labelLL" x="117" y="197">T</text><text id="labelUR" x="267" y="102">8</text><text id="labelLR" x="267" y="197">U</text></g>
-<text x="345.5" y="91" font-size="22">½</text><text x="345.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text id="labelHalfUR" x="345.5" y="115">9</text><text id="labelHalfLR" x="345.5" y="210">I</text></g>
+<text x="345.5" y="91" font-size="22">½</text><text x="333.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text id="labelHalfUR" x="345.5" y="115">9</text><text id="labelHalfLR" x="333.5" y="210">I</text></g>
 </g>
 </g>
 </svg>
@@ -522,7 +566,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 </div>
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
-<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.3</p><div class="help-scroll">
+<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.4</p><div class="help-scroll">
 <div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
 <p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
@@ -544,13 +588,14 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 <h3>Playing on a Touch Screen</h3>
 <p>Touch and hold the holes or the marked ½ areas, and hold Blow to play.</p>
 <p>Slide between a full-hole area and its half-hole area without lifting your finger.</p>
+<p>On phones in portrait orientation, the holes are larger and farther apart, and the half-hole areas are to the left of the right-hand holes.</p>
 <p>Release Blow to stop the note.</p>
 <p>Tap Stop All Sounds to silence the instrument, including any remaining reverb, and clear all playing highlights.</p>
 <p>Use either pair of 8va ↓ and 8va ↑ buttons beside Blow to shift octaves with either hand.</p>
 <hr>
 <h3>Changing Octaves</h3>
 <p>Use the octave keys or the on-screen 8va ↓ and 8va ↑ buttons to play an octave lower or higher.</p>
-<p>Both sides of Blow have an identical pair of octave controls, so you can use whichever side is most comfortable.</p>
+<p>Both sides of Blow have a pair of octave controls, with 8va ↓ above and slightly outward from 8va ↑, so you can use whichever side is most comfortable.</p>
 <p>With Octave Shift Mode set to Momentary, hold an octave control to shift the pitch and release it to return to normal.</p>
 <p>With Octave Shift Mode set to Toggle, press an octave control to select that octave, press it again to return to normal, or press the other control to change direction.</p>
 <hr>
@@ -608,7 +653,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 <p>Release Space to stop playing.</p>
 <p>Use 9 or I instead of the corresponding full-hole key to half-cover a hole.</p>
 <p>Hold V to play an octave lower or B to play an octave higher.</p>
-<figure class="welcome-diagram"><figcaption>Default Settings — Keyboard Layout</figcaption>
+<figure class="welcome-diagram"><figcaption>Default Settings — Standard Keyboard Layout</figcaption>
 <svg id="welcomeBoard" viewBox="0 0 420 460" role="img" aria-label="Default keys: upper left 5, lower left T, upper right 8, lower right U, upper half-hole 9, lower half-hole I">
 <defs>
 <radialGradient id="welcomeClay" cx=".35" cy=".2" r=".85"><stop stop-color="#e9c6a2"/><stop offset=".55" stop-color="#b9845b"/><stop offset="1" stop-color="#805033"/></radialGradient>
@@ -625,19 +670,20 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 
 
 <rect class="halfHit" x="317" y="60" width="57" height="72" rx="12"/>
-<rect class="halfHit" x="317" y="155" width="57" height="72" rx="12"/>
+<rect class="halfHit" x="305" y="155" width="57" height="72" rx="12"/>
 <g pointer-events="none">
 <circle class="hole" cx="117" cy="96" r="30"/><circle class="hole" cx="117" cy="191" r="35"/>
 <circle class="hole" cx="267" cy="96" r="20"/><circle class="hole" cx="267" cy="191" r="25"/>
 <path class="halfFill" d="M267 76 A20 20 0 0 1 267 116Z"/><path class="halfFill" d="M267 166 A25 25 0 0 1 267 216Z"/>
 <g class="key-label" font-size="17"><text x="117" y="102">5</text><text x="117" y="197">T</text><text x="267" y="102">8</text><text x="267" y="197">U</text></g>
-<text x="345.5" y="91" font-size="22">½</text><text x="345.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text x="345.5" y="115">9</text><text x="345.5" y="210">I</text></g>
+<text x="345.5" y="91" font-size="22">½</text><text x="333.5" y="186" font-size="22">½</text><g class="key-label" font-size="15"><text x="345.5" y="115">9</text><text x="333.5" y="210">I</text></g>
 </g>
 </g>
 </svg>
 <div class="welcome-keys" aria-label="Default octave and breath keys"><div class="welcome-key">8va ↓<b>V</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">Blow<b>Space</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">8va ↓<b>V</b></div></div></figure>
 <p>On a multitouch screen, hold the holes or half-hole areas and touch and hold Blow to play.</p>
-<p>Use either pair of octave buttons beside Blow to shift up or down.</p>
+<p>On phones in portrait orientation, the playing surface has larger, more widely spaced holes, with the half-hole areas immediately to the left of the right-hand holes.</p>
+<p>Use either pair of octave buttons beside Blow to shift up or down, with 8va ↓ above 8va ↑.</p>
 <p>Click or tap Stop All Sounds at the bottom center to silence the instrument immediately and clear all playing highlights.</p>
 <p>You can also press Escape on a computer keyboard.</p>
 <p>For full touchscreen playing, ideally use a device that supports six simultaneous touches (four holes, Blow and one octave shift).</p>
@@ -967,7 +1013,7 @@ function renderColorSelection(){
 }
 function buildColorPreviews(){
  const grid=$('colorGrid');grid.replaceChildren();
- const bodyPath=$('ocarinaBody').getAttribute('d');
+ const bodyPath=standardBodyPath;
  for(const {id,name,colors:[light,mid,dark,outline]} of OCARINA_COLORS){
   const button=document.createElement('button');button.type='button';button.className='color-choice';button.dataset.color=id;
   const gradient='preview-clay-'+id;
@@ -1446,6 +1492,62 @@ window.addEventListener('keyup',e=>{if(keys.has(e.code)){e.preventDefault();keys
 window.addEventListener('blur',()=>clearInput(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)clearInput(true);});
 function boardCode(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('#board [data-key]')?.dataset.key||null;}
 const board=$('board');
+
+// Responsive phone artwork only; existing pointer hit-testing and note state are shared.
+const phoneBoardMedia=matchMedia('(orientation: portrait) and (max-width: 599px)');
+const coarseBoardMedia=matchMedia('(pointer: coarse)');
+const boardGroup=board.querySelector('g[transform="translate(0 20)"]');
+const bodyArt=[...board.children].filter(el=>['path','ellipse','rect'].includes(el.localName));
+const boardRects=[...boardGroup.querySelectorAll('rect[data-key]')];
+const boardHoles=['R','I','F','J'].map(k=>$('hole'+k));
+const boardLabels=['UL','UR','LL','LR'].map(k=>$('label'+k));
+const halfLabels=[...boardGroup.querySelectorAll('text')].filter(el=>el.textContent==='½');
+const halfKeys=[$('labelHalfUR'),$('labelHalfLR')];
+const halfPaths=[$('halfI'),$('halfJ')];
+const geometryNodes=[board,boardGroup,...bodyArt,...boardRects,...boardHoles,...boardLabels,...halfLabels,...halfKeys,...halfPaths];
+const geometryAttrs=['viewBox','transform','d','x','y','cx','cy','r','width','height','rx','ry','font-size'];
+const standardBoardGeometry=geometryNodes.map(el=>[el,geometryAttrs.map(a=>[a,el.getAttribute(a)])]);
+const standardBodyPath=bodyArt[0].getAttribute('d');
+let phoneBoardSignature='';
+function boardAttrs(el,attrs){for(const [name,value] of Object.entries(attrs))el.setAttribute(name,String(value));}
+function updatePhoneBoard(){
+ const phone=phoneBoardMedia.matches&&!IS_IPAD&&(IS_MOBILE_TOUCH||coarseBoardMedia.matches);
+ document.body.classList.toggle('phone-portrait-board',phone);
+ if(!phone){
+  if(phoneBoardSignature){for(const [el,attrs] of standardBoardGeometry)for(const [name,value] of attrs){if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);}phoneBoardSignature='';}
+  return;
+ }
+ const size=board.getBoundingClientRect();if(size.width<=0||size.height<=0)return;
+ // Fit the coordinate system to the actual element aspect ratio, so holes remain circular.
+ const h=420*size.height/size.width,sy=h/460;
+ const signature=h.toFixed(3);if(signature===phoneBoardSignature)return;phoneBoardSignature=signature;
+ boardAttrs(board,{viewBox:`0 0 420 ${h}`});boardGroup.removeAttribute('transform');
+ const artTransform=`scale(1 ${sy})`;
+ boardAttrs(bodyArt[0],{d:'M210 12 C142 12 13 50 8 147 C0 220 4 300 17 331 C32 368 130 389 175 410 C189 417 189 431 189 437 Q189 448 210 448 Q231 448 231 437 C231 431 231 417 245 410 C290 389 388 368 403 331 C416 300 420 220 412 147 C407 50 278 12 210 12Z',transform:artTransform});
+ boardAttrs(bodyArt[1],{d:'M29 105 Q101 24 210 26 Q319 24 391 105',transform:artTransform});
+ boardAttrs(bodyArt[2],{cy:37,transform:artTransform});
+ boardAttrs(bodyArt[3],{y:369,transform:artTransform});
+ const rows=[128*sy,286*sy],xs=[61,359,61,359];
+ const radii=[37,34,40,37].map(r=>Math.min(r,55*sy));
+ const halfHeight=Math.min(78*sy,82),fullHeight=132*sy;
+ for(let i=0;i<4;i++){
+  const x=xs[i],y=rows[i<2?0:1],r=radii[i];
+  boardAttrs(boardHoles[i],{cx:x,cy:y,r});
+  boardAttrs(boardLabels[i],{x,y:y+6});
+ }
+ for(const el of boardRects){
+  const code=el.dataset.key,lower=code==='LL'||code==='LR'||code==='HalfLR',y=rows[lower?1:0];
+  if(code.startsWith('Half'))boardAttrs(el,{x:250,y:y-halfHeight/2,width:60,height:halfHeight,rx:10});
+  else boardAttrs(el,{x:code.endsWith('L')?0:312,y:y-fullHeight/2,width:code.endsWith('L')?126:108,height:fullHeight,rx:12});
+ }
+ for(let i=0;i<2;i++){
+  const y=rows[i],r=radii[i===0?1:3];
+  boardAttrs(halfPaths[i],{d:`M359 ${y-r} A${r} ${r} 0 0 1 359 ${y+r}Z`});
+  boardAttrs(halfLabels[i],{x:280,y:y-Math.min(5,halfHeight*.09),'font-size':Math.min(22,halfHeight*.34)});
+  boardAttrs(halfKeys[i],{x:280,y:y+Math.min(18,halfHeight*.30),'font-size':Math.min(15,halfHeight*.26)});
+ }
+}
+
 board.addEventListener('pointerdown',e=>{if(blocked()||e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();document.activeElement?.blur();gesture();const code=boardCode(e.clientX,e.clientY);if(!code)return;pointers.set(e.pointerId,{type:'board',code});try{board.setPointerCapture(e.pointerId);}catch(_){ }reconcile();});
 board.addEventListener('pointermove',e=>{const p=pointers.get(e.pointerId);if(p?.type!=='board')return;e.preventDefault();const code=boardCode(e.clientX,e.clientY);if(p.code!==code){p.code=code;reconcile();}});
 function releasePointer(e){if(pointers.delete(e.pointerId))reconcile();}
@@ -1602,12 +1704,17 @@ for(const id of ['volume','reverb']){
 }
 $('retry').onclick=()=>{gesture();loadBank();};
 $('enable').onclick=async()=>{try{$('enable').disabled=true;await resumeAudio();if(ctx.state!=='running')throw Error('Playback is not running.');enabled=true;closeOverlay('enableOverlay');loadBank();}catch(e){$('enableError').textContent=e.message;$('enable').disabled=false;}};
-renderSettings();renderPlay();
+renderSettings();renderPlay();updatePhoneBoard();
 window.addEventListener('resize',updatePortraitClearance);
+window.addEventListener('resize',updatePhoneBoard);
+if(phoneBoardMedia.addEventListener)phoneBoardMedia.addEventListener('change',updatePhoneBoard);
+if(coarseBoardMedia.addEventListener)coarseBoardMedia.addEventListener('change',updatePhoneBoard);
 if(typeof ResizeObserver==='function'){
  const portraitLayoutObserver=new ResizeObserver(updatePortraitClearance);
  portraitLayoutObserver.observe(document.querySelector('header'));
  portraitLayoutObserver.observe($('main'));
+ const phoneBoardObserver=new ResizeObserver(updatePhoneBoard);
+ phoneBoardObserver.observe(board);
 }
 if(IS_IPHONE&&!phoneWarningSuppressed())openOverlay('phoneWarningOverlay',null);
 else showStartupDialog();
