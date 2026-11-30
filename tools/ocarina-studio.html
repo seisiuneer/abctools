@@ -668,7 +668,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>For tunes to play on Ocarina Studio, visit <a href="https://ocarinatabs.com" target="_blank" rel="noopener noreferrer">OcarinaTabs.com</a> and look for four-hole ocarina tablature.</p>
 <hr>
 <h3>iOS / Android Touchscreen Compatibility</h3>
-<p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p>
+<p>Because playing with octave shifts can require six simultaneous touches, which may be unreliable on phones, the on-screen octave buttons are hidden by default on iPhone and Android phones.</p><p>To enable them, turn on Show octave buttons in Settings → Keyboard Mapping.</p>
 <p>During demos the octave buttons are always shown; when a demo ends or is cancelled, your Show octave buttons preference is restored.</p>
 <p>For full touchscreen operation on iOS or Android, ideally use a device that supports at least six simultaneous touches: four holes, Blow and one octave shift button.</p>
 <p>The two pairs of octave buttons let you choose the more convenient side of Blow; only one octave button is needed at a time.</p>
@@ -718,7 +718,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>Click or tap Stop All Sounds at the bottom center to silence the instrument immediately and clear all playing highlights.</p>
 <p>You can also press Escape on a computer keyboard.</p>
 <p>For full touchscreen playing, ideally use a device that supports six simultaneous touches (four holes, Blow and one octave shift).</p>
-<p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p>
+<p>Because playing with octave shifts can require six simultaneous touches, which may be unreliable on phones, the on-screen octave buttons are hidden by default on iPhone and Android phones.</p><p>To enable them, turn on Show octave buttons in Settings → Keyboard Mapping.</p>
 <p>Key labels are hidden by default on iPhone, iPad and Android devices.</p>
 <p>Octave buttons are shown by default on iPad and Android tablets, and hidden by default on iPhone and Android phones.</p>
 <p>Both options can be changed in Settings → Keyboard Mapping.</p>
@@ -737,7 +737,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>Click Instructions for a complete guide to playing and customizing Ocarina Studio.</p>
 <p>You can return to this welcome screen at any time from Instructions.</p>
 </div><footer><button id="closeWelcome" class="standard" type="button">OK</button></footer></section></div>
-<div id="phoneWarningOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="phoneWarningTitle"><h2 id="phoneWarningTitle">iPhone Touchscreen Limitations</h2><p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p><label class="check"><input id="suppressPhoneWarning" type="checkbox">Don't show me this again</label><footer><button id="closePhoneWarning" class="standard" type="button">OK</button></footer></section></div>
+<div id="phoneWarningOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="phoneWarningTitle"><h2 id="phoneWarningTitle">Phone Touchscreen Limitations</h2><p>Because playing with octave shifts can require six simultaneous touches, which may be unreliable on phones, the on-screen octave buttons are hidden by default on iPhone and Android phones.</p><p>To enable them, turn on Show octave buttons in Settings → Keyboard Mapping.</p><label class="check"><input id="suppressPhoneWarning" type="checkbox">Don't show me this again</label><footer><button id="closePhoneWarning" class="standard" type="button">OK</button></footer></section></div>
 <div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">Enable Playback</h2><p>Click or tap to enable audio playback.</p><button id="enable" class="standard primary">Enable Playback</button><p id="enableError"></p></section></div>
 <script>
 'use strict';
@@ -974,6 +974,7 @@ const displayNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','
 const DEFAULT_PROGRAM=VIEWER_MIDI_PROGRAM_NAMES.indexOf('Ocarina');
 const STORAGE='PendantOcarina.web.settings.v9';
 const WELCOME_STORAGE='OcarinaStudio.web.welcomeSeen.v1';
+// Retain the existing notice opt-out key for compatibility with saved iPhone preferences.
 const PHONE_WARNING_STORAGE='OcarinaStudio.web.iphoneWarningDismissed.v1';
 // Ceramic body tints: highlight, middle tone, shade and outline.
 // The first entry preserves the original artwork colors exactly.
@@ -1023,6 +1024,7 @@ const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==
 const IS_MOBILE_TOUCH=IS_IOS||/Android/i.test(navigator.userAgent);
 // Use the shorter screen dimension so Android phone rotation does not change the default.
 const IS_ANDROID_TABLET=/Android/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=600;
+const IS_PHONE=IS_IPHONE||(/Android/i.test(navigator.userAgent)&&!IS_ANDROID_TABLET);
 const defaults={showKeyLabels:!IS_MOBILE_TOUCH,showOctaveButtons:IS_IPAD||IS_ANDROID_TABLET||!IS_MOBILE_TOUCH,ocarinaColor:'original',fingeringPitches:[...DEFAULT_PITCHES],mapping:'5t8u',customMapping:[...PRESETS['5t8u']],key:0,baseOctave:5,volume:80,reverb:30,reverbRoom:'chamber',overallGain:2.0,controlsVisible:true,octaveMode:'momentary',font:'arachno',program:DEFAULT_PROGRAM,custom:true};
 const num=(value,min,max,fallback)=>Number.isFinite(Number(value))&&value!==null&&value!==''?Math.max(min,Math.min(max,Number(value))):fallback;
 function normalize(raw){
@@ -1768,7 +1770,7 @@ function closeWelcome(){
 }
 $('showWelcome').onclick=()=>showWelcome(true);
 $('closeWelcome').onclick=closeWelcome;
-// The warning is iPhone-only, separate from the welcome and instrument settings.
+// The warning is for iPhone and Android phones, separate from the welcome and instrument settings.
 function phoneWarningSuppressed(){try{return localStorage.getItem(PHONE_WARNING_STORAGE)==='1';}catch(_){return false;}}
 function showStartupDialog(){
  if(!welcomeSeen())showWelcome();
@@ -1832,7 +1834,7 @@ $('confirmRestore').onclick=()=>{
  const next=normalize(defaults);
  const reload=next.key!==settings.key||next.baseOctave!==settings.baseOctave||next.font!==settings.font||next.program!==settings.program||next.custom!==settings.custom||!ready;
  clearInput(true);settings=next;save();
- if(IS_IPHONE){try{localStorage.removeItem(PHONE_WARNING_STORAGE);}catch(_){ }$('suppressPhoneWarning').checked=false;}
+ if(IS_PHONE){try{localStorage.removeItem(PHONE_WARNING_STORAGE);}catch(_){ }$('suppressPhoneWarning').checked=false;}
  renderSettings();applyAudio();
  draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;$('showKeyLabels').checked=settings.showKeyLabels;$('showOctaveButtons').checked=settings.showOctaveButtons;updateMappingFields();
  draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();buildPitchFields();soundFields(settings);gainField(settings);
@@ -1879,7 +1881,7 @@ if(typeof ResizeObserver==='function'){
  const phoneBoardObserver=new ResizeObserver(updatePhoneBoard);
  phoneBoardObserver.observe(board);
 }
-if(IS_IPHONE&&!phoneWarningSuppressed())openOverlay('phoneWarningOverlay',null);
+if(IS_PHONE&&!phoneWarningSuppressed())openOverlay('phoneWarningOverlay',null);
 else showStartupDialog();
 if(enabled)loadBank();else setStatus('Enable playback to load sounds.');
 </script>
