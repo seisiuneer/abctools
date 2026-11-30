@@ -489,6 +489,17 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 #demoShield{position:fixed;inset:0;z-index:30;touch-action:none!important;cursor:pointer;outline:none;}
 #demoNotice{position:absolute;bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 58px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 20px);padding:8px 14px;background:#29251f;border:1px solid #806d54;border-radius:8px;text-align:center;box-shadow:0 3px 16px #0007;font-size:13px;}
 #demoNotice strong{display:block;color:#f3d69d;}
+/* User-selected live playing controls; demos always show the octave buttons.
+   The measured board width includes all responsive artwork and focus-mode rules. */
+body.hide-octave-buttons:not(.demo-active) #performanceFooter .oct {display:none;}
+body.hide-octave-buttons:not(.demo-active) #performanceFooter .play-row {
+    width:var(--live-board-width, min(100%,420px));
+    grid-template-columns:minmax(0,1fr);
+}
+body.hide-key-labels #board .key-label {visibility:hidden;}
+body.hide-key-labels #performanceFooter .play small {display:none;}
+#mappingPane .display-option {margin:12px 0;align-items:center;}
+#mappingPane .display-option input {margin:0;width:18px;height:18px;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -561,7 +572,7 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <p>Choose an ocarina color.</p>
 <div id="colorGrid" role="group" aria-label="Ocarina color"></div>
 </div>
-<div id="mappingPane" class="help-scroll" role="tabpanel" aria-labelledby="mappingTab" hidden><div class="setting"><label for="mapping">Keyboard Mapping</label><select id="mapping"><option value="5t8u">5 T / 8 U · 9 / I · V / B</option><option value="dfjk">D F / J K · L / ; · Left Shift / Right Shift</option><option value="custom">Custom</option></select></div><p class="mapping-hint" id="customMappingHint">Select Custom to show and edit individual key assignments.</p><div id="customMappingSection" hidden><div class="mapping-grid" id="customMappingGrid"><div class="setting"><label for="mapUL">Upper-left hole</label><select id="mapUL"></select></div><div class="setting"><label for="mapUR">Upper-right hole</label><select id="mapUR"></select></div><div class="setting"><label for="mapLL">Lower-left hole</label><select id="mapLL"></select></div><div class="setting"><label for="mapLR">Lower-right hole</label><select id="mapLR"></select></div><div class="setting"><label for="mapHalfUR">Upper-right half-hole</label><select id="mapHalfUR"></select></div><div class="setting"><label for="mapHalfLR">Lower-right half-hole</label><select id="mapHalfLR"></select></div><div class="setting"><label for="mapOctaveDown">Octave −1 key</label><select id="mapOctaveDown"></select></div><div class="setting"><label for="mapOctaveUp">Octave +1 key</label><select id="mapOctaveUp"></select></div></div>
+<div id="mappingPane" class="help-scroll" role="tabpanel" aria-labelledby="mappingTab" hidden><label class="check display-option"><input id="showKeyLabels" type="checkbox">Show key labels</label><label class="check display-option"><input id="showOctaveButtons" type="checkbox">Show octave buttons</label><div class="setting"><label for="mapping">Keyboard Mapping</label><select id="mapping"><option value="5t8u">5 T / 8 U · 9 / I · V / B</option><option value="dfjk">D F / J K · L / ; · Left Shift / Right Shift</option><option value="custom">Custom</option></select></div><p class="mapping-hint" id="customMappingHint">Select Custom to show and edit individual key assignments.</p><div id="customMappingSection" hidden><div class="mapping-grid" id="customMappingGrid"><div class="setting"><label for="mapUL">Upper-left hole</label><select id="mapUL"></select></div><div class="setting"><label for="mapUR">Upper-right hole</label><select id="mapUR"></select></div><div class="setting"><label for="mapLL">Lower-left hole</label><select id="mapLL"></select></div><div class="setting"><label for="mapLR">Lower-right hole</label><select id="mapLR"></select></div><div class="setting"><label for="mapHalfUR">Upper-right half-hole</label><select id="mapHalfUR"></select></div><div class="setting"><label for="mapHalfLR">Lower-right half-hole</label><select id="mapHalfLR"></select></div><div class="setting"><label for="mapOctaveDown">Octave −1 key</label><select id="mapOctaveDown"></select></div><div class="setting"><label for="mapOctaveUp">Octave +1 key</label><select id="mapOctaveUp"></select></div></div>
 <p>Choose eight distinct keys; Space is always reserved for breath.</p></div><hr><h3>Keyboard Rollover</h3><p>Many keyboards cannot detect certain combinations of simultaneous key presses, even when each key works individually.</p><p>If you have trouble playing, use the <a href="https://michaeleskin.com/tools/keyboard-rollover-tester.html" target="_blank" rel="noopener noreferrer">Keyboard Rollover Tester</a> to find four hole keys and two half-hole keys that work with Space and your chosen octave keys (one at a time).</p><p>Test both half-hole fingerings and note transitions as well as holding all four holes.</p></div>
 <div id="pitchPane" class="help-scroll" role="tabpanel" aria-labelledby="pitchTab" hidden>
 <p>Choose the note for each fingering, relative to a C ocarina.</p><p>Select Don't Play to silence a fingering until a playable fingering is detected.</p>
@@ -574,7 +585,7 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 </div>
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
-<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.5</p><div class="help-scroll">
+<div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2><p class="version">Version 1.6</p><div class="help-scroll">
 <div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
 <p>Ocarina Studio is a virtual four-hole pendant ocarina with a three-octave chromatic range that you can play using your computer keyboard or a multitouch screen.</p>
@@ -605,10 +616,11 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <p>On phones in portrait orientation, the holes are larger and farther apart, and the half-hole areas are to the left of the right-hand holes.</p>
 <p>Release Blow to stop the note.</p>
 <p>Tap Stop All Sounds to silence the instrument, including any remaining reverb, and clear all playing highlights.</p>
-<p>Use either pair of 8va ↓ and 8va ↑ buttons beside Blow to shift octaves with either hand.</p>
+<p>When the octave buttons are visible, use either pair of 8va ↓ and 8va ↑ buttons beside Blow to shift octaves with either hand.</p>
 <hr>
 <h3>Changing Octaves</h3>
-<p>Use the octave keys or the on-screen 8va ↓ and 8va ↑ buttons to play an octave lower or higher.</p>
+<p>Use the octave keys on a physical keyboard or the on-screen 8va ↓ and 8va ↑ buttons to play an octave lower or higher.</p>
+<p>Use Show octave buttons in Settings → Keyboard Mapping to show or hide the on-screen octave buttons.</p>
 <p>Both sides of Blow have a pair of octave controls, with 8va ↓ above and slightly outward from 8va ↑, so you can use whichever side is most comfortable.</p>
 <p>With Octave Shift Mode set to Momentary, hold an octave control to shift the pitch and release it to return to normal.</p>
 <p>With Octave Shift Mode set to Toggle, press an octave control to select that octave, press it again to return to normal, or press the other control to change direction.</p>
@@ -626,6 +638,11 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <p>Test both half-hole fingerings, all four covered holes and transitions between notes, with each octave key separately.</p>
 <p>In Settings → Keyboard Mapping, choose Custom and assign eight different keys using the selectors or by pressing the desired key in a selected field.</p>
 <p>Space is always reserved for blowing.</p>
+<p>Use Show key labels in Settings → Keyboard Mapping to show or hide the keyboard labels on the live playing surface and buttons.</p>
+<p>The fingering charts and Welcome diagram always retain their key labels.</p>
+<p>Show key labels is enabled by default on desktop and disabled by default on iPhone, iPad and Android devices.</p>
+<p>Show octave buttons is enabled by default on desktop, iPad and Android tablets, and disabled by default on iPhone and Android phones.</p>
+<p>When the octave buttons are hidden, Blow spans the width of the ocarina, and physical keyboard octave shortcuts still work.</p>
 <hr>
 <h3>Instrument Sounds</h3>
 <p>In Settings → Instruments, choose a Soundfont and Instrument, then click OK.</p>
@@ -651,8 +668,8 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <p>For tunes to play on Ocarina Studio, visit <a href="https://ocarinatabs.com" target="_blank" rel="noopener noreferrer">OcarinaTabs.com</a> and look for four-hole ocarina tablature.</p>
 <hr>
 <h3>iOS / Android Touchscreen Compatibility</h3>
-<p>Ocarina Studio works well on iPad, but iPhone touchscreen limitations prevent reliable playing of fingerings that require many simultaneous touches.</p>
-<p>You can still use the tool on iPhone, but some combinations of holes, Blow and octave controls may not respond reliably.</p>
+<p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p>
+<p>During demos the octave buttons are always shown; when a demo ends or is cancelled, your Show octave buttons preference is restored.</p>
 <p>For full touchscreen operation on iOS or Android, ideally use a device that supports at least six simultaneous touches: four holes, Blow and one octave shift button.</p>
 <p>The two pairs of octave buttons let you choose the more convenient side of Blow; only one octave button is needed at a time.</p>
 <hr>
@@ -697,11 +714,14 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <div class="welcome-keys" aria-label="Default octave and breath keys"><div class="welcome-key">8va ↓<b>V</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">Blow<b>Space</b></div><div class="welcome-key">8va ↑<b>B</b></div><div class="welcome-key">8va ↓<b>V</b></div></div></figure>
 <p>On a multitouch screen, hold the holes or half-hole areas and touch and hold Blow to play.</p>
 <p>On phones in portrait orientation, the playing surface has larger, more widely spaced holes, with the half-hole areas immediately to the left of the right-hand holes.</p>
-<p>Use either pair of octave buttons beside Blow to shift up or down, with 8va ↓ above 8va ↑.</p>
+<p>When the octave buttons are visible, use either pair of octave buttons beside Blow to shift up or down, with 8va ↓ above 8va ↑.</p>
 <p>Click or tap Stop All Sounds at the bottom center to silence the instrument immediately and clear all playing highlights.</p>
 <p>You can also press Escape on a computer keyboard.</p>
 <p>For full touchscreen playing, ideally use a device that supports six simultaneous touches (four holes, Blow and one octave shift).</p>
-<p>iPad works well, but iPhone touchscreen limitations make some fingerings unreliable; see the iOS / Android section in Instructions for details.</p>
+<p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p>
+<p>Key labels are hidden by default on iPhone, iPad and Android devices.</p>
+<p>Octave buttons are shown by default on iPad and Android tablets, and hidden by default on iPhone and Android phones.</p>
+<p>Both options can be changed in Settings → Keyboard Mapping.</p>
 <p>Open Fingering Chart to see the notes produced by the different hole combinations.</p>
 <hr>
 <h3>Computer Keyboard Compatibility</h3>
@@ -717,7 +737,7 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 <p>Click Instructions for a complete guide to playing and customizing Ocarina Studio.</p>
 <p>You can return to this welcome screen at any time from Instructions.</p>
 </div><footer><button id="closeWelcome" class="standard" type="button">OK</button></footer></section></div>
-<div id="phoneWarningOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="phoneWarningTitle"><h2 id="phoneWarningTitle">iPhone Touchscreen Limitations</h2><p>The iPhone touchscreen cannot reliably register all the simultaneous touches needed to play Ocarina Studio.</p><p>For full touchscreen playing, ideally use a device that supports at least six simultaneous touches: four holes, Blow and one octave shift button.</p><p>Ocarina Studio works well on iPad, and you can still try it on your iPhone, but some fingerings may not work reliably.</p><label class="check"><input id="suppressPhoneWarning" type="checkbox">Don't show me this again</label><footer><button id="closePhoneWarning" class="standard" type="button">OK</button></footer></section></div>
+<div id="phoneWarningOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="phoneWarningTitle"><h2 id="phoneWarningTitle">iPhone Touchscreen Limitations</h2><p>Because of the multitouch limitations of the iPhone, the on-screen octave buttons are hidden by default; you can enable them in Settings → Keyboard Mapping if desired.</p><label class="check"><input id="suppressPhoneWarning" type="checkbox">Don't show me this again</label><footer><button id="closePhoneWarning" class="standard" type="button">OK</button></footer></section></div>
 <div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">Enable Playback</h2><p>Click or tap to enable audio playback.</p><button id="enable" class="standard primary">Enable Playback</button><p id="enableError"></p></section></div>
 <script>
 'use strict';
@@ -952,7 +972,7 @@ const $ = id => document.getElementById(id);
 const flatNames=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const displayNames=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
 const DEFAULT_PROGRAM=VIEWER_MIDI_PROGRAM_NAMES.indexOf('Ocarina');
-const STORAGE='PendantOcarina.web.settings.v8';
+const STORAGE='PendantOcarina.web.settings.v9';
 const WELCOME_STORAGE='OcarinaStudio.web.welcomeSeen.v1';
 const PHONE_WARNING_STORAGE='OcarinaStudio.web.iphoneWarningDismissed.v1';
 // Ceramic body tints: highlight, middle tone, shade and outline.
@@ -997,11 +1017,17 @@ const REVERB_ROOMS=Object.freeze({
  church:Object.freeze([3.5,2.2,65])
 });
 function normalizeRoom(value){return typeof value==='string'&&Object.prototype.hasOwnProperty.call(REVERB_ROOMS,value)?value:'chamber';}
-const defaults={ocarinaColor:'original',fingeringPitches:[...DEFAULT_PITCHES],mapping:'5t8u',customMapping:[...PRESETS['5t8u']],key:0,baseOctave:5,volume:80,reverb:30,reverbRoom:'chamber',overallGain:2.0,controlsVisible:true,octaveMode:'momentary',font:'arachno',program:DEFAULT_PROGRAM,custom:true};
+const IS_IPHONE=/\biPhone\b/.test(navigator.userAgent)&&!/iPad|iPod/.test(navigator.userAgent);
+const IS_IPAD=/iPad/.test(navigator.userAgent)||(!IS_IPHONE&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_MOBILE_TOUCH=IS_IOS||/Android/i.test(navigator.userAgent);
+// Use the shorter screen dimension so Android phone rotation does not change the default.
+const IS_ANDROID_TABLET=/Android/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=600;
+const defaults={showKeyLabels:!IS_MOBILE_TOUCH,showOctaveButtons:IS_IPAD||IS_ANDROID_TABLET||!IS_MOBILE_TOUCH,ocarinaColor:'original',fingeringPitches:[...DEFAULT_PITCHES],mapping:'5t8u',customMapping:[...PRESETS['5t8u']],key:0,baseOctave:5,volume:80,reverb:30,reverbRoom:'chamber',overallGain:2.0,controlsVisible:true,octaveMode:'momentary',font:'arachno',program:DEFAULT_PROGRAM,custom:true};
 const num=(value,min,max,fallback)=>Number.isFinite(Number(value))&&value!==null&&value!==''?Math.max(min,Math.min(max,Number(value))):fallback;
 function normalize(raw){
  const r=raw&&typeof raw==='object'?raw:{};
- return {ocarinaColor:getOcarinaColor(r.ocarinaColor).id,fingeringPitches:normalizePitches(r.fingeringPitches),mapping:['5t8u','dfjk','custom'].includes(r.mapping)?r.mapping:'5t8u',customMapping:validMapping(r.customMapping)?[...r.customMapping]:[...defaults.customMapping],key:Math.round(num(r.key,0,11,defaults.key)),baseOctave:Math.round(num(r.baseOctave,2,6,defaults.baseOctave)),volume:Math.round(num(r.volume,0,100,80)),reverb:Math.round(num(r.reverb,0,100,defaults.reverb)),reverbRoom:normalizeRoom(r.reverbRoom),overallGain:Math.round(num(r.overallGain,0,4,defaults.overallGain)*10)/10,controlsVisible:r.controlsVisible!==false,octaveMode:r.octaveMode==='toggle'?'toggle':'momentary',font:VIEWER_SOUNDFONTS.some(f=>f.token===r.font)?r.font:defaults.font,program:Math.round(num(r.program,0,VIEWER_MIDI_PROGRAM_NAMES.length-1,DEFAULT_PROGRAM)),custom:typeof r.custom==='boolean'?r.custom:true};
+ return {showKeyLabels:typeof r.showKeyLabels==='boolean'?r.showKeyLabels:defaults.showKeyLabels,showOctaveButtons:typeof r.showOctaveButtons==='boolean'?r.showOctaveButtons:defaults.showOctaveButtons,ocarinaColor:getOcarinaColor(r.ocarinaColor).id,fingeringPitches:normalizePitches(r.fingeringPitches),mapping:['5t8u','dfjk','custom'].includes(r.mapping)?r.mapping:'5t8u',customMapping:validMapping(r.customMapping)?[...r.customMapping]:[...defaults.customMapping],key:Math.round(num(r.key,0,11,defaults.key)),baseOctave:Math.round(num(r.baseOctave,2,6,defaults.baseOctave)),volume:Math.round(num(r.volume,0,100,80)),reverb:Math.round(num(r.reverb,0,100,defaults.reverb)),reverbRoom:normalizeRoom(r.reverbRoom),overallGain:Math.round(num(r.overallGain,0,4,defaults.overallGain)*10)/10,controlsVisible:r.controlsVisible!==false,octaveMode:r.octaveMode==='toggle'?'toggle':'momentary',font:VIEWER_SOUNDFONTS.some(f=>f.token===r.font)?r.font:defaults.font,program:Math.round(num(r.program,0,VIEWER_MIDI_PROGRAM_NAMES.length-1,DEFAULT_PROGRAM)),custom:typeof r.custom==='boolean'?r.custom:true};
 }
 let settings={...defaults};
 try{settings=normalize(JSON.parse(localStorage.getItem(STORAGE)));}catch(_){ }
@@ -1039,6 +1065,8 @@ function buildColorPreviews(){
  renderColorSelection();
 }
 function renderSettings(){
+ document.body.classList.toggle('hide-key-labels',!settings.showKeyLabels);
+ document.body.classList.toggle('hide-octave-buttons',!settings.showOctaveButtons);
  renderOcarinaColor();
  for(const id of ['key','baseOctave','volume','reverb','octaveMode']) $(id).value=settings[id];
  renderMapping();
@@ -1052,6 +1080,7 @@ function renderControls(){
  $('toggleControls').textContent=settings.controlsVisible?'Hide Controls':'Show Controls';
  $('toggleControls').setAttribute('aria-expanded',String(settings.controlsVisible));
  updatePortraitClearance();
+ updatePhoneBoard();
 }
 // The focus-mode board keeps its original flow height. Measure the actual
 // title/header clearance so the note label stays visible even on short phones.
@@ -1108,11 +1137,8 @@ function buildPitchFields(){
 }
 // Audio: a single active sampled note, short envelopes, and the same
 // deterministic stereo convolution design used by Uilleann Pipes Keyboard.
-const IS_IPHONE=/\biPhone\b/.test(navigator.userAgent)&&!/iPad|iPod/.test(navigator.userAgent);
-const IS_IPAD=/iPad/.test(navigator.userAgent)||(!IS_IPHONE&&navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 document.body.classList.toggle('is-ipad',IS_IPAD);
-const IS_MOBILE_TOUCH=IS_IOS||/Android/i.test(navigator.userAgent);
+document.body.classList.toggle('is-iphone',IS_IPHONE);
 document.body.classList.toggle('is-mobile-touch',IS_MOBILE_TOUCH);
 if(IS_MOBILE_TOUCH){
  const textEntry=el=>el instanceof Element&&!!el.closest('input:not([type]),input[type=text],input[type=search],textarea,[contenteditable=true]');
@@ -1499,6 +1525,7 @@ let demoActive=false,demoTimer=null,demoGeneration=0,demoDelayResolve=null;
 const demoCanceledKeys=new Set();
 let demoSuppressClick=false;
 function demoLock(active){
+ document.body.classList.toggle('demo-active',active);
  for(const el of [document.querySelector('header'),$('main'),$('cornerFooter')])el.inert=active||!$('helpOverlay').hidden;
  $('helpOverlay').inert=active&&!$('helpOverlay').hidden;
  $('demoShield').hidden=!active;
@@ -1647,6 +1674,8 @@ function boardAttrs(el,attrs){for(const [name,value] of Object.entries(attrs))el
 function updatePhoneBoard(){
  const phone=phoneBoardMedia.matches&&!IS_IPAD&&(IS_MOBILE_TOUCH||coarseBoardMedia.matches);
  document.body.classList.toggle('phone-portrait-board',phone);
+ const width=board.getBoundingClientRect().width;
+ if(width>0){const value=width+'px';if($('main').style.getPropertyValue('--live-board-width')!==value)$('main').style.setProperty('--live-board-width',value);}
  if(!phone){
   if(phoneBoardSignature){for(const [el,attrs] of standardBoardGeometry)for(const [name,value] of attrs){if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);}phoneBoardSignature='';}
   return;
@@ -1785,7 +1814,7 @@ function updateMappingFields(){
  $('mappingError').textContent='';
 }
 function showMapping(trigger){
- draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;updateMappingFields();
+ draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;$('showKeyLabels').checked=settings.showKeyLabels;$('showOctaveButtons').checked=settings.showOctaveButtons;updateMappingFields();
  draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();
  buildPitchFields();soundFields(settings);gainField(settings);selectMappingTab(lastSettingsTab);openOverlay('mappingOverlay',trigger);$(lastSettingsTab).focus({preventScroll:true});
 }
@@ -1805,7 +1834,7 @@ $('confirmRestore').onclick=()=>{
  clearInput(true);settings=next;save();
  if(IS_IPHONE){try{localStorage.removeItem(PHONE_WARNING_STORAGE);}catch(_){ }$('suppressPhoneWarning').checked=false;}
  renderSettings();applyAudio();
- draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;updateMappingFields();
+ draftCustomMapping=[...settings.customMapping];$('mapping').value=settings.mapping;$('showKeyLabels').checked=settings.showKeyLabels;$('showOctaveButtons').checked=settings.showOctaveButtons;updateMappingFields();
  draftOcarinaColor=settings.ocarinaColor;buildColorPreviews();buildPitchFields();soundFields(settings);gainField(settings);
  resetRestoreConfirmation();$('restoreAllSettings').focus({preventScroll:true});
  if(reload)loadBank();
@@ -1816,7 +1845,7 @@ $('applyMapping').onclick=()=>{
  const pitches=ALTERNATE_FINGERINGS.map((_,i)=>Number($('fingeringPitch'+i).value));
  const font=$('fontSelect').value,program=Number($('programSelect').value),custom=$('customSounds').checked;
  const soundChanged=font!==settings.font||program!==settings.program||custom!==settings.custom;
- clearInput(true);Object.assign(settings,{font,program,custom,reverbRoom:normalizeRoom($('reverbRoom').value),overallGain:Math.round(num($('overallGain').value,0,4,defaults.overallGain)*10)/10});settings.mapping=choice;if(validMapping(m))settings.customMapping=[...m];settings.ocarinaColor=getOcarinaColor(draftOcarinaColor).id;settings.fingeringPitches=normalizePitches(pitches);save();renderSettings();applyAudio();closeOverlay('mappingOverlay');if(soundChanged)loadBank();
+ clearInput(true);Object.assign(settings,{font,program,custom,reverbRoom:normalizeRoom($('reverbRoom').value),overallGain:Math.round(num($('overallGain').value,0,4,defaults.overallGain)*10)/10});settings.mapping=choice;settings.showKeyLabels=$('showKeyLabels').checked;settings.showOctaveButtons=$('showOctaveButtons').checked;if(validMapping(m))settings.customMapping=[...m];settings.ocarinaColor=getOcarinaColor(draftOcarinaColor).id;settings.fingeringPitches=normalizePitches(pitches);save();renderSettings();applyAudio();closeOverlay('mappingOverlay');if(soundChanged)loadBank();
 };
 for(const id of MAP_FIELDS)$(id).addEventListener('change',()=>{draftCustomMapping=MAP_FIELDS.map(field=>$(field).value);$('mappingError').textContent='';});
 for(const id of MAP_FIELDS)$(id).addEventListener('keydown',e=>{
