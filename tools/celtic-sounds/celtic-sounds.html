@@ -528,8 +528,17 @@
     font-size: 1.6rem;
     font-weight: 800;
     text-align: center;
-    margin-bottom: 15px;
+    margin-bottom: 3px;
     color: #000;
+  }
+
+  .instructions-version{
+    font-size: 0.95rem;
+    font-weight: 400;
+    text-align: center;
+    color: #555;
+    margin-bottom: 15px;
+    flex-shrink: 0;
   }
 
   .instructions-scroll{
@@ -1052,7 +1061,34 @@
     max-height: calc(100vh - 80px);
   }
 
-</style>
+  /* ABC soundfont loader: intentionally scoped to the new dialog. */
+  #midiInstrumentDialog {
+    position: fixed; inset: var(--midi-dialog-top, 16px) 0 auto; margin: 0 auto;
+    width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+    padding: 24px; border: 1px solid #d0d0d0; border-radius: 16px;
+    background: #fff; color: #111827; box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    overflow: auto; overscroll-behavior: contain;
+  }
+  #midiInstrumentDialog::backdrop { background: rgba(0,0,0,.55); }
+  #midiInstrumentDialog h2 { text-align:center; font-size:1.55rem; margin-bottom:18px; }
+  #midiInstrumentDialog p { margin:0 0 16px; line-height:1.45; }
+  #midiInstrumentDialog .midi-dialog-field { display:grid; gap:6px; margin-bottom:16px; }
+  #midiInstrumentDialog label { color:#111827; }
+  #midiInstrumentDialog select { background-color:#f3f4f6; color:#111827; border-color:#9ca3af;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23374151' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); }
+  #midiInstrumentDialog .midi-dialog-check { display:flex; align-items:flex-start; gap:9px; margin-bottom:16px; }
+  #midiInstrumentDialog input[type=checkbox] { margin:3px 0 0; accent-color:#2563eb; }
+  #midiInstrumentDialog .midi-dialog-buttons { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:18px; }
+  #midiInstrumentDialog button { background:#e8f1ff; color:#000; border-color:#9dbaf2; font-weight:600; }
+  #midiInstrumentDialog button:disabled { opacity:.5; cursor:default; transform:none; }
+  #midiInstrumentDialog .midi-dialog-status { color:#475569; font-size:.9rem; min-height:1.4em; overflow-wrap:anywhere; }
+  #midiInstrumentDialog .midi-dialog-status.error { color:#b91c1c; }
+  #midiInstrumentStatus { font-size:.85rem; color:var(--muted); overflow-wrap:anywhere; }
+  #midiInstrumentStatus.error { color:#fca5a5; }
+  #midiInstrumentRetry { font-size:.8rem; padding:4px 10px; justify-self:start; }
+  #midiInstrumentLoadNotice { display:grid; gap:6px; }
+  #midiInstrumentLoadNotice[hidden], #midiInstrumentStatus[hidden], #midiInstrumentRetry[hidden] { display:none !important; }
+  </style>
 </head>
 
 <body>
@@ -1348,6 +1384,14 @@
                 />
               </div>
 
+              <div id="midiVolumeGainField" class="field field-hidden">
+                <div class="slider-label-row">
+                  <label for="midiVolumeGain">Volume Gain <span id="midiVolumeGainValue">1.00</span></label>
+                  <button id="btnResetMidiVolumeGain" type="button" class="mini-reset-button" title="Reset MIDI instrument gain to 1.00.">Reset</button>
+                </div>
+                <input id="midiVolumeGain" type="range" min="0" max="2" step="0.01" value="1" title="Additional gain for the loaded MIDI instrument, after soundfont compensation." />
+              </div>
+
               <div id="droneVolumeField" class="field field-hidden">
                 <label for="droneVolume">
                   Drone Volume <span id="droneVolumeValue">1.00</span>
@@ -1463,6 +1507,11 @@
       <div class="card grid live-status-card">
         <h2>Live Status</h2>
 
+        <div id="midiInstrumentLoadNotice" hidden>
+          <div id="midiInstrumentStatus" role="status" aria-live="polite" hidden></div>
+          <button id="midiInstrumentRetry" type="button" hidden>Retry Sample Loading</button>
+        </div>
+
         <div class="midi-log-controls">
           <label for="showLiveStatus" title="Show or hide the live status display.">
             <input
@@ -1519,9 +1568,43 @@
 
   </div>
 
+  <dialog id="midiInstrumentDialog" aria-labelledby="midiInstrumentDialogTitle">
+    <h2 id="midiInstrumentDialogTitle">Load MIDI Instrument</h2>
+    <p>Choose a soundfont and instrument from ABC Transcription Tools.</p>
+    <div class="midi-dialog-field">
+      <label for="midiSoundfontSelect">Soundfont</label>
+      <select id="midiSoundfontSelect"></select>
+    </div>
+    <div class="midi-dialog-field">
+      <label for="midiProgramSelect">Instrument</label>
+      <select id="midiProgramSelect"></select>
+    </div>
+    <label class="midi-dialog-check"><input id="midiUseCustomSounds" type="checkbox" checked /> <span>Use ABC Transcription Tools custom GM sounds where available</span></label>
+    <div class="midi-dialog-field">
+      <label for="midiPlaybackMode">Playback Mode</label>
+      <select id="midiPlaybackMode">
+        <option value="auto">Automatic</option>
+        <option value="loop">Looped</option>
+        <option value="decay">Natural Decay</option>
+        <option value="shot">One Shot</option>
+      </select>
+      <small id="midiPlaybackHint"></small>
+    </div>
+    <div class="midi-dialog-field">
+      <label for="midiDialogGain">Volume Gain <span id="midiDialogGainValue">1.00</span></label>
+      <input id="midiDialogGain" type="range" min="0" max="2" step="0.01" value="1" />
+    </div>
+    <div id="midiDialogStatus" class="midi-dialog-status" role="status" aria-live="polite">Samples will be downloaded and prepared for real-time MIDI playback.</div>
+    <div class="midi-dialog-buttons">
+      <button id="btnCancelMidiInstrument" type="button">Cancel</button>
+      <button id="btnLoadMidiInstrument" type="button">Load Instrument</button>
+    </div>
+  </dialog>
+
   <div id="instructionsOverlay" class="instructions-overlay" aria-hidden="true">
     <div id="instructionsModal" class="instructions-modal" role="dialog" aria-modal="true" aria-label="Instructions">
       <div class="instructions-title">Instructions</div>
+      <div class="instructions-version">Version 1.5</div>
 
       <div id="instructionsScroll" class="instructions-scroll">
         <div class="instructions-body">
@@ -1822,6 +1905,50 @@
             Importing restores the saved global settings and the saved settings for <b>all instruments</b>.
             <div class="instructions-gap"></div>
             This makes it easy to back up your preferred setup, move settings to another computer, or switch between different saved configurations.
+          </div>
+
+          <hr class="instructions-divider"/>
+
+          <div class="instructions-subtitle">Using MIDI Instruments</div>
+          <div class="instructions-subbody">
+            Select <b>Load MIDI Instrument...</b> in the <b>Instrument</b> dropdown to play sounds directly from the seven ABC Transcription Tools soundfonts.
+            <div class="instructions-gap"></div>
+            Choose a <b>Soundfont</b> and <b>Instrument</b>, including the extended instruments such as Uilleann Pipes, Concertina, Melodica and the recorders.
+            <div class="instructions-gap"></div>
+            Enable <b>Use ABC Transcription Tools custom GM sounds where available</b> to use the custom replacements for standard General MIDI sounds.
+            <div class="instructions-gap"></div>
+            The extended instruments always use their own ABC Transcription Tools samples, regardless of the selected soundfont or custom GM option.
+            <div class="instructions-gap"></div>
+            <b>Playback Mode</b> defaults to Automatic, which selects the recommended behavior for the instrument.
+            <div class="instructions-gap"></div>
+            • <b>Looped</b>: Repeats the original sample while the MIDI note is held and releases it on Note Off.<br/>
+            • <b>Natural Decay</b>: Plays the sample once and releases it on Note Off.<br/>
+            • <b>One Shot</b>: Plays the sample once at the expression level captured at Note On, ignoring normal Note Off and subsequent breath or expression changes.<br/>
+            • <b>Mute</b>: Produces no sound and requires no sample downloads.
+            <div class="instructions-gap"></div>
+            MIDI instruments remain monophonic, so a new note can replace a previous note, including a one-shot sound.
+            <div class="instructions-gap"></div>
+            <b>Volume Gain</b> (0.00 to 2.00, default 1.00) adjusts the level after the same soundfont and custom instrument volume compensation used by Ocarina Studio.
+            <div class="instructions-gap"></div>
+            Adjust Volume Gain either in the loading dialog or next to the main Volume control while a MIDI instrument is selected.
+            <div class="instructions-gap"></div>
+            Click <b>Load Instrument</b> and wait for the samples to finish loading, or click <b>Cancel</b> to keep your previous instrument.
+            <div class="instructions-gap"></div>
+            Missing pitches in melodic instruments use the nearest available sample at the correct pitch; percussion kits use only their available note samples.
+            <div class="instructions-gap"></div>
+            For large melodic instruments, Celtic Sounds loads a distributed selection of original samples within its decoded-memory budget and uses nearby samples at the correct pitch for the remaining notes. No sample processing or additional downloads during playing are required.
+            <div class="instructions-gap"></div>
+            The loaded instrument appears in the Instrument dropdown, independently of any ZIP-based custom instrument.
+            <div class="instructions-gap"></div>
+            Only one MIDI instrument is kept at a time, and selecting a different MIDI instrument replaces it.
+            <div class="instructions-gap"></div>
+            Loaded ABC Transcription Tools pipe sounds are melody instruments, without the special drone and regulator mappings of the built-in Celtic Sounds pipes.
+            <div class="instructions-gap"></div>
+            The instrument selection, playback mode, Volume Gain and other instrument settings are saved locally and included in exported settings files.
+            <div class="instructions-gap"></div>
+            Samples are downloaded when needed, so an internet connection may be required to restore a saved MIDI instrument; if loading fails, use <b>Retry Sample Loading</b> in the Live Status panel or choose another instrument.
+            <div class="instructions-gap"></div>
+            All Notes Off and switching instruments stop MIDI instrument playback, including one-shot sounds.
           </div>
 
           <hr class="instructions-divider"/>
@@ -2313,6 +2440,217 @@
     };
 
     const SAMPLE_OCTAVE_OFFSET = 0;
+    const MIDI_INSTRUMENT_KEY = "midiInstrument";
+    const LOAD_MIDI_INSTRUMENT_OPTION_VALUE = "__load_midi_instrument__";
+    const ABC_MIDI_PROGRAM_NAMES = [
+      "Mute",
+      "Acoustic Grand Piano",
+      "Bright Acoustic Piano",
+      "Electric Grand Piano",
+      "Honky-tonk Piano",
+      "Electric Piano 1",
+      "Electric Piano 2",
+      "Harpsichord",
+      "Clavi",
+      "Celesta",
+      "Glockenspiel",
+      "Music Box",
+      "Vibraphone",
+      "Marimba",
+      "Xylophone",
+      "Tubular Bells",
+      "Dulcimer",
+      "Drawbar Organ",
+      "Percussive Organ",
+      "Rock Organ",
+      "Church Organ",
+      "Reed Organ",
+      "Accordion",
+      "Harmonica",
+      "Tango Accordion",
+      "Acoustic Guitar (nylon)",
+      "Acoustic Guitar (steel)",
+      "Electric Guitar (jazz)",
+      "Electric Guitar (clean)",
+      "Electric Guitar (muted)",
+      "Overdriven Guitar",
+      "Distortion Guitar",
+      "Guitar Harmonics",
+      "Acoustic Bass",
+      "Electric Bass (finger)",
+      "Electric Bass (pick)",
+      "Fretless Bass",
+      "Slap Bass 1",
+      "Slap Bass 2",
+      "Synth Bass 1",
+      "Synth Bass 2",
+      "Violin",
+      "Viola",
+      "Cello",
+      "Contrabass",
+      "Tremolo Strings",
+      "Pizzicato Strings",
+      "Orchestral Harp",
+      "Timpani",
+      "String Ensemble 1",
+      "String Ensemble 2",
+      "SynthStrings 1",
+      "SynthStrings 2",
+      "Choir Aahs",
+      "Voice Oohs",
+      "Synth Voice",
+      "Orchestra Hit",
+      "Trumpet",
+      "Trombone",
+      "Tuba",
+      "Muted Trumpet",
+      "French Horn",
+      "Brass Section",
+      "SynthBrass 1",
+      "SynthBrass 2",
+      "Soprano Sax",
+      "Alto Sax",
+      "Tenor Sax",
+      "Baritone Sax",
+      "Oboe",
+      "English Horn",
+      "Bassoon",
+      "Clarinet",
+      "Piccolo",
+      "Flute",
+      "Recorder",
+      "Pan Flute",
+      "Blown Bottle",
+      "Shakuhachi",
+      "Tin Whistle",
+      "Ocarina",
+      "Lead 1 (square)",
+      "Lead 2 (sawtooth)",
+      "Lead 3 (calliope)",
+      "Lead 4 (chiff)",
+      "Lead 5 (charang)",
+      "Lead 6 (voice)",
+      "Lead 7 (fifths)",
+      "Lead 8 (bass + lead)",
+      "Pad 1 (new age)",
+      "Pad 2 (warm)",
+      "Pad 3 (polysynth)",
+      "Pad 4 (choir)",
+      "Pad 5 (bowed)",
+      "Pad 6 (metallic)",
+      "Pad 7 (halo)",
+      "Pad 8 (sweep)",
+      "FX 1 (rain)",
+      "FX 2 (soundtrack)",
+      "FX 3 (crystal)",
+      "FX 4 (atmosphere)",
+      "FX 5 (brightness)",
+      "FX 6 (goblins)",
+      "FX 7 (echoes)",
+      "FX 8 (sci-fi)",
+      "Sitar",
+      "Banjo",
+      "Shamisen",
+      "Koto",
+      "Kalimba",
+      "Bagpipe",
+      "Fiddle",
+      "Shanai",
+      "Tinkle Bell",
+      "Agogo",
+      "Steel Drums",
+      "Woodblock",
+      "Taiko Drum",
+      "Bodhran",
+      "Synth Drum",
+      "Reverse Cymbal",
+      "Guitar Fret Noise",
+      "Breath Noise",
+      "Seashore",
+      "Bird Tweet",
+      "Telephone Ring",
+      "Helicopter",
+      "Applause",
+      "Gunshot",
+      //
+      // Expanded GM sounds, specific to this tool
+      //
+      "abcjs Percussion", // 128
+      "Uilleann Pipes", // 129
+      "Smallpipes (D)", // 130
+      "Smallpipes (A)", // 131
+      "Säckpipa", // 132
+      "Concertina", // 133
+      "Melodica", // 134
+      "Cajun Accordion", // 135
+      "Solfège", // 136
+      "Chorused Guitar (nylon)", // 137
+      "Chorused Guitar (steel)", // 138
+      "Irish Bouzouki", // 139
+      "Irish Bouzouki 2", // 140
+      "Mandolin", // 141
+      "Marching Drums", // 142
+      "Border Pipes", // 143
+      "Soprano Recorder", // 144
+      "Alto Recorder", // 145
+      "Tenor Recorder", // 146
+      "Bass Recorder", // 147
+      "Mountain Dulcimer (Solo)", // 148
+      "Mountain Dulcimer (DAD)" // 149
+    ];
+    const ABC_MIDI_SOUNDFONTS = [
+      {name:'Fluid',token:'fluid',url:'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/'},
+      {name:'Musyng Kite',token:'musyng',url:'https://paulrosen.github.io/midi-js-soundfonts/MusyngKite/'},
+      {name:'FatBoy',token:'fatboy',url:'https://michaeleskin.com/abctools/soundfonts/fatboy_4/'},
+      {name:'Canvas',token:'canvas',url:'https://michaeleskin.com/abctools/soundfonts/canvas/'},
+      {name:'MScore',token:'mscore',url:'https://michaeleskin.com/abctools/soundfonts/mscore_2/'},
+      {name:'Arachno',token:'arachno',url:'https://michaeleskin.com/abctools/soundfonts/arachno_3/'},
+      {name:'FluidHQ',token:'fluidhq',url:'https://michaeleskin.com/abctools/soundfonts/fluidhq_1/'}
+    ];
+    const ABC_MIDI_SAMPLE_NAMES = ["acoustic_grand_piano", "bright_acoustic_piano", "electric_grand_piano", "honkytonk_piano", "electric_piano_1", "electric_piano_2", "harpsichord", "clavinet", "celesta", "glockenspiel", "music_box", "vibraphone", "marimba", "xylophone", "tubular_bells", "dulcimer", "drawbar_organ", "percussive_organ", "rock_organ", "church_organ", "reed_organ", "accordion", "harmonica", "tango_accordion", "acoustic_guitar_nylon", "acoustic_guitar_steel", "electric_guitar_jazz", "electric_guitar_clean", "electric_guitar_muted", "overdriven_guitar", "distortion_guitar", "guitar_harmonics", "acoustic_bass", "electric_bass_finger", "electric_bass_pick", "fretless_bass", "slap_bass_1", "slap_bass_2", "synth_bass_1", "synth_bass_2", "violin", "viola", "cello", "contrabass", "tremolo_strings", "pizzicato_strings", "orchestral_harp", "timpani", "string_ensemble_1", "string_ensemble_2", "synth_strings_1", "synth_strings_2", "choir_aahs", "voice_oohs", "synth_choir", "orchestra_hit", "trumpet", "trombone", "tuba", "muted_trumpet", "french_horn", "brass_section", "synth_brass_1", "synth_brass_2", "soprano_sax", "alto_sax", "tenor_sax", "baritone_sax", "oboe", "english_horn", "bassoon", "clarinet", "piccolo", "flute", "recorder", "pan_flute", "blown_bottle", "shakuhachi", "whistle", "ocarina", "lead_1_square", "lead_2_sawtooth", "lead_3_calliope", "lead_4_chiff", "lead_5_charang", "lead_6_voice", "lead_7_fifths", "lead_8_bass_lead", "pad_1_new_age", "pad_2_warm", "pad_3_polysynth", "pad_4_choir", "pad_5_bowed", "pad_6_metallic", "pad_7_halo", "pad_8_sweep", "fx_1_rain", "fx_2_soundtrack", "fx_3_crystal", "fx_4_atmosphere", "fx_5_brightness", "fx_6_goblins", "fx_7_echoes", "fx_8_scifi", "sitar", "banjo", "shamisen", "koto", "kalimba", "bagpipe", "fiddle", "shanai", "tinkle_bell", "agogo", "steel_drums", "woodblock", "taiko_drum", "melodic_tom", "synth_drum", "reverse_cymbal", "guitar_fret_noise", "breath_noise", "seashore", "bird_tweet", "telephone_ring", "helicopter", "applause", "gunshot", "percussion", "uilleann", "smallpipesd", "smallpipesa", "sackpipa", "concertina", "melodica", "cajun", "solfege", "chorus_guitar_nylon","chorus_guitar_steel","bouzouki","bouzouki2","mandolin","marchingdrums","borderpipes","soprano_recorder","alto_recorder","tenor_recorder","bass_recorder","mountain_dulcimer_s","mountain_dulcimer","custom1","custom2","custom3","custom4","custom5","custom6","custom7","custom8","silence"];
+    const ABC_MIDI_CUSTOM = {
+      "accordion": "accordion_2",
+      "concertina": "concertina_1",
+      "melodica": "melodica_1",
+      "cajun": "cajun_1",
+      "dulcimer": "dulcimer_1",
+      "smallpipesd": "smallpipesd_1",
+      "smallpipesa": "smallpipesa_1",
+      "sackpipa": "sackpipa_1",
+      "uilleann": "uilleann_6",
+      "melodic_tom": "bodhran_a_2",
+      "chorus_guitar_nylon": "chorus-guitar-nylon",
+      "chorus_guitar_steel": "chorus-guitar-steel",
+      "flute": "",
+      "whistle": "",
+      "solfege": "",
+      "banjo": "banjo_2b",
+      "bagpipe": "bagpipe_8",
+      "fiddle": "fiddle_2",
+      "bouzouki": "bouzouki_2",
+      "bouzouki2": "bouzouki2_6",
+      "mandolin": "mandolin_6",
+      "marchingdrums": "marchingdrums_2",
+      "borderpipes": "borderpipes_1",
+      "soprano_recorder": "soprano_recorder_4",
+      "alto_recorder": "alto_recorder_1",
+      "tenor_recorder": "tenor_recorder_1",
+      "bass_recorder": "bass_recorder_2",
+      "mountain_dulcimer_s": "mds_1",
+      "mountain_dulcimer": "md_1",
+      "percussion": "percussion_1"
+    };
+    const ABC_MIDI_SOUNDFONT_GAIN={fluid:2.0,musyng:3.0,fatboy:3.25,canvas:2.0,mscore:2.5,arachno:2.0,fluidhq:2.0};
+    const ABC_MIDI_CUSTOM_GAIN={
+     dulcimer:2.0,accordion:2.0,flute:1.8,whistle:1.8,
+     banjo:2.0,bagpipe:3.0,fiddle:5.0,melodic_tom:3.25,
+     uilleann:1.75,smallpipesd:1.75,smallpipesa:1.75,sackpipa:1.75,
+     concertina:2.0,melodica:2.0,cajun:2.0,solfege:2.0,
+     chorus_guitar_nylon:3.0,chorus_guitar_steel:3.0,bouzouki:2.0,bouzouki2:2.0,
+     mandolin:2.0,marchingdrums:2.5,borderpipes:2.5,percussion:2.0,
+     soprano_recorder:3.5,alto_recorder:3.5,tenor_recorder:5.8,bass_recorder:3.1,
+     mountain_dulcimer_s:1.5,mountain_dulcimer:2.6
+    };
     const CUSTOM_INSTRUMENT_KEY = "customInstrument";
     const CUSTOM_INSTRUMENT_DEFAULT_GAIN_SCALE = 1.0;
     const LOAD_CUSTOM_INSTRUMENT_OPTION_VALUE = "__load_custom_instrument__";
@@ -2379,6 +2717,8 @@
       liveStatusHidden: false,
       instrumentSettingsByInstrument: createDefaultAllInstrumentSettings(),
       customInstrument: null,
+      midiVolumeGain: 1,
+      midiVoices: new Set(),
     };
 
     const INSTRUMENT_PRELOAD_NOTES = {
@@ -2407,6 +2747,634 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    // New soundfont instruments have their own descriptor, bank and voice lifecycle.
+    // Nothing is added to the ZIP instrument cache or the built-in sample cache.
+    const ABC_MIDI_ROOT = "https://michaeleskin.com/abctools/soundfonts/";
+    const ABC_MIDI_OGG_CUSTOM = new Set(['accordion','concertina','melodica','cajun','dulcimer','smallpipesd','smallpipesa','sackpipa','uilleann','melodic_tom']);
+    const MIDI_BANK_LIMIT = 192 * 1024 * 1024;
+    const MIDI_PLAYBACK_LABELS = {loop: "Looped", decay: "Natural Decay", shot: "One Shot", mute: "Mute"};
+    let midiDialogJob = null;
+    let midiDialogIdentity = null;
+
+    function defaultMidiPlaybackMode(program) {
+      if (program === -1) return "mute";
+      if ((program >= 16 && program <= 23) ||
+          (program >= 40 && program <= 44) ||
+          (program >= 48 && program <= 54) ||
+          (program >= 56 && program <= 95) ||
+          (program >= 109 && program <= 111) ||
+          (program >= 129 && program <= 135) ||
+          (program >= 143 && program <= 147)) return "loop";
+      // Synth Bass 1 and 2 (38 and 39) deliberately use natural decay.
+      if ([47,55,115,116,117,118,119,120,121,123,124,126,127,128,142].includes(program)) return "shot";
+      return "decay";
+    }
+
+    function sanitizeMidiInstrumentDefinition(data) {
+      if (!isPlainObject(data) || !Number.isInteger(data.program) ||
+          data.program < -1 || data.program >= ABC_MIDI_PROGRAM_NAMES.length - 1 ||
+          !ABC_MIDI_SOUNDFONTS.some(font => font.token === data.font)) return null;
+      return {
+        font: data.font,
+        program: data.program,
+        custom: toBooleanOrDefault(data.custom, true),
+        playbackMode: toAllowedStringOrDefault(data.playbackMode, ["auto", "loop", "decay", "shot"], "auto")
+      };
+    }
+
+    function resolveMidiPlaybackMode(definition) {
+      return definition.program === -1 ? "mute" : definition.playbackMode === "auto"
+        ? defaultMidiPlaybackMode(definition.program) : definition.playbackMode;
+    }
+
+    function midiSampleLocation(definition) {
+      if (definition.program === -1) return null;
+      const instrument = ABC_MIDI_SAMPLE_NAMES[definition.program];
+      const custom = Object.prototype.hasOwnProperty.call(ABC_MIDI_CUSTOM, instrument) &&
+        (definition.custom || definition.program >= 128);
+      const font = ABC_MIDI_SOUNDFONTS.find(f => f.token === definition.font);
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const safari = /Safari\//.test(navigator.userAgent) &&
+        !/Chrome|Chromium|CriOS|Edg|OPR|FxiOS|Android/.test(navigator.userAgent);
+      const directory = custom
+        ? ABC_MIDI_ROOT + (ABC_MIDI_CUSTOM[instrument] ? ABC_MIDI_CUSTOM[instrument] + "/" : "")
+        : font.url;
+      return {instrument, custom, directory, ogg: custom && ABC_MIDI_OGG_CUSTOM.has(instrument) && !ios && !safari};
+    }
+
+    function midiInstrumentCompensation(definition) {
+      const loc = midiSampleLocation(definition);
+      if (!loc) return 1;
+      const multiplier = loc.instrument === "percussion" ? 2.5 :
+        loc.custom && Object.prototype.hasOwnProperty.call(ABC_MIDI_CUSTOM_GAIN, loc.instrument)
+          ? ABC_MIDI_CUSTOM_GAIN[loc.instrument] : ABC_MIDI_SOUNDFONT_GAIN[definition.font];
+      // Match Ocarina Studio's Arachno-normalized gain calibration.
+      return multiplier / ABC_MIDI_SOUNDFONT_GAIN.arachno;
+    }
+
+    function midiInstrumentIdentity(definition) {
+      return definition ? JSON.stringify([definition.font, definition.program, definition.custom]) : "";
+    }
+
+    function midiSampleIdentity(definition) {
+      return JSON.stringify(midiSampleLocation(definition));
+    }
+
+    function createMidiInstrumentConfig(definition) {
+      const loc = midiSampleLocation(definition);
+      const fontName = ABC_MIDI_SOUNDFONTS.find(f => f.token === definition.font).name;
+      return {
+        label: ABC_MIDI_PROGRAM_NAMES[definition.program + 1] +
+          (definition.program === -1 ? " (MIDI)" : loc.custom ? " (ABC Custom)" : " (" + fontName + ")"),
+        minNote: 0, maxNote: 127,
+        defaultGain: midiInstrumentCompensation(definition),
+        isMidiInstrument: true,
+        midiDefinition: {...definition},
+        midiBank: definition.program === -1 ? new Map() : null,
+        midiLoad: null,
+        midiProgress: "",
+        midiError: "",
+        midiWarning: ""
+      };
+    }
+
+    function getMidiInstrumentDefinition() {
+      const definition = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY]?.midiDefinition;
+      return definition ? {...definition} : null;
+    }
+
+    function cancelMidiBankLoad(instrument) {
+      if (instrument?.midiLoad) {
+        const job = instrument.midiLoad;
+        instrument.midiLoad = null;
+        instrument.midiProgress = "";
+        job.controller.abort();
+      }
+    }
+
+    function clearMidiInstrumentDefinition() {
+      const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      cancelMidiBankLoad(instrument);
+      delete APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      delete INSTRUMENT_PLAYABLE_NOTE_SETS[MIDI_INSTRUMENT_KEY];
+      if (state.instrumentSettingsByInstrument) delete state.instrumentSettingsByInstrument[MIDI_INSTRUMENT_KEY];
+      if (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY) {
+        state.selectedInstrumentKey = DEFAULTS.selectedInstrumentKey;
+        loadInstrumentSettingsIntoState(state.selectedInstrumentKey);
+      }
+    }
+
+    function restoreMidiInstrumentDefinition(data) {
+      const definition = sanitizeMidiInstrumentDefinition(data);
+      const old = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      if (!definition) {
+        clearMidiInstrumentDefinition();
+        return;
+      }
+      const next = createMidiInstrumentConfig(definition);
+      if (old?.midiBank && midiSampleIdentity(old.midiDefinition) === midiSampleIdentity(definition)) {
+        next.midiBank = old.midiBank;
+        next.midiWarning = old.midiWarning;
+      }
+      cancelMidiBankLoad(old);
+      APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY] = next;
+      delete INSTRUMENT_PLAYABLE_NOTE_SETS[MIDI_INSTRUMENT_KEY];
+    }
+
+    function midiAbortError() { return new DOMException("Sample loading cancelled", "AbortError"); }
+
+    async function fetchMidiInstrumentSample(url, ctx, signal) {
+      if (signal.aborted) throw midiAbortError();
+      const controller = new AbortController();
+      const abort = () => controller.abort();
+      signal.addEventListener("abort", abort, {once:true});
+      const timeout = setTimeout(abort, 10000);
+      try {
+        const response = await fetch(url, {signal: controller.signal, cache: "default"});
+        if (response.status === 404 || response.status === 410) return null;
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        if ((response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+          throw new Error("Expected an audio sample, but the server returned HTML.");
+        }
+        const bytes = await response.arrayBuffer();
+        if (signal.aborted) throw midiAbortError();
+        const buffer = await ctx.decodeAudioData(bytes);
+        if (signal.aborted) throw midiAbortError();
+        if (!buffer.length || !buffer.numberOfChannels) throw new Error("Empty audio sample.");
+        return buffer;
+      } finally {
+        clearTimeout(timeout);
+        signal.removeEventListener("abort", abort);
+      }
+    }
+
+    async function downloadMidiInstrumentBank(instrument, ctx, signal, onProgress) {
+      const definition = instrument.midiDefinition;
+      const loc = midiSampleLocation(definition);
+      if (!loc) return new Map();
+      const extensions = loc.ogg ? ["ogg", "mp3"] : ["mp3"];
+      const exact = new Map();
+      let bytes = 0, done = 0, uncertainMissing = 0, budgetLimited = false;
+      const exactOnly = definition.program === 128 || definition.program === 142;
+      // Load a distributed set of original samples first, then fill in the gaps.
+      // Favor the normal playing range and work outward from middle C within each tier.
+      // When the decoded bank is full, remaining melodic pitches use the existing
+      // nearest-sample playback-rate mapping. No sample data is modified.
+      const notes = Array.from({length: 128}, (_, i) => i);
+      if (exactOnly) {
+        notes.sort((a,b) => ((a < 21 || a > 108) - (b < 21 || b > 108)) || a-b);
+      } else {
+        const tier = n => n % 12 === 0 ? 0 : n % 6 === 0 ? 1 : n % 3 === 0 ? 2 : 3;
+        const outside = n => n < 21 || n > 108 ? 1 : 0;
+        notes.sort((a,b) => tier(a)-tier(b) || outside(a)-outside(b) || Math.abs(a-60)-Math.abs(b-60) || a-b);
+      }
+      async function get(note) {
+        for (let i = 0; i < extensions.length; i++) {
+          const ext = extensions[i];
+          try {
+            const url = loc.directory + loc.instrument + "-" + ext + "/" + midiToFlatSampleName(note) + "." + ext;
+            const buffer = await fetchMidiInstrumentSample(url, ctx, signal);
+            if (buffer) return buffer;
+          } catch (err) {
+            if (signal.aborted) throw midiAbortError();
+            if (i < extensions.length - 1) continue; // optional OGG: try MP3
+            // Some cross-origin hosts omit CORS headers on missing-note responses.
+            // A fetch TypeError can therefore mean a missing sample rather than a
+            // broken bank. Require at least one decoded sample and disclose this case.
+            if (err instanceof TypeError) { uncertainMissing++; return null; }
+            throw err; // explicit HTTP, timeout, or decoding failure
+          }
+        }
+        return null;
+      }
+      // Bounded batches preserve priority regardless of network completion order.
+      // Keep the previous instrument intact until the candidate bank is ready.
+      for (let cursor = 0; cursor < notes.length; cursor += 6) {
+        if (signal.aborted) throw midiAbortError();
+        const batch = notes.slice(cursor, cursor + 6);
+        const results = await Promise.allSettled(batch.map(get));
+        if (signal.aborted) throw midiAbortError();
+        let full = false;
+        for (let i = 0; i < batch.length; i++) {
+          const result = results[i];
+          if (result.status === "rejected") throw result.reason;
+          const buffer = result.value;
+          if (buffer) {
+            const size = buffer.length * buffer.numberOfChannels * 4;
+            if (bytes + size <= MIDI_BANK_LIMIT) {
+              exact.set(batch[i], buffer);
+              bytes += size;
+            } else {
+              // Never substitute an unrelated percussion sound for a missing drum.
+              if (exactOnly) throw new Error("The percussion sample bank is too large to retain every drum sample within the 192 MiB decoded-memory budget.");
+              budgetLimited = true;
+              // A single unusually large sample does not prevent trying other pitches.
+              if (size <= MIDI_BANK_LIMIT && exact.size) full = true;
+            }
+          }
+          onProgress(++done, notes.length);
+        }
+        if (!exactOnly && (full || bytes === MIDI_BANK_LIMIT)) {
+          if (cursor + batch.length < notes.length) budgetLimited = true;
+          break;
+        }
+      }
+      if (signal.aborted) throw midiAbortError();
+      if (!exact.size) throw new Error(budgetLimited ? "No individual sample fits the decoded-memory budget." : "No playable samples were found for this instrument. Check your internet connection and retry.");
+      const warnings = [];
+      if (budgetLimited) warnings.push("Memory-optimized sample bank; some pitches use nearby samples.");
+      if (uncertainMissing) warnings.push("Some sample requests were unavailable; available samples are used for playback.");
+      instrument.midiWarning = warnings.join(" ");
+      const bank = new Map();
+      const available = [...exact.keys()].sort((a,b) => a-b);
+      for (let note = 0; note <= 127; note++) {
+        if (exact.has(note)) bank.set(note, {buffer: exact.get(note), sourceNote: note});
+        else if (!exactOnly) {
+          const nearest = available.reduce((best,n) => Math.abs(n-note) < Math.abs(best-note) ? n : best);
+          bank.set(note, {buffer: exact.get(nearest), sourceNote: nearest});
+        }
+      }
+      return bank;
+    }
+
+    function updateMidiBankUi(instrument) {
+      if (APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY] === instrument && state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY) {
+        renderMidiInstrumentUi();
+      }
+      if (midiDialogJob?.instrument === instrument) {
+        setMidiDialogStatus(instrument.midiError || instrument.midiProgress || "Preparing samples...", !!instrument.midiError);
+      }
+    }
+
+    function ensureMidiInstrumentBank(instrument) {
+      if (instrument.midiBank) return Promise.resolve(instrument.midiBank);
+      if (instrument.midiLoad) return instrument.midiLoad.promise;
+      if (!state.audioContext) return Promise.reject(new Error("Audio is not initialized."));
+      const controller = new AbortController();
+      const job = {controller, promise: null};
+      instrument.midiLoad = job;
+      instrument.midiError = "";
+      instrument.midiWarning = "";
+      instrument.midiProgress = "Loading samples...";
+      updateMidiBankUi(instrument);
+      job.promise = downloadMidiInstrumentBank(instrument, state.audioContext, controller.signal, (done,total) => {
+        if (instrument.midiLoad !== job) return;
+        instrument.midiProgress = "Loading samples... " + done + " / " + total;
+        updateMidiBankUi(instrument);
+      }).then(bank => {
+        if (controller.signal.aborted || instrument.midiLoad !== job) throw midiAbortError();
+        instrument.midiBank = bank;
+        return bank;
+      }).catch(err => {
+        if (instrument.midiLoad === job && !controller.signal.aborted) {
+          instrument.midiError = "Unable to load samples: " + (err.message || String(err));
+        }
+        throw err;
+      }).finally(() => {
+        if (instrument.midiLoad === job) {
+          instrument.midiLoad = null;
+          instrument.midiProgress = "";
+          updateMidiBankUi(instrument);
+        }
+      });
+      return job.promise;
+    }
+
+    function renderMidiInstrumentUi() {
+      const selected = state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY;
+      const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      $("midiVolumeGainField").classList.toggle("field-hidden", !selected);
+      $("midiVolumeGain").value = String(state.midiVolumeGain);
+      $("midiVolumeGainValue").textContent = state.midiVolumeGain.toFixed(2);
+      const status = $("midiInstrumentStatus"), retry = $("midiInstrumentRetry");
+      const error = selected && !!instrument?.midiError;
+      const needsSamples = selected && !!instrument && !instrument.midiBank;
+      $("midiInstrumentLoadNotice").hidden = !needsSamples;
+      status.hidden = !needsSamples;
+      retry.hidden = !needsSamples || !!instrument?.midiLoad;
+      status.classList.toggle("error", error);
+      status.textContent = needsSamples ? instrument.midiError || instrument.midiProgress ||
+        "Samples load when audio is enabled." : "";
+    }
+
+    function setMidiVolumeGain(value) {
+      if (state.selectedInstrumentKey !== MIDI_INSTRUMENT_KEY) return;
+      state.midiVolumeGain = clamp(Number(value), 0, 2);
+      renderMidiInstrumentUi();
+      if (state.activeVoice?.isMidiInstrument) updateMidiInstrumentVoiceGain(state.activeVoice);
+      saveSettingsToLocalStorage();
+    }
+
+    function midiDialogDefinition() {
+      return sanitizeMidiInstrumentDefinition({
+        font: $("midiSoundfontSelect").value,
+        program: Number($("midiProgramSelect").value),
+        custom: $("midiUseCustomSounds").checked,
+        playbackMode: $("midiPlaybackMode").value
+      });
+    }
+
+    function updateMidiDialogSelection(resetForChange = false) {
+      const definition = midiDialogDefinition();
+      if (!definition) return;
+      const identity = midiInstrumentIdentity(definition);
+      if (resetForChange && identity !== midiDialogIdentity) {
+        const existing = getMidiInstrumentDefinition();
+        const matches = identity === midiInstrumentIdentity(existing);
+        $("midiPlaybackMode").value = matches ? existing.playbackMode : "auto";
+        $("midiDialogGain").value = String(matches ?
+          (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY ? state.midiVolumeGain :
+            state.instrumentSettingsByInstrument[MIDI_INSTRUMENT_KEY]?.midiVolumeGain ?? 1) : 1);
+      }
+      midiDialogIdentity = identity;
+      const autoMode = defaultMidiPlaybackMode(definition.program);
+      $("midiPlaybackMode").options[0].textContent = "Automatic (" + MIDI_PLAYBACK_LABELS[autoMode] + ")";
+      $("midiPlaybackMode").disabled = definition.program === -1 || !!midiDialogJob;
+      const actual = resolveMidiPlaybackMode(midiDialogDefinition());
+      $("midiPlaybackHint").textContent = {loop:"Repeats the sample while the note is held.", decay:"Plays once and releases on Note Off.", shot:"Plays once, ignoring normal Note Off.", mute:"No samples are required."}[actual];
+      $("midiDialogGainValue").textContent = Number($("midiDialogGain").value).toFixed(2);
+    }
+
+    function setMidiDialogStatus(message, error = false) {
+      const status = $("midiDialogStatus");
+      status.textContent = message;
+      status.classList.toggle("error", error);
+    }
+
+    function setMidiDialogBusy(busy) {
+      for (const id of ["midiSoundfontSelect", "midiProgramSelect", "midiUseCustomSounds", "midiPlaybackMode", "midiDialogGain", "btnLoadMidiInstrument"]) {
+        $(id).disabled = busy;
+      }
+      if (!busy) updateMidiDialogSelection();
+    }
+
+    // Keep the native modal in the top layer, but center it over the visible tool.
+    // Clamp to the viewport so the buttons remain reachable on short screens.
+    function positionMidiInstrumentDialog() {
+      const dialog = $("midiInstrumentDialog");
+      if (!dialog.open) return;
+      const viewportHeight = document.documentElement.clientHeight;
+      const tool = document.querySelector(".app").getBoundingClientRect();
+      const visibleTop = Math.max(0, tool.top);
+      const visibleBottom = Math.min(viewportHeight, tool.bottom);
+      const center = visibleBottom > visibleTop ? (visibleTop + visibleBottom) / 2 : viewportHeight / 2;
+      const maxTop = Math.max(16, viewportHeight - dialog.offsetHeight - 16);
+      const top = Math.max(16, Math.min(maxTop, center - dialog.offsetHeight / 2));
+      dialog.style.setProperty("--midi-dialog-top", `${Math.round(top)}px`);
+    }
+
+    function openMidiInstrumentDialog() {
+      const definition = getMidiInstrumentDefinition() || {font:"fatboy", program:22, custom:true, playbackMode:"auto"};
+      $("midiSoundfontSelect").value = definition.font;
+      $("midiProgramSelect").value = String(definition.program);
+      $("midiUseCustomSounds").checked = definition.custom;
+      $("midiPlaybackMode").value = definition.playbackMode;
+      $("midiDialogGain").value = String(state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY ? state.midiVolumeGain :
+        state.instrumentSettingsByInstrument[MIDI_INSTRUMENT_KEY]?.midiVolumeGain ?? 1);
+      midiDialogIdentity = midiInstrumentIdentity(definition);
+      setMidiDialogBusy(false);
+      setMidiDialogStatus("Samples will be downloaded and prepared for real-time MIDI playback.");
+      if (!$("midiInstrumentDialog").open) $("midiInstrumentDialog").showModal();
+      positionMidiInstrumentDialog();
+    }
+
+    function cancelMidiInstrumentDialog() {
+      if (midiDialogJob) {
+        const job = midiDialogJob;
+        midiDialogJob = null;
+        cancelMidiBankLoad(job.instrument);
+      }
+      setMidiDialogBusy(false);
+      if ($("midiInstrumentDialog").open) $("midiInstrumentDialog").close();
+      syncUiFromState();
+    }
+
+    async function loadMidiInstrumentFromDialog() {
+      if (midiDialogJob) return;
+      const definition = midiDialogDefinition();
+      if (!definition) return;
+      const gain = clamp(Number($("midiDialogGain").value), 0, 2);
+      const old = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      const candidate = createMidiInstrumentConfig(definition);
+      if (old?.midiBank && midiSampleIdentity(old.midiDefinition) === midiSampleIdentity(definition)) {
+        candidate.midiBank = old.midiBank;
+        candidate.midiWarning = old.midiWarning;
+      }
+      const job = {instrument: candidate};
+      midiDialogJob = job;
+      setMidiDialogBusy(true);
+      setMidiDialogStatus("Preparing audio...");
+      try {
+        // Do not initialize or reload the previously selected instrument here.
+        ensureAudioContextExists();
+        if (state.audioContext.state === "suspended") await state.audioContext.resume();
+        if (midiDialogJob !== job) return;
+        await ensureMidiInstrumentBank(candidate);
+        if (midiDialogJob !== job) return;
+        // Commit only after successful preparation. Cancel/failure leaves everything intact.
+        saveCurrentInstrumentSettingsToStateStore();
+        allNotesOff();
+        cancelMidiBankLoad(old);
+        const same = midiInstrumentIdentity(old?.midiDefinition) === midiInstrumentIdentity(definition);
+        APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY] = candidate;
+        delete INSTRUMENT_PLAYABLE_NOTE_SETS[MIDI_INSTRUMENT_KEY];
+        const settings = same ? sanitizeInstrumentSettings(state.instrumentSettingsByInstrument[MIDI_INSTRUMENT_KEY], MIDI_INSTRUMENT_KEY)
+          : createDefaultInstrumentSettings(MIDI_INSTRUMENT_KEY);
+        settings.midiVolumeGain = gain;
+        state.instrumentSettingsByInstrument[MIDI_INSTRUMENT_KEY] = settings;
+        state.selectedInstrumentKey = MIDI_INSTRUMENT_KEY;
+        state.pitchBendValue = 0;
+        loadInstrumentSettingsIntoState(MIDI_INSTRUMENT_KEY);
+        populateInstrumentSelect();
+        syncUiFromState();
+        applyBrightnessSettings();
+        applyMixerSettings();
+        logLiveStatus();
+        saveSettingsToLocalStorage();
+        midiDialogJob = null;
+        setMidiDialogBusy(false);
+        $("midiInstrumentDialog").close();
+        // If this is the first audio gesture, prepare the existing selected reverb too.
+        void ensureMidiInstrumentReverb();
+      } catch (err) {
+        if (midiDialogJob !== job) return;
+        midiDialogJob = null;
+        setMidiDialogBusy(false);
+        setMidiDialogStatus("Unable to load instrument: " + (err.message || String(err)), true);
+      }
+    }
+
+    function wireMidiInstrumentUi() {
+      for (const font of ABC_MIDI_SOUNDFONTS) $("midiSoundfontSelect").add(new Option(font.name, font.token));
+      ABC_MIDI_PROGRAM_NAMES.forEach((name,index) => $("midiProgramSelect").add(new Option(name, String(index - 1))));
+      for (const id of ["midiSoundfontSelect", "midiProgramSelect", "midiUseCustomSounds"]) {
+        $(id).addEventListener("change", () => updateMidiDialogSelection(true));
+      }
+      $("midiPlaybackMode").addEventListener("change", () => updateMidiDialogSelection());
+      $("midiDialogGain").addEventListener("input", () => updateMidiDialogSelection());
+      $("btnCancelMidiInstrument").addEventListener("click", cancelMidiInstrumentDialog);
+      $("midiInstrumentDialog").addEventListener("cancel", event => {event.preventDefault(); cancelMidiInstrumentDialog();});
+      window.addEventListener("resize", positionMidiInstrumentDialog);
+      window.addEventListener("scroll", positionMidiInstrumentDialog, {passive:true});
+      if (typeof ResizeObserver !== "undefined") {
+        const midiDialogResizeObserver = new ResizeObserver(positionMidiInstrumentDialog);
+        midiDialogResizeObserver.observe($("midiInstrumentDialog"));
+        midiDialogResizeObserver.observe(document.querySelector(".app"));
+      }
+      $("btnLoadMidiInstrument").addEventListener("click", () => void loadMidiInstrumentFromDialog());
+      $("midiVolumeGain").addEventListener("input", event => setMidiVolumeGain(event.target.value));
+      $("btnResetMidiVolumeGain").addEventListener("click", () => setMidiVolumeGain(1));
+      $("midiInstrumentRetry").addEventListener("click", async () => {
+        if (state.selectedInstrumentKey !== MIDI_INSTRUMENT_KEY) return;
+        const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+        try {
+          ensureAudioContextExists();
+          if (state.audioContext.state === "suspended") await state.audioContext.resume();
+          if (state.selectedInstrumentKey !== MIDI_INSTRUMENT_KEY || instrument !== APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY]) return;
+          await ensureMidiInstrumentBank(instrument);
+          if (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY && instrument === APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY]) {
+            void ensureMidiInstrumentReverb();
+          }
+        } catch (err) {
+          if (err.name !== "AbortError") {
+            instrument.midiError = "Unable to load samples: " + (err.message || String(err));
+            updateMidiBankUi(instrument);
+          }
+        }
+      });
+    }
+
+    async function ensureMidiInstrumentReverb() {
+      const reverbKey = state.selectedReverbKey;
+      if (!state.outputChain || reverbKey === "dry" || state.outputChain.convolver.buffer) return;
+      try {
+        const url = APP_CONFIG.impulseResponses[reverbKey];
+        if (!url) return;
+        const buffer = state.irCache.get(reverbKey) || await fetchAudioBuffer(url);
+        state.irCache.set(reverbKey, buffer);
+        // A user can select a different room while the download is running.
+        if (state.selectedReverbKey === reverbKey && state.outputChain && !state.outputChain.convolver.buffer) {
+          state.outputChain.convolver.buffer = buffer;
+          applyMixerSettings();
+        }
+      } catch (err) { console.warn("Reverb load warning:", err); }
+    }
+
+    function midiVoiceTargetGain(voice) {
+      const expression = voice.playbackMode === "shot" ? voice.triggerExpression : resolveCurrentExpressionGain(voice.noteVelocity);
+      return Math.max(0, expression * voice.instrumentGain * state.midiVolumeGain);
+    }
+
+    function updateMidiInstrumentVoiceGain(voice) {
+      if (voice.stopRequested || !state.audioContext) return;
+      const now = state.audioContext.currentTime;
+      const gain = voice.gainNode.gain;
+      gain.cancelScheduledValues(now);
+      gain.setTargetAtTime(midiVoiceTargetGain(voice), now, 0.015);
+    }
+
+    function stopMidiInstrumentVoice(voice, immediate = false) {
+      if (!voice || !state.audioContext || (voice.stopRequested && !immediate)) return;
+      const now = state.audioContext.currentTime;
+      voice.stopRequested = true;
+      const gain = voice.gainNode.gain;
+      gain.cancelScheduledValues(now);
+      if (immediate || gain.value <= 0 || state.midiVolumeGain === 0) gain.setValueAtTime(0, now);
+      else {
+        const release = Math.max(0.005, state.releaseMs / 1000);
+        gain.setValueAtTime(Math.max(gain.value, 0.0001), now);
+        gain.exponentialRampToValueAtTime(0.0001, now + release);
+      }
+      try { voice.source.stop(now + (immediate ? 0 : Math.max(0.02, state.releaseMs / 1000 + 0.02))); } catch (_) {}
+      if (state.activeVoice === voice) state.activeVoice = null;
+      if (immediate) {
+        state.midiVoices.delete(voice);
+        try { voice.source.disconnect(); voice.gainNode.disconnect(); } catch (_) {}
+      }
+    }
+
+    function stopAllMidiInstrumentVoices() {
+      for (const voice of state.midiVoices) stopMidiInstrumentVoice(voice, true);
+      state.midiVoices.clear();
+    }
+
+    function playMidiInstrumentNote(note, velocity) {
+      const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      const sample = instrument?.midiBank?.get(note);
+      if (!sample || !state.audioContext || !state.outputChain) return;
+      const ctx = state.audioContext, now = ctx.currentTime;
+      if (state.activeVoice?.isMidiInstrument) stopMidiInstrumentVoice(state.activeVoice);
+      const mode = resolveMidiPlaybackMode(instrument.midiDefinition);
+      const source = ctx.createBufferSource(), gainNode = ctx.createGain();
+      source.buffer = sample.buffer;
+      const samplePitchRatio = Math.pow(2, (note - sample.sourceNote) / 12);
+      source.playbackRate.value = samplePitchRatio * getPlaybackRateForVoice(true);
+      source.loop = mode === "loop";
+      if (source.loop) {
+        // Same original-buffer melody loop as Celtic Sounds' built-in instruments.
+        // No analysis, sample processing, adaptive loop points, or crossfades.
+        const loopSafety = Math.min(0.005, Math.max(0, sample.buffer.duration * 0.002));
+        source.loopStart = 0;
+        source.loopEnd = Math.min(sample.buffer.duration, Math.max(0.01, sample.buffer.duration - loopSafety));
+      }
+      source.connect(gainNode);
+      gainNode.connect(state.outputChain.inputGain);
+      const voice = {source, gainNode, sourceMidiNote:note, soundingMidiNote:sample.sourceNote,
+        noteVelocity:velocity, usePitchBend:true, stopRequested:false, isMidiInstrument:true,
+        samplePitchRatio, playbackMode:mode, instrumentGain:instrument.defaultGain,
+        triggerExpression:resolveCurrentExpressionGain(velocity)};
+      const target = midiVoiceTargetGain(voice);
+      const attack = Math.max(0.001, state.attackMs / 1000);
+      // Gain zero is a true mute. An exponential envelope cannot use zero as an endpoint.
+      gainNode.gain.setValueAtTime(target === 0 ? 0 : 0.0001, now);
+      if (target > 0) gainNode.gain.exponentialRampToValueAtTime(Math.max(target, 0.0001), now + attack);
+      source.onended = () => {
+        state.midiVoices.delete(voice);
+        try { source.disconnect(); gainNode.disconnect(); } catch (_) {}
+        if (state.activeVoice === voice) {
+          state.activeVoice = null;
+          state.currentNote = null;
+          logLiveStatus();
+        }
+      };
+      state.midiVoices.add(voice);
+      try { source.start(now); } catch (err) {
+        stopMidiInstrumentVoice(voice, true);
+        return;
+      }
+      state.activeVoice = voice;
+      state.currentNote = note;
+      logLiveStatus();
+    }
+
+    function midiInstrumentNoteOn(note, velocity) {
+      const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      if (!instrument?.midiBank?.has(note)) return; // mute, missing drum, or not ready
+      if (!state.audioContext || !state.outputChain) return;
+      state.heldNotes.delete(note);
+      state.heldNotes.add(note);
+      state.heldNoteVelocities.set(note, velocity);
+      playMidiInstrumentNote(note, velocity);
+    }
+
+    function midiInstrumentNoteOff(note) {
+      const instrument = APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY];
+      if (!instrument) return;
+      const last = [...state.heldNotes].at(-1);
+      const active = state.activeVoice;
+      state.heldNotes.delete(note);
+      state.heldNoteVelocities.delete(note);
+      if (resolveMidiPlaybackMode(instrument.midiDefinition) === "shot") return;
+      if (active?.isMidiInstrument && active.sourceMidiNote === note) stopMidiInstrumentVoice(active);
+      if (last === note) {
+        state.currentNote = null;
+        const fallback = [...state.heldNotes].at(-1);
+        if (fallback !== undefined) playMidiInstrumentNote(fallback, state.heldNoteVelocities.get(fallback) || 127);
+      }
+      logLiveStatus();
     }
 
     function getCustomInstrumentOptionLabel() {
@@ -2939,6 +3907,7 @@
         return false;
       }
 
+      if ($("midiInstrumentDialog").open) cancelMidiInstrumentDialog();
       allNotesOff();
 
       await installCustomInstrumentDefinition(definition, {
@@ -3379,7 +4348,7 @@
       saveCurrentInstrumentSettingsToStateStore();
 
       return {
-        version: 16,
+        version: 17,
         app: "celtic_sounds",
         timestamp: new Date().toISOString(),
         selectedMidiChannel: state.selectedMidiChannel,
@@ -3392,7 +4361,8 @@
         instrumentSettingsByInstrument: sanitizeAllInstrumentSettings(
           state.instrumentSettingsByInstrument
         ),
-        customInstrument: getExportableCustomInstrumentPayload()
+        customInstrument: getExportableCustomInstrumentPayload(),
+        midiInstrument: getMidiInstrumentDefinition()
       };
     }
 
@@ -3407,7 +4377,8 @@
         midiLogEnabled: state.midiLogEnabled,
         freezeMidiLog: state.freezeMidiLog,
         liveStatusHidden: state.liveStatusHidden,
-        instrumentSettingsByInstrument: sanitizeAllInstrumentSettings(state.instrumentSettingsByInstrument)
+        instrumentSettingsByInstrument: sanitizeAllInstrumentSettings(state.instrumentSettingsByInstrument),
+        midiInstrument: getMidiInstrumentDefinition()
       };
     }
 
@@ -3421,6 +4392,10 @@
     }
 
     function applyLoadedSettings(data) {
+      // Install the descriptor before validating the selected key and per-instrument settings.
+      // Older settings have no MIDI descriptor and retain their existing interpretation.
+      if ($("midiInstrumentDialog").open) cancelMidiInstrumentDialog();
+      restoreMidiInstrumentDefinition(data?.midiInstrument);
       const safe = sanitizeLoadedSettingsPayload(data);
 
       state.pitchBendValue = 0;
@@ -3572,6 +4547,8 @@
         }
       }
 
+      if ($("midiInstrumentDialog").open) cancelMidiInstrumentDialog();
+      clearMidiInstrumentDefinition();
       await clearPersistedCustomInstrument();
 
       state.selectedMidiInputId = "";
@@ -3698,7 +4675,7 @@
 
       const now = state.audioContext.currentTime;
       const param = voice.source.playbackRate;
-      const rate = getPlaybackRateForVoice(!!voice.usePitchBend);
+      const rate = getPlaybackRateForVoice(!!voice.usePitchBend) * (voice.samplePitchRatio ?? 1);
 
       param.cancelScheduledValues(now);
       param.setTargetAtTime(rate, now, 0.01);
@@ -4069,7 +5046,7 @@
         throw new Error("Unknown instrument key: " + instrumentKey);
       }
 
-      if (instrument.isCustom) {
+      if (instrument.isCustom || instrument.isMidiInstrument) {
         return [];
       }
 
@@ -4126,6 +5103,11 @@
       const instrument = APP_CONFIG.instruments[instrumentKey];
       if (!instrument) {
         throw new Error("Unknown instrument key: " + instrumentKey);
+      }
+
+      if (instrument.isMidiInstrument) {
+        await ensureMidiInstrumentBank(instrument);
+        return;
       }
 
       if (instrument.isCustom) {
@@ -4206,6 +5188,7 @@
 
       const buffer = await fetchAudioBuffer(url);
       state.irCache.set(reverbKey, buffer);
+      if (state.selectedReverbKey !== reverbKey) return;
       state.outputChain.convolver.buffer = buffer;
       applyMixerSettings();
     }
@@ -4587,6 +5570,10 @@
 
     function updateActiveVoiceGain() {
       if (!state.activeVoice || !state.audioContext) return;
+      if (state.activeVoice.isMidiInstrument) {
+        if (state.activeVoice.playbackMode !== "shot") updateMidiInstrumentVoiceGain(state.activeVoice);
+        return;
+      }
 
       const now = state.audioContext.currentTime;
       const instrument = APP_CONFIG.instruments[state.selectedInstrumentKey];
@@ -4606,6 +5593,10 @@
     }
 
     async function noteOn(note, velocity) {
+      if (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY) {
+        midiInstrumentNoteOn(note, velocity);
+        return;
+      }
       try {
         const playable = isPlayableNoteForInstrument(
           state.selectedInstrumentKey,
@@ -4655,6 +5646,10 @@
     }
 
     function noteOff(note) {
+      if (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY) {
+        midiInstrumentNoteOff(note);
+        return;
+      }
       if (isUilleannPipesInstrument() && isDroneLatchNote(note)) {
         return;
       }
@@ -4711,6 +5706,7 @@
     }
 
     function allNotesOff() {
+      stopAllMidiInstrumentVoices();
       state.heldNotes.clear();
       state.lowHeldNotes.clear();
       state.heldNoteVelocities.clear();
@@ -4992,6 +5988,11 @@
         select.appendChild(opt);
       }
 
+      const midiLoadOpt = document.createElement("option");
+      midiLoadOpt.value = LOAD_MIDI_INSTRUMENT_OPTION_VALUE;
+      midiLoadOpt.textContent = "Load MIDI Instrument...";
+      select.appendChild(midiLoadOpt);
+
       const loadOpt = document.createElement("option");
       loadOpt.value = LOAD_CUSTOM_INSTRUMENT_OPTION_VALUE;
       loadOpt.textContent = getCustomInstrumentOptionLabel();
@@ -5080,6 +6081,8 @@
       if ($("reverbSelect")) {
         $("reverbSelect").value = state.selectedReverbKey;
       }
+
+      renderMidiInstrumentUi();
 
       if ($("masterVolume")) {
         $("masterVolume").value = String(state.masterVolume);
@@ -5175,6 +6178,7 @@
     }
 
     function wireUi() {
+      wireMidiInstrumentUi();
 
       $("btnConnectMidi").addEventListener("click", async () => {
         try {
@@ -5225,6 +6229,12 @@
       $("instrumentSelect").addEventListener("change", async (e) => {
         const nextInstrumentKey = e.target.value;
 
+        if (nextInstrumentKey === LOAD_MIDI_INSTRUMENT_OPTION_VALUE) {
+          syncUiFromState();
+          openMidiInstrumentDialog();
+          return;
+        }
+
         if (nextInstrumentKey === LOAD_CUSTOM_INSTRUMENT_OPTION_VALUE) {
           syncUiFromState();
           try {
@@ -5239,6 +6249,9 @@
 
         saveCurrentInstrumentSettingsToStateStore();
 
+        if (state.selectedInstrumentKey === MIDI_INSTRUMENT_KEY && nextInstrumentKey !== MIDI_INSTRUMENT_KEY) {
+          cancelMidiBankLoad(APP_CONFIG.instruments[MIDI_INSTRUMENT_KEY]);
+        }
         state.selectedInstrumentKey = nextInstrumentKey;
         state.pitchBendValue = 0;
 
@@ -5258,7 +6271,7 @@
           }
         } catch (err) {
           console.error(err);
-          showErrorDialog(err.message, "Instrument Load Error");
+          if (nextInstrumentKey !== MIDI_INSTRUMENT_KEY) showErrorDialog(err.message, "Instrument Load Error");
         }
       });
 
@@ -5752,7 +6765,8 @@
         reverbWet: DEFAULTS.reverbWet,
         reverbDry: DEFAULTS.reverbDry,
         reverbPreDelayMs: DEFAULTS.reverbPreDelayMs,
-        transposeSemis: DEFAULTS.transposeSemis
+        transposeSemis: DEFAULTS.transposeSemis,
+        ...(instrumentKey === MIDI_INSTRUMENT_KEY ? { midiVolumeGain: 1 } : {})
       };
     }
 
@@ -5860,7 +6874,10 @@
           -12,
           12,
           defaults.transposeSemis
-        )
+        ),
+        ...(instrumentKey === MIDI_INSTRUMENT_KEY ? {
+          midiVolumeGain: toClampedNumberOrDefault(data.midiVolumeGain, 0, 2, 1)
+        } : {})
       };
     }
 
@@ -5950,13 +6967,14 @@
         reverbWet: state.reverbWet,
         reverbDry: state.reverbDry,
         reverbPreDelayMs: state.reverbPreDelayMs,
-        transposeSemis: state.transposeSemis
+        transposeSemis: state.transposeSemis,
+        midiVolumeGain: state.midiVolumeGain
       }, state.selectedInstrumentKey);
     }
 
     function saveCurrentInstrumentSettingsToStateStore() {
       const key = state.selectedInstrumentKey;
-      if (!key) return;
+      if (!key || !APP_CONFIG.instruments[key]) return;
 
       if (!state.instrumentSettingsByInstrument) {
         state.instrumentSettingsByInstrument = createDefaultAllInstrumentSettings();
@@ -5989,6 +7007,7 @@
       state.reverbDry = s.reverbDry;
       state.reverbPreDelayMs = s.reverbPreDelayMs;
       state.transposeSemis = s.transposeSemis;
+      state.midiVolumeGain = s.midiVolumeGain ?? 1;
 
       state.basePitchBendCents = state.pitchBendRangeSemitones * 100;
     }
@@ -6180,6 +7199,13 @@
       loadSettingsFromLocalStorage();
 
       const wantsCustomInstrumentOnStartup = state.selectedInstrumentKey === CUSTOM_INSTRUMENT_KEY;
+      // Restore the independent ZIP record before the selector is populated or accepts input.
+      // In particular, do not overwrite an unresolved custom instrument's saved settings.
+      const restored = await restorePersistedCustomInstrumentIfAvailable();
+      if (wantsCustomInstrumentOnStartup && !restored) {
+        state.selectedInstrumentKey = DEFAULTS.selectedInstrumentKey;
+        loadInstrumentSettingsIntoState(state.selectedInstrumentKey);
+      }
       const isWebMIDIBrowser = checkForWebMIDIBrowser();
 
       webMidiAvailable = isWebMIDIBrowser
@@ -6200,26 +7226,6 @@
       if (webMidiAvailable) {
         setupAutomaticAudioInit();
       }
-
-      void (async () => {
-        const restored = await restorePersistedCustomInstrumentIfAvailable();
-        if (!restored) {
-          return;
-        }
-
-        if (wantsCustomInstrumentOnStartup) {
-          state.selectedInstrumentKey = CUSTOM_INSTRUMENT_KEY;
-          loadInstrumentSettingsIntoState(CUSTOM_INSTRUMENT_KEY);
-        }
-
-        populateInstrumentSelect();
-        syncUiFromState();
-        renderDroneVolumeVisibility();
-        applyBrightnessSettings();
-        applyMixerSettings();
-        applyTuningToAllVoices();
-        logLiveStatus();
-      })();
     }
 
     document.addEventListener("fullscreenchange", handleFullscreenStateChange);
