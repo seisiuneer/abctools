@@ -865,8 +865,33 @@
     outline-offset: 2px;
   }
 
+  .hero-donate{
+    left: auto;
+    right: 64px;
+    width: 80px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 0;
+  }
+
+  .hero-donate:focus-visible{
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+  }
+
   .hero-warbl-button{
     left: 16px;
+  }
+
+  /* Keep the centered title clear of the corner actions on narrow screens. */
+  @media (max-width: 780px){
+    .hero-card h1{
+      margin-top: 20px;
+    }
+  }
+
+  @media (max-width: 300px){
+    .hero-donate{ width: 68px; }
   }
 
   button.clear-log:hover {
@@ -1170,6 +1195,14 @@
       >
         <img src="img/warbl.png" alt="WARBL Configuration Tool" />
       </button>
+      <a
+        id="btnDonate"
+        class="hero-help hero-donate"
+        href="https://michaeleskin.com/tipjars.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Support the development of Celtic Sounds."
+      >Donate</a>
 			<button
 			  id="btnInstructions"
 			  class="hero-help"
