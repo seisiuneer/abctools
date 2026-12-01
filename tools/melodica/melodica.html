@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Michael Eskin">
-<meta name="description" content="Play a virtual Melodica with authentic sampled instrument sounds, a two-octave keyboard, range shifting, touch expression bars, and adjustable volume and reverb.">
+<meta name="description" content="Play a virtual Melodica with authentic sampled sounds, a two-octave keyboard, touch expression bars, full three-octave polyphonic WebMIDI input, and adjustable tuning, volume and reverb.">
 <title>Melodica</title>
 <link rel="icon" href="melodica_assets/melodica-icon.png">
 <link rel="canonical" href="https://michaeleskin.com/tools/melodica/melodica.html">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Melodica">
 <meta property="og:title" content="Melodica">
-<meta property="og:description" content="Play a virtual Melodica with authentic sampled instrument sounds, a two-octave keyboard, range shifting, touch expression bars, and adjustable volume and reverb.">
+<meta property="og:description" content="Play a virtual Melodica with authentic sampled sounds, a two-octave keyboard, touch expression bars, full three-octave polyphonic WebMIDI input, and adjustable tuning, volume and reverb.">
 <meta property="og:url" content="https://michaeleskin.com/tools/melodica/melodica.html">
-<meta property="og:image" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
-<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/melodica-og3.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/melodica-og3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Melodica — virtual Melodica with a two-octave keyboard and touch expression bars">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Melodica">
-<meta name="twitter:description" content="Play a virtual Melodica with authentic sampled instrument sounds, a two-octave keyboard, range shifting, touch expression bars, and adjustable volume and reverb.">
-<meta name="twitter:image" content="https://michaeleskin.com/tools/img/melodica-og2.jpg">
+<meta name="twitter:description" content="Play a virtual Melodica with authentic sampled sounds, a two-octave keyboard, touch expression bars, full three-octave polyphonic WebMIDI input, and adjustable tuning, volume and reverb.">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/melodica-og3.jpg">
 <meta name="twitter:image:alt" content="Melodica — virtual Melodica with a two-octave keyboard and touch expression bars">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
 <script>
@@ -92,9 +92,12 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;justify-conten
 .panel hr{border:0;border-top:1px solid #806d54;margin:18px 0}
 #settingsOverlay .panel{display:flex;flex-direction:column;overflow:hidden;width:min(820px,100%)}
 #settingsOverlay .panel footer,#settingsOverlay .panel h2{flex-shrink:0}
+/* Reserve room for the 4px focus ring inside the Settings scroll clip without moving controls. */
+#settingsOverlay .help-scroll{padding:4px 6px 4px 4px;margin:-4px 0 -4px -4px}
+#settingsOverlay .mapping-tabs button:focus-visible{outline-offset:-4px}
 #soundsPane .setting label{align-items:baseline}
 #soundsPane .setting output{white-space:nowrap}
-.mapping-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;flex-shrink:0;margin:0 0 18px;border:1px solid #806d54;border-radius:8px;overflow:hidden}
+.mapping-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;flex-shrink:0;margin:0 0 18px;border:1px solid #806d54;border-radius:8px;overflow:hidden}
 .mapping-tabs button{appearance:none;-webkit-appearance:none;background:#3b3329;color:#e1d4c0;border:0;padding:12px 6px;min-height:44px;font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1.3;text-align:center}
 .mapping-tabs button+button{border-left:1px solid #806d54}
 .mapping-tabs button[aria-selected="true"]{background:#e4be75;color:#211a12;font-weight:600}
@@ -173,6 +176,17 @@ main{gap:clamp(10px,2.4vh,24px);padding-inline:max(12px,env(safe-area-inset-left
 @media(max-width:500px){header{column-gap:4px;}h1{font-size:20px;}main{padding-inline:8px;}#instrumentRow{gap:5px;}.touch-bar{flex-basis:22px;}.touch-bar .fill{left:3px;right:3px;}}
 @media(orientation:landscape) and (max-height:620px){header{padding-block:5px;}.header-title{gap:2px;}h1{font-size:21px;}main{gap:8px;padding-block:4px;}#instrumentRow{width:min(100%,1440px,calc(max(150px,100dvh - 150px - env(safe-area-inset-bottom,0px)) * 2.95));}#rangeButtons{width:min(100%,420px);}#rangeButtons .range-button{min-height:40px;padding:4px 8px;font-size:16px;}#rangeButtons .range-button small{font-size:12px;margin-top:2px;}#cornerFooter{padding-block:4px max(4px,env(safe-area-inset-bottom));}}
 
+/* Optional MIDI controls, hidden on the main screen until a device connects. */
+/* Anchor the MIDI indicator to the first header row without adding layout height. */
+#midiMainStatus{position:absolute;grid-column:1/-1;grid-row:1/2;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;appearance:none;background:transparent;border:0;padding:0;color:#9dc7a0;font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere;}
+/* Keep transient loading/error text clear of the independent indicator. */
+#loadState{padding-top:8px;}
+.midi-connect-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px;}
+#midiStatus{font-size:13px;color:#d7c9b4;flex:1;min-width:100px;overflow-wrap:anywhere;text-align:right;}
+.midi-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0;}
+#cornerFooter #stopAllSounds{white-space:nowrap;}
+@media(max-width:500px){#cornerFooter #stopAllSounds{width:auto;min-width:82px;}}
+@media(max-width:500px){#midiMainStatus{font-size:10px;}.mapping-tabs button{font-size:14px;padding-inline:3px;}}
 /* Demo playback shield: never changes the normal playing layout. */
 .demo-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;}
 .demo-buttons .standard{min-height:42px;}
@@ -203,6 +217,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
   <div class="header-title">
     <h1>Melodica</h1>
   </div>
+  <button id="midiMainStatus" type="button" hidden title="Open MIDI settings"></button>
   <button id="help" class="standard" type="button">Instructions</button>
   <div id="loadState"><div id="status" role="status" aria-live="polite">Loading sounds…</div><button id="retry" class="standard" hidden>Retry loading sounds</button></div>
 </header>
@@ -255,6 +270,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 </main>
 <footer id="cornerFooter">
   <button id="defaultsButton" class="standard" type="button">Defaults</button>
+  <button id="stopAllSounds" class="standard" type="button" title="Stop all sounding notes" hidden>Stop All Sounds</button>
   <button id="settingsButton" class="standard" type="button">Settings</button>
 </footer>
 <div id="demoShield" hidden tabindex="-1" role="region" aria-label="Demo playback; press any key, click or touch to stop"><div id="demoNotice" role="status" aria-live="polite"><strong id="demoTitle"></strong>Press any key, click or touch to stop</div></div>
@@ -281,6 +297,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
     <div class="mapping-tabs" role="tablist" aria-label="Settings tabs">
       <button id="soundsTab" type="button" role="tab" aria-selected="true" aria-controls="soundsPane" tabindex="0">Sounds</button>
       <button id="colorsTab" type="button" role="tab" aria-selected="false" aria-controls="colorsPane" tabindex="-1">Colors</button>
+      <button id="midiTab" type="button" role="tab" aria-selected="false" aria-controls="midiPane" tabindex="-1">MIDI</button>
       <button id="defaultsTab" type="button" role="tab" aria-selected="false" aria-controls="defaultsPane" tabindex="-1">Defaults</button>
     </div>
     <div id="soundsPane" class="help-scroll" role="tabpanel" aria-labelledby="soundsTab">
@@ -294,6 +311,15 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
     </div>
     <div id="colorsPane" class="help-scroll" role="tabpanel" aria-labelledby="colorsTab" hidden>
       <div id="colorGrid" role="group" aria-label="Melodica color"></div>
+    </div>
+    <div id="midiPane" class="help-scroll" role="tabpanel" aria-labelledby="midiTab" hidden>
+      <div class="midi-connect-row"><button id="midiConnect" class="standard" type="button">Connect MIDI</button><span id="midiStatus" role="status" aria-live="polite">Not connected</span></div>
+      <div class="setting"><label for="midiInput">MIDI Input</label><select id="midiInput" disabled><option>Connect MIDI to select a device</option></select></div>
+      <div class="setting"><label for="midiChannel">Input Channel</label><select id="midiChannel"><option value="0">All Channels (Omni)</option></select></div>
+      <div class="setting"><label for="midiExpression">Expression Source</label><select id="midiExpression"><option value="velocity">Note Velocity</option><option value="max">Fixed Full Volume</option><option value="cc2">Breath (CC2)</option><option value="cc11">Expression (CC11)</option><option value="cc7">Volume (CC7)</option><option value="cc74">Timbre (CC74)</option><option value="aftertouch">Channel Pressure</option></select></div>
+      <div class="setting"><label for="midiBend">Pitch Bend Range <output id="midiBendValue" for="midiBend"></output></label><input id="midiBend" type="range" min="0" max="12" step="1"></div>
+      <p class="setting-note">MIDI plays C3–B5 regardless of the displayed range. You can play your MIDI controller while adjusting settings in any tab.</p>
+      <div id="midiActions" class="midi-actions" hidden><button id="midiResume" class="standard" type="button" hidden>Enable Audio</button></div>
     </div>
     <div id="defaultsPane" class="help-scroll" role="tabpanel" aria-labelledby="defaultsTab" hidden>
       <label class="check"><input id="showKeyNames" type="checkbox">Show key names on the instrument</label>
@@ -309,7 +335,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
 <div id="resetOverlay" class="overlay" hidden>
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
     <h2 id="resetTitle">Restore Defaults?</h2>
-    <p>This will reset the range, color, key-name display and sound settings.</p>
+    <p>This will reset the range, color, key-name display, sound and MIDI settings, and disconnect MIDI.</p>
     <footer><button id="confirmReset" class="standard primary" type="button">Reset</button><button id="cancelReset" class="standard" type="button">Cancel</button></footer>
   </section>
 </div>
@@ -317,7 +343,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h2 id="helpTitle">Instructions</h2>
     <div class="help-scroll">
-      <p class="version">Version 2.3</p>
+      <p class="version">Version 2.5</p>
       <p>Touch or click the keyboard to play the Melodica.</p>
       <p>You can play several notes at once for simple chords.</p>
       <p>Slide across the keys without lifting your finger or releasing the mouse button to move between notes.</p>
@@ -326,7 +352,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
       <p>Watch and hear the Melodica play The Rolling Waves, a traditional Irish jig in D major.</p>
       <div class="demo-buttons"><button id="demoRollingWaves" class="standard" type="button">The Rolling Waves</button></div>
       <p>The demo begins after a two-second delay.</p>
-      <p>Press any key, click or touch anywhere to stop the demo and return to normal playing.</p>
+      <p>Press any key, play a MIDI note, click or touch anywhere to stop the demo and return to normal playing.</p>
       <hr>
       <h3>Range Shift</h3>
       <p>Use the Low and High buttons below the instrument to switch the displayed and sounding range.</p>
@@ -364,6 +390,26 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
       <p>The Colors tab changes the Melodica body color.</p>
       <p>The Defaults tab lets you show or hide the computer key names and restore all settings.</p>
       <p>Your settings are saved automatically in your browser.</p>
+      <hr>
+      <h3>Playing with a MIDI Controller</h3>
+      <p>In a browser that supports WebMIDI, connect a MIDI keyboard or wind controller, open the MIDI tab in Settings, and click Connect MIDI.</p>
+      <p>Allow MIDI access if prompted, then select the MIDI input and input channel.</p>
+      <p>You can play your MIDI controller while any Settings tab is displayed to hear the effect of changes as you make them.</p>
+      <p>Opening or closing Settings and switching between tabs does not stop sounding MIDI notes, but changing the MIDI input or channel does stop them.</p>
+      <p>Computer keyboard and touch playing remain disabled while Settings is open.</p>
+      <p>All three octaves (C3 through B5, MIDI notes 48 through 83) are available simultaneously, regardless of the displayed range.</p>
+      <p>Notes outside that range are ignored, and only notes within the displayed range are highlighted.</p>
+      <p>Note Velocity is the default expression source and adjusts each note independently according to how hard you press the key.</p>
+      <p>Fixed Full Volume ignores velocity, while Breath (CC2), Expression (CC11), Volume (CC7), Timbre (CC74) and Channel Pressure control the volume of sounding MIDI notes on their respective channels.</p>
+      <p>Breath and Channel Pressure start at zero until a controller value is received; the other continuous sources start at full level.</p>
+      <p>Pitch Bend Range controls how far MIDI notes bend up or down, from Off to 12 semitones.</p>
+      <p>Master Volume, touch expression bars, Shift reductions, fine tuning and reverb also apply to MIDI playback.</p>
+      <p>MIDI expression and pitch bend do not change manually played notes.</p>
+      <p>MIDI and manual notes can be played together, but very large chords may overload the audio output, so reduce Master Volume if needed.</p>
+      <p>While a MIDI device is connected, click or tap Stop All Sounds at the bottom of the main screen to stop any stuck notes.</p>
+      <p>Click Disconnect MIDI in the MIDI tab to stop sounding MIDI notes and disconnect the MIDI input.</p>
+      <p>MIDI preferences are saved, but you must explicitly connect MIDI each time the page loads.</p>
+      <p>If WebMIDI is unavailable, the MIDI tab explains this and all other playing methods remain available.</p>
       <hr>
       <h3>iOS and Safari</h3>
       <p>On iPhone, iPad and desktop Safari, tap or click Enable Playback before playing.</p>
@@ -588,6 +634,7 @@ function buildColorPreviews() {
 }
 function renderHeld() {
   const active = new Set(held.values());
+  for (const v of midiVoices.values()) { const note = v.pitch - 48 - currentOffset(); if (note >= 0 && note < 24) active.add(note); }
   for (const key of keys) keyElements.get(key.note)?.classList.toggle('active', active.has(key.note));
 }
 function render() {
@@ -672,7 +719,7 @@ function engine() {
   limiter.threshold.value = -14; limiter.knee.value = 12; limiter.ratio.value = 8; limiter.attack.value = 0.003; limiter.release.value = 0.12;
   bus.connect(dry); dry.connect(expressionGain); wet.connect(expressionGain); expressionGain.connect(master); master.connect(limiter).connect(ctx.destination);
   applySettings(true);
-  ctx.addEventListener('statechange', () => { if (ready && ctx.state !== 'running' && !resumePromise) { clear(); clearExpression(); noteKeyState.clear(); } });
+  ctx.addEventListener('statechange', () => { if (ready && ctx.state !== 'running' && !resumePromise) { clear(); clearExpression(); noteKeyState.clear(); clearMidi(null,true); } renderMidiStatus(); });
 }
 function inert(on) {
   document.querySelector('header').inert = on;
@@ -758,6 +805,7 @@ function applyTuning() {
     source.playbackRate.cancelScheduledValues(t);
     source.playbackRate.setTargetAtTime(rate, t, 0.015);
   }
+  updateMidiVoices();
 }
 function startVoice(note) {
   const name = sampleNames[currentOffset() + note];
@@ -983,7 +1031,7 @@ window.addEventListener('keyup', event => {
   if (noteKeyState.delete(event.code)) setNote(event.code, null);
   if (event.code === 'Escape') closeCurrentDialog();
 });
-function openOverlay(id) { clear(); clearExpression(); $(id).hidden = false; refreshOpenDialog(); }
+function openOverlay(id) { clear(); clearExpression(); if (id !== 'settingsOverlay') clearMidi(null,true); $(id).hidden = false; refreshOpenDialog(); }
 function closeOverlay(id) { $(id).hidden = true; refreshOpenDialog(); }
 function closeCurrentDialog() { if (!openDialog || openDialog === 'enableOverlay') return; closeOverlay(openDialog); }
 function renderHelpKeyboard() {
@@ -1070,6 +1118,7 @@ async function startRollingWaves() {
   // Their next physical release is consumed by the demo keyboard guard.
   for (const code of noteKeyState) demoCanceledKeys.add(code);
   noteKeyState.clear();
+  clearMidi(null,true);
   closeOverlay('helpOverlay');
   const session = {originalRange:settings.range, originalExpression:barExpression, timer:null};
   demoSession = session;
@@ -1169,6 +1218,7 @@ $('defaultsButton').onclick = () => { openOverlay('settingsOverlay'); activateTa
 $('restoreDefaults').onclick = () => openOverlay('resetOverlay');
 $('confirmReset').onclick = () => {
   settings = {...defaults};
+  resetMidiSettings();
   save();
   clear();
   clearExpression();
@@ -1183,7 +1233,7 @@ $('cancelReset').onclick = () => closeOverlay('resetOverlay');
 for (const overlayId of ['helpOverlay','settingsOverlay','resetOverlay','enableOverlay']) {
   $(overlayId).addEventListener('click', event => { if (event.target === $(overlayId) && overlayId !== 'enableOverlay') closeOverlay(overlayId); });
 }
-const tabs = ['sounds','colors','defaults'];
+const tabs = ['sounds','colors','midi','defaults'];
 function activateTab(name) {
   for (const tab of tabs) {
     const selected = tab === name;
@@ -1201,9 +1251,202 @@ for (const id of ['leftShiftReduction', 'rightShiftReduction']) {
 $('reverb').addEventListener('input', () => { settings.reverb = +$('reverb').value; save(); render(); applySettings(); });
 $('reverbRoom').addEventListener('change', () => { settings.reverbRoom = $('reverbRoom').value; save(); applySettings(); });
 $('showKeyNames').addEventListener('change', () => { settings.showKeyNames = $('showKeyNames').checked; save(); render(); });
-window.addEventListener('blur', () => { noteKeyState.clear(); clear(); clearExpression(); });
-window.addEventListener('pagehide', () => { noteKeyState.clear(); clear(); clearExpression(); });
-document.addEventListener('visibilitychange', () => { if(document.hidden) { noteKeyState.clear(); clear(); clearExpression(); } });
+window.addEventListener('blur', () => { noteKeyState.clear(); clear(); clearExpression(); clearMidi(null,true); });
+window.addEventListener('pagehide', () => { noteKeyState.clear(); clear(); clearExpression(); clearMidi(null,true); });
+document.addEventListener('visibilitychange', () => { if(document.hidden) { noteKeyState.clear(); clear(); clearExpression(); clearMidi(null,true); } });
+// Optional WebMIDI layer. The manual voice map, samples and audio graph are unchanged.
+const midiDefaults = Object.freeze({inputId:'', channel:0, expression:'velocity', bend:2});
+const midiStorageKey = 'Melodica.web.midi.settings.v1';
+const midiModes = new Set(['velocity','max','cc2','cc11','cc7','cc74','aftertouch']);
+let midiSettings = {...midiDefaults};
+try {
+  const saved = JSON.parse(localStorage.getItem(midiStorageKey));
+  if (saved && typeof saved === 'object') {
+    if (typeof saved.inputId === 'string') midiSettings.inputId = saved.inputId;
+    if (Number.isInteger(saved.channel) && saved.channel >= 0 && saved.channel <= 16) midiSettings.channel = saved.channel;
+    if (midiModes.has(saved.expression)) midiSettings.expression = saved.expression;
+    if (Number.isInteger(saved.bend) && saved.bend >= 0 && saved.bend <= 12) midiSettings.bend = saved.bend;
+  }
+} catch (_) {}
+function saveMidi() { try { localStorage.setItem(midiStorageKey, JSON.stringify(midiSettings)); } catch (_) {} }
+let midiAccess = null, midiInput = null, midiConnecting = false, midiEpoch = 0, midiError = '';
+const midiVoices = new Map(), midiReleasing = new Set();
+const newMidiChannel = () => ({bend:8192, cc2:0, cc7:127, cc11:127, cc74:127, aftertouch:0});
+const midiChannels = Array.from({length:16}, newMidiChannel);
+function resetMidiChannels() { for (let i=0;i<16;i++) midiChannels[i] = newMidiChannel(); }
+function midiRate(channel) {
+  const bend = midiChannels[channel].bend - 8192;
+  return tuningRate() * Math.pow(2, midiSettings.bend * (bend < 0 ? bend / 8192 : bend / 8191) / 12);
+}
+function midiLevel(channel, velocity) {
+  const mode = midiSettings.expression;
+  return mode === 'max' ? 1 : (mode === 'velocity' ? velocity : midiChannels[channel][mode]) / 127;
+}
+function updateMidiVoices(channel = null) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  for (const v of midiVoices.values()) {
+    if (channel !== null && v.channel !== channel) continue;
+    for (const [param,value] of [[v.source.playbackRate,midiRate(v.channel)],[v.gain.gain,midiLevel(v.channel,v.velocity)]]) {
+      param.cancelScheduledValues(t); param.setTargetAtTime(value,t,0.015);
+    }
+  }
+}
+function stopMidiVoice(id, immediate = false) {
+  const v = midiVoices.get(id);
+  if (!v) return;
+  midiVoices.delete(id);
+  midiReleasing.add(v);
+  const t = ctx.currentTime, param = v.gain.gain;
+  param.cancelScheduledValues(t);
+  if (immediate) { param.setValueAtTime(0,t); v.source.stop(t); }
+  else { param.setValueAtTime(param.value,t); param.linearRampToValueAtTime(0,t+0.018); v.source.stop(t+0.024); }
+}
+function clearMidi(channel = null, immediate = false) {
+  for (const [id,v] of midiVoices) if (channel === null || v.channel === channel) stopMidiVoice(id,immediate);
+  if (immediate && ctx) for (const v of midiReleasing) {
+    if (channel !== null && v.channel !== channel) continue;
+    v.gain.gain.cancelScheduledValues(ctx.currentTime);
+    v.gain.gain.setValueAtTime(0,ctx.currentTime);
+    try { v.source.stop(ctx.currentTime); } catch (_) {}
+  }
+  renderHeld();
+}
+function startMidiVoice(channel, incoming, velocity) {
+  const pitch = incoming;
+  const id = channel + ':' + incoming;
+  if (pitch < 48 || pitch > 83) return;
+  const sample = buffers.get(sampleNames[pitch-48]);
+  if (!sample || !ctx || ctx.state !== 'running') return;
+  stopMidiVoice(id);
+  const source = ctx.createBufferSource(), gain = ctx.createGain();
+  source.buffer = sample.buffer;
+  source.playbackRate.value = midiRate(channel);
+  source.loop = true; source.loopStart = sample.start; source.loopEnd = sample.end;
+  gain.gain.value = midiLevel(channel,velocity);
+  source.connect(gain); gain.connect(bus);
+  const voice = {source,gain,channel,pitch,velocity};
+  midiVoices.set(id,voice);
+  source.onended = () => {
+    source.disconnect(); gain.disconnect(); midiReleasing.delete(voice);
+    if (midiVoices.get(id) === voice) { midiVoices.delete(id); renderHeld(); }
+  };
+  try { source.start(); } catch (error) { midiVoices.delete(id); source.disconnect(); gain.disconnect(); throw error; }
+  renderHeld();
+}
+// Allow MIDI auditioning throughout Settings; manual playing stays blocked.
+function midiPlaybackBlocked() {
+  return !ready || unlockPending || (openDialog !== null && openDialog !== 'settingsOverlay');
+}
+function handleMidiMessage(event) {
+  const d = event.data;
+  if (!d || d.length < 2 || d[0] < 0x80 || d[0] >= 0xf0) return;
+  const type = d[0] & 0xf0, channel = d[0] & 15, a = d[1], b = d[2];
+  if (midiSettings.channel && midiSettings.channel !== channel+1) return;
+  if (a > 127 || (type !== 0xd0 && (d.length < 3 || b > 127))) return;
+  const id = channel + ':' + a;
+  try {
+    if (type === 0x80 || (type === 0x90 && b === 0)) { stopMidiVoice(id); renderHeld(); return; }
+    if (type === 0x90) {
+      if (demoSession) { cancelDemo(); return; }
+      if (midiPlaybackBlocked() || document.hidden) return;
+      if (!ctx || ctx.state !== 'running') { renderMidiStatus(); return; }
+      startMidiVoice(channel,a,b); return;
+    }
+    if (type === 0xe0) midiChannels[channel].bend = (b << 7) | a;
+    else if (type === 0xd0) midiChannels[channel].aftertouch = a;
+    else if (type === 0xb0) {
+      if (a === 120 || a === 123) { clearMidi(channel,a === 120); return; }
+      if (a === 121) midiChannels[channel] = newMidiChannel();
+      else if ([2,7,11,74].includes(a)) midiChannels[channel]['cc'+a] = b;
+      else return; // Includes CC64: sustain pedals are intentionally ignored.
+    } else return;
+    updateMidiVoices(channel);
+  } catch (error) { clearMidi(null,true); midiError = 'MIDI playback error. Try reconnecting MIDI.'; renderMidiStatus(); }
+}
+function midiSupported() { return typeof navigator.requestMIDIAccess === 'function' && window.isSecureContext !== false; }
+function renderMidiStatus() {
+  const connected = !!midiInput;
+  const channel = midiSettings.channel ? 'Channel '+midiSettings.channel : 'All Channels';
+  const paused = connected && ctx && ctx.state !== 'running';
+  $('midiStatus').textContent = midiError || (!midiSupported() ? 'WebMIDI is unavailable in this browser. Normal playing is unaffected.' : midiConnecting ? 'Connecting…' : connected ? (midiInput.name || 'MIDI input')+' · '+channel+(paused?' · Audio paused; click Enable Audio.':'') : midiAccess ? 'Waiting for a MIDI input.' : 'Not connected');
+  $('midiConnect').textContent = midiAccess ? 'Disconnect MIDI' : 'Connect MIDI';
+  $('midiConnect').disabled = midiConnecting || !midiSupported();
+  $('midiActions').hidden = !paused;
+  $('midiResume').hidden = !paused;
+  $('midiMainStatus').hidden = !connected;
+  $('stopAllSounds').hidden = !connected;
+  $('midiMainStatus').textContent = '● MIDI connected · '+channel+(paused?' · Audio paused':'');
+}
+function renderMidiSettings() {
+  $('midiChannel').value = String(midiSettings.channel);
+  $('midiExpression').value = midiSettings.expression;
+  $('midiBend').value = midiSettings.bend;
+  $('midiBendValue').textContent = midiSettings.bend ? '±'+midiSettings.bend+' semitones' : 'Off';
+  renderMidiStatus();
+}
+function detachMidiInput() {
+  if (midiInput) midiInput.onmidimessage = null;
+  midiInput = null;
+  clearMidi(null,true); resetMidiChannels();
+}
+function refreshMidiInputs() {
+  const select = $('midiInput');
+  const inputs = midiAccess ? [...midiAccess.inputs.values()].filter(p=>p.state !== 'disconnected') : [];
+  if (midiAccess && !midiSettings.inputId && inputs.length) { midiSettings.inputId = inputs[0].id; saveMidi(); }
+  const next = inputs.find(p=>p.id === midiSettings.inputId) || null;
+  if (next !== midiInput) {
+    detachMidiInput();
+    midiInput = next;
+    if (next) next.onmidimessage = event => { if (midiInput === next && midiAccess) handleMidiMessage(event); };
+  }
+  select.replaceChildren();
+  const placeholder = document.createElement('option');
+  placeholder.value = ''; placeholder.textContent = !midiAccess ? 'Connect MIDI to select a device' : !inputs.length ? 'No MIDI inputs found' : 'Select a MIDI input';
+  placeholder.disabled = true; select.append(placeholder);
+  if (midiAccess && midiSettings.inputId && !next) {
+    const missing = document.createElement('option'); missing.value = midiSettings.inputId; missing.textContent = 'Saved MIDI input unavailable'; select.append(missing);
+  }
+  for (const port of inputs) { const opt=document.createElement('option'); opt.value=port.id; opt.textContent=port.name || 'Unknown MIDI input'; select.append(opt); }
+  select.value = midiAccess ? midiSettings.inputId : '';
+  select.disabled = !midiAccess || !inputs.length;
+  renderMidiStatus();
+}
+async function connectMidi() {
+  if (midiConnecting || midiAccess || !midiSupported()) return;
+  const epoch = ++midiEpoch;
+  midiConnecting = true; midiError = ''; renderMidiStatus();
+  try {
+    // Request access and resume in the initiating user gesture. Do not prompt on load.
+    const accessPromise = navigator.requestMIDIAccess({sysex:false});
+    const audioPromise = ready && !unlockPending ? resume().catch(()=>{}) : Promise.resolve();
+    const access = await accessPromise;
+    if (epoch !== midiEpoch) return;
+    midiAccess = access;
+    access.onstatechange = () => { if (midiAccess === access) refreshMidiInputs(); };
+    refreshMidiInputs();
+    await audioPromise;
+  } catch (error) { if (epoch === midiEpoch) midiError = 'Unable to connect MIDI: '+(error.message || error); }
+  finally { if (epoch === midiEpoch) { midiConnecting = false; renderMidiStatus(); } }
+}
+function disconnectMidi() {
+  ++midiEpoch; midiConnecting = false;
+  if (midiAccess) midiAccess.onstatechange = null;
+  midiAccess = null; midiError = ''; detachMidiInput(); refreshMidiInputs();
+}
+function resetMidiSettings() { disconnectMidi(); midiSettings = {...midiDefaults}; saveMidi(); renderMidiSettings(); refreshMidiInputs(); }
+$('midiConnect').onclick = () => midiAccess ? disconnectMidi() : connectMidi();
+$('midiResume').onclick = async () => { try { await resume(); midiError=''; } catch (_) { midiError='Unable to resume audio. Try again.'; } renderMidiStatus(); };
+$('midiMainStatus').onclick = () => { openOverlay('settingsOverlay'); activateTab('midi'); };
+$('midiInput').onchange = () => { midiSettings.inputId=$('midiInput').value; midiError=''; saveMidi(); refreshMidiInputs(); };
+$('midiChannel').onchange = () => { clearMidi(null,true); resetMidiChannels(); midiSettings.channel=+$('midiChannel').value; saveMidi(); renderMidiSettings(); };
+$('midiExpression').onchange = () => { midiSettings.expression=$('midiExpression').value; saveMidi(); updateMidiVoices(); renderMidiSettings(); };
+$('midiBend').oninput = () => { midiSettings.bend=+$('midiBend').value; saveMidi(); updateMidiVoices(); renderMidiSettings(); };
+function stopAllSounds() { clearMidi(null,true); resetMidiChannels(); clear(); clearExpression(); noteKeyState.clear(); }
+$('stopAllSounds').onclick = stopAllSounds;
+for (let i=1;i<=16;i++) { const opt=document.createElement('option'); opt.value=i; opt.textContent='Channel '+i; $('midiChannel').append(opt); }
+renderMidiSettings(); refreshMidiInputs();
+
 buildColorPreviews();
 render();
 setExpression(1, false);
