@@ -6,7 +6,7 @@
 <meta name="author" content="Michael Eskin">
 <meta name="description" content="Play a virtual Melodica with authentic sampled sounds, a two-octave keyboard, touch expression bars, full three-octave polyphonic MIDI input in the iOS MIDIWeb browser, and adjustable tuning, volume and reverb.">
 <title>Melodica (MIDIWeb)</title>
-<link rel="icon" href="melodica_assets/melodica-icon.png">
+<link rel="icon" type="image/png" sizes="128x128" href="melodica_assets/melodica-icon-blue.png">
 <link rel="canonical" href="https://michaeleskin.com/tools/melodica/melodica-midiweb.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
@@ -915,12 +915,24 @@ function handleNotePointer(event) {
   if (note === null) { setNote(id, null); return; }
   setNote(id, note);
 }
+// On iOS, cancel the native long-press gesture only for touches starting
+// outside the playable keys. Leave musical touchstarts and other controls alone.
+if (IS_IOS) {
+  instrument.addEventListener('touchstart', event => {
+    if (!event.cancelable || !event.changedTouches.length) return;
+    const surroundOnly = Array.from(event.changedTouches).every(touch => {
+      const p = pointToSvg(touch);
+      return hitKey(p.x, p.y) === null;
+    });
+    if (surroundOnly) event.preventDefault();
+  }, {passive:false});
+}
 instrument.addEventListener('pointerdown', event => {
   if (blocked() || event.button !== 0) return;
+  event.preventDefault();
   const p = pointToSvg(event);
   const note = hitKey(p.x, p.y);
   if (note === null) return;
-  event.preventDefault();
   try { instrument.setPointerCapture(event.pointerId); } catch (_) {}
   notePointers.add(event.pointerId);
   handleNotePointer(event);
