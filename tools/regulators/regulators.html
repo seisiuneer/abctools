@@ -40,6 +40,8 @@
 #helpOverlay .panel{max-height:60vh;max-height:60dvh;display:flex;flex-direction:column;overflow:hidden}
 /* A wider Instructions dialog on desktop without changing touch layouts. */
 @media (min-width:900px) and (hover:hover) and (pointer:fine){#helpOverlay .panel{width:min(620px,100%)}}
+/* Wider Instructions on tablet-sized touchscreens, in either orientation. */
+@media (min-width:600px) and (min-height:550px) and (any-pointer:coarse){#helpOverlay .panel{width:min(760px,100%)}}
 #helpOverlay .help-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:8px}
 #helpOverlay .panel h2,#helpOverlay .panel footer{flex:0 0 auto}
 #helpOverlay .panel h2{margin-bottom:3px}
@@ -78,8 +80,6 @@ main{flex:1 0 auto;justify-content:center;gap:9px}
 .board-frame[data-orientation="right"] .board{transform:translate(-50%,-50%) rotate(-90deg)}
 /* Left is a clockwise rotation followed by a screen-vertical reflection. */
 .board-frame[data-orientation="left"] .board{transform:translate(-50%,-50%) rotate(90deg) scaleX(-1)}
-.board-frame[data-orientation="right"] #settings img{transform:rotate(90deg)}
-.board-frame[data-orientation="left"] #settings img{transform:rotate(90deg) scaleX(-1)}
 /* Optional D-reference note labels, anchored to the original board coordinates. */
 .note-labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;user-select:none;-webkit-user-select:none}
 .board[data-labels="on"] .note-labels{display:block}
@@ -213,6 +213,13 @@ body:has(#boardFrame[data-orientation="vertical"]) #settingsOverlay .panel,#sett
 #assignmentPreviewOverlay .midi-piano-legend{justify-content:center}
 #assignmentPreviewScroll:focus-visible{outline-offset:-3px}
 @media(max-width:360px){#settingsOverlay .panel footer{gap:6px}#closeSettings{width:110px}#previewAssignments{font-size:14px;padding-inline:8px}}
+/* Keep Settings in the lower-right screen corner, independent of board orientation. */
+main{position:relative}
+main #settings{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));width:120px;text-align:center;white-space:nowrap}
+@media(max-width:400px){main #settings{right:max(8px,env(safe-area-inset-right));width:96px;font-size:13px;padding:7px 4px}}
+@media(max-width:360px){main #settings{width:78px}}
+@media(orientation:landscape) and (max-height:550px){main #settings{padding:4px 10px} }
+@media(orientation:landscape) and (max-height:550px) and (min-width:401px){main #settings{width:116px}}
 </style>
 </head>
 <body>
@@ -220,8 +227,7 @@ body:has(#boardFrame[data-orientation="vertical"]) #settingsOverlay .panel,#sett
 <main><div id="boardFrame" class="board-frame" data-orientation="vertical"><div id="board" class="board" aria-label="Uilleann pipe regulator keyboard">
 <button id="drone" class="board-btn" style="left:4.0625%;top:1.25%;width:20.3125%;height:13.541667%" aria-label="Toggle drones" aria-pressed="false"><img src="regulators-assets/drone_off.png" alt=""></button>
 <button id="mode" class="board-btn" style="left:4.6875%;top:26.6667%;width:18.75%;height:9.375%" aria-label="Switch playing mode"><img src="regulators-assets/1regbutton_60_45.png" alt=""></button>
-<button id="settings" class="board-btn" style="left:6.25%;top:89.5833%;width:15.625%;height:10.4167%" aria-label="Settings"><img src="regulators-assets/info.png" alt=""></button>
-</div></div><div class="status" id="status" role="status">Touch a regulator key or the drone puck to play.</div><div class="mode-help" id="modeHelp"></div><div class="midi-footer"><p class="footer">© 2026 Michael Eskin</p><button id="allNotesOff" class="standard" type="button" hidden>All Notes Off</button></div></main>
+</div></div><div class="status" id="status" role="status">Touch a regulator key or the drone puck to play.</div><div class="mode-help" id="modeHelp"></div><div class="midi-footer"><p class="footer">© 2026 Michael Eskin</p><button id="allNotesOff" class="standard" type="button" hidden>All Notes Off</button></div><button id="settings" class="standard" type="button">Settings</button></main>
 <div id="enableOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="enableTitle"><h2 id="enableTitle">🔊 Enable Playback</h2><p>Enable audio to play the regulators and drones.</p><button id="enable" class="standard" type="button">Enable Playback</button><p id="enableError" role="alert"></p></section></div>
 <div id="settingsOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Settings</h2>
 <div class="settings-tabs" role="tablist" aria-label="Settings tabs">
@@ -280,7 +286,7 @@ body:has(#boardFrame[data-orientation="vertical"]) #settingsOverlay .panel,#sett
 <p>Slide along the keys to change chords, and lift your finger to stop them.</p>
 <hr>
 <h3>Settings</h3>
-<p>Tap the information (i) button to select pitch, drone style, top chord, fine tuning, individual volumes, reverb, instrument orientation, and note labels.</p>
+<p>Tap the Settings button in the lower-right corner to select pitch, drone style, top chord, fine tuning, individual volumes, reverb, instrument orientation, and note labels.</p>
 <p>Set Labels to On to show the note names on the regulator keys, referenced to a D set of pipes regardless of the selected pitch.</p>
 <p>The Sounds tab includes five reverb rooms and a reverb amount from 0% (dry) to 100% (wet).</p>
 <p>The Display tab controls instrument orientation and note labels.</p>
