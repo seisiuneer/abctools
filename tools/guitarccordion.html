@@ -426,7 +426,7 @@ body.fullscreen-available header{padding-inline:195px}
 <div class="playing-row" id="playingRow">
 <div class="chord-panel" id="chordPanel">
 <div class="accompaniment" role="group" aria-label="Guitar accompaniment">
-<select id="strumMode" aria-label="Rhythm"><option value="manual">Manual</option><option value="reel" selected>Reel</option><option value="hornpipe">Hornpipe</option><option value="jig">Jig</option><option value="slipjig">Slip Jig</option><option value="polka">Polka</option><option value="slide">Slide</option></select>
+<select id="strumMode" aria-label="Rhythm"><option value="manual">Manual</option><option value="reel" selected>Reel</option><option value="hornpipe">Hornpipe</option><option value="jig">Jig</option><option value="slipjig">Slip Jig</option><option value="polka">Polka</option><option value="slide">Slide</option><option value="waltz">Waltz</option></select>
 <div class="tempo-control"><button id="tempoButton" type="button" aria-haspopup="dialog" aria-controls="tempoDialog" aria-describedby="tempoValue">Tempo</button><output id="tempoValue">120 BPM</output><input id="tempo" type="hidden" value="120"></div>
 </div>
 <div class="chord-bank" role="group" aria-label="Guitar chords">
@@ -585,7 +585,7 @@ body.fullscreen-available header{padding-inline:195px}
 <p>Select another chord or slide between chord buttons to change the chord.</p>
 <hr>
 <h3>Automatic Accompaniment</h3>
-<p>Select <span class="setting-name">Reel</span>, <span class="setting-name">Hornpipe</span>, <span class="setting-name">Jig</span>, <span class="setting-name">Slip Jig</span>, <span class="setting-name">Polka</span> or <span class="setting-name">Slide</span> in the <span class="setting-name">Rhythm</span> menu.</p>
+<p>Select <span class="setting-name">Reel</span>, <span class="setting-name">Hornpipe</span>, <span class="setting-name">Jig</span>, <span class="setting-name">Slip Jig</span>, <span class="setting-name">Polka</span>, <span class="setting-name">Slide</span> or <span class="setting-name">Waltz</span> in the <span class="setting-name">Rhythm</span> menu.</p>
 <p>Click, tap or press a chord key to start accompaniment, which continues after you release the button or key.</p>
 <p>Select another chord or slide between chord buttons to change chords.</p>
 <p>Click <span class="setting-name">Stop</span> or press <span class="setting-name">Space</span> to stop the accompaniment without interrupting accordion notes. The <span class="setting-name">Stop</span> button is only shown in automatic accompaniment modes.</p>
@@ -594,11 +594,12 @@ body.fullscreen-available header{padding-inline:195px}
 <p><span class="setting-name">Polka</span> plays the root bass note once each time you activate a chord, then continues with offbeat chord strums and no further bass notes until the next chord activation.</p>
 <p><span class="setting-name">Slide</span> uses a 12/8 rhythm with alternating root and fifth bass notes on subdivisions 1, 4, 7 and 10, followed by chord strums on subdivisions 3, 6, 9 and 12.</p>
 <p>The alternating bass and chord pattern repeats continuously, with rests on subdivisions 2, 5, 8 and 11.</p>
+<p><span class="setting-name">Waltz</span> uses a two-measure 3/4 pattern: root bass, chord, chord | alternate bass, chord, chord.</p>
 <p>In all automatic modes, click, tap or press the same chord key again to restart the pattern immediately from its first beat, including the opening bass note or strum.</p>
 <p>Click or tap <span class="setting-name">Tempo</span> to set the speed from 40 to 180 BPM using the large slider or by typing a whole number in the BPM field.</p>
 <p>While automatic accompaniment is playing, valid tempo changes are heard as you adjust the slider or enter a number.</p>
 <p>Click <span class="setting-name">OK</span> to save the new tempo, or <span class="setting-name">Cancel</span> to restore the tempo from before the dialog was opened.</p>
-<p>Reels, hornpipes and polkas count quarter-note beats, while jigs, slip jigs and slides count dotted-quarter-note beats.</p>
+<p>Reels, hornpipes, polkas and waltzes count quarter-note beats, while jigs, slip jigs and slides count dotted-quarter-note beats.</p>
 <p>Jigs have a subtle swing on subdivisions 4 and 5, while slip jigs swing subdivisions 1 and 2, and 4 and 5.</p>
 <p>Jigs and slip jigs use full chord downstrokes on the main beats and lighter strokes on the higher sounding strings between them.</p>
 <p><span class="setting-name">Tempo</span> can also be set in <span class="setting-name">Manual</span> mode for later use in automatic accompaniment; manual strumming is not timed by this setting.</p>
@@ -664,8 +665,8 @@ body.fullscreen-available header{padding-inline:195px}
 <h3>Fullscreen Mode</h3>
 <p>On supported browsers, tap the <span class="setting-name">⛶</span> button next to <span class="setting-name">Instructions</span> to enter or exit fullscreen.</p>
 <p>Automatic guitar accompaniment continues during fullscreen transitions, and the current display mode and settings are preserved.</p>
-<p>Fullscreen mode is disabled by default on iPad and Android devices due to potential conflicts between native fullscreen gestures and playing gestures.</p>
-<p>You can override this restriction using a URL parameter as described below.</p>
+<p>Fullscreen mode is enabled by default on supported desktop and Android browsers, but disabled by default on iPad due to potential conflicts between native fullscreen gestures and playing gestures.</p>
+<p>You can enable fullscreen on iPad or disable it on supported desktop and Android browsers using the URL parameters described below.</p>
 <p>Fullscreen mode is not available on Safari on iPhone or other iPhone browsers (all use Safari).</p>
 <p>The button is hidden on browsers that do not support page fullscreen.</p>
 <p>Use the fullscreen button to exit without stopping playback; the browser may also offer its own exit gesture or <span class="setting-name">Escape</span> shortcut.</p>
@@ -864,7 +865,7 @@ let loading=false,epoch=0,iosPending=IS_IOS;
 const sliderIds=['volume','guitarVolume','reedVolume','upstrokeVolume','hornpipeSwing','reverb'];
 const configurationModes=["full","chords-guitar","chords-accordion","chords-only","accordion-only"];
 const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"standard",accordionSystem:"c",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v7')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reel','hornpipe','jig','slipjig','polka','slide'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v7')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reel','hornpipe','jig','slipjig','polka','slide','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;}catch(e){}}
 function save(){try{localStorage.setItem('Guitarccordion.settings.v7',JSON.stringify({configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:$('strumMode').value,tempo:+$('tempo').value}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
@@ -1046,7 +1047,8 @@ const rhythmPatterns=Object.freeze({
  jig:{div:3,steps:[['down',1],['rest',0],['down',.26],['down',.66],['up',.26],['down',.26]]},
  slipjig:{div:3,steps:[['down',1],['up',.32],['down',.32],['down',.82],['up',.32],['down',.32],['down',.82],['rest',0],['rest',0]]},
  polka:{div:2,steps:[['rest',0],['brush',.72],['rest',0],['brush',.72]]},
- slide:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72],['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72]]}
+ slide:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72],['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72]]},
+ waltz:{div:1,steps:[['root',.92],['brush',.60],['brush',.60],['fifth',.92],['brush',.60],['brush',.60]]}
 });
 const JIG_SWING=.10;
 function rhythmStepWeight(mode,step,hornpipeSwing=0){
@@ -1463,7 +1465,7 @@ function getFullscreenElement(){return document.fullscreenElement||document.webk
 // URL overrides are not persisted. iPhone and iPod never expose page fullscreen.
 const fullscreenOverride=new URLSearchParams(location.search).get('allow-fullscreen');
 const fullscreenPhone=/iPhone|iPod/i.test(navigator.userAgent)||/iPhone|iPod/i.test(navigator.platform);
-const fullscreenPlatformAllowed=!fullscreenPhone&&(fullscreenOverride==='1'||(fullscreenOverride!=='0'&&!IS_IOS&&!/Android/i.test(navigator.userAgent)));
+const fullscreenPlatformAllowed=!fullscreenPhone&&(fullscreenOverride==='1'||(fullscreenOverride!=='0'&&!IS_IOS));
 let lastFullscreenElement=getFullscreenElement();
 function updateFullscreenButton(){
  const enabled=document.fullscreenEnabled??document.webkitFullscreenEnabled??document.mozFullScreenEnabled??document.msFullscreenEnabled;
