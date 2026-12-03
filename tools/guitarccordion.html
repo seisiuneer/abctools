@@ -418,9 +418,9 @@ body.fullscreen-available header{padding-inline:195px}
  <button id="help" class="corner-control" type="button">Instructions</button>
  <button id="fullscreenToggle" class="corner-control" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false" hidden>⛶</button>
 </header>
-<button id="modePrev" class="corner-control" type="button" title="Previous display mode" aria-label="Previous display mode">← Mode</button>
+<button id="modePrev" class="corner-control" type="button" title="Previous display mode - Press [" aria-label="Previous display mode">← Mode</button>
 <button id="settings" class="corner-control" type="button">Settings</button>
-<button id="mode" class="corner-control" type="button" title="Next display mode" aria-label="Next display mode">Mode →</button>
+<button id="mode" class="corner-control" type="button" title="Next display mode - Press ]" aria-label="Next display mode">Mode →</button>
 <div id="loadingBanner" role="status" aria-live="polite" hidden>Loading sounds…</div>
 <main>
 <div class="playing-row" id="playingRow">
@@ -639,6 +639,7 @@ body.fullscreen-available header{padding-inline:195px}
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen. Opening <span class="setting-name">Settings</span> stops playback.</p>
 <p>Use <span class="setting-name">Configuration</span> to choose <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> or <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
+<p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
 <p>The <span class="setting-name">Mode</span> buttons preserve the selected chord and any automatic accompaniment, including its tempo and rhythmic position, while releasing held accordion notes and active playing gestures. The new mode is automatically saved. Mode changes are unavailable during demo playback; the first tap or key press cancels the demo only.</p>
 <p><span class="setting-name">Chords + Guitar</span> displays the chord matrix alongside a complete acoustic guitar without the accordion, giving you more room to pluck and swipe across the strings.</p>
 <p><span class="setting-name">Chords + Accordion</span> displays a larger, upright accordion next to the chord matrix; the guitar can still be played using the manual strum buttons or keyboard shortcuts.</p>
@@ -1509,6 +1510,14 @@ function cycleDisplayMode(direction){
 for(const [id,direction] of [['modePrev',-1],['mode',1]])$(id).onclick=()=>{
  cycleDisplayMode(direction);$(id).blur();
 };
+// Unmodified bracket keys share the mode buttons' playback-preserving path.
+window.addEventListener('keydown',e=>{
+ if(e.code!=='BracketLeft'&&e.code!=='BracketRight')return;
+ if(e.defaultPrevented||e.isComposing||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||demoSession||blocked())return;
+ if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName)||e.target?.isContentEditable)return;
+ e.preventDefault();
+ if(!e.repeat)cycleDisplayMode(e.code==='BracketLeft'?-1:1);
+});
 $('guitarTuning').onchange=()=>{stopAll();applySettings();save();};
 $('accordionSystem').onchange=()=>{stopAll();applySettings();save();};
 const restoreConfirm=$('restoreConfirm');
