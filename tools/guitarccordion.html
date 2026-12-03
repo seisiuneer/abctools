@@ -22,8 +22,8 @@ gtag('config', 'G-VM0N9HL3MK');
 <meta property="og:title" content="Guitarccordion">
 <meta property="og:description" content="A completely unnecessary combination of acoustic guitar and button accordion, with manual chords, automatic Irish dance rhythms, and three playable demos in your browser.">
 <meta property="og:url" content="https://michaeleskin.com/tools/guitarccordion.html">
-<meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og2.jpg">
-<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og2.jpg">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og3.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1536">
 <meta property="og:image:height" content="1024">
@@ -32,7 +32,7 @@ gtag('config', 'G-VM0N9HL3MK');
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guitarccordion">
 <meta name="twitter:description" content="A completely unnecessary combination of acoustic guitar and button accordion, with manual chords, automatic Irish dance rhythms, and three playable demos in your browser.">
-<meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og2.jpg">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og3.jpg">
 <meta name="twitter:image:alt" content="Guitarccordion — a guitar and button accordion hybrid with a green buttonboard and humorous captions.">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -88,7 +88,7 @@ body.is-mobile-touch .chord-bank button{touch-action:none}
 .accompaniment label{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:6px;align-items:center}
 .accompaniment select{grid-column:2/4;width:100%}
 .accompaniment output{min-width:0}
-#settingsDialog footer{display:flex;justify-content:center;gap:12px}
+#settingsDialog footer{display:flex;justify-content:center;gap:20px}
 #settingsDialog footer button{min-width:88px}
 /* Tool-styled confirmation, displayed above Settings. */
 #restoreConfirm{width:min(390px,calc(100% - 24px));text-align:center}
@@ -409,7 +409,12 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 <linearGradient id="green" x2="1" y2="1"><stop stop-color="#4eab92"/><stop offset=".26" stop-color="#166a5b"/><stop offset=".58" stop-color="#278e78"/><stop offset="1" stop-color="#0c423a"/></linearGradient>
 <radialGradient id="pearl" cx="35%" cy="25%" r="75%"><stop stop-color="#fffef3"/><stop offset=".65" stop-color="#e4e6dd"/><stop offset="1" stop-color="#a3b4ac"/></radialGradient>
 <linearGradient id="fold" x2="1" y2="0"><stop stop-color="#14191d"/><stop offset=".4" stop-color="#697078"/><stop offset=".52" stop-color="#353c43"/><stop offset="1" stop-color="#101419"/></linearGradient>
-<pattern id="grain" width="12" height="83" patternUnits="userSpaceOnUse"><path d="M2 0 Q6 25 2 53T2 83 M9 0 Q6 22 10 45T9 83" fill="none" stroke="#744117" stroke-width=".45" opacity=".2"/></pattern>
+<pattern id="grain" width="53" height="400" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#79501f" stroke-width=".38" opacity=".07">
+<path d="M2 0 C1.5 86 3 145 2 222 S1.5 338 2 400 M6.2 0 C7 98 5.7 174 6.4 257 S7 352 6.2 400 M11.5 0 C10.7 78 12.5 173 11.7 244 S11 344 11.5 400 M18 0 C18.7 96 17 173 18.2 260 S19 350 18 400 M24.3 0 C23.5 86 25 165 24.5 242 S23.8 345 24.3 400 M29 0 C29.7 115 28.5 188 29.1 275 S29.5 365 29 400 M37 0 C36.2 92 37.8 178 37.1 250 S36.6 347 37 400 M43.8 0 C44.6 104 43.2 183 44 260 S44.3 350 43.8 400 M49 0 C48.5 94 49.8 177 49 255 S48.5 345 49 400"/>
+</g>
+<path d="M8.5 0 Q9.2 200 8.5 400 M21 0 Q20.4 200 21 400 M33.2 0 Q34 200 33.2 400 M46 0 Q45.4 200 46 400" fill="none" stroke="#fff0bc" stroke-width=".5" opacity=".06"/>
+</pattern>
 <pattern id="mottle" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M1 4q6-6 10 2t12 0M2 19q5-8 10-3t10 3M14 0q-7 8 1 12" fill="none" stroke="#b4e9d1" stroke-width="1.3" opacity=".2"/></pattern>
 <path id="leftBody" d="M270 306 C235 292 199 295 161 299 C99 304 77 347 96 395 C110 428 93 447 72 478 C14 567 52 636 131 655 C176 667 229 665 270 660 Z"/>
 <clipPath id="leftClip"><use href="#leftBody"/></clipPath>
@@ -427,7 +432,6 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 <path d="M191 29 Q221 20 258 29 L254 97 249 120 198 120 193 96Z" fill="url(#neck)" stroke="#aa815a" stroke-width="2"/>
 <g id="tuners"></g>
 <circle cx="222" cy="393" r="47" fill="#976130" stroke="#704323" stroke-width="2"/><circle cx="222" cy="393" r="43" fill="#e9bd74" stroke="#f5d799" stroke-width="2"/><circle cx="222" cy="393" r="37" fill="#181512" stroke="#4d321d" stroke-width="3"/>
-<path d="M253 431 Q272 452 269 490 L245 469 Q257 448 253 431" fill="#352b25" opacity=".9"/>
 <path d="M198 100L250 100 261 372 184 372Z" fill="url(#neck)" stroke="#241913" stroke-width="2"/>
 <g id="frets"></g><path d="M197 103H251" stroke="#e9e1c7" stroke-width="5"/>
 <path d="M150 530 Q216 522 270 530 L270 560 Q210 567 150 558Z" fill="#3b2620" stroke="#271710" stroke-width="2"/><path d="M163 536 L261 536" stroke="#f0e0b9" stroke-width="4"/>
@@ -447,7 +451,7 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Accordion Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
-<div class="setting"><label for="upstrokeVolume">Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
+<div class="setting"><label for="upstrokeVolume">Manual Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
 <div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
@@ -468,7 +472,7 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle">Instructions</h2>
-<p class="version">Version 7.8</p>
+<p class="version">Version 8.0</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one entirely unnecessary instrument.</p>
@@ -555,7 +559,7 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment and demo backing.</p>
 <p>Drop-D gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
 <p>Use Master Volume to adjust the overall level and Guitar Volume and Accordion Volume to balance the instruments.</p>
-<p>Use Upstroke Volume to set the loudness of Manual upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
+<p>Use Manual Upstroke Volume to set the loudness of Manual upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Adjust Hornpipe Swing from 0% (straight) to 50% (more swung), with a default of 25%.</p>
 <p>Use Reverb and Reverb Room to adjust the amount and type of reverberation.</p>
 <p>Show Labels toggles the accordion note names and the keyboard assignments in the lower-right corners of the chord and Manual strum buttons, as well as the Space label on Stop.</p>
