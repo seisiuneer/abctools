@@ -391,6 +391,24 @@ main,body.upright-layout main{padding-bottom:calc(54px + env(safe-area-inset-bot
 }
 @media(max-width:300px){#modePrev,#settings,#mode{width:28vw;min-width:0;padding-inline:2px}}
 body.upright-layout #status:not([hidden]){bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+/* Fullscreen control uses the existing corner styling and reserves title clearance. */
+#fullscreenToggle{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:57px;min-width:57px;padding:0;font-size:22px;line-height:1}
+body.fullscreen-available #help{right:calc(max(10px,env(safe-area-inset-right)) + 65px)}
+body.fullscreen-available header{padding-inline:195px}
+@media(max-width:500px){
+ #fullscreenToggle{width:51px;min-width:51px;font-size:20px}
+ body.fullscreen-available #help{right:calc(max(10px,env(safe-area-inset-right)) + 59px)}
+ body.fullscreen-available header{padding-inline:8px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #fullscreenToggle{width:45px;min-width:45px;font-size:19px}
+ body.fullscreen-available #help{right:calc(max(10px,env(safe-area-inset-right)) + 53px)}
+ body.fullscreen-available header{padding-inline:169px}
+}
+/* Keep the wider controls clear of the title on intermediate portrait widths. */
+@media(min-width:501px) and (max-width:650px) and (min-height:551px){body.fullscreen-available header{padding:calc(56px + env(safe-area-inset-top,0px)) 8px 0}}
+/* Keep the existing narrow portrait header layout. */
+@media(max-width:500px) and (orientation:portrait){body.fullscreen-available header{padding-inline:8px}}
 </style>
 </head>
 <body>
@@ -398,6 +416,7 @@ body.upright-layout #status:not([hidden]){bottom:calc(54px + env(safe-area-inset
  <a id="donate" class="corner-control" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a>
  <div><h1>Guitarccordion</h1></div>
  <button id="help" class="corner-control" type="button">Instructions</button>
+ <button id="fullscreenToggle" class="corner-control" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false" hidden>⛶</button>
 </header>
 <button id="modePrev" class="corner-control" type="button" title="Previous display mode" aria-label="Previous display mode">← Mode</button>
 <button id="settings" class="corner-control" type="button">Settings</button>
@@ -532,7 +551,7 @@ body.upright-layout #status:not([hidden]){bottom:calc(54px + env(safe-area-inset
 </dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 11.2</p>
+<p class="version">Version 11.3 (Fullscreen Test)</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -640,6 +659,25 @@ body.upright-layout #status:not([hidden]){bottom:calc(54px + env(safe-area-inset
 <p>Click <span class="setting-name">Restore to Defaults</span> and confirm to restore all original settings, or click <span class="setting-name">OK</span> to close the dialog.</p>
 <p>Press <span class="setting-name">Escape</span> to stop both instruments, or click <span class="setting-name">Stop</span> to stop only the automatic guitar accompaniment.</p>
 <p>Playback also stops when you switch away from the page.</p>
+<hr>
+<h3>Fullscreen Mode</h3>
+<p>On supported browsers, tap the <span class="setting-name">⛶</span> button next to <span class="setting-name">Instructions</span> to enter or exit fullscreen.</p>
+<p>Automatic guitar accompaniment continues during fullscreen transitions, and the current display mode and settings are preserved.</p>
+<p>Fullscreen mode is disabled by default on iPad and Android devices due to potential conflicts between native fullscreen gestures and playing gestures.</p>
+<p>You can override this restriction using a URL parameter as described below.</p>
+<p>Fullscreen mode is not available on Safari on iPhone or other iPhone browsers (all use Safari).</p>
+<p>The button is hidden on browsers that do not support page fullscreen.</p>
+<p>Use the fullscreen button to exit without stopping playback; the browser may also offer its own exit gesture or <span class="setting-name">Escape</span> shortcut.</p>
+<hr>
+<h3>Forcing or Disabling the Fullscreen Option</h3>
+<p>If you are willing to work around the potential fullscreen gesture limitations on your device, you can force the fullscreen option to be available by adding the following parameter to the Guitarccordion URL:</p>
+<p><span class="setting-name">?allow-fullscreen=1</span></p>
+<p>To disable the fullscreen option on any device, add:</p>
+<p><span class="setting-name">?allow-fullscreen=0</span></p>
+<p>If the URL already contains other parameters, use &amp; instead of ? to add the parameter.</p>
+<p>These parameters override the default platform-specific fullscreen availability, provided your browser supports fullscreen mode.</p>
+<p>On some touch devices, certain playing gestures may cause the browser to exit fullscreen mode.</p>
+<p>Fullscreen mode cannot be enabled on iPhone, even with the URL parameter.</p>
 <hr>
 <h3>iOS Notes</h3>
 <p>On iPhone or iPad, tap <span class="setting-name">Enable Playback</span> before playing.</p>
@@ -1267,7 +1305,7 @@ window.addEventListener('keydown',e=>{
  }
 },true);
 window.addEventListener('keydown',e=>{
- if(e.code==='Escape'){if(!$('tempoDialog').open)stopAll();return;}
+ if(e.code==='Escape'){if(getFullscreenElement()&&!blocked())return;if(!$('tempoDialog').open)stopAll();return;}
  if(blocked()||$('configuration').value==='accordion-only'||e.metaKey||e.ctrlKey||e.altKey)return;
  const i=guitarKeys.indexOf(e.code),button=chordByCode.get(e.code);
  const manual=$('strumMode').value==='manual',arrowStrum=manual&&['ArrowDown','ArrowLeft','ArrowUp','ArrowRight'].includes(e.code);
@@ -1284,7 +1322,17 @@ window.addEventListener('keydown',e=>{
  e.preventDefault();if(e.repeat)return;
  if(i>=0)pluck(i);else if(button)chordPress('k'+e.code,button);else if(manual)strum(e.code==='ArrowUp'||e.code==='ArrowRight'||(e.code==='Space'&&e.shiftKey));else resetRhythm();
 });
-window.addEventListener('blur',stopAll);window.addEventListener('pagehide',stopAll);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
+// Fullscreen can briefly blur the window; defer only that class of blur.
+// Actual backgrounding or navigation always stops playback immediately.
+window.addEventListener('blur',()=>{
+ if(document.hidden){stopAll();return;}
+ if(fullscreenPending||getFullscreenElement()||performance.now()<fullscreenGraceUntil){
+  clearTimeout(fullscreenBlurTimer);
+  fullscreenBlurTimer=setTimeout(()=>{if(document.hidden||!document.hasFocus())stopAll();},600);
+ }else stopAll();
+});
+window.addEventListener('pagehide',()=>{clearTimeout(fullscreenBlurTimer);stopAll();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(fullscreenBlurTimer);stopAll();}});
 // Capture on the entire matrix, using hit-testing to follow a sliding finger.
 function chordAt(e){
  const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-chord]');
@@ -1404,6 +1452,53 @@ function releaseLayoutInputs(){
   for(const id of ids)try{if(surface.hasPointerCapture(id))surface.releasePointerCapture(id);}catch(_){}
  }
 }
+// Fullscreen API support adapted from Celtic Sounds. The document root keeps
+// all existing dialogs, controls, and audio objects in the same document.
+const fullscreenButton=$('fullscreenToggle'),fullscreenRoot=document.documentElement;
+const fullscreenRequest=fullscreenRoot.requestFullscreen||fullscreenRoot.webkitRequestFullscreen||fullscreenRoot.mozRequestFullScreen||fullscreenRoot.msRequestFullscreen;
+const fullscreenExit=document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen||document.msExitFullscreen;
+let fullscreenPending=false,fullscreenGraceUntil=0,fullscreenBlurTimer=0,fullscreenRequestTimer=0;
+function getFullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||document.mozFullScreenElement||document.msFullscreenElement||null;}
+// URL overrides are not persisted. iPhone and iPod never expose page fullscreen.
+const fullscreenOverride=new URLSearchParams(location.search).get('allow-fullscreen');
+const fullscreenPhone=/iPhone|iPod/i.test(navigator.userAgent)||/iPhone|iPod/i.test(navigator.platform);
+const fullscreenPlatformAllowed=!fullscreenPhone&&(fullscreenOverride==='1'||(fullscreenOverride!=='0'&&!IS_IOS&&!/Android/i.test(navigator.userAgent)));
+let lastFullscreenElement=getFullscreenElement();
+function updateFullscreenButton(){
+ const enabled=document.fullscreenEnabled??document.webkitFullscreenEnabled??document.mozFullScreenEnabled??document.msFullscreenEnabled;
+ const active=!!getFullscreenElement(),available=fullscreenPlatformAllowed&&!!(fullscreenRequest&&fullscreenExit&&enabled!==false);
+ fullscreenButton.hidden=!available;
+ document.body.classList.toggle('fullscreen-available',available);
+ fullscreenButton.title=active?'Exit fullscreen':'Enter fullscreen';
+ fullscreenButton.setAttribute('aria-label',fullscreenButton.title);
+ fullscreenButton.setAttribute('aria-pressed',String(active));
+}
+function finishFullscreenRequest(){clearTimeout(fullscreenRequestTimer);fullscreenPending=false;fullscreenButton.disabled=false;}
+function handleFullscreenStateChange(){
+ const current=getFullscreenElement();
+ if(current!==lastFullscreenElement){
+  lastFullscreenElement=current;fullscreenGraceUntil=performance.now()+600;
+  // A browser-driven exit during a demo must not release its scheduled notes.
+  if(!demoSession)releaseLayoutInputs();
+ }
+ finishFullscreenRequest();updateFullscreenButton();
+ requestAnimationFrame(sizeUprightBoard);setTimeout(sizeUprightBoard,80);
+}
+function fullscreenFailure(){finishFullscreenRequest();updateFullscreenButton();status('Fullscreen is unavailable or was blocked by this browser.',true);}
+fullscreenButton.onclick=async()=>{
+ if(!fullscreenPlatformAllowed||demoSession||blocked()||fullscreenPending||fullscreenButton.hidden)return;
+ fullscreenPending=true;fullscreenButton.disabled=true;fullscreenGraceUntil=performance.now()+600;
+ fullscreenRequestTimer=setTimeout(()=>{if(fullscreenPending)fullscreenFailure();},2000);
+ try{
+  if(getFullscreenElement())await fullscreenExit.call(document);
+  else await fullscreenRequest.call(fullscreenRoot);
+  if(getFullscreenElement()!==lastFullscreenElement)handleFullscreenStateChange();
+ }catch(e){fullscreenFailure();}
+ finally{fullscreenButton.blur();}
+};
+for(const type of ['fullscreenchange','webkitfullscreenchange','mozfullscreenchange','MSFullscreenChange','msfullscreenchange'])document.addEventListener(type,handleFullscreenStateChange);
+for(const type of ['fullscreenerror','webkitfullscreenerror','mozfullscreenerror','MSFullscreenError'])document.addEventListener(type,()=>{if(fullscreenPending)fullscreenFailure();});
+updateFullscreenButton();
 function cycleDisplayMode(direction){
  if(demoSession||blocked())return;
  const configuration=$('configuration'),count=configurationModes.length;
