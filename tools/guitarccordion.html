@@ -472,7 +472,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <div class="playing-row" id="playingRow">
 <div class="chord-panel" id="chordPanel">
 <div class="accompaniment" role="group" aria-label="Guitar accompaniment">
-<select id="strumMode" aria-label="Rhythm"><option value="manual">Manual</option><option value="reelchords">Reel (Chords)</option><option value="reel" selected>Reel (Bass + Chords)</option><option value="hornpipe">Hornpipe (Swing)</option><option value="hornpipebass">Hornpipe (Bass + Chords)</option><option value="jig">Jig (Chords)</option><option value="jigbass">Jig (Bass + Chords)</option><option value="slipjig">Slip Jig (Chords)</option><option value="slipjigbass">Slip Jig (Bass + Chords)</option><option value="polka">Polka</option><option value="slide">Slide</option><option value="waltz">Waltz</option></select>
+<select id="strumMode" aria-label="Rhythm"><option value="manual">Manual</option><option value="reelchords">Reel (Chords)</option><option value="reel" selected>Reel (Bass + Chords)</option><option value="hornpipe">Hornpipe (Swing)</option><option value="hornpipebass">Hornpipe (Bass + Chords)</option><option value="jig">Jig (Chords)</option><option value="jigbass">Jig (Bass + Chords)</option><option value="slipjig">Slip Jig (Chords)</option><option value="slipjigbass">Slip Jig (Bass + Chords)</option><option value="slipjigalt">Slip Jig (Alternate Bass + Chords)</option><option value="polka">Polka (Chords)</option><option value="polkabass">Polka (Bass + Chords)</option><option value="slide">Slide</option><option value="waltzroot">Waltz (Root Bass)</option><option value="waltz">Waltz (Alternating Bass)</option></select>
 <div class="tempo-control"><button id="tempoButton" type="button" aria-haspopup="dialog" aria-controls="tempoDialog" aria-describedby="tempoValue">Tempo</button><output id="tempoValue">120 BPM</output><input id="tempo" type="hidden" value="120"></div>
 </div>
 <div class="chord-bank" role="group" aria-label="Guitar chords">
@@ -571,7 +571,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <dialog id="enable" aria-labelledby="enableTitle" aria-describedby="enableDescription"><h2 id="enableTitle" tabindex="-1" autofocus>🔊 Enable Playback</h2><p id="enableDescription">Enable audio to play the Guitarccordion.</p><button id="enableButton">Enable Playback</button><p id="enableError" role="alert"></p></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle" tabindex="-1" autofocus>Settings</h2>
 <div class="setting configuration-setting"><label for="configuration">Configuration</label><select id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select></div>
-<div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard" selected>Standard</option><option value="dropd">Drop-D</option></select></div>
+<div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
 <div class="setting"><label for="accordionSystem">Accordion System</label><select id="accordionSystem"><option value="c" selected>C-System</option><option value="b">B-System</option></select></div>
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
@@ -643,16 +643,19 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p>Select another chord or slide between chord buttons to change the chord.</p>
 <hr>
 <h3>Automatic Accompaniment</h3>
-<p>Select <span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Reel (Bass + Chords)</span>, <span class="setting-name">Hornpipe (Swing)</span>, <span class="setting-name">Hornpipe (Bass + Chords)</span>, <span class="setting-name">Jig (Chords)</span>, <span class="setting-name">Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Chords)</span>, <span class="setting-name">Slip Jig (Bass + Chords)</span>, <span class="setting-name">Polka</span>, <span class="setting-name">Slide</span> or <span class="setting-name">Waltz</span> in the <span class="setting-name">Rhythm</span> menu.</p>
+<p>Select one of the 14 automatic accompaniment patterns in the <span class="setting-name">Rhythm</span> menu:</p>
+<p><span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Reel (Bass + Chords)</span>, <span class="setting-name">Hornpipe (Swing)</span>, <span class="setting-name">Hornpipe (Bass + Chords)</span>, <span class="setting-name">Jig (Chords)</span>, <span class="setting-name">Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Chords)</span>, <span class="setting-name">Slip Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Polka (Chords)</span>, <span class="setting-name">Polka (Bass + Chords)</span>, <span class="setting-name">Slide</span>, <span class="setting-name">Waltz (Root Bass)</span> or <span class="setting-name">Waltz (Alternating Bass)</span>.</p>
 <p>Click, tap or press a chord key to start accompaniment, which continues after you release the button or key.</p>
 <p>Select another chord or slide between chord buttons to change chords.</p>
 <p>Click <span class="setting-name">Stop</span> or press <span class="setting-name">Space</span> to stop the accompaniment without interrupting accordion notes. The <span class="setting-name">Stop</span> button is only shown in automatic accompaniment modes.</p>
 <p>In automatic modes, the individual guitar strings play their open pitches.</p>
 <p><span class="setting-name">Reel (Chords)</span> uses eight alternating down/up chord strums per pattern, with accents on subdivisions 1 and 5 and lighter upper-string strums on the other subdivisions. Pairs of eighth notes use a fixed 15% swing (57.5/42.5). <span class="setting-name">Reel (Bass + Chords)</span> and <span class="setting-name">Hornpipe (Bass + Chords)</span> use the same straight root bass, chord, alternate bass, chord pattern. <span class="setting-name">Hornpipe (Swing)</span> retains the original alternating bass and chord pattern with adjustable swing.</p>
-<p><span class="setting-name">Polka</span> plays the root bass note once each time you activate a chord, then continues with offbeat chord strums and no further bass notes until the next chord activation.</p>
+<p><span class="setting-name">Polka (Chords)</span> plays the root bass note once each time you activate a chord, then continues with offbeat chord strums and no further bass notes until the next chord activation.</p>
+<p><span class="setting-name">Polka (Bass + Chords)</span> uses a one-measure 2/4 pattern: root bass on the first quarter-note beat, followed by a chord on the second.</p>
 <p><span class="setting-name">Slide</span> uses a 12/8 rhythm with alternating root and fifth bass notes on subdivisions 1, 4, 7 and 10, followed by chord strums on subdivisions 3, 6, 9 and 12.</p>
 <p>The alternating bass and chord pattern repeats continuously, with rests on subdivisions 2, 5, 8 and 11.</p>
-<p><span class="setting-name">Waltz</span> uses a two-measure 3/4 pattern: root bass, chord, chord | alternate bass, chord, chord.</p>
+<p><span class="setting-name">Waltz (Root Bass)</span> uses a one-measure 3/4 pattern: root bass, chord, chord.</p>
+<p><span class="setting-name">Waltz (Alternating Bass)</span> uses a two-measure 3/4 pattern: root bass, chord, chord | alternate bass, chord, chord.</p>
 <p>In all automatic modes, click, tap or press the same chord key again to restart the pattern immediately from its first beat, including the opening bass note or strum.</p>
 <p>Click or tap <span class="setting-name">Tempo</span> to set the speed from 40 to 180 BPM using the large slider or by typing a whole number in the BPM field.</p>
 <p>While automatic accompaniment is playing, tempo changes are heard when you briefly pause or release the slider, or immediately when you enter a valid tempo.</p>
@@ -662,7 +665,8 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p><span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Jig (Chords)</span> and <span class="setting-name">Slip Jig (Chords)</span> use full chord downstrokes on the main beats and lighter strokes on the higher sounding strings between them.</p>
 <p><span class="setting-name">Jig (Bass + Chords)</span> uses a six-subdivision 6/8 pattern: root bass, rest, chord | alternate bass, rest, chord.</p>
 <p><span class="setting-name">Slip Jig (Bass + Chords)</span> uses a nine-subdivision 9/8 pattern: root bass, rest, chord | root bass, rest, chord | root bass, rest, chord.</p>
-<p>The <span class="setting-name">Jig (Bass + Chords)</span> and <span class="setting-name">Slip Jig (Bass + Chords)</span> variants use straight subdivisions, like the <span class="setting-name">Slide</span> rhythm, and count dotted-quarter-note beats.</p>
+<p><span class="setting-name">Slip Jig (Alternate Bass + Chords)</span> uses a nine-subdivision 9/8 pattern: root bass, rest, chord | alternate bass, rest, chord | alternate bass, rest, chord.</p>
+<p>The <span class="setting-name">Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Bass + Chords)</span> and <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span> variants use straight subdivisions, like the <span class="setting-name">Slide</span> rhythm, and count dotted-quarter-note beats.</p>
 <p><span class="setting-name">Tempo</span> can also be set in <span class="setting-name">Manual</span> mode for later use in automatic accompaniment; manual strumming is not timed by this setting.</p>
 <hr>
 <h3>Computer Keyboard Chord Assignments</h3>
@@ -707,7 +711,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p>For tunes with both melody and chords, select <span class="setting-name">Melody + Chords</span>, <span class="setting-name">Melody Only</span> or <span class="setting-name">Chords Only</span>. Tunes containing only chords display <span class="setting-name">Chords Only</span>.</p>
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
 <p>Imported ABC tunes use measure-based bass and chord rhythms modeled on the ABC Transcription Tools. The guitar keeps the rhythmic pattern aligned to each measure and adapts its bass notes to the chord changes, including when you select chords during playback of a tune without chord annotations.</p>
-<p>Imported slip jigs use alternating basses, waltzes start each measure with a root bass, and 2/4 tunes use a root bass followed by a chord. Short pickup and ending measures may have reduced or silent accompaniment. The built-in demos use the same adaptive accompaniment; the interactive rhythm patterns are unchanged.</p>
+<p>Imported slip jigs, waltzes and 2/4 tunes use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection. The <span class="setting-name">Rhythm</span> menu shows the corresponding pattern and is disabled while an ABC tune is loaded. Short pickup and ending measures may have reduced or silent accompaniment. The built-in demos use the same adaptive accompaniment, independently of the interactive rhythm selection.</p>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the player to adjust the playback speed, then click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the original tempo.</p>
 <p>Drag the player's title to move it or click <span class="setting-name">×</span> to close it and return to your previous rhythm and tempo.</p>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored. Swing directives are supported. Playback uses the Guitarccordion sounds and volume settings.</p>
@@ -724,7 +728,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p><span class="setting-name">Chords Only</span> hides the instrument graphic while keeping the chord controls, manual strum buttons and guitar keyboard shortcuts available.</p>
 <p><span class="setting-name">Accordion Only</span> displays the upright accordion without the chord controls or guitar playing shortcuts. Any running accompaniment continues; press <span class="setting-name">Space</span> to stop it on a computer, return to a mode with chord controls, or open <span class="setting-name">Settings</span> to stop playback.</p>
 <p>The demos still play both instruments in every configuration.</p>
-<p>Use <span class="setting-name">Guitar Tuning</span> to choose <span class="setting-name">Standard</span> (E2, A2, D3, G3, B3, E4), the default, or <span class="setting-name">Drop-D</span> (D2, A2, D3, G3, B3, E4).</p>
+<p>Use <span class="setting-name">Guitar Tuning</span> to choose <span class="setting-name">Standard</span> (E2, A2, D3, G3, B3, E4) or <span class="setting-name">Drop-D</span> (D2, A2, D3, G3, B3, E4), the default.</p>
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment, ABC accompaniment and demo backing.</p>
 <p><span class="setting-name">Drop-D</span> gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
 <p>Use <span class="setting-name">Accordion System</span> to choose <span class="setting-name">C-System</span> (the default) or <span class="setting-name">B-System</span> in all three display modes that show the accordion.</p>
@@ -768,6 +772,9 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p style="text-wrap:balance">The Guitarccordion was inspired by a real "Guitardion" instrument<br>created by Eric Coquin Poirier.</p>
 <p>Here is a link to a YouTube video of the instrument prototype:</p>
 <p><a href="https://www.youtube.com/watch?v=kKETcfpzegg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=kKETcfpzegg</a></p>
+<br>
+<p style="text-wrap:balance">Backup patterns and ABC backup solver based on the one<br>in abcjs by Paul Rosen and Gregory Dyke.</p>
+<p><a href="https://www.abcjs.net/" target="_blank" rel="noopener noreferrer">https://www.abcjs.net/</a></p>
 </div>
 <hr>
 <div class="about">
@@ -884,9 +891,9 @@ const guitarTunings=Object.freeze({
  standard:makeGuitarTuning([40,45,50,55,59,64],standardChords),
  dropd:makeGuitarTuning([38,45,50,55,59,64],dropDChords)
 });
-let {strings:stringNotes,chords:guitarChords,bass:alternatingBass}=guitarTunings.standard;
+let {strings:stringNotes,chords:guitarChords,bass:alternatingBass}=guitarTunings.dropd;
 function applyGuitarTuning(){
- const tuning=guitarTunings[$('guitarTuning').value]||guitarTunings.standard;
+ const tuning=guitarTunings[$('guitarTuning').value]||guitarTunings.dropd;
  ({strings:stringNotes,chords:guitarChords,bass:alternatingBass}=tuning);
 }
 // Preload both tunings so changing the setting never needs real-time synthesis.
@@ -950,11 +957,11 @@ const samples=new Map(),pluckBuffers=new Map(),fallbackBuffers=new Map(),held=ne
 let loading=false,epoch=0,iosPending=IS_IOS;
 const sliderIds=['volume','guitarVolume','reedVolume','upstrokeVolume','hornpipeSwing','reverb'];
 const configurationModes=["full","chords-guitar","chords-accordion","chords-only","accordion-only"];
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"standard",accordionSystem:"c",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v9')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','polka','slide','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;}catch(e){}}
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false});
+function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v10')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;}catch(e){}}
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v9',JSON.stringify(currentSettings()));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v10',JSON.stringify(currentSettings()));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  selectManualChord(null);
@@ -1139,8 +1146,11 @@ const rhythmPatterns=Object.freeze({
  jigbass:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72]]},
  slipjig:{div:3,steps:[['down',1],['up',.32],['down',.32],['down',.82],['up',.32],['down',.32],['down',.82],['rest',0],['rest',0]]},
  slipjigbass:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['root',.92],['rest',0],['brush',.72],['root',.92],['rest',0],['brush',.72]]},
+ slipjigalt:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72]]},
  polka:{div:2,steps:[['rest',0],['brush',.72],['rest',0],['brush',.72]]},
+ polkabass:{div:1,steps:[['root',.92],['brush',.72]]},
  slide:{div:3,steps:[['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72],['root',.92],['rest',0],['brush',.72],['fifth',.92],['rest',0],['brush',.72]]},
+ waltzroot:{div:1,steps:[['root',.92],['brush',.60],['brush',.60]]},
  waltz:{div:1,steps:[['root',.92],['brush',.60],['brush',.60],['fifth',.92],['brush',.60],['brush',.60]]}
 });
 const JIG_SWING=.10,REEL_CHORD_SWING=.15;
@@ -1183,7 +1193,7 @@ function updateAccompaniment(){
  const mode=$('strumMode').value;
  $('stopPlaying').hidden=mode==='manual';
  selectManualChord(mode==='manual'?manualChord:null);$('tempoValue').textContent=$('tempo').value+' BPM';
- $('tempoButton').title=mode==='manual'?'Set the tempo for automatic accompaniment':(importedTune?importedTune.meter==='4/4':['reel','reelchords','hornpipe','hornpipebass'].includes(mode))?'Half-note beats per minute':(['jig','jigbass','slipjig','slipjigbass','slide'].includes(mode))?'Dotted-quarter-note beats per minute':'Quarter-note beats per minute';
+ $('tempoButton').title=mode==='manual'?'Set the tempo for automatic accompaniment':(importedTune?importedTune.meter==='4/4':['reel','reelchords','hornpipe','hornpipebass'].includes(mode))?'Half-note beats per minute':(['jig','jigbass','slipjig','slipjigbass','slipjigalt','slide'].includes(mode))?'Dotted-quarter-note beats per minute':'Quarter-note beats per minute';
 }
 function cancelRhythm(){
  const old=rhythm;rhythm=null;clearTimeout(rhythmTimer);rhythmTimer=null;
@@ -1889,7 +1899,9 @@ let importedTune=null,importRun=null,importPosition=0,importEntries=[],importRea
 let loadedImportEntries=[],loadedImportIndex=-1,importPlaybackMode='both',importLoop=false,importNormalSettings=null;
 let importLiveButton=null,importLiveVersion=0,importActiveChord=null,importNote=null;
 const importPanel=$('abcPlayer'),importDialog=$('abcSelectDialog'),importInput=$('abcFileInput');
-const importModeNames={reel:'Reel (Bass + Chords)',hornpipebass:'Hornpipe (Bass + Chords)',jigbass:'Jig (Bass + Chords)',slipjigbass:'Slip Jig (Bass + Chords)',polka:'Polka',slide:'Slide',waltz:'Waltz'};
+// Display the corresponding nominal pattern; never use this mapping for ABC audio.
+function importDisplayMode(tune){return ({'2/4':'polkabass','3/4':'waltzroot','9/8':'slipjigalt'})[tune.meter]||importRhythmMode(tune.mode);}
+function importDisplayName(tune){const mode=importDisplayMode(tune);return Array.from($('strumMode').options).find(o=>o.value===mode)?.textContent||'';}
 function importRhythmMode(mode){return mode==='hornpipe'?'hornpipebass':mode==='jig'?'jigbass':mode==='slipjig'?'slipjigbass':mode;}
 function importedPlaying(){return !!importRun;}
 function importChordButton(name){return chordButtons.find(b=>b.dataset.chord===name)||{dataset:{chord:name},classList:{add(){},remove(){}}};}
@@ -1905,9 +1917,9 @@ function updateImportUI(){
  $('abcChooseTune').hidden=!importedTune||loadedImportEntries.length<2;
  $('abcPlaybackMode').hidden=!(importedTune?.chords.length&&importedTune.events.length);
  $('abcPlaybackMode').value=importPlaybackMode;
- if(importedTune){const t=importedTune;$('abcTuneTitle').textContent=t.title;$('abcTuneInfo').textContent=importModeNames[importRhythmMode(t.mode)]+' · '+Number(t.bpm.toFixed(1))+' BPM';$('abcTuneHint').hidden=!!(t.chords.length&&t.events.length);$('abcTuneHint').textContent=t.events.length?'Melody Only':'Chords Only';}
+ if(importedTune){const t=importedTune;$('abcTuneTitle').textContent=t.title;$('abcTuneInfo').textContent=importDisplayName(t)+' · '+Number(t.bpm.toFixed(1))+' BPM';$('abcTuneHint').hidden=!!(t.chords.length&&t.events.length);$('abcTuneHint').textContent=t.events.length?'Melody Only':'Chords Only';}
  // Reflect the imported tune without overwriting the saved normal playing settings.
- if(importedTune){$('strumMode').value=importRhythmMode(importedTune.mode);$('tempo').value=Number(importedTune.bpm.toFixed(1));updateAccompaniment();}
+ if(importedTune){$('strumMode').value=importDisplayMode(importedTune);$('tempo').value=Number(importedTune.bpm.toFixed(1));updateAccompaniment();}
  $('strumMode').disabled=!!importedTune;$('tempoButton').disabled=false;
  $('stopPlaying').disabled=!!importRun&&!!importedTune?.chords.length;
  if(importRun){$('manualControls').hidden=true;$('stopPlaying').hidden=false;}
