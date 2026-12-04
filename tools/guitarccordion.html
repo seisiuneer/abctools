@@ -175,6 +175,9 @@ header{justify-content:center;max-width:none;padding-inline:130px}
 #demoShield{position:fixed;inset:0;z-index:30;cursor:pointer;outline:none}
 #demoNotice{position:absolute;bottom:max(8px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:8px 14px;background:#29251f;border:1px solid #806d54;border-radius:8px;text-align:center;box-shadow:0 3px 16px #0007;font-size:12px}
 #demoNotice strong{display:block;color:#f3d69d}
+/* During a demo, expose only the two display-mode controls above the input shield. */
+body.demo-running #modePrev,body.demo-running #mode{z-index:31}
+#demoNotice{bottom:calc(54px + env(safe-area-inset-bottom,0px))}
 /* Center the title and playing area as a single group. Corner buttons stay fixed. */
 body{display:flex;flex-direction:column;justify-content:safe center;align-items:stretch}
 header{flex:0 0 auto;margin:0 auto;width:100%}
@@ -603,7 +606,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <div id="abcTransport"><button id="abcRewind" type="button" title="Rewind to beginning" aria-label="Rewind to beginning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="4" y="4" width="3" height="16" rx=".6"/><path d="M20 4 8 12l12 8z"/></svg></button><button id="abcPlay" type="button" title="Play tune" aria-label="Play tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPlayIcon"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPauseIcon" hidden><rect x="6" y="4" width="4" height="16" rx=".8"/><rect x="14" y="4" width="4" height="16" rx=".8"/></svg></button><button id="abcStop" type="button" title="Stop tune" aria-label="Stop tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button id="abcLoop" type="button" aria-pressed="false" title="Loop tune playback" aria-label="Loop tune playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="abcChooseTune" type="button" hidden>Choose Tune</button></section>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 12.7</p>
+<p class="version">Version 12.8</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -613,9 +616,10 @@ body.is-phone #abcDrag *{pointer-events:none}
 <h3>Listen to a Demo</h3>
 <p>Hear the accordion play a traditional Irish tune with quieter automatic guitar accompaniment.</p>
 <div class="demo-buttons"><button type="button" data-demo="cooleys">Cooley's (Reel)</button><button type="button" data-demo="banish">Banish Misfortune (Jig)</button><button type="button" data-demo="johnryan">John Ryan's Polka</button></div>
-<p>The <span class="setting-name">Banish Misfortune (Jig)</span> demo uses the <span class="setting-name">Jig (Bass + Chords)</span> guitar accompaniment pattern.</p>
+<p>All three demos use the same adaptive bass-and-chord accompaniment as imported ABC tunes.</p>
 <p>The instructions close and the demo begins two seconds later.</p>
-<p>Click or touch anywhere, or press any key, to stop the demo and return to normal playing.</p>
+<p>Use <span class="setting-name">← Mode</span>, <span class="setting-name">Mode →</span>, or the <span class="setting-name">[</span> and <span class="setting-name">]</span> keys to change the display mode without interrupting the demo.</p>
+<p>Click or touch elsewhere, or press any other key, to stop the demo and return to normal playing.</p>
 <hr>
 <h3>Getting Started</h3>
 <p>Wait for the loading banner to disappear before playing.</p>
@@ -695,11 +699,15 @@ body.is-phone #abcDrag *{pointer-events:none}
 <hr>
 <h3>Importing ABC Tunes</h3>
 <p>Click <span class="setting-name">Import ABC</span> to open an ABC file from your device. If prompted, select a tune and click <span class="setting-name">Choose</span>.</p>
-<p>If the file contains multiple tunes, use <span class="setting-name">Choose Tune</span> in the floating player to select another tune.</p>
+<p>You can also open a Guitarccordion share link containing ABC or receive a tune or an entire tunebook directly from compatible ABC tools. No file download is needed. Select a tune if prompted, then press <span class="setting-name">Play</span>.</p>
+<p>If prompted on iPhone or iPad, tap <span class="setting-name">Enable Playback</span> first.</p>
+<p>If the imported collection contains multiple tunes, use <span class="setting-name">Choose Tune</span> in the floating player to select another tune.</p>
 <p>Use <span class="setting-name">Play</span>/<span class="setting-name">Pause</span> to start or pause playback, <span class="setting-name">Rewind</span> to return to the beginning, and <span class="setting-name">Stop</span> to stop playback.</p>
 <p>Turn on <span class="setting-name">Loop</span> to repeat the tune until you stop playback. The <span class="setting-name">Loop</span> setting is saved between sessions.</p>
-<p>For tunes with chords, select <span class="setting-name">Melody + Chords</span>, <span class="setting-name">Melody Only</span> or <span class="setting-name">Chords Only</span>.</p>
+<p>For tunes with both melody and chords, select <span class="setting-name">Melody + Chords</span>, <span class="setting-name">Melody Only</span> or <span class="setting-name">Chords Only</span>. Tunes containing only chords display <span class="setting-name">Chords Only</span>.</p>
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
+<p>Imported ABC tunes use measure-based bass and chord rhythms modeled on the ABC Transcription Tools. The guitar keeps the rhythmic pattern aligned to each measure and adapts its bass notes to the chord changes, including when you select chords during playback of a tune without chord annotations.</p>
+<p>Imported slip jigs use alternating basses, waltzes start each measure with a root bass, and 2/4 tunes use a root bass followed by a chord. Short pickup and ending measures may have reduced or silent accompaniment. The built-in demos use the same adaptive accompaniment; the interactive rhythm patterns are unchanged.</p>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the player to adjust the playback speed, then click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the original tempo.</p>
 <p>Drag the player's title to move it or click <span class="setting-name">×</span> to close it and return to your previous rhythm and tempo.</p>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored. Swing directives are supported. Playback uses the Guitarccordion sounds and volume settings.</p>
@@ -710,7 +718,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p>Use <span class="setting-name">Configuration</span> to choose <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> or <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
 <p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
-<p>The <span class="setting-name">Mode</span> buttons preserve the selected chord and any automatic accompaniment, including its tempo and rhythmic position, while releasing held accordion notes and active playing gestures. The new mode is automatically saved. Mode changes are unavailable during demo playback; the first tap or key press cancels the demo only.</p>
+<p>The <span class="setting-name">Mode</span> buttons preserve the selected chord and any automatic accompaniment, including its tempo and rhythmic position, while releasing held accordion notes and active playing gestures. The new mode is automatically saved. Mode changes are also available during demo playback without interrupting either instrument.</p>
 <p><span class="setting-name">Chords + Guitar</span> displays the chord matrix alongside a complete acoustic guitar without the accordion, giving you more room to pluck and swipe across the strings.</p>
 <p><span class="setting-name">Chords + Accordion</span> displays a larger, upright accordion next to the chord matrix; the guitar can still be played using the manual strum buttons or keyboard shortcuts.</p>
 <p><span class="setting-name">Chords Only</span> hides the instrument graphic while keeping the chord controls, manual strum buttons and guitar keyboard shortcuts available.</p>
@@ -765,7 +773,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 </div>
 <footer><button type="button" data-close>Close</button></footer>
 </dialog>
-<div id="demoShield" hidden tabindex="-1" role="region" aria-label="Demo playback; press any key, click or touch to stop"><div id="demoNotice" role="status" aria-live="polite"><strong id="demoTitle"></strong>Press any key, click or touch to stop</div></div>
+<div id="demoShield" hidden tabindex="-1" role="region" aria-label="Demo playback; use Mode buttons or bracket keys to change view; other keys, clicks or touches stop the demo"><div id="demoNotice" role="status" aria-live="polite"><strong id="demoTitle"></strong>Mode buttons or [ ] change view. Other taps or keys stop.</div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), svg=$('instrument'), NS='http://www.w3.org/2000/svg';
@@ -1274,7 +1282,7 @@ function releaseVoice(v){
  v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.006);
  try{v.s.stop(t+.045);}catch(e){}
 }
-function render(){const active=new Set(held.values());reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||importNote===reedNotes[i]));$('bellows').classList.toggle('sounding',active.size>0||importNote!==null);}
+function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote;reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||note===reedNotes[i]));$('bellows').classList.toggle('sounding',active.size>0||note!==null);}
 function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i],s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
 function hold(id,i){if(iosPending)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
 function end(id){held.delete(id);sync();}
@@ -1304,9 +1312,9 @@ function finishDemo(stopGuitar=true){
  run.reeds.clear();
  for(const b of reedButtons)b.classList.remove('active');$('bellows').classList.remove('sounding');
  if(run.activeChord)run.activeChord.classList.remove('active');
- $('demoShield').hidden=true;$('demoShield').blur();if(importedTune)updateImportUI();
- if(stopGuitar)stopAll();
- // The normal controls and persistent settings have never been modified.
+ $('demoShield').hidden=true;document.body.classList.remove('demo-running');$('demoShield').blur();if(importedTune)updateImportUI();
+ if(stopGuitar)stopAll();scheduleIncomingABC();
+ // The demo never changes normal musical settings; a user-selected display mode is retained.
 }
 function demoReed(run,n,at,duration){
  const s=ctx.createBufferSource(),g=ctx.createGain(),match=findAccordionSample(n),sample=match?.sample;
@@ -1328,13 +1336,13 @@ function demoTick(run){
   const e=run.melody[run.mi++];if(e.t+e.d>elapsed){const at=Math.max(now+.004,run.start+e.t);demoReed(run,e.n,at,Math.max(.01,run.start+e.t+e.d-at));}
  }
  while(run.gi<run.guitar.length&&run.guitar[run.gi].t<=limit){
-  const e=run.guitar[run.gi++];if(e.t>=elapsed-.03)playRhythmStep({button:e.button,mode:run.backupMode,gainScale:.5*Math.pow(10,3/20)},Math.max(now+.004,run.start+e.t),(run.backupMode==='polka'&&e.initialBass?['root',.92]:rhythmPatterns[run.backupMode].steps[e.step]),run.tune.guitarUnit*(run.backupMode==='jig'?rhythmStepWeight('jig',e.step):1));
+  const e=run.guitar[run.gi++];if(e.button&&e.t>=elapsed-.03){run.button=e.button;playRhythmStep(run,Math.max(now+.004,run.start+e.t),e.stroke,e.d);}
  }
  // Display the note and chord at their actual musical times, not lookahead times.
  while(run.vi<run.melody.length&&run.melody[run.vi].t<=elapsed)run.currentNote=run.melody[run.vi++];
  const note=run.currentNote&&elapsed<run.currentNote.t+run.currentNote.d-Math.min(.025,run.currentNote.d*.14)?run.currentNote.n:null;
- if(note!==run.lastNote){run.lastNote=note;reedButtons.forEach((b,i)=>b.classList.toggle('active',reedNotes[i]===note));$('bellows').classList.toggle('sounding',note!==null);}
- while(run.ci<run.guitar.length&&run.guitar[run.ci].t<=elapsed){const button=run.guitar[run.ci++].button;if(button!==run.activeChord){run.activeChord?.classList.remove('active');button.classList.add('active');run.activeChord=button;}}
+ if(note!==run.lastNote){run.lastNote=note;render();}
+ while(run.ci<run.guitar.length&&run.guitar[run.ci].t<=elapsed){const button=run.guitar[run.ci++].button;if(button!==run.activeChord){run.activeChord?.classList.remove('active');button?.classList.add('active');run.activeChord=button;}}
  run.timer=setTimeout(()=>demoTick(run),15);
 }
 async function startDemo(id){
@@ -1349,16 +1357,19 @@ async function startDemo(id){
  for(const b of chordButtons)b.classList.remove('active');
  $('helpDialog').close();
  const swing=tune.mode==='hornpipe'?+$('hornpipeSwing').value/100:(id==='cooleys'||tune.mode==='jig')?.10:0;
- // Keep the jig melody swing, but use the six-step bass-and-chord pattern for Banish Misfortune.
- const backupMode=id==='banish'?'jigbass':tune.mode;
- let demoPhase=0,lastDemoChord=null;
- const run={tune,backupMode,reeds:new Set(),timer:null,mi:0,gi:0,vi:0,ci:0,lastNote:null,currentNote:null,activeChord:null,
-  melody:tune.melody.map(([t,d,n,a,b])=>({t:(t+a*swing)*tune.unit,d:(d+b*swing)*tune.unit,n})),
-  guitar:tune.guitar.map(([t,name,step,a,initialBass=false])=>{
-   if(id==='banish'){if(name!==lastDemoChord)demoPhase=0;lastDemoChord=name;step=demoPhase++%rhythmPatterns[backupMode].steps.length;}
-   return {t:(t+a*(backupMode==='hornpipe'?swing:0))*tune.unit+(backupMode==='jig'?rhythmStepOffset('jig',step)*tune.guitarUnit:0),button:demoChordRow.find(b=>b.dataset.chord===name),step,initialBass};
-  }),duration:tune.length*tune.unit};
- demoSession=run;if(importedTune)updateImportUI();$('demoTitle').textContent='Preparing '+tune.title+'…';$('demoShield').hidden=false;
+ // Preserve the demo's original melody, harmony, tempo and swing. Its
+ // expanded guitar grid supplies chord changes in eighth-note units.
+ const meter={cooleys:'4/4',banish:'6/8',johnryan:'2/4'}[id];
+ const measure={cooleys:8,banish:6,johnryan:4}[id],beat={cooleys:4,banish:3,johnryan:2}[id];
+ const barStarts=[],chords=[];let lastName=null;
+ for(let t=0;t<tune.length;t+=measure)barStarts.push({t,d:Math.min(measure,tune.length-t)});
+ for(const [t,name] of tune.guitar)if(name!==lastName){chords.push({t,name});lastName=name;}
+ const events=tune.melody.map(([t,d,n,a,b])=>({t:t+a*swing,d:d+b*swing,n}));
+ const compiled=compileImported({meter,measure,beat,bpm:tune.bpm,mode:tune.mode,barStarts,chords,events,length:tune.length},0);
+ // Keep chord highlights in the demo's original matching row of the chord bank.
+ for(const e of compiled.guitar)if(e.button)e.button=demoChordRow.find(b=>b.dataset.chord===e.button.dataset.chord)||e.button;
+ const run={...compiled,tune,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,mi:0,gi:0,vi:0,ci:0,lastNote:null,currentNote:null,activeChord:null};
+ demoSession=run;if(importedTune)updateImportUI();$('demoTitle').textContent='Preparing '+tune.title+'…';$('demoShield').hidden=false;document.body.classList.add('demo-running');
  const startAt=performance.now()+2000;
  try{
   await resume();if(demoSession!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
@@ -1367,15 +1378,21 @@ async function startDemo(id){
  }catch(e){if(demoSession===run){finishDemo();status(e.message,true);}}
 }
 function consumeDemoEvent(e){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
+function demoModeTarget(e){return !!e.target?.closest?.('#modePrev,#mode');}
+function demoModeKey(e){return (e.code==='BracketLeft'||e.code==='BracketRight')&&!e.isComposing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey;}
 window.addEventListener('keydown',e=>{
- if(demoSession){demoCanceledKeys.add(e.code);consumeDemoEvent(e);finishDemo();return;}
+ if(demoSession){
+  demoCanceledKeys.add(e.code);consumeDemoEvent(e);
+  if(demoModeKey(e)){if(!e.repeat)cycleDisplayMode(e.code==='BracketLeft'?-1:1);return;}
+  finishDemo();return;
+ }
  if(demoCanceledKeys.has(e.code)){if(e.repeat){consumeDemoEvent(e);return;}demoCanceledKeys.delete(e.code);}
  demoSuppressClick=false;
 },true);
 window.addEventListener('keyup',e=>{if(demoCanceledKeys.delete(e.code))consumeDemoEvent(e);},true);
-window.addEventListener('pointerdown',e=>{demoSuppressClick=!!demoSession;if(demoSession){consumeDemoEvent(e);finishDemo();}},true);
-window.addEventListener('touchstart',e=>{if(demoSession){demoSuppressClick=true;consumeDemoEvent(e);finishDemo();}},{capture:true,passive:false});
-window.addEventListener('click',e=>{if(demoSession||demoSuppressClick){demoSuppressClick=false;consumeDemoEvent(e);finishDemo();}},true);
+window.addEventListener('pointerdown',e=>{if(demoSession&&demoModeTarget(e)&&e.button===0){demoSuppressClick=false;return;}demoSuppressClick=!!demoSession;if(demoSession){consumeDemoEvent(e);finishDemo();}},true);
+window.addEventListener('touchstart',e=>{if(demoSession&&!demoModeTarget(e)){demoSuppressClick=true;consumeDemoEvent(e);finishDemo();}},{capture:true,passive:false});
+window.addEventListener('click',e=>{if(demoSession&&demoModeTarget(e)){demoSuppressClick=false;return;}if(demoSession||demoSuppressClick){demoSuppressClick=false;consumeDemoEvent(e);finishDemo();}},true);
 window.addEventListener('contextmenu',e=>{if(demoSession||demoSuppressClick){consumeDemoEvent(e);finishDemo();}},true);
 for(const b of demoButtons)b.onclick=()=>startDemo(b.dataset.demo);
 
@@ -1647,9 +1664,10 @@ for(const type of ['fullscreenchange','webkitfullscreenchange','mozfullscreencha
 for(const type of ['fullscreenerror','webkitfullscreenerror','mozfullscreenerror','MSFullscreenError'])document.addEventListener(type,()=>{if(fullscreenPending)fullscreenFailure();});
 updateFullscreenButton();
 function cycleDisplayMode(direction){
- if(demoSession||blocked())return;
+ if(blocked())return;
  const configuration=$('configuration'),count=configurationModes.length;
- releaseLayoutInputs();
+ // Demo notes have their own voices and highlights; keep them intact during layout changes.
+ if(!demoSession)releaseLayoutInputs();
  configuration.value=configurationModes[(configurationModes.indexOf(configuration.value)+direction+count)%count];
  applyConfiguration();save();
 }
@@ -1680,7 +1698,7 @@ async function prepareSounds(){
   await loadSamples();
   if(!samples.size)status("Accordion recordings could not be loaded; using synthesized sounds.",true);
  }catch(e){iosPending=false;status(e.message,true);}
- finally{$('loadingBanner').hidden=true;updateDemoButtons();}
+ finally{$('loadingBanner').hidden=true;updateDemoButtons();scheduleIncomingABC();}
 }
 $('enableButton').onclick=async()=>{$('enableButton').disabled=true;$('enableError').textContent='';try{await resume();if(ctx.state!=='running')throw Error('Audio is not running.');$('enable').close();await prepareSounds();}catch(e){$('enableError').textContent=e.message;}finally{$('enableButton').disabled=false;}};
 $('enable').addEventListener('cancel',e=>e.preventDefault());
@@ -1904,34 +1922,80 @@ function importSelectLive(button){
  return true; // imported automatic accompaniment has exclusive chord-matrix ownership
 }
 function stopImportedBackup(){if(!importRun||importedTune.chords.length)return false;importLiveButton=null;importLiveVersion++;showImportChord(null);for(const v of guitarVoices)if(v.rhythm===importRun)releaseVoice(v);return true;}
+// ABC playback has its own meter-relative grid, based on abcjs's default
+// boom/chick patterns. Demos use the same resolver; interactive rhythms are unchanged.
+const importBassPatterns=Object.freeze({
+ '2/4':['root','brush'],
+ '3/4':['root','brush','brush'],
+ '4/4':['root','brush','fifth','brush'],
+ '6/8':['root','rest','brush','fifth','rest','brush'],
+ '9/8':['root','rest','brush','fifth','rest','brush','fifth','rest','brush'],
+ '12/8':['root','rest','brush','fifth','rest','brush','root','rest','brush','fifth','rest','brush']
+});
+const importBassThresholds=Object.freeze({'2/4':1,'3/4':1,'4/4':2,'6/8':2,'9/8':2,'12/8':2});
+// Track the root pitch class rather than the chord quality, as abcjs does.
+function importBassRoot(button){return button?.dataset.chord.match(/^[A-G][#b]?/)?.[0]??null;}
+function importBassStroke(kind,mode){return [kind,kind==='rest'?0:kind==='brush'?(mode==='waltz'?.60:.72):.92];}
+// This state belongs to a single measure. An explicit chord at the following
+// position keeps the alternate bass; otherwise a new bass root is established
+// before alternating. Explicit annotations can fill normally silent positions.
+function resolveImportBass(kind,root,explicit,nextExplicit,state,multiple){
+ if(kind==='root'){if(!nextExplicit)state.lastRoot=root;return kind;}
+ if(kind==='fifth'&&multiple&&!nextExplicit){
+  if(state.lastRoot===root){state.lastRoot=null;return 'fifth';}
+  state.lastRoot=root;return 'root';
+ }
+ if(kind==='rest'&&explicit&&multiple)return 'brush';
+ return kind;
+}
 function compileImported(tune,hornpipeSwing){
- const backupMode=importRhythmMode(tune.mode);
- const seconds=60/tune.bpm/tune.beat,pattern=rhythmPatterns[backupMode];
- // Imported reels and hornpipes share straight quarter-note guitar strokes.
- // Melody swing and the displayed tempo unit are independent of the backup.
- const step=(backupMode==='reel'||backupMode==='hornpipebass')?2:tune.beat/pattern.div;
+ const backupMode=importRhythmMode(tune.mode),seconds=60/tune.bpm/tune.beat;
+ const pattern=importBassPatterns[tune.meter],step=8/Number(tune.meter.split('/')[1]);
  const melody=tune.events.map(e=>({t:e.t*seconds,d:e.d*seconds,n:e.n}));
- const guitar=[];let ci=0,button=null,lastName=null;const chordEvents=tune.chords;
- // Keep an opening pickup silent only when another measure follows; align the timing grid at complete bar boundaries.
- // The guitar pattern phase is chord-relative, independent of that timing grid.
- let phase=0,next=0,started=false,chordPhase=0;const eps=1e-7,stepsPerBar=tune.measure/step;
+ const guitar=[],chordEvents=tune.chords,eps=1e-7;let ci=0,carry=null;
  for(let i=0;i<tune.barStarts.length;i++){
-  const bar=tune.barStarts[i],end=bar.t+bar.d;
-  if(!started&&i===0&&tune.pickup&&tune.barStarts.length>1){while(ci<chordEvents.length&&chordEvents[ci].t<end-eps){lastName=chordEvents[ci++].name;button=importChordButton(lastName);}next=end;continue;}
-  if(!started){phase=0;next=bar.t;}else if(bar.d>=tune.measure-eps){phase=Math.round(phase/stepsPerBar)*stepsPerBar;next=bar.t;}started=true;
-  // Complementary short bars at repeat/part boundaries share one continuous grid.
-  while(next<end-eps){const index=phase%pattern.steps.length,w=rhythmStepWeight(backupMode,index,hornpipeSwing),duration=step*w;
-   const at=next;let initialBass=false;
-   while(ci<chordEvents.length&&chordEvents[ci].t<=at+eps){const name=chordEvents[ci++].name;if(name!==lastName||!button){lastName=name;button=importChordButton(name);initialBass=true;}}
-   // Every new harmony starts at pattern step zero, even mid-measure.
-   // Retain the existing timing grid and swing durations.
-   if(initialBass)chordPhase=0;
-   const playIndex=chordPhase++%pattern.steps.length;
-   guitar.push({t:at*seconds,d:duration*seconds,step:playIndex,button,initialBass:initialBass||guitar.length===0});
-   next+=duration;phase++;
+  const bar=tune.barStarts[i],end=bar.t+bar.d,count=Math.ceil(bar.d/step-eps);
+  if(count<=0)continue;
+  const short=bar.d<tune.measure-eps&&bar.d/step<=importBassThresholds[tune.meter]+eps;
+  const slots=new Map();let declarations=0,firstOffset=null;
+  // Carry the previous harmony across barlines, without re-starting the rhythm.
+  // Quantize all annotations consistently, including single fractional-beat chords.
+  while(ci<chordEvents.length&&chordEvents[ci].t<end-eps){
+   const e=chordEvents[ci++],at=Math.max(0,Math.round((e.t-bar.t)/step+eps));
+   if(firstOffset===null)firstOffset=e.t-bar.t;
+   slots.set(at,importChordButton(e.name));declarations++;
   }
+  const multiple=declarations+(carry&&(firstOffset===null||firstOffset>eps)?1:0)>1;
+  const state={lastRoot:null};let button=carry;
+  // Preserve the existing ability to play a one-bar chord-only fragment, even
+  // when it is shorter than the default abcjs silent-measure threshold.
+  const chordFragment=tune.barStarts.length===1&&!tune.events.length&&chordEvents.length>0&&short;
+  for(let j=0;j<count;j++){
+   const explicit=slots.has(j);if(explicit)button=slots.get(j);
+   const kind=short&&!chordFragment?'rest':pattern[j%pattern.length];
+   let resolved=button?resolveImportBass(kind,importBassRoot(button),explicit,slots.has(j+1),state,multiple):kind;
+   if(chordFragment&&explicit&&(!guitar.length||!guitar.some(e=>e.button&&e.stroke[0]!=='rest')))resolved='root';
+   const at=bar.t+j*step,d=Math.min(step,end-at);
+   // Retain silent grid events for live accompaniment and chord highlighting.
+   guitar.push({t:at*seconds,d:d*seconds,step:j,button,initialBass:explicit,bar:i,kind,stroke:importBassStroke(resolved,backupMode),short:short&&!chordFragment});
+  }
+  // A chord rounded beyond a short bar becomes the carried harmony, rather
+  // than generating an event past the written barline.
+  if(slots.size)carry=[...slots.values()].pop();else carry=button;
+  if(chordFragment&&!guitar.some(e=>e.button&&e.stroke[0]!=='rest')&&carry){const e=guitar[guitar.length-1];e.button=carry;e.stroke=importBassStroke('root',backupMode);}
  }
  return {melody,guitar,duration:tune.length*seconds,backupMode};
+}
+// No future live harmony is known: keep the same grid and establish a new
+// root at an alternate-bass position if needed. Reset bass memory at each bar.
+function resolveLiveImportStroke(run,e,button,version){
+ if(run.liveBar!==e.bar){run.liveBar=e.bar;run.liveBass={lastRoot:null,changed:false};}
+ const explicit=run.liveVersion!==version;run.liveVersion=version;
+ if(!button){run.liveBass.lastRoot=null;return importBassStroke('rest',run.mode);}
+ if(e.short)return importBassStroke('rest',run.mode);
+ if(explicit&&e.step>0)run.liveBass.changed=true;
+ const kind=resolveImportBass(e.kind,importBassRoot(button),explicit,false,run.liveBass,run.liveBass.changed||(e.kind==='fifth'&&run.liveBass.lastRoot===null));
+ return importBassStroke(kind,run.mode);
 }
 function importedTick(run){
  if(importRun!==run)return;
@@ -1939,17 +2003,15 @@ function importedTick(run){
  const now=ctx.currentTime;let elapsed=now-run.start;
  if(importLoop&&elapsed>=run.duration&&run.duration>0){
   const cycles=Math.floor(elapsed/run.duration);run.start+=cycles*run.duration;elapsed=now-run.start;
-  run.mi=run.gi=run.vi=run.ci=0;run.currentNote=null;run.liveVersion=-1;run.liveChordPhase=0;
+  run.mi=run.gi=run.vi=run.ci=0;run.currentNote=null;run.liveVersion=-1;run.liveBar=-1;run.liveBass={lastRoot:null};
   importPosition=0;importNote=null;showImportChord(importedTune.chords.length?null:importLiveButton);render();
  }
  const limit=elapsed+.055;
  if(elapsed>=run.duration+.20){stopImported(true);return;}
  while(run.mi<run.melody.length&&run.melody[run.mi].t<=limit){const e=run.melody[run.mi++];if(e.t+e.d>elapsed){const at=Math.max(now+.004,run.start+e.t);demoReed(run,e.n,at,Math.max(.01,run.start+e.t+e.d-at));}}
  while(run.gi<run.guitar.length&&run.guitar[run.gi].t<=limit){const e=run.guitar[run.gi++],button=importedTune.chords.length?e.button:importLiveButton;
-  const activation=importedTune.chords.length?e.initialBass:run.liveVersion!==importLiveVersion;run.liveVersion=importLiveVersion;
-  let stepIndex=e.step;
-  if(!importedTune.chords.length&&button){if(activation)run.liveChordPhase=0;stepIndex=run.liveChordPhase++%rhythmPatterns[run.mode].steps.length;}
-  if(button&&e.t>=elapsed-.03){run.button=button;const step=run.mode==='polka'&&activation?['root',.92]:rhythmPatterns[run.mode].steps[stepIndex];playRhythmStep(run,Math.max(now+.004,run.start+e.t),step,e.d);}
+  const stroke=importedTune.chords.length?e.stroke:resolveLiveImportStroke(run,e,button,importLiveVersion);
+  if(button&&e.t>=elapsed-.03){run.button=button;playRhythmStep(run,Math.max(now+.004,run.start+e.t),stroke,e.d);}
  }
  while(run.vi<run.melody.length&&run.melody[run.vi].t<=elapsed)run.currentNote=run.melody[run.vi++];
  const e=run.currentNote,n=e&&elapsed<e.t+e.d-Math.min(.025,e.d*.14)?e.n:null;
@@ -1965,7 +2027,7 @@ async function startImported(tempoPreview=false){
  const tune=importedTune,compiled=compileImported(tune,+$('hornpipeSwing').value/100);
  // Filter only the scheduled tracks; retain the original musical clock and duration.
  if(tune.chords.length){if(importPlaybackMode==='melody')compiled.guitar=[];if(importPlaybackMode==='chords')compiled.melody=[];}
- const offset=Math.min(importPosition,compiled.duration);const run={...compiled,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,liveVersion:-1,liveChordPhase:0};
+ const offset=Math.min(importPosition,compiled.duration);const run={...compiled,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,liveVersion:-1,liveBar:-1,liveBass:{lastRoot:null}};
  importRun=run;updateImportUI();
  try{await resume();if(importRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
   run.start=ctx.currentTime+(tempoPreview?.004:.045)-offset;
@@ -1981,10 +2043,18 @@ function clampImportPanel(){
  const r=importPanel.getBoundingClientRect(),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
  importPanel.style.left=Math.max(4,Math.min(w-r.width-4,r.left))+'px';importPanel.style.top=Math.max(4,Math.min(h-r.height-4,r.top))+'px';
 }
+function splitImportText(text){
+ if(typeof text!=='string'||text.length>8*1024*1024)throw Error('ABC text is too large (8 MB limit).');
+ const entries=ABCImport.split(text);if(!entries.length)throw Error('No ABC tunes found.');if(entries.length>10000)throw Error('Too many tunes in this file.');return entries;
+}
+function openImportEntries(entries){
+ importEntries=entries;
+ if(entries.length===1){try{acceptImported(entries[0],entries);}catch(e){showImportDialog(entries,e.message);}return;}
+ showImportDialog(entries);
+}
 function installImport(){
  $('importABC').onclick=()=>{if(demoSession||blocked()||loading)return;stopAll();importReadToken++;importInput.value='';if(IS_IOS)importInput.removeAttribute('accept');else importInput.accept='.abc,.txt,text/plain';importInput.click();};
- importInput.onchange=async()=>{const file=importInput.files?.[0],token=++importReadToken;importInput.value='';if(!file)return;try{if(file.size>8*1024*1024)throw Error('ABC file is too large (8 MB limit).');const text=await file.text();if(token!==importReadToken||blocked()||demoSession)return;const entries=ABCImport.split(text);if(!entries.length)throw Error('No ABC tunes found.');if(entries.length>10000)throw Error('Too many tunes in this file.');importEntries=entries;
-  if(entries.length===1){try{acceptImported(entries[0],entries);}catch(e){showImportDialog(entries,e.message);}return;}showImportDialog(entries);
+ importInput.onchange=async()=>{const file=importInput.files?.[0],token=++importReadToken;importInput.value='';if(!file)return;try{if(file.size>8*1024*1024)throw Error('ABC file is too large (8 MB limit).');const text=await file.text();if(token!==importReadToken||blocked()||demoSession)return;openImportEntries(splitImportText(text));
  }catch(e){if(token===importReadToken&&!blocked()&&!demoSession)showImportDialog([],e.message);}};
  $('abcConfirm').onclick=()=>{const entry=importEntries[+$('abcTuneSelect').value];if(!entry)return;try{acceptImported(entry,importEntries);importDialog.close();}catch(e){$('abcImportError').textContent=e.message;}};
  $('abcTuneSelect').onchange=()=>{$('abcImportError').textContent='';};$('abcCancel').onclick=()=>importDialog.close();
@@ -2017,6 +2087,107 @@ function showImportDialog(entries,error='',selectedIndex=0){
 function acceptImported(entry,entries=[entry]){const tune=ABCImport.parse(entry,importNormalSettings?.tempo??+$('tempo').value);const sameBook=loadedImportEntries===entries;stopAll();if(!importNormalSettings)importNormalSettings={mode:$('strumMode').value,tempo:+$('tempo').value,manualChord};importedTune=tune;loadedImportEntries=entries;loadedImportIndex=entries.indexOf(entry);importPosition=0;const available=tune.events.length?(tune.chords.length?['both','melody','chords']:['melody']):['chords'];if(!available.includes(importPlaybackMode))importPlaybackMode=available.includes('melody')?'melody':'chords';if(!sameBook){importPanel.style.left='';importPanel.style.top='';importPanel.style.transform='';}updateImportUI();clampImportPanel();}
 installImport();
 
+// Incoming ABC: match the Tin Whistle Player bulk protocol and Deflate/Base64URL
+// ?def= links. Neither transport plays audio.
+const incomingABCLimit=8*1024*1024;
+const incomingABCOrigin='https://michaeleskin.com';
+const incomingABCProtocol={ready:'abcjsEskinWebsiteBuilderReady',load:'abcjsEskinWebsiteBuilderLoadABC',loaded:'abcjsEskinWebsiteBuilderABCLoaded'};
+const incomingABCSeen=new Map();
+let pendingIncomingABC=null,incomingABCTimer=null;
+function scheduleIncomingABC(){
+ if(!pendingIncomingABC||incomingABCTimer!==null)return;
+ incomingABCTimer=setTimeout(()=>{incomingABCTimer=null;flushIncomingABC();},0);
+}
+function flushIncomingABC(){
+ const pending=pendingIncomingABC;if(!pending)return;
+ // A later explicit file import, tune selection or player close wins.
+ if(pending.token!==importReadToken){pendingIncomingABC=null;return;}
+ if(blocked()||demoSession||loading||!$('loadingBanner').hidden)return;
+ pendingIncomingABC=null;
+ if(pending.error){showImportDialog([],pending.error);return;}
+ // Match the file chooser: a new collection stops audio, then presents its tunes.
+ // Parse a single tune before stopping audio, preserving the current tune on error.
+ if(pending.entries.length>1)stopAll();
+ openImportEntries(pending.entries);
+}
+function queueIncomingABC(entries,error='',token=++importReadToken){
+ if(token!==importReadToken)return;
+ pendingIncomingABC={entries,error,token};scheduleIncomingABC();
+}
+document.addEventListener('close',scheduleIncomingABC,true);
+function incomingABCSources(){
+ const targets=[];if(window.opener)targets.push(window.opener);
+ if(window.parent&&window.parent!==window&&!targets.includes(window.parent))targets.push(window.parent);
+ return targets;
+}
+function notifyIncomingABCReady(){
+ for(const target of incomingABCSources()){try{target.postMessage({type:incomingABCProtocol.ready},'*');}catch(_){} }
+}
+window.addEventListener('message',event=>{
+ // Same source/origin checks as the Tin Whistle Player. In local-file mode,
+ // require an actual opener or parent instead of accepting arbitrary origins.
+ const sources=incomingABCSources();
+ if(sources.length&&!sources.includes(event.source))return;
+ if(location.protocol==='file:'){if(!sources.includes(event.source))return;}
+ else if(event.origin!==location.origin&&event.origin!==incomingABCOrigin)return;
+ const data=event.data,protocol=incomingABCProtocol;
+ if(!data||typeof data!=='object'||data.type!==protocol.load||typeof data.abc!=='string')return;
+ if(!data.abc.trim())return;
+ const id=data.messageId??'';
+ if(typeof id!=='string'||id.length>256)return;
+ const key=event.origin+':'+id;
+ const ack=count=>{try{event.source.postMessage({type:protocol.loaded,messageId:id,tuneCount:count},event.origin&&event.origin!=='null'?event.origin:'*');}catch(_){} };
+ if(id&&incomingABCSeen.has(key)){ack(incomingABCSeen.get(key));return;}
+ try{
+  if(data.abc.length>incomingABCLimit||new TextEncoder().encode(data.abc).byteLength>incomingABCLimit)throw Error('ABC text is too large (8 MB limit).');
+  const entries=splitImportText(data.abc);
+  queueIncomingABC(entries);
+  // Confirm receipt of the collection, even if iOS is waiting for Enable Playback
+  // or the user still needs to choose a tune. Unsupported tunes use normal errors.
+  if(id){incomingABCSeen.set(key,entries.length);if(incomingABCSeen.size>256)incomingABCSeen.delete(incomingABCSeen.keys().next().value);}
+  ack(entries.length);
+ }catch(error){queueIncomingABC([],'Unable to load transferred ABC: '+(error?.message||error));}
+});
+async function inflateIncomingABC(bytes){
+ // Native streaming decoding avoids a dependency on normal instrument visits.
+ // Older browsers can use the same Pako library as the Tin Whistle Player.
+ let stream=null;
+ if(typeof DecompressionStream==='function'){try{stream=new DecompressionStream('deflate');}catch(_){} }
+ const decoder=new TextDecoder('utf-8',{fatal:true});let size=0;const parts=[];
+ const collect=chunk=>{size+=chunk.byteLength;if(size>incomingABCLimit)throw Error('Shared ABC is too large (8 MB limit).');parts.push(decoder.decode(chunk,{stream:true}));};
+ if(stream){
+  const reader=new Blob([bytes]).stream().pipeThrough(stream).getReader();
+  try{for(;;){const {done,value}=await reader.read();if(done)break;collect(value);}}
+  catch(error){try{await reader.cancel();}catch(_){}throw error;}
+  finally{reader.releaseLock();}
+ }else{
+  if(!window.pako?.Inflate)await new Promise((resolve,reject)=>{
+   const script=document.createElement('script');let timer;
+   const done=error=>{clearTimeout(timer);script.onload=script.onerror=null;if(error){script.remove();reject(error);}else resolve();};
+   script.onload=()=>done(window.pako?.Inflate?null:Error('The compression library is unavailable.'));
+   script.onerror=()=>done(Error('The compression library could not be loaded.'));
+   timer=setTimeout(()=>done(Error('The compression library could not be loaded.')),10000);
+   script.src='https://michaeleskin.com/tools/pako.min.js?cb=20260920_1125';document.head.append(script);
+  });
+  const inflater=new window.pako.Inflate({chunkSize:65536});inflater.onData=collect;
+  if(!inflater.push(bytes,true)||inflater.err||!inflater.ended)throw Error('Invalid compressed ABC data.');
+ }
+ parts.push(decoder.decode());return parts.join('');
+}
+async function loadIncomingABCLink(search=location.search){
+ const params=new URLSearchParams(search);if(!params.has('def'))return;
+ const token=++importReadToken;
+ try{
+  const payload=params.get('def');
+  if(!payload||payload.length>incomingABCLimit||!/^[a-z0-9_+/-]+={0,2}$/i.test(payload))throw Error('The share-link data is invalid.');
+  const unpadded=payload.replace(/=+$/,'');if(unpadded.length%4===1)throw Error('The share-link data is invalid.');
+  const input=atob(unpadded.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-unpadded.length%4)%4));
+  const text=await inflateIncomingABC(Uint8Array.from(input,c=>c.charCodeAt(0)));
+  if(token!==importReadToken)return;
+  queueIncomingABC(splitImportText(text),'',token);
+ }catch(error){queueIncomingABC([],'Unable to open ABC share link: '+(error?.message||error),token);}
+}
+
 restore();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
 // Register layout observers only after all DOM references and startup settings are initialized.
 if(typeof ResizeObserver!=='undefined'){
@@ -2025,6 +2196,9 @@ if(typeof ResizeObserver!=='undefined'){
 window.addEventListener('resize',sizeUprightBoard);
 if(IS_IOS){$('enable').showModal();}
 else prepareSounds();
+// Install and initialize before announcing readiness; retries are idempotent.
+[0,250,800,1500,3000].forEach(delay=>setTimeout(notifyIncomingABCReady,delay));
+void loadIncomingABCLink();
 </script>
 </body>
 </html>
