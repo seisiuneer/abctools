@@ -702,6 +702,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the player to adjust the playback speed, then click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the original tempo.</p>
 <p>Drag the player's title to move it or click <span class="setting-name">×</span> to close it and return to your previous rhythm and tempo.</p>
+<p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored. Swing directives are supported. Playback uses the Guitarccordion sounds and volume settings.</p>
 <p>Some ABC tunes use notation or chords that this player does not support. If a tune cannot be played, choose another.</p>
 <hr>
 <h3>Settings</h3>
@@ -1691,8 +1692,22 @@ const ABCImport=(()=>{
  const validChords=new Set(['C','D','Em','F','G','A','E','Gm','Dm','Bb','Eb','Am','Bm','F#m']);
  const clean=s=>s.replace(/\r\n?/g,'\n').replace(/^\uFEFF/,'');
  const stripComment=s=>{let q=false;for(let i=0;i<s.length;i++){if(s[i]==='"')q=!q;if(s[i]==='%'&&!q)return s.slice(0,i);}return s;};
+ // Ignore opaque multiline directives before identifying tunes or musical fields.
+ // Match each block's own closing directive; a missing terminator is an error,
+ // rather than silently swallowing the remainder of a tunebook.
+ function stripDirectiveBlocks(text){
+  let block=null;const lines=[];
+  for(const line of clean(text).split('\n')){
+   const marker=/^[\t ]*%%(begin|end)([a-z][\w-]*)(?=\s|%|$)/i.exec(line);
+   if(block){if(marker&&marker[1].toLowerCase()==='end'&&marker[2].toLowerCase()===block)block=null;continue;}
+   if(marker&&marker[1].toLowerCase()==='begin'){block=marker[2].toLowerCase();continue;}
+   lines.push(line);
+  }
+  if(block)fail('Unclosed %%begin'+block+' directive block.');
+  return lines.join('\n');
+ }
  function split(text){
-  text=clean(text);const starts=[]; // ABC file-level defaults retained
+  text=stripDirectiveBlocks(text);const starts=[]; // ABC file-level defaults retained
   for(const m of text.matchAll(/^\s*X\s*:/gm)){if(starts.length>=10000)fail('Too many tunes in this file.');starts.push(m.index);}
   if(!starts.length){if(/^\s*T\s*:/m.test(text)&&/^\s*K\s*:/m.test(text))return [{title:title(text),text,ref:'1'}];return [];}
   const pre=text.slice(0,starts[0]);const defaults=pre.split('\n').filter(s=>/^\s*[MLQKR]\s*:/.test(s)||/^\s*%{1,2}swing\b/i.test(s)).join('\n');
@@ -1713,13 +1728,16 @@ const ABCImport=(()=>{
   if(entry.text.length>512*1024)fail('ABC tune is too large (512 KB limit).');
   const fields={},body=[];let inBody=false,swing=0,swingSet=false;const voiceIds=new Set();
   // Scan voice declarations before rhythm or pitch validation, including inline fields.
-  const voiceText=clean(entry.text).split('\n').map(stripComment).join('\n').replace(/"[^"\n]*"/g,'');
+  const source=stripDirectiveBlocks(entry.text);
+  const voiceText=source.split('\n').filter(line=>!/^\s*I:/.test(line)).map(stripComment).join('\n').replace(/"[^"\n]*"/g,'').replace(/\[I:[^\]\n]*\]/g,'');
   const declarations=[...voiceText.matchAll(/(?:^\s*V:\s*|\[V:\s*)([^\s\]]+)/gm)];
   if(new Set(declarations.map(m=>m[1])).size>1)fail('Multiple voices are not supported.');
-  for(const raw of clean(entry.text).split('\n')){
+  for(const raw of source.split('\n')){
    const directive=/^\s*%{1,2}swing\b(.*)$/i.exec(raw);
    if(directive){const value=directive[1].split('%')[0].trim();if(value&&!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value))fail('Invalid %swing fraction: '+value);const next=value?Number(value):.25;if(!Number.isFinite(next)||next<0||next>=1)fail('%swing fraction must be from 0 to less than 1.');if(body.length&&swingSet&&next!==swing)fail('Mid-tune %swing changes are not supported.');swing=next;swingSet=true;continue;}
-   if(/^\s*%%/.test(raw)){if(/^\s*%%(?:MIDI|score|staves|transpose|voice|playtempo|propagate-accidentals)\b/i.test(raw))fail('Unsupported playback directive: '+raw.trim());continue;}
+   // Ignore external ABC directives (including MIDI programs and volumes).
+   // Swing is handled above; the actual musical fields and body are still validated.
+   if(/^\s*%%/.test(raw))continue;
    const line=stripComment(raw).trim();if(!line)continue;
    const f=/^([A-Za-z]):\s*(.*)$/.exec(line);
    if(f){const [,name,value]=f;if(name==='V'){if(/\b(?:transpose|octave|middle|clef|sound|shift)\s*=/i.test(value))fail('Unsupported voice pitch settings.');voiceIds.add(value.split(/\s/)[0]);if(voiceIds.size>1)fail('Multiple voices are not supported.');if(inBody)body.push('[V:'+value+']');continue;}
@@ -1779,7 +1797,7 @@ const ABCImport=(()=>{
     if(/last time|final|thru|da capo|dal segno|\bD\.?C\.?\b|\bD\.?S\.?\b/i.test(name))fail('Unsupported text-directed repeat: '+name);
     continue;
    }
-   if(c==='['&&/^\[[A-Za-z]:/.test(s.slice(i))){const end=s.indexOf(']',i);if(end<0)fail('Unclosed inline field.');const field=s[i+1],val=s.slice(i+3,end).trim();i=end+1;if(field==='K'){signature=key(val);acc={};}else if(field==='V'){if(/\b(?:transpose|octave|middle|clef|sound|shift)\s*=/i.test(val))fail('Unsupported voice pitch settings.');voiceIds.add(val.split(/\s/)[0]);if(voiceIds.size>1)fail('Multiple voices are not supported.');}else fail('Unsupported inline '+field+': field.');continue;}
+   if(c==='['&&/^\[[A-Za-z]:/.test(s.slice(i))){const end=s.indexOf(']',i);if(end<0)fail('Unclosed inline field.');const field=s[i+1],val=s.slice(i+3,end).trim();i=end+1;if(field==='K'){signature=key(val);acc={};}else if(field==='V'){if(/\b(?:transpose|octave|middle|clef|sound|shift)\s*=/i.test(val))fail('Unsupported voice pitch settings.');voiceIds.add(val.split(/\s/)[0]);if(voiceIds.size>1)fail('Multiple voices are not supported.');}else if(field!=='I')fail('Unsupported inline '+field+': field.');continue;}
    const bm=/^(?:(:\|\|:|:\|:|\|\|:|:\|\||\|:|:\||::|\|\]|\[\||\|\||\|)(?:\s*\[?([12])(?![\d,-]))?|\[([12])(?![\d,-]))/.exec(s.slice(i));
    if(bm){const mark=bm[1],ending=+(bm[2]||bm[3]||0);if(mark?.startsWith(':'))bar.end=true;flush();if(mark?.endsWith(':'))bar.start=true;if(ending)bar.ending=ending;i+=bm[0].length;continue;}
    if(c==='['||c==='&'||c===':')fail('Unsupported chord, voice overlay or repeat near '+s.slice(i,i+18));
