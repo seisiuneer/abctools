@@ -867,7 +867,7 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 <div id="abcTransport"><button id="abcRewind" type="button" title="Rewind to beginning" aria-label="Rewind to beginning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="4" y="4" width="3" height="16" rx=".6"/><path d="M20 4 8 12l12 8z"/></svg></button><button id="abcPlay" type="button" title="Play tune" aria-label="Play tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPlayIcon"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPauseIcon" hidden><rect x="6" y="4" width="4" height="16" rx=".8"/><rect x="14" y="4" width="4" height="16" rx=".8"/></svg></button><button id="abcStop" type="button" title="Stop tune" aria-label="Stop tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button id="abcLoop" type="button" aria-pressed="false" title="Loop tune playback" aria-label="Loop tune playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="abcChooseTune" type="button" hidden>Choose Tune</button></section>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 12.12</p>
+<p class="version">Version 12.13</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -965,6 +965,7 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 <p>To restore a backup or use a collection from another device, choose <span class="setting-name">Load Collection</span> and select the saved file.</p>
 <p>Choose <span class="setting-name">Merge</span> to add the loaded sets to your existing collection; identical sets are skipped and conflicting names are renamed.</p>
 <p>Choose <span class="setting-name">Replace</span> to replace all your existing custom sets with the loaded collection.</p>
+<p>After a successful Merge or Replace, the first chord set in the loaded file (if any) is selected on the playing grid. Manage Chord Sets stays open so you can edit your sets.</p>
 <p>Choose <span class="setting-name">Cancel</span> if you do not want to load the collection.</p>
 <p>On a desktop browser, drag and drop a single saved chord set collection file anywhere on the tool to stop playback, replace all custom chord sets without confirmation, and open the chord set selector. Invalid files are not imported.</p>
 <hr>
@@ -2949,8 +2950,10 @@ $('loadStackCollection').onclick=()=>{stackFileInput.value='';if(IS_IOS)stackFil
 stackFileInput.onchange=async()=>{const file=stackFileInput.files?.[0],token=++stackReadToken;stackFileInput.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('Collection is too large (1 MB limit).');const data=validateStackCollection(JSON.parse(await file.text()));if(token!==stackReadToken||!$('chordSetsDialog').open)return;pendingStackCollection=data;$('stackLoadMessage').textContent='Load '+data.length+' chord set'+(data.length===1?'':'s')+' from “'+file.name+'”?';$('stackLoadError').textContent='';openStackDialog('stackLoadDialog','stackLoadTitle');}catch(e){if(token===stackReadToken&&$('chordSetsDialog').open)libraryMessage('Unable to load collection: '+e.message);}};
 function buildStackCollection(items,replace){const next=replace?[]:[...chordStacks];for(const item of items){if(!replace&&next.some(s=>stackNameKey(s.name)===stackNameKey(item.name)&&s.chords.join('|')===item.chords.join('|')))continue;next.push({id:stackId(),name:uniqueStackName(item.name,next),chords:[...item.chords]});}return next;}
 function commitStackCollection(replace){if(!pendingStackCollection)return;const next=buildStackCollection(pendingStackCollection,replace);if(next.length>chordSetLimit){$('stackLoadError').textContent='The resulting library would exceed 100 chord sets. Choose Replace or delete some sets first.';return;}
- // Retain the selected stack on Merge; Replace resets a deleted selection to All Chords.
- chordStacks=next;clearStackSearch();refreshChordSetMenu();applyChordSet(selectedChordSet);const ok=persistChordSets();renderStackLibrary();if(ok)libraryMessage('Collection loaded. '+next.length+' saved chord set'+(next.length===1?'':'s')+'.');$('stackLoadDialog').close();}
+ // Select the first set in file order, including an identical set skipped on Merge.
+ const first=pendingStackCollection[0];
+ const firstStack=first?(replace?next[0]:chordStacks.find(s=>stackNameKey(s.name)===stackNameKey(first.name)&&s.chords.join('|')===first.chords.join('|'))||next[chordStacks.length]):null;
+ chordStacks=next;clearStackSearch();applyChordSet(firstStack?.id??selectedChordSet);const ok=persistChordSets();renderStackLibrary();if(ok)libraryMessage('Collection loaded. '+next.length+' saved chord set'+(next.length===1?'':'s')+'.');$('stackLoadDialog').close();}
 $('cancelStackLoad').onclick=()=>$('stackLoadDialog').close();$('mergeStackCollection').onclick=()=>commitStackCollection(false);$('replaceStackCollection').onclick=()=>commitStackCollection(true);$('stackLoadDialog').addEventListener('close',()=>{pendingStackCollection=null;});
 
 
