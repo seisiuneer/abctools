@@ -11,7 +11,7 @@ gtag('js', new Date());
 gtag('config', 'G-VM0N9HL3MK');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Play acoustic guitar and B-system or C-system chromatic button accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta name="description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
 <title>Guitarccordion</title>
 <link rel="icon" type="image/png" sizes="64x64" href="https://michaeleskin.com/tools/img/guitarccordion_favicon.png">
 <link rel="canonical" href="https://michaeleskin.com/tools/guitarccordion.html">
@@ -20,20 +20,20 @@ gtag('config', 'G-VM0N9HL3MK');
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guitarccordion">
 <meta property="og:title" content="Guitarccordion">
-<meta property="og:description" content="Play acoustic guitar and B-system or C-system chromatic button accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta property="og:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
 <meta property="og:url" content="https://michaeleskin.com/tools/guitarccordion.html">
-<meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og6.jpg">
-<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og6.jpg">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1536">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Guitarccordion — a guitar and B-system or C-system chromatic button accordion hybrid.">
+<meta property="og:image:alt" content="Guitarccordion — a guitar and accordion hybrid.">
 <!-- Social media sharing -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guitarccordion">
-<meta name="twitter:description" content="Play acoustic guitar and B-system or C-system chromatic button accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
-<meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og6.jpg">
-<meta name="twitter:image:alt" content="Guitarccordion — a guitar and B-system or C-system chromatic button accordion hybrid.">
+<meta name="twitter:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
+<meta name="twitter:image:alt" content="Guitarccordion — a guitar and accordion hybrid.">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 html{color-scheme:dark} body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 35%,#35312a,#181613 75%);color:#f5ecdc;font:15px/1.4 system-ui,-apple-system,sans-serif}
@@ -56,6 +56,14 @@ dialog{width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 @media(max-width:400px){header{padding-inline:8px;gap:4px} header button{min-width:62px;padding:7px;font-size:12px}}
 @media(orientation:landscape) and (max-height:550px){#instrument{width:min(100%,400px,calc(max(190px,100dvh - 80px)*500/680))} header{padding-top:5px} main{gap:3px}}
 
+/* Piano accordion: the same reed hit targets and active-note color, with no visible labels. */
+.piano-key .button-face{fill:url(#pianoWhite);stroke:#252924;stroke-width:.65}
+.piano-key.accidental .button-face{fill:url(#pianoBlack);stroke:#101216;stroke-width:.85}
+.piano-key:focus-visible .button-face{stroke:#ffdf8c;stroke-width:1.5}
+/* Keep the gold fill inside the original key face and retain the dark key gaps. */
+.piano-key.active .button-face{fill:#ffc76c;stroke:#252924;stroke-width:.65}
+.piano-key.accidental.active .button-face{stroke:#101216;stroke-width:.85}
+.piano-key .key-shine{pointer-events:none}
 /* Three-column chord set and controls alongside the instrument. */
 .playing-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,16px);width:100%;max-width:810px}
 .playing-row #instrument{min-width:0;flex:0 1 auto;width:min(100%,520px,calc(max(240px,100dvh - 110px)*500/680))}
@@ -252,6 +260,10 @@ main{flex:1 1 auto;min-height:0;justify-content:safe center}
 .playing-row:is(.upright:not(.accordion-only),.chords-only,.guitar-only) .chord-bank button{min-height:0;height:100%;padding-block:0}
 .playing-row.upright #instrument,.playing-row.accordion-only #instrument{width:calc(var(--board-height,320px)*126/254);max-width:100%;height:auto}
 .playing-row.accordion-only #instrument{margin-top:0;align-self:center}
+/* In Chords + Accordion, align the board to the complete chord/control panel.
+   The matrix height remains independent; narrow screens limit the board width. */
+.playing-row.upright:not(.accordion-only) #instrument{width:calc(var(--side-accordion-height,var(--board-height,320px))*126/254);margin-top:0;align-self:center}
+body:not(.performance-view) .playing-row.upright:not(.accordion-only){gap:var(--side-accordion-gap,10px)}
 body.upright-layout main{padding:4px 12px 12px}
 body.upright-layout #status:not([hidden]){position:fixed;bottom:50px;left:50%;transform:translateX(-50%);background:#29251f;padding:6px 12px;border-radius:6px;z-index:5;max-width:calc(100% - 24px);width:max-content}
 @media(max-width:500px){body.upright-layout main{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}}
@@ -760,7 +772,7 @@ body.performance-view main,body.performance-view.upright-layout main{--performan
 body.performance-view.abc-loaded main{--performance-side-gutter:calc(4 * var(--display-control-width) + 3 * var(--corner-gap) + var(--corner-right) + 6px)}
 /* Keep the playing group centered, with equal side gutters or a compact top row. */
 body.performance-view main.performance-controls-above,body.performance-view.upright-layout main.performance-controls-above{padding-inline:var(--performance-safe-side);padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px)}
-body.performance-view.upright-layout main.performance-controls-above:has(.playing-row.accordion-only){padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 53px)}
+body.performance-view.upright-layout main.performance-controls-above:has(.playing-row.upright){padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 53px)}
 body.performance-view .playing-row{width:100%;max-width:none;gap:var(--performance-gap,8px);--upright-chord-width:var(--performance-chord-width,136px)}
 /* The hidden chord panel must not extend the page in solo accordion mode. */
 body.performance-view .playing-row.accordion-only .chord-panel{max-height:100%;overflow:hidden}
@@ -904,7 +916,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <g id="strings"></g><g id="stringHits"></g>
 </g>
 <!-- Pearloid accordion buttonboard; transformed according to the configuration. -->
-<g id="accordionBoard" transform="translate(309 362) rotate(-8) translate(57 119) scale(1.35 1.42) translate(-57 -119)"><rect x="-6" y="-8" width="126" height="254" rx="8" fill="#000" opacity=".27" transform="translate(3 5)"/><rect x="-6" y="-8" width="126" height="254" rx="7" id="accordionFace" fill="url(#accordionFinish)" stroke="#b2d5c5" stroke-width="2"/><rect x="-3" y="-5" width="120" height="248" rx="4" fill="url(#mottle)"/><g id="reedButtons"></g></g>
+<g id="accordionBoard" transform="translate(309 362) rotate(-8) translate(57 119) scale(1.35 1.42) translate(-57 -119)"><rect x="-6" y="-8" width="126" height="254" rx="8" fill="#000" opacity=".27" transform="translate(3 5)"/><rect x="-6" y="-8" width="126" height="254" rx="7" id="accordionFace" fill="url(#accordionFinish)" stroke="#b2d5c5" stroke-width="2"/><rect x="-3" y="-5" width="120" height="248" rx="4" fill="url(#mottle)"/><g id="reedButtons"></g><g id="pianoKeys" hidden></g></g>
 <g id="guitarBrand" font-family="Georgia,serif" text-anchor="middle" fill="#d4b48c"><text x="224" y="44" font-size="6.6" font-weight="bold">Guitarccordion</text><text x="224" y="55" font-size="8" letter-spacing="1">Co.</text></g>
 </svg>
 </div>
@@ -915,7 +927,8 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <select hidden aria-hidden="true" tabindex="-1" id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select>
 <div class="setting melody-setting"><label for="openInstrument">Melody Instrument</label><button id="openInstrument" type="button">Instrument…</button><span id="melodyInstrumentName" aria-live="polite">Built-in Accordion</span></div>
 <div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
-<div class="setting"><label for="accordionSystem">Accordion System</label><select id="accordionSystem"><option value="c" selected>C-System</option><option value="b">B-System</option></select></div>
+<div class="setting"><label for="accordionSystem">Accordion Style</label><select id="accordionSystem"><option value="piano" selected>Piano</option><option value="c">C-System Chromatic</option><option value="b">B-System Chromatic</option></select></div>
+<div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
@@ -923,7 +936,6 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
-<div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
 <dialog id="instrumentDialog" aria-labelledby="instrumentTitle"><h2 id="instrumentTitle" tabindex="-1" autofocus>Instrument</h2>
@@ -1003,10 +1015,10 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 13.15</p>
+<p class="version">Version 13.22</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
-<p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
+<p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
 <p>Play the melody on the accordion while accompanying it with guitar chords, either by strumming the strings yourself or using the automatic rhythms.</p>
 <p>Import ABC tunes to hear the melody, guitar accompaniment, or both.</p>
 <hr>
@@ -1026,8 +1038,8 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <hr>
 <h3>Playing the Guitar</h3>
 <p>Click or touch individual strings to pluck them, or swipe across the strings to strum.</p>
-<p>In either guitar layout, start your swipe well outside the leftmost or rightmost string to make it easier to strum all six strings; in the combined view, touching an accordion note button still plays that note.</p>
-<p>Choose <span class="setting-name">Chords + Guitar</span> using <span class="setting-name">Mode</span> or <span class="setting-name">Settings</span> for a dedicated guitar playing layout with no accordion buttons.</p>
+<p>In either guitar layout, start your swipe well outside the leftmost or rightmost string to make it easier to strum all six strings; in the combined view, touching an accordion button or piano key still plays that note.</p>
+<p>Use the <span class="setting-name">Mode</span> buttons to select <span class="setting-name">Chords + Guitar</span> for a dedicated guitar playing layout without the accordion.</p>
 <p>Use keys <span class="setting-name">1–6</span> to pluck the strings from lowest to highest.</p>
 <hr>
 <h3>Manual Chord Playing</h3>
@@ -1062,7 +1074,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Click <span class="setting-name">OK</span> to save the new tempo, or <span class="setting-name">Cancel</span> to restore the tempo from before the dialog was opened.</p>
 <p>Reels and hornpipes count half-note beats, polkas and waltzes count quarter-note beats, and jigs, slip jigs and slides count dotted-quarter-note beats.</p>
 <p><span class="setting-name">Jig (Chords)</span> has a subtle swing on subdivisions 4 and 5, while <span class="setting-name">Slip Jig (Chords)</span> swings subdivisions 1 and 2, and 4 and 5.</p>
-<p><span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Jig (Chords)</span> and <span class="setting-name">Slip Jig (Chords)</span> use full chord downstrokes on the main beats and lighter strokes on the higher sounding strings between them.</p>
+<p><span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Jig (Chords)</span> and <span class="setting-name">Slip Jig (Chords)</span> use full chord downstrokes on the main beats and lighter strokes on the higher-sounding strings between them.</p>
 <p><span class="setting-name">Jig (Bass + Chords)</span> uses a six-subdivision 6/8 pattern: root bass, rest, chord | alternate bass, rest, chord.</p>
 <p><span class="setting-name">Slip Jig (Bass + Chords)</span> uses a nine-subdivision 9/8 pattern: root bass, rest, chord | root bass, rest, chord | root bass, rest, chord.</p>
 <p><span class="setting-name">Slip Jig (Alternate Bass + Chords)</span> uses a nine-subdivision 9/8 pattern: root bass, rest, chord | alternate bass, rest, chord | alternate bass, rest, chord.</p>
@@ -1132,15 +1144,16 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Turn on <span class="setting-name">Show Labels</span> in <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons. The keys work even when the labels are hidden.</p>
 <hr>
 <h3>Playing the Accordion</h3>
-<p>Click or touch and hold any accordion button to play its note, then release to stop.</p>
-<p>Slide between buttons to change notes or use multiple fingers to play several notes together.</p>
-<p>The accordion supports the three primary rows of both <span class="setting-name">C-System</span> and <span class="setting-name">B-System</span> chromatic button accordions, covering B3–C6 with 26 buttons in either system.</p>
-<p>Notes ascend from bottom to top, with each column ascending in minor thirds.</p>
-<p><strong><span class="setting-name">C-System</span> (default)</strong> — The outer (right) column plays C, E♭, F♯ and A; the middle column plays C♯, E, G and B♭; and the inner (left) column plays B, D, F and G♯.</p>
-<p><strong><span class="setting-name">B-System</span></strong> — The outer (right) column plays B, D, F and G♯; the middle column plays C♯, E, G and B♭; and the inner (left) column plays C, E♭, F♯ and A.</p>
-<p>The <span class="setting-name">B-System</span> mirrors the <span class="setting-name">C-System</span> button arrangement horizontally, with B3 at the bottom of the outer column and C6 at the top of the inner column.</p>
-<p>Natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when <span class="setting-name">Show Labels</span> is off.</p>
-<p>The accordion is played using the mouse or touchscreen, not the computer keyboard.</p>
+<p>Press and hold any accordion button or piano key to play its note. Release it to stop the note.</p>
+<p>Slide between buttons or keys to change notes, or use multiple fingers to play several notes together.</p>
+<p><strong><span class="setting-name">Piano</span> (default)</strong> — A two-octave piano keyboard from C4 at the bottom to B5 at the top. Piano keys are always unlabeled.</p>
+<p>The accordion also supports the three primary rows of both <span class="setting-name">C-System Chromatic</span> and <span class="setting-name">B-System Chromatic</span> button accordions, covering B3–C6 with 26 buttons in either system.</p>
+<p>In the chromatic styles, notes ascend from bottom to top, with each column ascending in minor thirds.</p>
+<p><strong><span class="setting-name">C-System Chromatic</span></strong> — The outer (right) column plays C, E♭, F♯ and A; the middle column plays C♯, E, G and B♭; and the inner (left) column plays B, D, F and G♯.</p>
+<p><strong><span class="setting-name">B-System Chromatic</span></strong> — The outer (right) column plays B, D, F and G♯; the middle column plays C♯, E, G and B♭; and the inner (left) column plays C, E♭, F♯ and A.</p>
+<p>The B-System mirrors the C-System button arrangement horizontally, with B3 at the bottom of the outer column and C6 at the top of the inner column.</p>
+<p>On the button accordions, natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when <span class="setting-name">Show Labels</span> is off.</p>
+<p>Play the accordion using a mouse or touchscreen, not the computer keyboard.</p>
 <hr>
 <h3>Importing ABC Tunes</h3>
 <p>Click <span class="setting-name">Import ABC</span> to open an ABC file from your device. If prompted, select a tune and click <span class="setting-name">Choose</span>.</p>
@@ -1173,7 +1186,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <hr>
 <h3>Settings</h3>
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen. Opening <span class="setting-name">Settings</span> stops playback.</p>
-<p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> or <span class="setting-name">Accordion Only</span>.</p>
+<p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end. In Performance View, use the left and right arrow buttons in the upper-right corner instead.</p>
 <p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
 <p>The <span class="setting-name">Mode</span> buttons preserve the selected chord and any automatic accompaniment, including its tempo and rhythmic position, while releasing held accordion notes and active playing gestures. The new mode is automatically saved. Mode changes are also available during demo playback without interrupting either instrument.</p>
@@ -1182,24 +1195,24 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p><span class="setting-name">Chords Only</span> hides the instrument graphic while keeping the chord controls, manual strum buttons and guitar keyboard shortcuts available.</p>
 <p><span class="setting-name">Accordion Only</span> displays the upright accordion without the chord controls or guitar playing shortcuts. Any running accompaniment continues; press <span class="setting-name">Space</span> to stop it on a computer, return to a mode with chord controls, or open <span class="setting-name">Settings</span> to stop playback.</p>
 <p>The demos still play both instruments in every configuration.</p>
-<p>Use <span class="setting-name">Instrument</span> to choose the built-in Accordion or an instrument from the seven ABC Transcription Tools soundfonts. This sound is used for the accordion buttons, ABC melodies and demos; guitar accompaniment is unchanged.</p>
+<p>Use <span class="setting-name">Instrument</span> to choose the built-in Accordion or an instrument from the seven ABC Transcription Tools soundfonts. This sound is used for the accordion buttons and piano keys, ABC melodies and demos; guitar accompaniment is unchanged.</p>
 <p>Select <span class="setting-name">ABC Transcription Tools Soundfonts</span>, then choose a soundfont and instrument. Use <span class="setting-name">Octave Transpose</span> to play one octave lower (−8va), at the original pitch (0), or one octave higher (+8va). This changes only the soundfont melody sound, not the note labels or guitar. If the sound is too quiet or too loud, adjust the <span class="setting-name">Volume Gain</span> slider. Click <span class="setting-name">OK</span> to load the sound and return to Settings.</p>
 <p>Click <span class="setting-name">OK</span> in Settings to save your selection for next time. Choose <span class="setting-name">Cancel</span> to keep your previous settings. <span class="setting-name">Restore to Defaults</span> returns to the built-in Accordion. An internet connection is required to load soundfont sounds.</p>
 <p>Use <span class="setting-name">Guitar Tuning</span> to choose <span class="setting-name">Standard</span> (E2, A2, D3, G3, B3, E4) or <span class="setting-name">Drop-D</span> (D2, A2, D3, G3, B3, E4), the default.</p>
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment, ABC accompaniment and demo backing.</p>
 <p><span class="setting-name">Drop-D</span> gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
-<p>Use <span class="setting-name">Accordion System</span> to choose <span class="setting-name">C-System</span> (the default) or <span class="setting-name">B-System</span> in all three display modes that show the accordion.</p>
-<p>Changing the accordion system stops playback and rearranges the buttons without changing their pitches. The demos highlight the correct notes in either system.</p>
+<p>Use <span class="setting-name">Accordion Style</span> to choose <span class="setting-name">Piano</span> (the default), <span class="setting-name">C-System Chromatic</span> or <span class="setting-name">B-System Chromatic</span> in all three display modes that show the accordion.</p>
+<p>Changing the accordion style stops playback. ABC playback and the demos highlight notes within the displayed range; notes outside that range still sound.</p>
+<p>Use <span class="setting-name">Accordion Color</span> to choose Green (default), Red, Blue or Grey for the accordion’s pearloid finish. This changes only the appearance, not the sound or playing layout.</p>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
 <p>While playing, use <span class="setting-name">Shift+Up Arrow</span> and <span class="setting-name">Shift+Down Arrow</span> to raise or lower Melody Volume. Use <span class="setting-name">Shift+Right Arrow</span> and <span class="setting-name">Shift+Left Arrow</span> to raise or lower Guitar Volume.</p>
 <p>Each press changes the volume by 5 percentage points. Hold the keys for repeated adjustments. Changes take effect immediately and are saved automatically. The shortcuts also work during ABC playback and demos.</p>
 <p>Use <span class="setting-name">Manual Upstroke Volume</span> to set the loudness of <span class="setting-name">Manual</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Adjust <span class="setting-name">Hornpipe Swing</span> for <span class="setting-name">Hornpipe (Swing)</span> from 0% (straight) to 50% (more swung), with a default of 25%. <span class="setting-name">Hornpipe (Bass + Chords)</span> is straight.</p>
 <p>Use <span class="setting-name">Reverb</span> and <span class="setting-name">Reverb Room</span> to adjust the amount and type of reverberation.</p>
-<p>Use <span class="setting-name">Accordion Color</span> to choose a Green (default), Red, Blue or Grey pearloid finish for the accordion in any layout that shows it. This changes only the appearance, not the sound or button layout.</p>
-<p><span class="setting-name">Show Labels</span> toggles the accordion note names and the keyboard assignments in the lower-right corners of the chord and <span class="setting-name">Manual</span> strum buttons, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>.</p>
+<p><span class="setting-name">Show Labels</span> toggles the chromatic accordion note names and the keyboard assignments in the lower-right corners of the chord and <span class="setting-name">Manual</span> strum buttons, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>. Piano keys are always unlabeled.</p>
 <p><span class="setting-name">Rhythm</span> and <span class="setting-name">Tempo</span> are saved automatically. Changes in <span class="setting-name">Settings</span> are saved when you click <span class="setting-name">OK</span>.</p>
-<p>Changes take effect while the dialog is open. Click <span class="setting-name">OK</span> to keep and save them, or <span class="setting-name">Cancel</span> to abandon all changes and restore the settings from before the dialog was opened. Click <span class="setting-name">Restore to Defaults</span> and click <span class="setting-name">Restore</span> to preview all original settings; click <span class="setting-name">OK</span> to keep them or <span class="setting-name">Cancel</span> to undo them.</p>
+<p>Changes take effect while the dialog is open. Click <span class="setting-name">OK</span> to keep and save them, or <span class="setting-name">Cancel</span> to abandon all changes and restore the settings from before the dialog was opened. Click <span class="setting-name">Restore to Defaults</span>, then click <span class="setting-name">Restore</span> to preview all original settings; click <span class="setting-name">OK</span> to keep them or <span class="setting-name">Cancel</span> to undo them.</p>
 <p>Press <span class="setting-name">Escape</span> to stop both instruments, or click <span class="setting-name">Stop</span> to stop only the automatic guitar accompaniment.</p>
 <p>Playback also stops when you switch away from the page.</p>
 <hr>
@@ -1240,14 +1253,14 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Here is a link to a YouTube video of the instrument prototype:</p>
 <p><a href="https://www.youtube.com/watch?v=kKETcfpzegg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=kKETcfpzegg</a></p>
 <br>
-<p style="text-wrap:balance">Backup patterns and ABC backup solver based on the one<br>in abcjs by Paul Rosen and Gregory Dyke.</p>
+<p style="text-wrap:balance">The backup patterns and ABC backup solver are based on those<br>in abcjs by Paul Rosen and Gregory Dyke.</p>
 <p><a href="https://www.abcjs.net/" target="_blank" rel="noopener noreferrer">https://www.abcjs.net/</a></p>
 </div>
 <hr>
 <div class="about">
 <h3>About</h3>
-<p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a></p>
-<p>If you find it useful,<br>please consider a contribution via</p>
+<p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a>.</p>
+<p>If you find it useful,<br>please consider making a contribution via:</p>
 <p><a href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a></p>
 </div>
 <hr>
@@ -1566,7 +1579,7 @@ const sampleName=n=>['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'][n%12]
 const freq=n=>440*2**((n-69)/12);
 const stringX=(i,y)=>{const t=Math.max(0,Math.min(1,(y-103)/(543-103)));return (202+i*8)*(1-t)+(169+i*17)*t;};
 function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.append(e);return e;}
-const stringArts=[],reedButtons=[],reedPositions=[];
+const stringArts=[],reedButtons=[],reedPositions=[],pianoButtons=new Map();
 // Invisible lead-in area: extend outside the outer strings without enlarging
 // their pluck targets or covering the accordion buttons above this SVG group.
 const strumStartMargin=60;
@@ -1598,16 +1611,42 @@ for(const [c,column] of reedColumns.entries()){
   reedPositions.push({x,y});
  }
 }
+// Piano keys use the existing reed indices, so samples, pointer capture, voice
+// ownership and ABC/demo highlighting are identical to the buttonboard.
+// Draw all white keys first, then the black keys above them for correct hit testing.
+const pianoKeys=$('pianoKeys');
+const pianoDefs=el('defs',{},pianoKeys);
+for(const [id,stops] of [['pianoWhite',['#fffdf5','#eeeade','#c6c9bf']],['pianoBlack',['#50525b','#282b32','#101217']]]){
+ const gradient=el('linearGradient',{id,x1:'0%',y1:'0%',x2:'0%',y2:'100%'},pianoDefs);
+ stops.forEach((color,i)=>el('stop',{offset:[0,.5,1][i],'stop-color':color},gradient));
+}
+el('rect',{x:0,y:-2,width:114,height:242,rx:3,fill:'#112723','pointer-events':'none'},pianoKeys);
+const pianoWhiteNotes=Array.from({length:24},(_,i)=>83-i).filter(n=>![1,3,6,8,10].includes(n%12));
+const pianoKeyHeight=17;
+function addPianoKey(n,y,black){
+ const i=reedNotes.indexOf(n),x=2,w=black?65:110,h=black?11:16.6;
+ const g=el('g',{class:`reed piano-key ${black?'accidental':'natural'}`,'data-reed':i,role:'button','aria-label':noteName(n),tabindex:'-1'},pianoKeys);
+ el('rect',{x,y,width:w,height:h,rx:black?1.8:1.4,class:'button-face'},g);
+ el('path',{d:`M${x+2} ${y+1.5} H${x+w-2}`,stroke:black?'#8b8e96':'#fff','stroke-width':.65,'stroke-opacity':black?.45:.8,class:'key-shine','aria-hidden':'true'},g);
+ pianoButtons.set(i,g);
+}
+pianoWhiteNotes.forEach((n,i)=>addPianoKey(n,i*pianoKeyHeight,false));
+for(let i=1;i<pianoWhiteNotes.length;i++){
+ if(pianoWhiteNotes[i-1]-pianoWhiteNotes[i]===2)addPianoKey(pianoWhiteNotes[i]+1,i*pianoKeyHeight-5.5,true);
+}
 // B-Griff is the horizontal mirror of the three primary C-Griff rows.
 // Keep the note indices, sample pitches, labels and DOM identities fixed.
 let activeAccordionSystem='c';
 function applyAccordionSystem(){
- const system=$('accordionSystem').value==='b'?'b':'c';
+ const value=$('accordionSystem').value,system=['c','b','piano'].includes(value)?value:'piano';
  if(system===activeAccordionSystem)return;
- for(const [i,{x,y}] of reedPositions.entries()){
+ $('reedButtons').toggleAttribute('hidden',system==='piano');
+ pianoKeys.toggleAttribute('hidden',system!=='piano');
+ if(system!=='piano')for(const [i,{x,y}] of reedPositions.entries()){
   reedButtons[i].setAttribute('transform',`translate(${system==='b'?114-x:x} ${y})`);
  }
  activeAccordionSystem=system;
+ render();
 }
 // Web Audio mixer and impulse response adapted from English Concertina.
 let ctx,master,dry,wet,bus,convolver,guitarBus,reedBus,activeReverbRoom;
@@ -2053,11 +2092,11 @@ function applyAccordionColor(){
  $('accordionFace').setAttribute('stroke',color.trim);
  $('accordionTexture').setAttribute('stroke',color.texture);
 }
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v14')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;melody=sanitizeMelody(s.melody);}catch(e){}}
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"piano",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0});
+function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v15')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;melody=sanitizeMelody(s.melody);}catch(e){}}
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v14',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v15',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  selectManualChord(null);
@@ -2119,6 +2158,7 @@ function sizePerformanceView(){
   const height=chordsOnly||guitarOnly?matrixHeight:Math.max(1,Math.floor(Math.min(matrixHeight,instrumentSpace*254/126)));
   set('--board-height',height);
   set('--board-top',solo?0:Math.max(0,bank.top-panel.top));
+  if(upright&&!solo)set('--side-accordion-height',Math.max(1,Math.min(height+overhead,instrumentSpace*254/126)));
   if(guitarOnly)set('--guitar-width',Math.min(instrumentSpace,available*380/666));
  }
  updateChordDensity();
@@ -2146,6 +2186,14 @@ function sizeUprightBoard(){
  }
  playingRow.style.setProperty('--board-height',height+'px');
  playingRow.style.setProperty('--board-top',solo?'0px':Math.max(0,bank.top-panel.top)+'px');
+ if(playingRow.classList.contains('upright')&&!solo){
+  const totalHeight=height+overhead;
+  const desiredGap=Math.max(12,Math.min(64,playingRow.clientWidth*.05));
+  const gap=Math.max(6,Math.min(desiredGap,playingRow.clientWidth-panel.width-totalHeight*126/254-1));
+  const boardHeight=Math.max(1,Math.min(totalHeight,(playingRow.clientWidth-panel.width-gap-1)*254/126));
+  playingRow.style.setProperty('--side-accordion-gap',Math.floor(gap)+'px');
+  playingRow.style.setProperty('--side-accordion-height',Math.floor(boardHeight)+'px');
+ }
 }
 function updateChordDensity(){
  const rows=Number(chordBank.style.getPropertyValue('--set-rows'))||10;
@@ -2164,7 +2212,8 @@ function applyConfiguration(){
  chordPanel.inert=accordionOnly;
  if(accordionOnly)chordPanel.setAttribute('aria-hidden','true');else chordPanel.removeAttribute('aria-hidden');
  svg.setAttribute('viewBox',upright?'-6 -8 126 254':guitarOnly?'32 12 380 666':'0 0 500 680');
- svg.setAttribute('aria-label',upright?'Upright accordion buttonboard':guitarOnly?'Acoustic guitar with six playable strings':'Split acoustic guitar with accordion bellows and buttonboard');
+ const boardLabel=activeAccordionSystem==='piano'?'piano accordion keyboard':'accordion buttonboard';
+ svg.setAttribute('aria-label',upright?'Upright '+boardLabel:guitarOnly?'Acoustic guitar with six playable strings':'Split acoustic guitar with bellows and '+boardLabel);
  if(upright)accordionBoard.removeAttribute('transform');else accordionBoard.setAttribute('transform',fullBoardTransform);
  sizeUprightBoard();
 }
@@ -2455,7 +2504,7 @@ function releaseVoice(v){
  v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.006);
  try{v.s.stop(t+.045);}catch(e){}
 }
-function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote;reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||note===reedNotes[i]));$('bellows').classList.toggle('sounding',active.size>0||note!==null);}
+function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote;reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||note===reedNotes[i]));for(const [i,b] of pianoButtons)b.classList.toggle('active',active.has(i)||note===reedNotes[i]);$('bellows').classList.toggle('sounding',active.size>0||note!==null);}
 function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);if(!v.shot)releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i];if(melody.source==='soundfont'){const v=makeMidiMelodyVoice(n,ctx.currentTime,null,null);if(v)voices.set(i,v);continue;}const s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
 function hold(id,i){if(iosPending||startupMelodyLoading)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
 function end(id){held.delete(id);sync();}
@@ -2483,7 +2532,7 @@ function finishDemo(stopGuitar=true){
   try{if(v.t>ctx.currentTime)v.s.stop(ctx.currentTime);else releaseVoice(v);}catch(_){}
  }
  run.reeds.clear();
- for(const b of reedButtons)b.classList.remove('active');$('bellows').classList.remove('sounding');
+ for(const b of [...reedButtons,...pianoButtons.values()])b.classList.remove('active');$('bellows').classList.remove('sounding');
  visualChord(run.activeChord)?.classList.remove('active');
  $('demoShield').hidden=true;document.body.classList.remove('demo-running');$('demoShield').blur();if(importedTune||retainedImportTune)updateImportUI();
  if(stopGuitar)stopAll();scheduleIncomingABC();
