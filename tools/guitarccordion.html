@@ -336,28 +336,28 @@ html.is-ios #manualStrums,html.is-ios #manualStrums *{touch-action:none!importan
 #settingsDialog .setting{margin:13px 0;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr) 42px}
 #settingsDialog footer{margin-top:26px}
 #settingsDialog footer button{min-height:44px}
-#settingsDialog input[type=range],#tempoDialog input[type=range]{
+#settingsDialog input[type=range],#tempoDialog input[type=range],#instrumentDialog input[type=range]{
  --range-fill:0%;--range-offset:15px;
  appearance:none;-webkit-appearance:none;-moz-appearance:none;
  display:block;min-width:0;width:100%;height:44px;margin:0;padding:0;border:0;
  background:transparent;cursor:pointer;touch-action:pan-y;
 }
 #tempoDialog #tempoSlider{height:48px;margin:8px 0 0}
-#settingsDialog input[type=range]::-webkit-slider-runnable-track,#tempoDialog input[type=range]::-webkit-slider-runnable-track{
+#settingsDialog input[type=range]::-webkit-slider-runnable-track,#tempoDialog input[type=range]::-webkit-slider-runnable-track,#instrumentDialog input[type=range]::-webkit-slider-runnable-track{
  height:8px;border:1px solid #89755a;border-radius:6px;
  background:linear-gradient(to right,#e4be75 0%,#e4be75 calc(var(--range-fill) + var(--range-offset)),#51483a calc(var(--range-fill) + var(--range-offset)),#51483a 100%);
 }
-#settingsDialog input[type=range]::-webkit-slider-thumb,#tempoDialog input[type=range]::-webkit-slider-thumb{
+#settingsDialog input[type=range]::-webkit-slider-thumb,#tempoDialog input[type=range]::-webkit-slider-thumb,#instrumentDialog input[type=range]::-webkit-slider-thumb{
  -webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;
  border:2px solid #fff4dc;border-radius:50%;background:#a68a60;box-shadow:0 2px 4px #0007;
 }
-#settingsDialog input[type=range]::-moz-range-track,#tempoDialog input[type=range]::-moz-range-track{
+#settingsDialog input[type=range]::-moz-range-track,#tempoDialog input[type=range]::-moz-range-track,#instrumentDialog input[type=range]::-moz-range-track{
  height:8px;box-sizing:border-box;border:1px solid #89755a;border-radius:6px;background:#51483a;
 }
-#settingsDialog input[type=range]::-moz-range-progress,#tempoDialog input[type=range]::-moz-range-progress{
+#settingsDialog input[type=range]::-moz-range-progress,#tempoDialog input[type=range]::-moz-range-progress,#instrumentDialog input[type=range]::-moz-range-progress{
  height:8px;box-sizing:border-box;border-radius:6px;background:#e4be75;
 }
-#settingsDialog input[type=range]::-moz-range-thumb,#tempoDialog input[type=range]::-moz-range-thumb{
+#settingsDialog input[type=range]::-moz-range-thumb,#tempoDialog input[type=range]::-moz-range-thumb,#instrumentDialog input[type=range]::-moz-range-thumb{
  box-sizing:border-box;width:30px;height:30px;border:2px solid #fff4dc;border-radius:50%;background:#a68a60;box-shadow:0 2px 4px #0007;
 }
 @media(max-width:470px){
@@ -571,6 +571,8 @@ body.is-phone #abcDrag *{pointer-events:none}
 #chordSetsDialog .set-actions{margin:14px 0 0;gap:10px}
 #chordSetsDialog footer{border-top:1px solid #806d54;margin-top:var(--library-space);padding-top:var(--library-space)}
 #chordSetsDialog footer button{min-width:110px}
+#chordSetsDialog #stackLibraryStatus:not(:empty){margin:calc(var(--library-space)/2) 0 0}
+#chordSetsDialog #stackLibraryStatus:not(:empty)+footer{margin-top:calc(var(--library-space)/2)}
 @media(min-width:760px) and (min-height:650px){#chordSetsDialog{--library-space:26px;padding-bottom:26px}#chordSetsDialog .set-actions{margin-top:18px}}
 @media(max-height:550px){#chordSetsDialog{--library-space:14px}#chordSetsDialog .set-actions{margin-top:10px}#chordSetsDialog h2{margin-bottom:10px}}
 /* Shared, platform-independent collection search fields. */
@@ -680,6 +682,27 @@ input[type=text]:focus,input[type=text]:focus-visible{outline:none;box-shadow:no
 /* Older browsers without popovers still highlight any open modal. */
 body.file-drag-fallback dialog[open]{outline:4px dashed #f3cb78;outline-offset:4px}
 body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
+/* Melody instrument selector: native pickers with the existing tool styling. */
+#settingsDialog,#instrumentDialog{position:fixed;inset:0 0 auto;margin:0 auto;top:max(12px,calc((100dvh - var(--dialog-height,0px))/2 - 5dvh));max-height:calc(100dvh - 24px)}
+#instrumentDialog{width:min(520px,calc(100% - 24px));padding:22px;overscroll-behavior:contain}
+#instrumentTitle:focus{outline:none;box-shadow:none}
+#settingsDialog h2{margin-bottom:24px}
+#settingsDialog .melody-setting button{grid-column:2/4;min-height:42px}
+#melodyInstrumentName{grid-column:2/4;color:#a8cbe5;text-align:center;overflow-wrap:anywhere;font-size:14px}
+#instrumentDialog .instrument-field{display:grid;gap:5px;margin:0 0 14px;min-width:0}
+#instrumentDialog select{width:100%;min-width:0;min-height:42px}
+#instrumentDialog .instrument-check{display:flex;align-items:flex-start;gap:9px;margin:0 0 14px}
+#instrumentDialog input[type=checkbox]{accent-color:#e4be75;margin:3px 0 0;flex:none}
+#instrumentDialog small,#builtInInstrumentHint{color:#c9bba6}
+#instrumentDialog .instrument-gain-label{display:flex;justify-content:space-between;align-items:center}
+#instrumentDialog footer{display:flex;justify-content:center;gap:12px;margin-top:16px}
+#instrumentDialog footer button{min-width:100px;min-height:44px}
+#instrumentStatus{font-size:14px;color:#c9bba6;overflow-wrap:anywhere;margin:8px 0}
+#instrumentStatus:empty{display:none}#instrumentStatus.warn{color:#f4ba9c}
+#instrumentProgress{width:100%;accent-color:#e4be75}
+#instrumentDialog button,#instrumentDialog select,#settingsDialog button,#settingsDialog select{-webkit-tap-highlight-color:transparent}
+@media(hover:none){#instrumentDialog button:hover,#settingsDialog button:hover{background:#393229}}
+@media(max-width:470px){#instrumentDialog{padding:16px}#settingsDialog .melody-setting{grid-template-columns:1fr}#settingsDialog .melody-setting button,#melodyInstrumentName{grid-column:1}}
 </style>
 </head>
 <body>
@@ -797,18 +820,31 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 </main>
 <dialog id="enable" aria-labelledby="enableTitle" aria-describedby="enableDescription"><h2 id="enableTitle" tabindex="-1" autofocus>🔊 Enable Playback</h2><p id="enableDescription">Enable audio to play the Guitarccordion.</p><button id="enableButton">Enable Playback</button><p id="enableError" role="alert"></p></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle" tabindex="-1" autofocus>Settings</h2>
-<div class="setting configuration-setting"><label for="configuration">Configuration</label><select id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select></div>
+<select hidden aria-hidden="true" tabindex="-1" id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select>
+<div class="setting melody-setting"><label for="openInstrument">Melody Instrument</label><button id="openInstrument" type="button">Instrument…</button><span id="melodyInstrumentName" aria-live="polite">Built-in Accordion</span></div>
 <div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
 <div class="setting"><label for="accordionSystem">Accordion System</label><select id="accordionSystem"><option value="c" selected>C-System</option><option value="b">B-System</option></select></div>
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
-<div class="setting"><label for="reedVolume">Accordion Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
+<div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
 <div class="setting"><label for="upstrokeVolume">Manual Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
 <div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
-<div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
+<div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
+<dialog id="instrumentDialog" aria-labelledby="instrumentTitle"><h2 id="instrumentTitle" tabindex="-1" autofocus>Instrument</h2>
+<div class="instrument-field"><label for="instrumentSource">Instrument Source</label><select id="instrumentSource"><option value="accordion">Built-in Accordion</option><option value="soundfont">ABC Transcription Tools Soundfonts</option></select></div>
+<p id="builtInInstrumentHint">Use the original sampled Accordion sound.</p>
+<div id="soundfontFields" hidden>
+<div class="instrument-field"><label for="melodyFont">Soundfont</label><select id="melodyFont"></select></div>
+<div class="instrument-field"><label for="melodyProgram">Instrument</label><select id="melodyProgram"></select></div>
+<label class="instrument-check"><input id="melodyCustom" type="checkbox" checked>Use ABC Transcription Tools custom GM sounds where available</label>
+<div class="instrument-field"><label for="melodyMode">Playback Mode</label><select id="melodyMode"><option value="auto">Automatic</option><option value="loop">Looped</option><option value="decay">Natural Decay</option><option value="shot">One Shot</option></select><small id="melodyModeHint"></small></div>
+<div class="instrument-field"><div class="instrument-gain-label"><label for="melodyGain">Volume Gain</label><output id="melodyGainValue" for="melodyGain">1.00</output></div><input id="melodyGain" type="range" min="0" max="2" step="0.01" value="1"><div class="instrument-gain-label"><small>0.00</small><small>2.00</small></div></div>
+</div>
+<p id="instrumentStatus" role="status" aria-live="polite"></p><progress id="instrumentProgress" max="128" value="0" hidden></progress>
+<footer><button id="instrumentOK" type="button">OK</button><button id="instrumentCancel" type="button">Cancel</button></footer></dialog>
 <dialog id="restoreConfirm" role="alertdialog" aria-labelledby="restoreTitle" aria-describedby="restoreMessage">
 <h2 id="restoreTitle" tabindex="-1" autofocus>Restore to Defaults</h2>
 <p id="restoreMessage">Restore all settings to their original defaults? Saved chord sets will be kept.</p>
@@ -867,7 +903,7 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 <div id="abcTransport"><button id="abcRewind" type="button" title="Rewind to beginning" aria-label="Rewind to beginning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="4" y="4" width="3" height="16" rx=".6"/><path d="M20 4 8 12l12 8z"/></svg></button><button id="abcPlay" type="button" title="Play tune" aria-label="Play tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPlayIcon"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPauseIcon" hidden><rect x="6" y="4" width="4" height="16" rx=".8"/><rect x="14" y="4" width="4" height="16" rx=".8"/></svg></button><button id="abcStop" type="button" title="Stop tune" aria-label="Stop tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button id="abcLoop" type="button" aria-pressed="false" title="Loop tune playback" aria-label="Loop tune playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="abcChooseTune" type="button" hidden>Choose Tune</button></section>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 12.13</p>
+<p class="version">Version 13.5</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -1028,7 +1064,7 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 <hr>
 <h3>Settings</h3>
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen. Opening <span class="setting-name">Settings</span> stops playback.</p>
-<p>Use <span class="setting-name">Configuration</span> to choose <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> or <span class="setting-name">Accordion Only</span>.</p>
+<p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> or <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
 <p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
 <p>The <span class="setting-name">Mode</span> buttons preserve the selected chord and any automatic accompaniment, including its tempo and rhythmic position, while releasing held accordion notes and active playing gestures. The new mode is automatically saved. Mode changes are also available during demo playback without interrupting either instrument.</p>
@@ -1037,12 +1073,15 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 <p><span class="setting-name">Chords Only</span> hides the instrument graphic while keeping the chord controls, manual strum buttons and guitar keyboard shortcuts available.</p>
 <p><span class="setting-name">Accordion Only</span> displays the upright accordion without the chord controls or guitar playing shortcuts. Any running accompaniment continues; press <span class="setting-name">Space</span> to stop it on a computer, return to a mode with chord controls, or open <span class="setting-name">Settings</span> to stop playback.</p>
 <p>The demos still play both instruments in every configuration.</p>
+<p>Use <span class="setting-name">Instrument</span> to choose the built-in Accordion or an instrument from the seven ABC Transcription Tools soundfonts. This sound is used for the accordion buttons, ABC melodies and demos; guitar accompaniment is unchanged.</p>
+<p>Select <span class="setting-name">ABC Transcription Tools Soundfonts</span>, then choose a soundfont and instrument. If the sound is too quiet or too loud, adjust the <span class="setting-name">Volume Gain</span> slider. Click <span class="setting-name">OK</span> to load the sound and return to Settings.</p>
+<p>Click <span class="setting-name">OK</span> in Settings to save your selection for next time. Choose <span class="setting-name">Cancel</span> to keep your previous settings. <span class="setting-name">Restore to Defaults</span> returns to the built-in Accordion. An internet connection is required to load soundfont sounds.</p>
 <p>Use <span class="setting-name">Guitar Tuning</span> to choose <span class="setting-name">Standard</span> (E2, A2, D3, G3, B3, E4) or <span class="setting-name">Drop-D</span> (D2, A2, D3, G3, B3, E4), the default.</p>
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment, ABC accompaniment and demo backing.</p>
 <p><span class="setting-name">Drop-D</span> gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
 <p>Use <span class="setting-name">Accordion System</span> to choose <span class="setting-name">C-System</span> (the default) or <span class="setting-name">B-System</span> in all three display modes that show the accordion.</p>
 <p>Changing the accordion system stops playback and rearranges the buttons without changing their pitches. The demos highlight the correct notes in either system.</p>
-<p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Accordion Volume</span> to balance the instruments.</p>
+<p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
 <p>Use <span class="setting-name">Manual Upstroke Volume</span> to set the loudness of <span class="setting-name">Manual</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Adjust <span class="setting-name">Hornpipe Swing</span> for <span class="setting-name">Hornpipe (Swing)</span> from 0% (straight) to 50% (more swung), with a default of 25%. <span class="setting-name">Hornpipe (Bass + Chords)</span> is straight.</p>
 <p>Use <span class="setting-name">Reverb</span> and <span class="setting-name">Reverb Room</span> to adjust the amount and type of reverberation.</p>
@@ -1454,16 +1493,441 @@ function applyAccordionSystem(){
 let ctx,master,dry,wet,bus,convolver,guitarBus,reedBus,activeReverbRoom;
 const samples=new Map(),pluckBuffers=new Map(),fallbackBuffers=new Map(),held=new Map(),voices=new Map(),guitarVoices=new Set(),pointerState=new Map(),flashTimers=new Map();
 let loading=false,epoch=0,iosPending=IS_IOS;
+    const ABC_MIDI_PROGRAM_NAMES = [
+      "Mute",
+      "Acoustic Grand Piano",
+      "Bright Acoustic Piano",
+      "Electric Grand Piano",
+      "Honky-tonk Piano",
+      "Electric Piano 1",
+      "Electric Piano 2",
+      "Harpsichord",
+      "Clavi",
+      "Celesta",
+      "Glockenspiel",
+      "Music Box",
+      "Vibraphone",
+      "Marimba",
+      "Xylophone",
+      "Tubular Bells",
+      "Dulcimer",
+      "Drawbar Organ",
+      "Percussive Organ",
+      "Rock Organ",
+      "Church Organ",
+      "Reed Organ",
+      "Accordion",
+      "Harmonica",
+      "Tango Accordion",
+      "Acoustic Guitar (nylon)",
+      "Acoustic Guitar (steel)",
+      "Electric Guitar (jazz)",
+      "Electric Guitar (clean)",
+      "Electric Guitar (muted)",
+      "Overdriven Guitar",
+      "Distortion Guitar",
+      "Guitar Harmonics",
+      "Acoustic Bass",
+      "Electric Bass (finger)",
+      "Electric Bass (pick)",
+      "Fretless Bass",
+      "Slap Bass 1",
+      "Slap Bass 2",
+      "Synth Bass 1",
+      "Synth Bass 2",
+      "Violin",
+      "Viola",
+      "Cello",
+      "Contrabass",
+      "Tremolo Strings",
+      "Pizzicato Strings",
+      "Orchestral Harp",
+      "Timpani",
+      "String Ensemble 1",
+      "String Ensemble 2",
+      "SynthStrings 1",
+      "SynthStrings 2",
+      "Choir Aahs",
+      "Voice Oohs",
+      "Synth Voice",
+      "Orchestra Hit",
+      "Trumpet",
+      "Trombone",
+      "Tuba",
+      "Muted Trumpet",
+      "French Horn",
+      "Brass Section",
+      "SynthBrass 1",
+      "SynthBrass 2",
+      "Soprano Sax",
+      "Alto Sax",
+      "Tenor Sax",
+      "Baritone Sax",
+      "Oboe",
+      "English Horn",
+      "Bassoon",
+      "Clarinet",
+      "Piccolo",
+      "Flute",
+      "Recorder",
+      "Pan Flute",
+      "Blown Bottle",
+      "Shakuhachi",
+      "Tin Whistle",
+      "Ocarina",
+      "Lead 1 (square)",
+      "Lead 2 (sawtooth)",
+      "Lead 3 (calliope)",
+      "Lead 4 (chiff)",
+      "Lead 5 (charang)",
+      "Lead 6 (voice)",
+      "Lead 7 (fifths)",
+      "Lead 8 (bass + lead)",
+      "Pad 1 (new age)",
+      "Pad 2 (warm)",
+      "Pad 3 (polysynth)",
+      "Pad 4 (choir)",
+      "Pad 5 (bowed)",
+      "Pad 6 (metallic)",
+      "Pad 7 (halo)",
+      "Pad 8 (sweep)",
+      "FX 1 (rain)",
+      "FX 2 (soundtrack)",
+      "FX 3 (crystal)",
+      "FX 4 (atmosphere)",
+      "FX 5 (brightness)",
+      "FX 6 (goblins)",
+      "FX 7 (echoes)",
+      "FX 8 (sci-fi)",
+      "Sitar",
+      "Banjo",
+      "Shamisen",
+      "Koto",
+      "Kalimba",
+      "Bagpipe",
+      "Fiddle",
+      "Shanai",
+      "Tinkle Bell",
+      "Agogo",
+      "Steel Drums",
+      "Woodblock",
+      "Taiko Drum",
+      "Bodhran",
+      "Synth Drum",
+      "Reverse Cymbal",
+      "Guitar Fret Noise",
+      "Breath Noise",
+      "Seashore",
+      "Bird Tweet",
+      "Telephone Ring",
+      "Helicopter",
+      "Applause",
+      "Gunshot",
+      //
+      // Expanded GM sounds, specific to this tool
+      //
+      "abcjs Percussion", // 128
+      "Uilleann Pipes", // 129
+      "Smallpipes (D)", // 130
+      "Smallpipes (A)", // 131
+      "Säckpipa", // 132
+      "Concertina", // 133
+      "Melodica", // 134
+      "Cajun Accordion", // 135
+      "Solfège", // 136
+      "Chorused Guitar (nylon)", // 137
+      "Chorused Guitar (steel)", // 138
+      "Irish Bouzouki", // 139
+      "Irish Bouzouki 2", // 140
+      "Mandolin", // 141
+      "Marching Drums", // 142
+      "Border Pipes", // 143
+      "Soprano Recorder", // 144
+      "Alto Recorder", // 145
+      "Tenor Recorder", // 146
+      "Bass Recorder", // 147
+      "Mountain Dulcimer (Solo)", // 148
+      "Mountain Dulcimer (DAD)" // 149
+    ];
+    const ABC_MIDI_SOUNDFONTS = [
+      {name:'Fluid',token:'fluid',url:'https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/'},
+      {name:'Musyng Kite',token:'musyng',url:'https://paulrosen.github.io/midi-js-soundfonts/MusyngKite/'},
+      {name:'FatBoy',token:'fatboy',url:'https://michaeleskin.com/abctools/soundfonts/fatboy_4/'},
+      {name:'Canvas',token:'canvas',url:'https://michaeleskin.com/abctools/soundfonts/canvas/'},
+      {name:'MScore',token:'mscore',url:'https://michaeleskin.com/abctools/soundfonts/mscore_2/'},
+      {name:'Arachno',token:'arachno',url:'https://michaeleskin.com/abctools/soundfonts/arachno_3/'},
+      {name:'FluidHQ',token:'fluidhq',url:'https://michaeleskin.com/abctools/soundfonts/fluidhq_1/'}
+    ];
+    const ABC_MIDI_SAMPLE_NAMES = ["acoustic_grand_piano", "bright_acoustic_piano", "electric_grand_piano", "honkytonk_piano", "electric_piano_1", "electric_piano_2", "harpsichord", "clavinet", "celesta", "glockenspiel", "music_box", "vibraphone", "marimba", "xylophone", "tubular_bells", "dulcimer", "drawbar_organ", "percussive_organ", "rock_organ", "church_organ", "reed_organ", "accordion", "harmonica", "tango_accordion", "acoustic_guitar_nylon", "acoustic_guitar_steel", "electric_guitar_jazz", "electric_guitar_clean", "electric_guitar_muted", "overdriven_guitar", "distortion_guitar", "guitar_harmonics", "acoustic_bass", "electric_bass_finger", "electric_bass_pick", "fretless_bass", "slap_bass_1", "slap_bass_2", "synth_bass_1", "synth_bass_2", "violin", "viola", "cello", "contrabass", "tremolo_strings", "pizzicato_strings", "orchestral_harp", "timpani", "string_ensemble_1", "string_ensemble_2", "synth_strings_1", "synth_strings_2", "choir_aahs", "voice_oohs", "synth_choir", "orchestra_hit", "trumpet", "trombone", "tuba", "muted_trumpet", "french_horn", "brass_section", "synth_brass_1", "synth_brass_2", "soprano_sax", "alto_sax", "tenor_sax", "baritone_sax", "oboe", "english_horn", "bassoon", "clarinet", "piccolo", "flute", "recorder", "pan_flute", "blown_bottle", "shakuhachi", "whistle", "ocarina", "lead_1_square", "lead_2_sawtooth", "lead_3_calliope", "lead_4_chiff", "lead_5_charang", "lead_6_voice", "lead_7_fifths", "lead_8_bass_lead", "pad_1_new_age", "pad_2_warm", "pad_3_polysynth", "pad_4_choir", "pad_5_bowed", "pad_6_metallic", "pad_7_halo", "pad_8_sweep", "fx_1_rain", "fx_2_soundtrack", "fx_3_crystal", "fx_4_atmosphere", "fx_5_brightness", "fx_6_goblins", "fx_7_echoes", "fx_8_scifi", "sitar", "banjo", "shamisen", "koto", "kalimba", "bagpipe", "fiddle", "shanai", "tinkle_bell", "agogo", "steel_drums", "woodblock", "taiko_drum", "melodic_tom", "synth_drum", "reverse_cymbal", "guitar_fret_noise", "breath_noise", "seashore", "bird_tweet", "telephone_ring", "helicopter", "applause", "gunshot", "percussion", "uilleann", "smallpipesd", "smallpipesa", "sackpipa", "concertina", "melodica", "cajun", "solfege", "chorus_guitar_nylon","chorus_guitar_steel","bouzouki","bouzouki2","mandolin","marchingdrums","borderpipes","soprano_recorder","alto_recorder","tenor_recorder","bass_recorder","mountain_dulcimer_s","mountain_dulcimer","custom1","custom2","custom3","custom4","custom5","custom6","custom7","custom8","silence"];
+    const ABC_MIDI_CUSTOM = {
+      "accordion": "accordion_2",
+      "concertina": "concertina_1",
+      "melodica": "melodica_1",
+      "cajun": "cajun_1",
+      "dulcimer": "dulcimer_1",
+      "smallpipesd": "smallpipesd_1",
+      "smallpipesa": "smallpipesa_1",
+      "sackpipa": "sackpipa_1",
+      "uilleann": "uilleann_6",
+      "melodic_tom": "bodhran_a_2",
+      "chorus_guitar_nylon": "chorus-guitar-nylon",
+      "chorus_guitar_steel": "chorus-guitar-steel",
+      "flute": "",
+      "whistle": "",
+      "solfege": "",
+      "banjo": "banjo_2b",
+      "bagpipe": "bagpipe_8",
+      "fiddle": "fiddle_2",
+      "bouzouki": "bouzouki_2",
+      "bouzouki2": "bouzouki2_6",
+      "mandolin": "mandolin_6",
+      "marchingdrums": "marchingdrums_2",
+      "borderpipes": "borderpipes_1",
+      "soprano_recorder": "soprano_recorder_4",
+      "alto_recorder": "alto_recorder_1",
+      "tenor_recorder": "tenor_recorder_1",
+      "bass_recorder": "bass_recorder_2",
+      "mountain_dulcimer_s": "mds_1",
+      "mountain_dulcimer": "md_1",
+      "percussion": "percussion_1"
+    };
+    const ABC_MIDI_SOUNDFONT_GAIN={fluid:2.0,musyng:3.0,fatboy:3.25,canvas:2.0,mscore:2.5,arachno:2.0,fluidhq:2.0};
+    const ABC_MIDI_CUSTOM_GAIN={
+     dulcimer:2.0,accordion:2.0,flute:1.8,whistle:1.8,
+     banjo:2.0,bagpipe:3.0,fiddle:5.0,melodic_tom:3.25,
+     uilleann:1.75,smallpipesd:1.75,smallpipesa:1.75,sackpipa:1.75,
+     concertina:2.0,melodica:2.0,cajun:2.0,solfege:2.0,
+     chorus_guitar_nylon:3.0,chorus_guitar_steel:3.0,bouzouki:2.0,bouzouki2:2.0,
+     mandolin:2.0,marchingdrums:2.5,borderpipes:2.5,percussion:2.0,
+     soprano_recorder:3.5,alto_recorder:3.5,tenor_recorder:5.8,bass_recorder:3.1,
+     mountain_dulcimer_s:1.5,mountain_dulcimer:2.6
+    };
+    const ABC_MIDI_ROOT = "https://michaeleskin.com/abctools/soundfonts/";
+    const ABC_MIDI_OGG_CUSTOM = new Set(['accordion','concertina','melodica','cajun','dulcimer','smallpipesd','smallpipesa','sackpipa','uilleann','melodic_tom']);
+    const MIDI_BANK_LIMIT = 192 * 1024 * 1024;
+    const MIDI_PLAYBACK_LABELS = {loop: "Looped", decay: "Natural Decay", shot: "One Shot", mute: "Mute"};
+    function defaultMidiPlaybackMode(program) {
+      if (program === -1) return "mute";
+      if ((program >= 16 && program <= 23) ||
+          (program >= 40 && program <= 44) ||
+          (program >= 48 && program <= 54) ||
+          (program >= 56 && program <= 95) ||
+          (program >= 109 && program <= 111) ||
+          (program >= 129 && program <= 135) ||
+          (program >= 143 && program <= 147)) return "loop";
+      // Synth Bass 1 and 2 (38 and 39) deliberately use natural decay.
+      if ([47,55,115,116,117,118,119,120,121,123,124,126,127,128,142].includes(program)) return "shot";
+      return "decay";
+    }
+
+    function resolveMidiPlaybackMode(definition) {
+      return definition.program === -1 ? "mute" : definition.playbackMode === "auto"
+        ? defaultMidiPlaybackMode(definition.program) : definition.playbackMode;
+    }
+
+    function midiSampleLocation(definition) {
+      if (definition.program === -1) return null;
+      const instrument = ABC_MIDI_SAMPLE_NAMES[definition.program];
+      const custom = Object.prototype.hasOwnProperty.call(ABC_MIDI_CUSTOM, instrument) &&
+        (definition.custom || definition.program >= 128);
+      const font = ABC_MIDI_SOUNDFONTS.find(f => f.token === definition.font);
+      const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const safari = /Safari\//.test(navigator.userAgent) &&
+        !/Chrome|Chromium|CriOS|Edg|OPR|FxiOS|Android/.test(navigator.userAgent);
+      const directory = custom
+        ? ABC_MIDI_ROOT + (ABC_MIDI_CUSTOM[instrument] ? ABC_MIDI_CUSTOM[instrument] + "/" : "")
+        : font.url;
+      return {instrument, custom, directory, ogg: custom && ABC_MIDI_OGG_CUSTOM.has(instrument) && !ios && !safari};
+    }
+
+    function midiInstrumentCompensation(definition) {
+      const loc = midiSampleLocation(definition);
+      if (!loc) return 1;
+      const multiplier = loc.instrument === "percussion" ? 2.5 :
+        loc.custom && Object.prototype.hasOwnProperty.call(ABC_MIDI_CUSTOM_GAIN, loc.instrument)
+          ? ABC_MIDI_CUSTOM_GAIN[loc.instrument] : ABC_MIDI_SOUNDFONT_GAIN[definition.font];
+      // Use full ABC instrument compensation; user gain multiplies this value.
+      return multiplier;
+    }
+
+    function midiSampleIdentity(definition) {
+      return JSON.stringify(midiSampleLocation(definition));
+    }
+
+    function midiAbortError() { return new DOMException("Sample loading cancelled", "AbortError"); }
+
+    async function fetchMidiInstrumentSample(url, ctx, signal) {
+      if (signal.aborted) throw midiAbortError();
+      const controller = new AbortController();
+      const abort = () => controller.abort();
+      signal.addEventListener("abort", abort, {once:true});
+      const timeout = setTimeout(abort, 10000);
+      try {
+        const response = await fetch(url, {signal: controller.signal, cache: "default"});
+        if (response.status === 404 || response.status === 410) return null;
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        if ((response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+          throw new Error("Expected an audio sample, but the server returned HTML.");
+        }
+        const bytes = await response.arrayBuffer();
+        if (signal.aborted) throw midiAbortError();
+        const buffer = await ctx.decodeAudioData(bytes);
+        if (signal.aborted) throw midiAbortError();
+        if (!buffer.length || !buffer.numberOfChannels) throw new Error("Empty audio sample.");
+        return buffer;
+      } finally {
+        clearTimeout(timeout);
+        signal.removeEventListener("abort", abort);
+      }
+    }
+
+    async function downloadMidiInstrumentBank(instrument, ctx, signal, onProgress) {
+      const definition = instrument.midiDefinition;
+      const loc = midiSampleLocation(definition);
+      if (!loc) return new Map();
+      const extensions = loc.ogg ? ["ogg", "mp3"] : ["mp3"];
+      const exact = new Map();
+      let bytes = 0, done = 0, uncertainMissing = 0, budgetLimited = false;
+      const exactOnly = definition.program === 128 || definition.program === 142;
+      // Load a distributed set of original samples first, then fill in the gaps.
+      // Favor the normal playing range and work outward from middle C within each tier.
+      // When the decoded bank is full, remaining melodic pitches use the existing
+      // nearest-sample playback-rate mapping. No sample data is modified.
+      const notes = Array.from({length: 128}, (_, i) => i);
+      if (exactOnly) {
+        notes.sort((a,b) => ((a < 21 || a > 108) - (b < 21 || b > 108)) || a-b);
+      } else {
+        const tier = n => n % 12 === 0 ? 0 : n % 6 === 0 ? 1 : n % 3 === 0 ? 2 : 3;
+        const outside = n => n < 21 || n > 108 ? 1 : 0;
+        notes.sort((a,b) => (tier(a)===0?0:requiredSamplePitches.includes(a)?1:tier(a)+1)-(tier(b)===0?0:requiredSamplePitches.includes(b)?1:tier(b)+1) || outside(a)-outside(b) || Math.abs(a-60)-Math.abs(b-60) || a-b);
+      }
+      async function get(note) {
+        for (let i = 0; i < extensions.length; i++) {
+          const ext = extensions[i];
+          try {
+            const url = loc.directory + loc.instrument + "-" + ext + "/" + midiToFlatSampleName(note) + "." + ext;
+            const buffer = await fetchMidiInstrumentSample(url, ctx, signal);
+            if (buffer) return buffer;
+          } catch (err) {
+            if (signal.aborted) throw midiAbortError();
+            if (i < extensions.length - 1) continue; // optional OGG: try MP3
+            // Some cross-origin hosts omit CORS headers on missing-note responses.
+            // A fetch TypeError can therefore mean a missing sample rather than a
+            // broken bank. Require at least one decoded sample and disclose this case.
+            if (err instanceof TypeError) { uncertainMissing++; return null; }
+            throw err; // explicit HTTP, timeout, or decoding failure
+          }
+        }
+        return null;
+      }
+      // Bounded batches preserve priority regardless of network completion order.
+      // Keep the previous instrument intact until the candidate bank is ready.
+      for (let cursor = 0; cursor < notes.length; cursor += 6) {
+        if (signal.aborted) throw midiAbortError();
+        const batch = notes.slice(cursor, cursor + 6);
+        const results = await Promise.allSettled(batch.map(get));
+        if (signal.aborted) throw midiAbortError();
+        let full = false;
+        for (let i = 0; i < batch.length; i++) {
+          const result = results[i];
+          if (result.status === "rejected") throw result.reason;
+          const buffer = result.value;
+          if (buffer) {
+            const size = buffer.length * buffer.numberOfChannels * 4;
+            if (bytes + size <= MIDI_BANK_LIMIT) {
+              exact.set(batch[i], buffer);
+              bytes += size;
+            } else {
+              // Never substitute an unrelated percussion sound for a missing drum.
+              if (exactOnly) throw new Error("The percussion sample bank is too large to retain every drum sample within the 192 MiB decoded-memory budget.");
+              budgetLimited = true;
+              // A single unusually large sample does not prevent trying other pitches.
+              if (size <= MIDI_BANK_LIMIT && exact.size) full = true;
+            }
+          }
+          onProgress(++done, notes.length);
+        }
+        if (!exactOnly && (full || bytes === MIDI_BANK_LIMIT)) {
+          if (cursor + batch.length < notes.length) budgetLimited = true;
+          break;
+        }
+      }
+      if (signal.aborted) throw midiAbortError();
+      if (!exact.size) throw new Error(budgetLimited ? "No individual sample fits the decoded-memory budget." : "No playable samples were found for this instrument. Check your internet connection and retry.");
+      const warnings = [];
+      if (uncertainMissing) warnings.push("Some sample requests were unavailable; available samples are used for playback.");
+      instrument.midiWarning = warnings.join(" ");
+      const bank = new Map();
+      const available = [...exact.keys()].sort((a,b) => a-b);
+      for (let note = 0; note <= 127; note++) {
+        if (exact.has(note)) bank.set(note, {buffer: exact.get(note), sourceNote: note});
+        else if (!exactOnly) {
+          const nearest = available.reduce((best,n) => Math.abs(n-note) < Math.abs(best-note) ? n : best);
+          bank.set(note, {buffer: exact.get(nearest), sourceNote: nearest});
+        }
+      }
+      return bank;
+    }
+
+    function midiToFlatSampleName(midi) {
+      const names = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+      const octave = Math.floor(midi / 12) - 1;
+      return names[midi % 12] + octave;
+    }
+
+
+const defaultMelody=Object.freeze({source:'accordion',font:'fatboy',program:22,custom:true,playbackMode:'auto',gain:1});
+let melody={...defaultMelody}, melodyBank=null, instrumentJob=null, startupMelodyLoading=false;
+// Preserve the requested instrument if its samples temporarily fail at startup.
+let fallbackMelodyPreference=null;
+const liveMidiVoices=new Set();
+function sanitizeMelody(data){
+ if(!data||typeof data!=='object')return {...defaultMelody};
+ return {source:data.source==='soundfont'?'soundfont':'accordion',font:ABC_MIDI_SOUNDFONTS.some(f=>f.token===data.font)?data.font:defaultMelody.font,
+ program:Number.isInteger(data.program)&&data.program>=-1&&data.program<ABC_MIDI_PROGRAM_NAMES.length-1?data.program:defaultMelody.program,
+ custom:typeof data.custom==='boolean'?data.custom:true,playbackMode:['auto','loop','decay','shot'].includes(data.playbackMode)?data.playbackMode:'auto',
+ gain:Number.isFinite(data.gain)?Math.max(0,Math.min(2,data.gain)):1};
+}
+function melodyLabel(def=melody){return def.source==='accordion'?'Built-in Accordion':def.program===-1?'Mute':ABC_MIDI_SOUNDFONTS.find(f=>f.token===def.font).name+' · '+ABC_MIDI_PROGRAM_NAMES[def.program+1]+(midiSampleLocation(def).custom?' (ABC Custom)':'');}
+function updateMelodyLabel(){$('melodyInstrumentName').textContent=melodyLabel();}
+function bankMatches(bank,def){return !!bank&&bank.identity===midiSampleIdentity(def);}
+async function prepareMelodyBank(def,signal,progress){
+ if(def.source==='accordion')return null;
+ if(def.program===-1)return {identity:midiSampleIdentity(def),samples:new Map(),warning:''};
+ for(const bank of [melodyBank,settingsDraft?.melodyBank])if(bankMatches(bank,def))return bank;
+ const candidate={midiDefinition:def};
+ const bank=await downloadMidiInstrumentBank(candidate,ctx,signal,progress);
+ return {identity:midiSampleIdentity(def),samples:bank,warning:candidate.midiWarning||''};
+}
+function setMelody(def,bank){melody={...def};melodyBank=bank;updateMelodyLabel();applySettings();}
+function makeMidiMelodyVoice(n,at,duration,owner){
+ const mode=resolveMidiPlaybackMode(melody),sample=melodyBank?.samples.get(n);
+ if(mode==='mute'||!sample)return null;
+ const s=ctx.createBufferSource(),g=ctx.createGain(),target=.72*midiInstrumentCompensation(melody)*melody.gain;
+ s.buffer=sample.buffer;s.playbackRate.value=2**((n-sample.sourceNote)/12);s.loop=mode==='loop';
+ if(s.loop){const loop=prepareAccordion(sample.buffer);s.loopStart=loop.start;s.loopEnd=loop.end;}
+ g.gain.value=0;s.connect(g);g.connect(reedBus);g.gain.setTargetAtTime(target,at,.003);
+ const v={s,g,t:at,shot:mode==='shot',owner};
+ s.onended=()=>{liveMidiVoices.delete(v);owner?.delete(v);s.disconnect();g.disconnect();};
+ liveMidiVoices.add(v);owner?.add(v);
+ try{s.start(at);if(duration!=null&&mode!=='shot'){const off=at+duration-Math.min(.025,duration*.14);g.gain.setTargetAtTime(0,off,.006);s.stop(off+.035);}}
+ catch(e){liveMidiVoices.delete(v);owner?.delete(v);try{s.disconnect();g.disconnect();}catch(_){}return null;}
+ return v;
+}
+function stopLiveMidi(manualOnly=false){for(const v of liveMidiVoices)if(!manualOnly||!v.owner)releaseVoice(v);}
+
 const sliderIds=['volume','guitarVolume','reedVolume','upstrokeVolume','hornpipeSwing','reverb'];
 const configurationModes=["full","chords-guitar","chords-accordion","chords-only","accordion-only"];
 const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v10')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;}catch(e){}}
+function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v11')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;melody=sanitizeMelody(s.melody);}catch(e){}}
 let settingsDraft=null;
-function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v10',JSON.stringify(currentSettings()));}catch(e){}}
+function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,melody:{...melody}};}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v11',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  selectManualChord(null);
+ fallbackMelodyPreference=null;melody={...defaultMelody};melodyBank=null;updateMelodyLabel();
  $('configuration').value=defaultSettings.configuration;
  $('guitarTuning').value=defaultSettings.guitarTuning;
  $('accordionSystem').value=defaultSettings.accordionSystem;
@@ -1536,7 +2000,7 @@ function updateRangeAppearance(input){
  input.style.setProperty('--range-fill',`${fraction*100}%`);
  input.style.setProperty('--range-offset',`${15-30*fraction}px`);
 }
-function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+'%';updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const values=[[master,.42*$('volume').value/100],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,7.5*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
+function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+'%';updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const values=[[master,.42*$('volume').value/100],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
 async function resume(){configureSession();engine();if(ctx.state!=='running')await ctx.resume();}
 function status(message,warn=false){$('status').textContent=message;$('status').classList.toggle('warn',warn);$('status').hidden=!message;}
 const remoteAssets='https://michaeleskin.com/celtic-sounds/samples/accordion/';
@@ -1575,7 +2039,7 @@ async function loadSample(n){
    const buffer=await ctx.decodeAudioData(await res.arrayBuffer());
    samples.set(n,prepareAccordion(buffer));
    // Upgrade a held note when a closer recording (or the first recording) arrives.
-   for(const [i,v] of voices){
+   if(melody.source==='accordion')for(const [i,v] of voices){
     const match=findAccordionSample(reedNotes[i]);
     if(match&&v.samplePitch!==match.pitch){voices.delete(i);releaseVoice(v);}
    }
@@ -1818,10 +2282,10 @@ function releaseVoice(v){
  try{v.s.stop(t+.045);}catch(e){}
 }
 function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote;reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||note===reedNotes[i]));$('bellows').classList.toggle('sounding',active.size>0||note!==null);}
-function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i],s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
-function hold(id,i){if(iosPending)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
+function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);if(!v.shot)releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i];if(melody.source==='soundfont'){const v=makeMidiMelodyVoice(n,ctx.currentTime,null,null);if(v)voices.set(i,v);continue;}const s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
+function hold(id,i){if(iosPending||startupMelodyLoading)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
 function end(id){held.delete(id);sync();}
-function stopAll(){finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
+function stopAll(){finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
 // Pointer capture permits independent multi-touch and sliding across the buttons/strings.
 function hit(e){const target=document.elementFromPoint(e.clientX,e.clientY);return target?.closest('[data-reed],[data-string]');}
 function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
@@ -1852,6 +2316,7 @@ function finishDemo(stopGuitar=true){
  // The demo never changes normal musical settings; a user-selected display mode is retained.
 }
 function demoReed(run,n,at,duration){
+ if(melody.source==='soundfont'){makeMidiMelodyVoice(n,at,duration,run.reeds);return;}
  const s=ctx.createBufferSource(),g=ctx.createGain(),match=findAccordionSample(n),sample=match?.sample;
  s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;
  if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}
@@ -2121,11 +2586,60 @@ $('confirmTempo').onclick=()=>{
 };
 tempoDialog.addEventListener('close',()=>{if(!tempoDialog.open){clearTempoPreview();restoreImportTempoDraft();previewRhythmTempo(Number($('tempo').value));$('tempoValue').textContent=$('tempo').value+' BPM';}});
 tempoText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('confirmTempo').click();}});
-const settingsDialog=$('settingsDialog');
+const settingsDialog=$('settingsDialog'),instrumentDialog=$('instrumentDialog');
+function positionInstrumentDialogs(){for(const d of [settingsDialog,instrumentDialog])if(d.open)d.style.setProperty('--dialog-height',d.offsetHeight+'px');}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionInstrumentDialogs);observer.observe(settingsDialog);observer.observe(instrumentDialog);}
+window.addEventListener('resize',positionInstrumentDialogs);
+for(const f of ABC_MIDI_SOUNDFONTS)$('melodyFont').add(new Option(f.name,f.token));
+ABC_MIDI_PROGRAM_NAMES.forEach((name,i)=>$('melodyProgram').add(new Option(name,String(i-1))));
+let instrumentIdentity='';
+function readInstrumentDialog(){return sanitizeMelody({source:$('instrumentSource').value,font:$('melodyFont').value,program:+$('melodyProgram').value,custom:$('melodyCustom').checked,playbackMode:$('melodyMode').value,gain:+$('melodyGain').value});}
+function refreshInstrumentDialog(reset=false){
+ let def=readInstrumentDialog();const identity=JSON.stringify([def.font,def.program,def.custom]);
+ if(reset&&identity!==instrumentIdentity){const preferred=fallbackMelodyPreference??melody;const same=identity===JSON.stringify([preferred.font,preferred.program,preferred.custom]);$('melodyMode').value=same?preferred.playbackMode:'auto';$('melodyGain').value=same?preferred.gain:1;def=readInstrumentDialog();}
+ instrumentIdentity=identity;
+ $('soundfontFields').hidden=def.source!=='soundfont';$('builtInInstrumentHint').hidden=def.source==='soundfont';
+ $('melodyMode').options[0].textContent='Automatic ('+MIDI_PLAYBACK_LABELS[defaultMidiPlaybackMode(def.program)]+')';
+ $('melodyMode').disabled=!!instrumentJob||def.program===-1;$('melodyGain').disabled=!!instrumentJob||def.program===-1;
+ $('melodyModeHint').textContent={loop:'Repeats the sample while a note is held.',decay:'Plays once and releases when the note ends.',shot:'Plays once, ignoring normal note release.',mute:'No samples are required.'}[resolveMidiPlaybackMode(def)];
+ $('melodyGainValue').textContent=def.gain.toFixed(2);updateRangeAppearance($('melodyGain'));positionInstrumentDialogs();
+}
+function instrumentStatus(text,warn=false){$('instrumentStatus').textContent=text;$('instrumentStatus').classList.toggle('warn',warn);positionInstrumentDialogs();}
+function setInstrumentBusy(busy){for(const id of ['instrumentSource','melodyFont','melodyProgram','melodyCustom','melodyMode','melodyGain','instrumentOK'])$(id).disabled=busy;$('instrumentProgress').hidden=!busy;refreshInstrumentDialog();}
+function cancelInstrumentDialog(){
+ if(instrumentJob){instrumentJob.abort();instrumentJob=null;}
+ if(instrumentDialog.open)instrumentDialog.close();
+ setInstrumentBusy(false);
+}
+$('openInstrument').onclick=()=>{
+ if(!settingsDraft||instrumentDialog.open||startupMelodyLoading)return;
+ const preferred=fallbackMelodyPreference??melody;
+ $('instrumentSource').value=preferred.source;$('melodyFont').value=preferred.font;$('melodyProgram').value=preferred.program;$('melodyCustom').checked=preferred.custom;$('melodyMode').value=preferred.playbackMode;$('melodyGain').value=preferred.gain;
+ setInstrumentBusy(false);instrumentStatus('');instrumentDialog.showModal();instrumentDialog.scrollTop=0;$('instrumentTitle').focus({preventScroll:true});refreshInstrumentDialog();
+};
+for(const id of ['instrumentSource','melodyFont','melodyProgram','melodyCustom','melodyMode'])$(id).onchange=()=>{refreshInstrumentDialog(['melodyFont','melodyProgram','melodyCustom'].includes(id));instrumentStatus('');};
+$('melodyGain').oninput=()=>refreshInstrumentDialog();
+$('instrumentCancel').onclick=cancelInstrumentDialog;
+instrumentDialog.addEventListener('cancel',e=>{e.preventDefault();cancelInstrumentDialog();});
+instrumentDialog.addEventListener('close',()=>{if(!instrumentDialog.open){if(instrumentJob){instrumentJob.abort();instrumentJob=null;}setInstrumentBusy(false);if(settingsDialog.open)$('settingsTitle').focus({preventScroll:true});}});
+$('instrumentOK').onclick=async()=>{
+ if(instrumentJob||!settingsDraft||!instrumentDialog.open)return;
+ const def=readInstrumentDialog();const job=new AbortController();instrumentJob=job;
+ try{
+  if(def.source==='soundfont'&&def.program!==-1&&!bankMatches(melodyBank,def)&&!bankMatches(settingsDraft.melodyBank,def)){
+   $('instrumentProgress').value=0;setInstrumentBusy(true);instrumentStatus('Loading '+melodyLabel(def)+'…');engine();
+  }
+  const bank=await prepareMelodyBank(def,job.signal,(done,total)=>{if(instrumentJob!==job)return;$('instrumentProgress').max=total;$('instrumentProgress').value=done;instrumentStatus('Loading samples… '+done+' / '+total);});
+  if(instrumentJob!==job||!instrumentDialog.open||!settingsDraft)return;
+  stopAll();fallbackMelodyPreference=null;setMelody(def,bank);if(bank?.warning)status(bank.warning,true);instrumentJob=null;setInstrumentBusy(false);instrumentDialog.close();
+ }catch(e){if(instrumentJob===job){instrumentJob=null;setInstrumentBusy(false);instrumentStatus(e.message||String(e),true);}}
+};
 function abandonSettings(){
+ cancelInstrumentDialog();
  const draft=settingsDraft;if(!draft)return;
  settingsDraft=null;
  const s=draft.values;
+ fallbackMelodyPreference=draft.fallbackMelodyPreference;melody={...s.melody};melodyBank=draft.melodyBank;updateMelodyLabel();
  applyChordSet(draft.chordSet);
  for(const k of ['configuration','guitarTuning','accordionSystem',...sliderIds,'reverbRoom'])$(k).value=s[k];
  $('labels').checked=s.labels;importLoop=s.abcLoop;
@@ -2133,14 +2647,14 @@ function abandonSettings(){
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
 }
-for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked())return;stopAll();const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;$('settingsTitle').focus({preventScroll:true});}else $('helpTitle').focus({preventScroll:true});};
+for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll();const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;$('settingsTitle').focus({preventScroll:true});positionInstrumentDialogs();}else $('helpTitle').focus({preventScroll:true});};
 $('confirmSettings').onclick=()=>{settingsDraft=null;save();persistChordSets();settingsDialog.close();};
 $('cancelSettings').onclick=()=>{abandonSettings();settingsDialog.close();};
 settingsDialog.addEventListener('cancel',e=>{e.preventDefault();$('cancelSettings').click();});
 // Any uncommitted dismissal is equivalent to Cancel.
 settingsDialog.addEventListener('close',()=>{if(!settingsDialog.open)abandonSettings();});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{b.closest('dialog').close();document.activeElement.blur();};
-for(const d of document.querySelectorAll('dialog:not(#restoreConfirm)'))d.addEventListener('close',()=>{
+for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#instrumentDialog)'))d.addEventListener('close',()=>{
  // An external file drop may already have opened a replacement selector.
  const active=document.activeElement;
  if(active?.closest('#abcSelectDialog[open],#chooseChordSetDialog[open],#dropWarningDialog[open]'))return;
@@ -2152,7 +2666,7 @@ $('configuration').onchange=()=>{stopAll();selectManualChord(null);applySettings
 function releaseLayoutInputs(){
  const instrumentPointers=[...pointerState.keys()],bankPointers=[...chordPointers.keys()];
  held.clear();pointerState.clear();chordHeld.clear();chordPointers.clear();
- if(ctx)for(const v of voices.values())releaseVoice(v);
+ if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi(true);}
  voices.clear();render();
  for(const [surface,ids] of [[svg,instrumentPointers],[chordBank,bankPointers]]){
   for(const id of ids)try{if(surface.hasPointerCapture(id))surface.releasePointerCapture(id);}catch(_){}
@@ -2232,15 +2746,19 @@ $('cancelRestore').onclick=()=>restoreConfirm.close();
 $('confirmRestore').onclick=()=>{restoreDefaults();restoreConfirm.close();};
 restoreConfirm.addEventListener('close',()=>{if(!restoreConfirm.open&&$('settingsDialog').open)$('defaults').focus();});
 async function prepareSounds(){
+ startupMelodyLoading=melody.source==='soundfont';
  $('loadingBanner').hidden=false;updateDemoButtons();
  try{
   // Give the browser a chance to display the banner before synthesizing the guitar.
   await new Promise(resolve=>setTimeout(resolve,60));
   engine();preloadGuitar();iosPending=false;
   await loadSamples();
-  if(!samples.size)status("Accordion recordings could not be loaded; using synthesized sounds.",true);
+  if(melody.source==='soundfont'){
+   try{melodyBank=await prepareMelodyBank(melody,new AbortController().signal,(done,total)=>{$('loadingBanner').textContent='Loading '+melodyLabel()+'… '+done+' / '+total;});if(melodyBank?.warning)status(melodyBank.warning,true);}
+   catch(e){fallbackMelodyPreference={...melody};setMelody({...defaultMelody},null);status('Melody instrument could not be loaded. Using built-in Accordion. '+e.message,true);}
+  }else if(!samples.size)status("Accordion recordings could not be loaded; using synthesized sounds.",true);
  }catch(e){iosPending=false;status(e.message,true);}
- finally{$('loadingBanner').hidden=true;updateDemoButtons();scheduleIncomingABC();}
+ finally{startupMelodyLoading=false;$('loadingBanner').hidden=true;$('loadingBanner').textContent='Loading sounds…';updateDemoButtons();scheduleIncomingABC();}
 }
 $('enableButton').onclick=async()=>{$('enableButton').disabled=true;$('enableError').textContent='';try{await resume();if(ctx.state!=='running')throw Error('Audio is not running.');$('enable').close();await prepareSounds();}catch(e){$('enableError').textContent=e.message;}finally{$('enableButton').disabled=false;}};
 $('enable').addEventListener('cancel',e=>e.preventDefault());
@@ -2817,7 +3335,12 @@ function validateStackCollection(data){
  });
 }
 function stackCollection(){return {format:stackFormat,version:1,stacks:chordStacks.map(({name,chords})=>({name,chords:[...chords]}))};}
-function libraryMessage(message){$('stackLibraryStatus').textContent=message;}
+let libraryMessageTimer=0;
+function libraryMessage(message,transient=false){
+ clearTimeout(libraryMessageTimer);libraryMessageTimer=0;
+ $('stackLibraryStatus').textContent=message;
+ if(message&&transient)libraryMessageTimer=setTimeout(()=>{libraryMessageTimer=0;$('stackLibraryStatus').textContent='';},4000);
+}
 function persistChordSets(){try{localStorage.setItem(chordSetStorage,JSON.stringify({...stackCollection(),selected:selectedChordSet,ids:chordStacks.map(s=>s.id)}));return true;}catch(e){libraryMessage('Browser storage unavailable. Save Collection to keep your chord sets.');status('Chord sets could not be saved to browser storage.',true);return false;}}
 function restoreChordSets(){try{const raw=localStorage.getItem(chordSetStorage);if(raw){const data=JSON.parse(raw),items=validateStackCollection(data),ids=data.ids;
  const validIds=Array.isArray(ids)&&ids.length===items.length&&new Set(ids).size===ids.length&&ids.every(id=>typeof id==='string'&&/^stack-[a-z0-9-]{1,100}$/i.test(id));
@@ -2896,7 +3419,7 @@ function renderStackLibrary(){const list=$('stackList'),field=$('stackSearch');i
 }
 $('manageChordSets').onclick=()=>{if(blocked()||demoSession)return;stopAll();clearStackSearch();renderStackLibrary();$('stackList').scrollTop=0;openStackDialog('chordSetsDialog','chordSetsTitle');};
 $('closeChordSets').onclick=()=>$('chordSetsDialog').close();
-$('chordSetsDialog').addEventListener('close',()=>{stackReadToken++;pendingStackCollection=null;});
+$('chordSetsDialog').addEventListener('close',()=>{stackReadToken++;pendingStackCollection=null;if(!$('chordSetsDialog').open)libraryMessage('');});
 function uniqueStackName(base,items=chordStacks){let name=base.slice(0,80),i=2;const used=new Set(items.map(s=>stackNameKey(s.name)));while(used.has(stackNameKey(name))){const suffix=' ('+i+++')';name=base.slice(0,80-suffix.length)+suffix;}return name;}
 function beginStackEdit(stack=null,duplicate=false){if((!stack||duplicate)&&chordStacks.length>=chordSetLimit){libraryMessage('The library is limited to 100 chord sets.');return;}
  stackDraft={id:stack&&!duplicate?stack.id:null,chords:stack?[...stack.chords]:[]};$('extraChordRoot').value='D';$('extraChordType').value='';$('stackName').value=stack?(duplicate?uniqueStackName(stack.name+' copy'):stack.name):uniqueStackName('My Chord Set');$('stackEditError').textContent='';renderStackEditor();openStackDialog('chordStackEditor','stackEditorTitle');}
@@ -2919,7 +3442,7 @@ $('confirmClearAllSets').onclick=()=>{
  clearStackSearch();$('chooseSetSearch').value='';
  applyChordSet(selectedChordSet);renderStackLibrary();renderChordSetChooser();
  $('stackList').scrollTop=0;$('chooseSetList').scrollTop=0;
- libraryMessage('All custom chord sets cleared.');
+ libraryMessage('All custom chord sets cleared.',true);
  $('clearAllSetsDialog').close();
 };
 function extraChordName(){return $('extraChordRoot').value+$('extraChordType').value;}
@@ -2953,7 +3476,7 @@ function commitStackCollection(replace){if(!pendingStackCollection)return;const 
  // Select the first set in file order, including an identical set skipped on Merge.
  const first=pendingStackCollection[0];
  const firstStack=first?(replace?next[0]:chordStacks.find(s=>stackNameKey(s.name)===stackNameKey(first.name)&&s.chords.join('|')===first.chords.join('|'))||next[chordStacks.length]):null;
- chordStacks=next;clearStackSearch();applyChordSet(firstStack?.id??selectedChordSet);const ok=persistChordSets();renderStackLibrary();if(ok)libraryMessage('Collection loaded. '+next.length+' saved chord set'+(next.length===1?'':'s')+'.');$('stackLoadDialog').close();}
+ chordStacks=next;clearStackSearch();applyChordSet(firstStack?.id??selectedChordSet);const ok=persistChordSets();renderStackLibrary();if(ok)libraryMessage('Collection loaded. '+next.length+' saved chord set'+(next.length===1?'':'s')+'.',true);$('stackLoadDialog').close();}
 $('cancelStackLoad').onclick=()=>$('stackLoadDialog').close();$('mergeStackCollection').onclick=()=>commitStackCollection(false);$('replaceStackCollection').onclick=()=>commitStackCollection(true);$('stackLoadDialog').addEventListener('close',()=>{pendingStackCollection=null;});
 
 
@@ -3062,7 +3585,7 @@ function installDesktopFileDrop(){
 }
 installDesktopFileDrop();
 
-restoreChordSets();restore();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
+restoreChordSets();restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
 // Register layout observers only after all DOM references and startup settings are initialized.
 if(typeof ResizeObserver!=='undefined'){
  const boardObserver=new ResizeObserver(sizeUprightBoard);boardObserver.observe(chordBank);boardObserver.observe(chordPanel);boardObserver.observe(playingRow.parentElement);
