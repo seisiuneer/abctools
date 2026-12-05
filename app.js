@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3397_112226_1000";
+var gVersionNumber = "3398_120426_2100";
 
 var gMIDIInitStillWaiting = false;
 
@@ -31762,13 +31762,13 @@ async function processShareLink() {
       // Show update message?
       if (gLocalStorageAvailable){
 
-        var updatePresented = localStorage.sawUpdate_22Nov2026;
+        var updatePresented = localStorage.sawUpdate_4Dec2026;
 
         if (updatePresented != "true") {
 
           showWhatsNewScreen();
 
-          localStorage.sawUpdate_22Nov2026 = true;
+          localStorage.sawUpdate_4Dec2026 = true;
 
         }
 
@@ -61463,24 +61463,20 @@ function showWhatsNewScreen() {
   modal_msg += 'background:linear-gradient(135deg, #0b1f3a 0%, #145ca8 52%, #2f9df5 100%);';
   modal_msg += 'box-shadow:0 6px 16px rgba(0,0,0,0.14); color:#fff;">';
   modal_msg += '<div style="font-size:20pt; line-height:24pt; font-weight:bold;">What&apos;s New</div>';
-  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 22 November 2026</div>';
+  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 4 December 2026</div>';
   modal_msg += '</div>';
 
   // Feature card
   modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
+  // Guitarccordion integration
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Guitarccordion</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">The <strong>Guitarccordion</strong>, a virtual guitar and chromatic button accordion with ABC tune playback and guitar accompaniment, is now available on the <strong>Michael&apos;s Tools</strong> tab of the <strong>Open Tune in Another Tool</strong> dialog. Send the current tune from the Player or Tune Trainer, or transfer the complete tunebook from Sharing Controls. You can also add it to your <strong>My Tools</strong> tab.</p>';
+
   // PDF Tunebook Features dialog updates
   modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Inject All PDF Tunebook Features Dialog</strong></p>';
   modal_msg += '<p style="font-size:12pt;">The redesigned dialog now organizes PDF options into three tabs: <strong>General</strong> for tunebook formatting, <strong>Tune Title Share Links</strong> for selecting either None, ABC Transcription Tools Player, Editor, Fullscreen, or ABC Tunebook Viewer as PDF tune title links, Melody/Bass/Chord playback instruments and volumes, and <strong>QR Codes</strong> for QR code options. All settings are applied together when clicking <strong>Inject</strong>.</p>';
-
-  // PDF updates
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>PDF Tune Links</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">The <strong>%add_all_playback_links</strong> directive supports <strong>player</strong>, <strong>editor</strong>, <strong>fullscreen</strong>, and <strong>viewer</strong> destinations for clickable tune-title links and QR codes in exported PDFs. <strong>fullscreen</strong> opens the tune directly in the ABC Transcription Tools fullscreen notation view without automatic playback or editing.</p>';
-
-  // Sharing updates
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Sharing Controls</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">New <strong>Make Tunebook Viewer Share Link</strong> button creates share links that open tunes directly in the <strong>ABC Tunebook Viewer</strong>. Auto-Play and Editor link options are now mutually exclusive, and generated QR codes identify their destination.</p>';
 
   modal_msg += '</div>';
   modal_msg += '</div>';
@@ -68301,13 +68297,13 @@ async function DoStartup() {
   // Show update message?
   if (gLocalStorageAvailable && (!isFromShare)){
 
-    var updatePresented = localStorage.sawUpdate_22Nov2026;
+    var updatePresented = localStorage.sawUpdate_4Dec2026;
 
     if (updatePresented != "true") {
 
       showWhatsNewScreen();
 
-      localStorage.sawUpdate_22Nov2026 = true;
+      localStorage.sawUpdate_4Dec2026 = true;
 
     }
 
@@ -70847,6 +70843,291 @@ function launchAbcTinWhistleFingeringPlayer(){
 
 
 //
+// Open in the Guitarccordion
+//
+
+function OpenInGuitarccordion(abcText,isFromPlayer){
+
+  sendGoogleAnalytics("action", "OpenInGuitarccordion");
+
+  if (isFromPlayer){
+    abcText = AggregateABCFileHeaderForShare(abcText);
+
+    var encoder = new TextEncoder();
+    var utf8Bytes = encoder.encode(abcText);
+    var deflated = pako.deflate(utf8Bytes, { level: 6 });
+    var theDef = def_bytesToBase64URL(deflated);
+
+    var theURL = "https://michaeleskin.com/tools/guitarccordion.html?def="+theDef;
+
+    if (theURL.length < 8100)
+    {
+      var w = window.open(theURL);
+    }
+    else{
+
+      DayPilot.Modal.alert('<p style="text-align:center;font-family:helvetica;font-size:12pt;">Share URL is too long to open in the Guitarccordion.</p>', {
+        theme: "modal_flat",
+        top: 230,
+        scrollWithPage: (AllowDialogsToScroll())
+      });
+
+    }
+  }
+  else{
+    launchGuitarccordion();
+  }
+}
+
+//
+// Launch the standalone Guitarccordion in a new window and
+// transfer the full ABC editor contents after the player reports that it is ready.
+//
+var gGuitarccordionURL = "https://michaeleskin.com/tools/guitarccordion.html";
+
+function getGuitarccordionLaunchURL() {
+
+    var separator = (gGuitarccordionURL.indexOf("?") === -1) ? "?" : "&";
+
+    return gGuitarccordionURL +
+        separator +
+        "cb=" + encodeURIComponent(String(Date.now()));
+}
+
+function getGuitarccordionTargetOrigin(url) {
+
+    try {
+        var parsedURL = new URL(url, window.location.href);
+        return parsedURL.origin && parsedURL.origin !== "null" ? parsedURL.origin : "*";
+    }
+    catch (error) {
+        return "*";
+    }
+}
+
+function showGuitarccordionMessage(message, width){
+
+    DayPilot.Modal.alert(
+        '<p style="font-size:16px;line-height:24px;font-family:helvetica;text-align:center;">' + message + '</p>',
+        { theme: "modal_flat", top: 150, width: (width || 560), scrollWithPage: (AllowDialogsToScroll()) }
+    );
+}
+
+function showGuitarccordionOfflineMessage(){
+
+    showGuitarccordionMessage(
+        "The Guitarccordion is not available while offline. Please reconnect to the internet and try again.",
+        560
+    );
+}
+
+function showGuitarccordionOfficialVersionMessage(){
+
+    showGuitarccordionMessage(
+        "Direct ABC transfer to the Guitarccordion is only available from the official online version at https://michaeleskin.com.<br/><br/>Please run the official online version of the ABC Transcription Tools to use direct ABC transfer.<br/><br/>As a workaround, save the ABC file and manually open that ABC file in the Guitarccordion with its Open ABC file control.",
+        560
+    );
+}
+
+function launchGuitarccordion(){
+
+    if (!gAllowWebExport){
+        return;
+    }
+
+    var abcText = "";
+
+    try {
+        abcText = (typeof getABCEditorText === "function") ? getABCEditorText() : "";
+    }
+    catch (error) {
+        abcText = "";
+    }
+
+    if (!abcText || !/^\s*X\s*:/m.test(abcText)){
+        showGuitarccordionMessage(
+            "There are no ABC tunes in the editor to send to the Guitarccordion.",
+            520
+        );
+        return;
+    }
+
+    if (!isRunningFromOfficialMichaeleskinDomain()){
+        showGuitarccordionOfficialVersionMessage();
+        return;
+    }
+
+    if (!navigator.onLine){
+        showGuitarccordionOfflineMessage();
+        return;
+    }
+
+    var generatorURL = gGuitarccordionURL;
+    var targetOrigin = getGuitarccordionTargetOrigin(generatorURL);
+    var messageId = "abctools-guitarccordion-" + Date.now() + "-" + Math.random().toString(36).slice(2);
+    var generatorWindow = null;
+    var generatorReadyReceived = false;
+    var loadMessageAttempted = false;
+    var loadMessageAcknowledged = false;
+    var failureMessageShown = false;
+    var cleanupTimer = null;
+    var closedCheckTimer = null;
+    var fallbackTimers = [];
+
+    var sourceName = "ABC Transcription Tools";
+    if (typeof gDisplayedName === "string" && gDisplayedName.trim()){
+        sourceName += " - " + gDisplayedName.trim();
+    }
+
+    var loadMessage = {
+        type: "abcjsEskinWebsiteBuilderLoadABC",
+        messageId: messageId,
+        abc: abcText,
+        sourceName: sourceName,
+        replaceExisting: true
+    };
+
+    function cleanupGuitarccordionLaunchHandlers(){
+        window.removeEventListener("message", handleGuitarccordionLaunchMessage);
+        if (cleanupTimer){
+            clearTimeout(cleanupTimer);
+            cleanupTimer = null;
+        }
+        if (closedCheckTimer){
+            clearInterval(closedCheckTimer);
+            closedCheckTimer = null;
+        }
+        fallbackTimers.forEach(function(timer){
+            clearTimeout(timer);
+        });
+        fallbackTimers = [];
+    }
+
+    function showGuitarccordionLaunchFailure(message, width){
+        if (loadMessageAcknowledged || failureMessageShown){
+            cleanupGuitarccordionLaunchHandlers();
+            return;
+        }
+
+        failureMessageShown = true;
+        cleanupGuitarccordionLaunchHandlers();
+        showGuitarccordionMessage(message, width || 620);
+    }
+
+    function postABCToGuitarccordion(){
+        if (!generatorWindow || generatorWindow.closed){
+            showGuitarccordionLaunchFailure(
+                "The Guitarccordion window was closed before the tunes could be transferred.",
+                600
+            );
+            return;
+        }
+
+        if (loadMessageAcknowledged || failureMessageShown){
+            return;
+        }
+
+        try {
+            loadMessageAttempted = true;
+            generatorWindow.postMessage(loadMessage, targetOrigin);
+        }
+        catch (error) {
+            console.error("Unable to send ABC to the Guitarccordion:", error);
+            showGuitarccordionLaunchFailure(
+                "ABC Transcription Tools could not send the tunes to the Guitarccordion. Browser security settings may have blocked the transfer.",
+                650
+            );
+        }
+    }
+
+    function handleGuitarccordionLaunchMessage(event){
+        if (!generatorWindow || event.source !== generatorWindow){
+            return;
+        }
+
+        if (targetOrigin !== "*" && event.origin !== targetOrigin){
+            return;
+        }
+
+        var data = event.data || {};
+
+        if (data.type === "abcjsEskinWebsiteBuilderReady"){
+            generatorReadyReceived = true;
+            postABCToGuitarccordion();
+            return;
+        }
+
+        if (data.type === "abcjsEskinWebsiteBuilderABCLoaded" && data.messageId === messageId){
+            loadMessageAcknowledged = true;
+            cleanupGuitarccordionLaunchHandlers();
+        }
+    }
+
+    window.addEventListener("message", handleGuitarccordionLaunchMessage);
+
+    generatorWindow = window.open(getGuitarccordionLaunchURL(), "_blank");
+
+    if (!generatorWindow){
+        cleanupGuitarccordionLaunchHandlers();
+        showGuitarccordionMessage(
+            "The Guitarccordion window was blocked by the browser. Please allow popups for this site and try again.",
+            560
+        );
+        return;
+    }
+
+    closedCheckTimer = setInterval(function(){
+        if (generatorWindow && generatorWindow.closed && !loadMessageAcknowledged){
+            showGuitarccordionLaunchFailure(
+                "The Guitarccordion window was closed before ABC Transcription Tools received confirmation that the tunes were transferred.",
+                650
+            );
+        }
+    }, 1000);
+
+    // The player sends a ready message when its listener has been installed.
+    // These delayed fallback sends are harmless if the ready handshake succeeds,
+    // and make the launch more forgiving if a browser drops an early ready message.
+    [1200, 2400, 4200].forEach(function(delay){
+        fallbackTimers.push(setTimeout(function(){
+            if (!loadMessageAcknowledged && !failureMessageShown){
+                postABCToGuitarccordion();
+            }
+        }, delay));
+    });
+
+    cleanupTimer = setTimeout(function(){
+        if (loadMessageAcknowledged){
+            cleanupGuitarccordionLaunchHandlers();
+            return;
+        }
+
+        if (!generatorReadyReceived){
+            showGuitarccordionLaunchFailure(
+                "The Guitarccordion opened, but ABC Transcription Tools did not receive a ready message from it. If the tunes are not visible in the Guitarccordion, use its Open ABC file control instead.",
+                680
+            );
+            return;
+        }
+
+        if (loadMessageAttempted){
+            showGuitarccordionLaunchFailure(
+                "ABC Transcription Tools sent the tunes to the Guitarccordion, but did not receive confirmation that they loaded. If the tunes are not visible in the Guitarccordion, use its Open ABC file control instead.",
+                700
+            );
+            return;
+        }
+
+        showGuitarccordionLaunchFailure(
+            "ABC Transcription Tools could not complete the transfer to the Guitarccordion. If the tunes are not visible in the Guitarccordion, use its Open ABC file control instead.",
+            700
+        );
+    }, 15000);
+}
+
+
+
+//
 // Open in the ABC Fretboard Player
 //
 
@@ -72495,6 +72776,7 @@ function openInExternalTool(theABC, isFromPlayer){
         toolCard('external_mountain_dulcimer_player', 'img/tool-abc-mountain-dulcimer-player-1.jpg', 'Open the ABC in the ABC Mountain Dulcimer Player', 'ABC Mountain Dulcimer Player', 'ABC Mountain Dulcimer Player') +
         toolCard('external_comhaltas_player', 'img/tool-abc-comhaltas-player-1.jpg', 'Open the ABC in the ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player') +
         toolCard('external_takadimi_player', 'img/tool-abc-takadimi-player-1.jpg', 'Open the ABC in the ABC Takadimi Player', 'ABC Takadimi Player', 'ABC Takadimi Player') +
+        toolCard('external_guitarccordion', 'img/tool-guitarccordion-1.jpg', 'Open the ABC in the Guitarccordion', 'Guitarccordion', 'Guitarccordion') +
       '</div>' +
       '<div id="external_tools_panel_other" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -72599,6 +72881,9 @@ function openInExternalTool(theABC, isFromPlayer){
 
   elem = document.getElementById("external_harmonica_player");
   if (elem) elem.onclick = function(){ OpenInABCHarmonicaPlayer(theABC,isFromPlayer); };
+
+  elem = document.getElementById("external_guitarccordion");
+  if (elem) elem.onclick = function(){ OpenInGuitarccordion(theABC,isFromPlayer); };
 
   // Source tool handlers are installed before favorites relay clicks to them.
   selectExternalToolsTab(gExternalToolsLastTab);
