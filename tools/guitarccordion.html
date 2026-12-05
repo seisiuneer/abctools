@@ -774,6 +774,22 @@ body.demo-running #performanceToggle,body.performance-view.demo-running :is(#per
 body.performance-view #demoNotice{bottom:max(8px,env(safe-area-inset-bottom,0px))}
 @media(max-width:500px){body.performance-view .chord-panel #manageChordSets{flex-basis:34px;min-width:34px}body.performance-view .chord-panel #chordSet{padding-inline:5px 4px;gap:2px}}
 body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area-inset-top,0px)) - 52px - env(safe-area-inset-bottom,0px));top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px)}
+/* ABC Player visibility control: reserve space only while a collection is loaded. */
+#abcVisibility{top:max(10px,env(safe-area-inset-top,0px));right:calc(var(--corner-right) + var(--display-control-width) + 3 * var(--corner-gap) + var(--fullscreen-offset) + var(--help-width) + var(--import-width));width:var(--display-control-width);min-width:var(--display-control-width);height:44px;min-height:44px;padding:0;font-size:13px;font-weight:650;z-index:10;-webkit-tap-highlight-color:transparent}
+body.performance-view #abcVisibility{right:calc(var(--corner-right) + 3 * (var(--display-control-width) + var(--corner-gap)))}
+body.abc-loaded:not(.performance-view) header{padding-inline:445px}
+@media(max-width:1100px){body.abc-loaded:not(.performance-view) header{padding:calc(62px + env(safe-area-inset-top,0px)) 8px 0}}
+@media(orientation:landscape) and (max-height:550px) and (min-width:660px){body.abc-loaded:not(.performance-view) header{min-height:56px;padding:8px calc(299px + env(safe-area-inset-right,0px)) 0 calc(108px + env(safe-area-inset-left,0px))}}
+/* On very narrow screens with fullscreen, the six buttons cannot share one row.
+   Keep the entire right-hand group together; place Donate beside the title. */
+@media(max-width:410px){
+ body.abc-loaded.fullscreen-available:not(.performance-view) #donate{top:calc(max(10px,env(safe-area-inset-top,0px)) + 49px)}
+ body.abc-loaded.fullscreen-available:not(.performance-view) header{min-height:calc(max(10px,env(safe-area-inset-top,0px)) + 97px);padding:calc(max(10px,env(safe-area-inset-top,0px)) + 57px) 8px 4px 110px}
+}
+@media(max-width:360px){body.abc-loaded.fullscreen-available:not(.performance-view) header{padding-left:88px}}
+@media(max-width:320px){body.abc-loaded.fullscreen-available:not(.performance-view) header{padding-left:82px}}
+@media(min-aspect-ratio:1/1){body.performance-view.abc-loaded main,body.performance-view.abc-loaded.upright-layout main{padding-right:calc(4 * var(--display-control-width) + 3 * var(--corner-gap) + var(--corner-right) + 6px)}}
+body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top,0px)) - 52px - env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -787,6 +803,7 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <button id="performanceToggle" class="corner-control" type="button" title="Enter Performance View" aria-label="Enter Performance View" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"/><circle cx="12" cy="12" r="3.5"/></svg></button>
 <button id="performanceModePrev" class="corner-control performance-mode-control" type="button" title="Previous display mode - Press [" aria-label="Previous display mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button>
 <button id="performanceModeNext" class="corner-control performance-mode-control" type="button" title="Next display mode - Press ]" aria-label="Next display mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="abcVisibility" class="corner-control" type="button" title="Show ABC Player" aria-label="Show ABC Player" aria-controls="abcPlayer" aria-expanded="false" hidden>ABC</button>
 <button id="modePrev" class="corner-control" type="button" title="Previous display mode - Press [" aria-label="Previous display mode">← Mode</button>
 <button id="settings" class="corner-control" type="button">Settings</button>
 <button id="mode" class="corner-control" type="button" title="Next display mode - Press ]" aria-label="Next display mode">Mode →</button>
@@ -983,7 +1000,7 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <div id="abcTransport"><button id="abcRewind" type="button" title="Rewind to beginning" aria-label="Rewind to beginning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="4" y="4" width="3" height="16" rx=".6"/><path d="M20 4 8 12l12 8z"/></svg></button><button id="abcPlay" type="button" title="Play tune" aria-label="Play tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPlayIcon"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPauseIcon" hidden><rect x="6" y="4" width="4" height="16" rx=".8"/><rect x="14" y="4" width="4" height="16" rx=".8"/></svg></button><button id="abcStop" type="button" title="Stop tune" aria-label="Stop tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button id="abcLoop" type="button" aria-pressed="false" title="Loop tune playback" aria-label="Loop tune playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="abcChooseTune" type="button" hidden>Choose Tune</button></section>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 13.10</p>
+<p class="version">Version 13.11</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -1002,6 +1019,7 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <p>Wait for the loading banner to disappear before playing.</p>
 <p>Use the <span class="setting-name">← Mode</span> and <span class="setting-name">Mode →</span> buttons at the bottom of the screen to switch between the five playing layouts.</p>
 <p>Tap the focus icon (a circle inside four corner brackets) in the upper-right corner to enter Performance View and make the playing surfaces larger. Use the left and right arrow buttons next to it to switch layouts. Tap the focus icon again to return to the normal view.</p>
+<p>After importing ABC tunes, tap the <span class="setting-name">ABC</span> button at the top of the screen to hide, show or reopen the ABC Player in either view.</p>
 <hr>
 <h3>Playing the Guitar</h3>
 <p>Click or touch individual strings to pluck them, or swipe across the strings to strum.</p>
@@ -1123,7 +1141,7 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <hr>
 <h3>Importing ABC Tunes</h3>
 <p>Click <span class="setting-name">Import ABC</span> to open an ABC file from your device. If prompted, select a tune and click <span class="setting-name">Choose</span>.</p>
-<p>On a desktop browser, you can also drag and drop a single ABC file anywhere on the tool. Playback stops, the previous ABC collection and its tempo overrides are replaced, and the tune selector opens.</p>
+<p>On a desktop browser, you can also drag and drop a single ABC file anywhere on the tool. Playback stops and the tune selector opens. The previous collection is replaced only after you successfully choose a tune.</p>
 <p>If prompted on iPhone or iPad, tap <span class="setting-name">Enable Playback</span> first.</p>
 <p>If the imported collection contains multiple tunes, use <span class="setting-name">Choose Tune</span> in the floating player to select another tune.</p>
 <p>Type part of a tune title into <span class="setting-name">Search tunes</span> to filter the selector. If the selected tune does not match, the first matching tune appears automatically. Tap <span class="setting-name">Choose</span> to load it, or <span class="setting-name">×</span> to clear the search.</p>
@@ -1133,12 +1151,16 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <p>For tunes with both melody and chords, select <span class="setting-name">Melody + Chords</span>, <span class="setting-name">Melody Only</span> or <span class="setting-name">Chords Only</span>. Tunes containing only chords display <span class="setting-name">Chords Only</span>.</p>
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
 <p>Imported ABC tunes use measure-based bass and chord rhythms modeled on the ABC Transcription Tools.</p>
-<p>Imported slip jigs, waltzes and 2/4 tunes use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection. The <span class="setting-name">Rhythm</span> menu shows the corresponding pattern and is disabled while an ABC tune is loaded.</p>
+<p>Imported slip jigs, waltzes and 2/4 tunes use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection. The <span class="setting-name">Rhythm</span> menu shows the corresponding pattern and is disabled while the ABC Player is open, even if hidden.</p>
 <p>The <span class="setting-name">Current Chord</span> display shows the chord being played, including chords you select while backing a tune without chord annotations.</p>
 <p>The chord set is dimmed during playback of tunes with chord annotations because the chord buttons are unavailable. It remains available for live accompaniment of tunes without chord annotations.</p>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the player to adjust the playback speed, then click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the previous tempo.</p>
-<p>Your confirmed tempo changes are remembered separately for each tune while the collection is loaded. Use <span class="setting-name">Choose Tune</span> to return to a tune at your previously adjusted tempo. Closing the player or loading a new collection clears these changes.</p>
-<p>Drag the player's title to move it or click <span class="setting-name">×</span> to close it and return to your previous rhythm and tempo.</p>
+<p>Your confirmed tempo changes are remembered separately for each tune while the collection is loaded. Use <span class="setting-name">Choose Tune</span> to return to a tune at your previously adjusted tempo. Closing the player retains these changes. Loading a new collection clears them.</p>
+<p>Drag the player's title to move it.</p>
+<h3>Hiding and Reopening the ABC Player</h3>
+<p>Once ABC tunes have been loaded, an <span class="setting-name">ABC</span> button appears in the upper-right corner in both normal and Performance View. Tap it to hide or show the player without interrupting playback. The player's visibility is preserved when changing views or playing layouts.</p>
+<p>Click <span class="setting-name">×</span> on the player to stop playback and close it, returning to your previous rhythm and tempo. Your loaded tunes, selected tune, tempo changes, search, playback mode and player position are retained. Tap <span class="setting-name">ABC</span> to reopen the player. Playback does not start until you press Play.</p>
+<p>Importing a new collection replaces the previous one only when a tune is successfully loaded. Cancelling an import or selecting an unsupported tune does not discard the previous collection. Reloading the page clears the loaded tunes.</p>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored. Swing directives are supported. Playback uses the Guitarccordion sounds and volume settings.</p>
 <p>ABC accompaniment supports all 12 chromatic roots with <span class="setting-name">Major</span>, <span class="setting-name">Minor</span>, <span class="setting-name">Power (5)</span>, <span class="setting-name">Dominant 7th</span>, <span class="setting-name">Major 7th</span>, <span class="setting-name">Minor 7th</span>, <span class="setting-name">Suspended 2nd</span> and <span class="setting-name">Suspended 4th</span> chords. Equivalent spellings such as Db and C#, Dmaj7 and DM7, and Dm7 and D-7 are recognized.</p>
 <p>Slash chords such as D/F# still use the chord before the slash (D), without the specified bass inversion. Power chord spellings such as D5(8) and D5add8 use the D5 guitar voicing.</p>
@@ -1178,7 +1200,7 @@ body.performance-view #abcPlayer{max-height:calc(100dvh - max(10px,env(safe-area
 <hr>
 <h3>Performance View</h3>
 <p>Tap the focus icon (a circle inside four corner brackets) in the upper-right corner to enter Performance View. Tap the same button again to return to the normal view.</p>
-<p>Performance View hides the title and surrounding controls to make the playing surfaces as large as possible. The rhythm, tempo, chord set, Stop and manual strum controls remain available, as does the floating ABC Player.</p>
+<p>Performance View hides the title and surrounding controls to make the playing surfaces as large as possible. The rhythm, tempo, chord set, Stop and manual strum controls remain available, as does the floating ABC Player. When tunes are loaded, tap <span class="setting-name">ABC</span> beside the mode arrows to hide, show or reopen the player. Hiding it does not interrupt playback.</p>
 <p>Performance View works on phones, tablets and computers, independently of Fullscreen Mode. On supported browsers, you can enter fullscreen first for even more space.</p>
 <p>The current playing configuration, settings and playback are preserved when entering or leaving Performance View. Tap the left or right arrow button beside the focus icon to move backward or forward through the five playing configurations. You can also use the [ and ] keys. The normal view is restored when you reload the page.</p>
 <p>On narrow screens, the Instructions button is labeled <span class="setting-name">?</span>.</p>
@@ -2437,7 +2459,7 @@ const demoTunes={"cooleys":{"title":"Cooley\u2019s","mode":"reel","bpm":90,"temp
 let demoSession=null,demoSuppressClick=false;
 const demoCanceledKeys=new Set();
 const demoButtons=[...document.querySelectorAll('[data-demo]')];
-function updateDemoButtons(){for(const b of demoButtons)b.disabled=iosPending||loading||!$('loadingBanner').hidden;if(importedTune)updateImportUI();}
+function updateDemoButtons(){for(const b of demoButtons)b.disabled=iosPending||loading||!$('loadingBanner').hidden;if(importedTune||retainedImportTune)updateImportUI();}
 function finishDemo(stopGuitar=true){
  const run=demoSession;if(!run)return;
  demoSession=null;clearTimeout(run.timer);
@@ -2447,7 +2469,7 @@ function finishDemo(stopGuitar=true){
  run.reeds.clear();
  for(const b of reedButtons)b.classList.remove('active');$('bellows').classList.remove('sounding');
  visualChord(run.activeChord)?.classList.remove('active');
- $('demoShield').hidden=true;document.body.classList.remove('demo-running');$('demoShield').blur();if(importedTune)updateImportUI();
+ $('demoShield').hidden=true;document.body.classList.remove('demo-running');$('demoShield').blur();if(importedTune||retainedImportTune)updateImportUI();
  if(stopGuitar)stopAll();scheduleIncomingABC();
  // The demo never changes normal musical settings; a user-selected display mode is retained.
 }
@@ -2505,7 +2527,7 @@ async function startDemo(id){
  // Keep chord highlights in the demo's original matching row of the chord bank.
  for(const e of compiled.guitar)if(e.button)e.button=demoChordRow.find(b=>b.dataset.chord===e.button.dataset.chord)||e.button;
  const run={...compiled,tune,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,mi:0,gi:0,vi:0,ci:0,lastNote:null,currentNote:null,activeChord:null};
- demoSession=run;if(importedTune)updateImportUI();$('demoTitle').textContent='Preparing '+tune.title+'…';$('demoShield').hidden=false;document.body.classList.add('demo-running');
+ demoSession=run;if(importedTune||retainedImportTune)updateImportUI();$('demoTitle').textContent='Preparing '+tune.title+'…';$('demoShield').hidden=false;document.body.classList.add('demo-running');
  const startAt=performance.now()+2000;
  try{
   await resume();if(demoSession!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
@@ -2574,7 +2596,7 @@ function suppressQuickFind(e){
 for(const type of ['keydown','keypress','keyup'])window.addEventListener(type,suppressQuickFind,{capture:true,passive:false});
 // Stop an active automatic rhythm even if a main-screen control retains focus.
 window.addEventListener('keydown',e=>{
- if(e.code==='Space'&&(rhythm||(importRun&&!importedTune.chords.length))&&!blocked()&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!(importRun&&importPanel.contains(e.target))){
+ if(e.code==='Space'&&(rhythm||(importRun&&!importedTune.chords.length))&&!blocked()&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target!==$('abcVisibility')&&!(importRun&&importPanel.contains(e.target))){
   e.preventDefault();e.stopImmediatePropagation();if(!stopImportedBackup())resetRhythm();
  }
 },true);
@@ -2872,7 +2894,7 @@ function handleFullscreenStateChange(){
   if(!demoSession)releaseLayoutInputs();
  }
  finishFullscreenRequest();updateFullscreenButton();
- requestAnimationFrame(sizeUprightBoard);setTimeout(sizeUprightBoard,80);
+ requestAnimationFrame(()=>{sizeUprightBoard();clampImportPanel();});setTimeout(sizeUprightBoard,80);
 }
 function fullscreenFailure(){finishFullscreenRequest();updateFullscreenButton();status('Fullscreen is unavailable or was blocked by this browser.',true);}
 fullscreenButton.onclick=async()=>{
@@ -2898,7 +2920,7 @@ performanceButton.onclick=()=>{
  performanceButton.setAttribute('aria-label',performanceButton.title);
  performanceButton.setAttribute('aria-pressed',String(active));
  performanceButton.blur();
- sizeUprightBoard();clampImportPanel();
+ sizeUprightBoard();fitImportTitle();clampImportPanel();
  requestAnimationFrame(sizeUprightBoard);
 };
 function cycleDisplayMode(direction){
@@ -3152,6 +3174,33 @@ const importTuneTempos=new Map();
 // Search is scoped to a collection object, not its potentially duplicate titles.
 const importTuneSearches=new WeakMap();
 const importPanel=$('abcPlayer'),importDialog=$('abcSelectDialog'),importInput=$('abcFileInput');
+const abcVisibilityButton=$('abcVisibility');
+// The active tune owns the ABC rhythm/tempo overrides. A closed player retains
+// the exact parsed tune separately, without owning those controls.
+let retainedImportTune=null,importPlayerHidden=false;
+function syncImportVisibility(){
+ const available=!!(importedTune||retainedImportTune)&&!demoSession;
+ const changed=document.body.classList.toggle('abc-loaded',available)!==!abcVisibilityButton.hidden;
+ abcVisibilityButton.hidden=!available;
+ importPanel.hidden=!importedTune||importPlayerHidden||!!demoSession;
+ abcVisibilityButton.title=importPanel.hidden?'Show ABC Player':'Hide ABC Player';
+ abcVisibilityButton.setAttribute('aria-label',abcVisibilityButton.title);
+ abcVisibilityButton.setAttribute('aria-expanded',String(!importPanel.hidden));
+ if(changed){sizeUprightBoard();requestAnimationFrame(sizeUprightBoard);}
+}
+abcVisibilityButton.onclick=()=>{
+ if(blocked()||demoSession||abcVisibilityButton.hidden)return;
+ if(retainedImportTune){
+  // Reopening stops ordinary accompaniment, snapshots the current normal
+  // controls, and restores the selected ABC tune without starting playback.
+  const tune=retainedImportTune;
+  stopAll();activateImportedTune(tune);
+ }else if(importedTune){
+  importPlayerHidden=!importPlayerHidden;
+  syncImportVisibility();fitImportTitle();clampImportPanel();
+ }
+ abcVisibilityButton.blur();
+};
 // Reverse the ABC Tunebook Viewer sorting articles for display only.
 const IMPORT_TITLE_PREFIXES = {
   'The ':', The','Da ':', Da','An ':', An','A ':', A',
@@ -3184,7 +3233,7 @@ function fitImportTitle(){
 }
 function updateImportUI(){
  $('abcLoop').setAttribute('aria-pressed',String(importLoop));
- importPanel.hidden=!importedTune||!!demoSession;
+ syncImportVisibility();
  $('abcPlayIcon').toggleAttribute('hidden',!!importRun);$('abcPauseIcon').toggleAttribute('hidden',!importRun);
  $('abcPlay').title=importRun?'Pause tune':'Play tune';$('abcPlay').setAttribute('aria-label',$('abcPlay').title);
  $('abcPlay').disabled=!importedTune||iosPending||loading||!$('loadingBanner').hidden||!!demoSession;
@@ -3337,15 +3386,16 @@ async function startImported(tempoPreview=false){
  }catch(e){if(importRun===run){stopImported(true);status(e.message,true);}}
 }
 function clampImportPanel(){
- if(importPanel.hidden||!importPanel.style.left)return;
+ if(importPanel.hidden)return;
  const r=importPanel.getBoundingClientRect(),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
  const x=Math.max(4,Math.min(w-r.width-4,r.left));
  let y=Math.max(4,Math.min(h-r.height-4,r.top));
- if(document.body.classList.contains('performance-view')){
-  const leftButton=$('performanceModePrev').getBoundingClientRect(),button=performanceButton.getBoundingClientRect();
-  if(x+r.width>leftButton.left-4&&x<button.right+4&&y<button.bottom+4&&y+r.height>button.top-4)y=button.bottom+4;
+ // Keep the floating panel clear of the top-right controls in either view.
+ const leftButton=abcVisibilityButton.getBoundingClientRect(),button=performanceButton.getBoundingClientRect();
+ if(x+r.width>leftButton.left-4&&x<button.right+4&&y<button.bottom+4&&y+r.height>button.top-4)y=button.bottom+4;
+ if(importPanel.style.left||Math.abs(x-r.left)>.5||Math.abs(y-r.top)>.5){
+  importPanel.style.transform='none';importPanel.style.left=x+'px';importPanel.style.top=y+'px';
  }
- importPanel.style.left=x+'px';importPanel.style.top=y+'px';
 }
 function splitImportText(text){
  if(typeof text!=='string'||text.length>8*1024*1024)throw Error('ABC text is too large (8 MB limit).');
@@ -3356,7 +3406,14 @@ function openImportEntries(entries){
  if(entries.length===1){try{acceptImported(entries[0],entries);}catch(e){showImportDialog(entries,e.message);}return;}
  showImportDialog(entries);
 }
-function clearImportedCollection(){stopImported(true);resetRhythm();importedTune=null;loadedImportEntries=[];loadedImportIndex=-1;importTuneSearches.delete(importEntries);importEntries=[];importTuneTempos.clear();$('abcTuneSearch').value='';const normal=importNormalSettings;if(normal){$('strumMode').value=normal.mode;$('tempo').value=normal.tempo;importNormalSettings=null;}updateImportUI();if(normal?.mode==='manual')selectManualChord(normal.manualChord??null);}
+function closeImportedPlayer(){
+ if(!importedTune)return;
+ stopImported(true);resetRhythm();
+ retainedImportTune=importedTune;importedTune=null;importPlayerHidden=false;
+ const normal=importNormalSettings;
+ if(normal){$('strumMode').value=normal.mode;$('tempo').value=normal.tempo;importNormalSettings=null;}
+ updateImportUI();if(normal?.mode==='manual')selectManualChord(normal.manualChord??null);
+}
 function installImport(){
  $('importABC').onclick=()=>{if(demoSession||blocked()||loading)return;stopAll();importReadToken++;importInput.value='';if(IS_IOS)importInput.removeAttribute('accept');else importInput.accept='.abc,.txt,text/plain';importInput.click();};
  importInput.onchange=async()=>{const file=importInput.files?.[0],token=++importReadToken;importInput.value='';if(!file)return;try{if(file.size>8*1024*1024)throw Error('ABC file is too large (8 MB limit).');const text=await file.text();if(token!==importReadToken||blocked()||demoSession)return;openImportEntries(splitImportText(text));
@@ -3371,7 +3428,7 @@ function installImport(){
  $('abcRewind').onclick=()=>{const playing=!!importRun,live=importLiveButton;stopImported(true);importLiveButton=live;if(playing)startImported();$('abcRewind').blur();};
  $('abcChooseTune').onclick=()=>{if(!importedTune||loadedImportEntries.length<2||blocked()||demoSession)return;importReadToken++;stopImported(false);resetRhythm();showImportDialog(loadedImportEntries,'',loadedImportIndex);};
  $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;const playing=!!importRun;if(playing)stopImported(false);importPlaybackMode=mode;if(mode==='melody')showImportChord(null);updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported();};
- $('abcPlayerClose').onclick=()=>{importReadToken++;clearImportedCollection();};
+ $('abcPlayerClose').onclick=()=>{importReadToken++;closeImportedPlayer();};
  const grip=$('abcDrag');let drag=null;
  grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const r=importPanel.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};try{grip.setPointerCapture(e.pointerId);}catch(_){}importPanel.style.transform='none';importPanel.style.left=r.left+'px';importPanel.style.top=r.top+'px';});
  grip.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;importPanel.style.left=e.clientX-drag.x+'px';importPanel.style.top=e.clientY-drag.y+'px';clampImportPanel();});
@@ -3401,7 +3458,23 @@ function showImportDialog(entries,error='',selectedIndex=0){
  filterImportTunes(String(Math.max(0,Math.min(selectedIndex,entries.length-1))));$('abcImportError').textContent=error;
  if(!importDialog.open){importDialog.showModal();$('abcSelectTitle').focus({preventScroll:true});}positionImportDialog();
 }
-function acceptImported(entry,entries=[entry]){const tune=ABCImport.parse(entry,importNormalSettings?.tempo??+$('tempo').value);const sameBook=loadedImportEntries===entries;const index=entries.indexOf(entry);stopAll();if(!sameBook)importTuneTempos.clear();if(importTuneTempos.has(index))tune.bpm=importTuneTempos.get(index);if(!importNormalSettings)importNormalSettings={mode:$('strumMode').value,tempo:+$('tempo').value,manualChord};importedTune=tune;loadedImportEntries=entries;loadedImportIndex=entries.indexOf(entry);importPosition=0;const available=tune.events.length?(tune.chords.length?['both','melody','chords']:['melody']):['chords'];if(!available.includes(importPlaybackMode))importPlaybackMode=available.includes('melody')?'melody':'chords';if(!sameBook){importPanel.style.left='';importPanel.style.top='';importPanel.style.transform='';}updateImportUI();clampImportPanel();}
+function activateImportedTune(tune){
+ if(!importNormalSettings)importNormalSettings={mode:$('strumMode').value,tempo:+$('tempo').value,manualChord};
+ importedTune=tune;retainedImportTune=null;importPlayerHidden=false;importPosition=0;
+ const available=tune.events.length?(tune.chords.length?['both','melody','chords']:['melody']):['chords'];
+ if(!available.includes(importPlaybackMode))importPlaybackMode=available.includes('melody')?'melody':'chords';
+ updateImportUI();clampImportPanel();
+}
+function acceptImported(entry,entries=[entry]){
+ // Parse first; a failed import must not discard either the active or closed book.
+ const tune=ABCImport.parse(entry,importNormalSettings?.tempo??+$('tempo').value);
+ const sameBook=loadedImportEntries===entries,index=entries.indexOf(entry);
+ stopAll();
+ if(!sameBook){importTuneTempos.clear();importPanel.style.left='';importPanel.style.top='';importPanel.style.transform='';}
+ if(importTuneTempos.has(index))tune.bpm=importTuneTempos.get(index);
+ loadedImportEntries=entries;loadedImportIndex=index;
+ activateImportedTune(tune);
+}
 installImport();
 
 // Incoming ABC: match the Tin Whistle Player bulk protocol and Deflate/Base64URL
@@ -3757,7 +3830,7 @@ function installDesktopFileDrop(){
    stopAll();
    pendingIncomingABC=null;pendingStackCollection=null;
    if(entries){
-    clearImportedCollection();
+    // Retain the old book until a tune is successfully accepted.
     // Even a single tune gets the explicit selector on a drop.
     showImportDialog(entries);
    }else{
