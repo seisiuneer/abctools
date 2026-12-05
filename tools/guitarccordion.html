@@ -439,7 +439,7 @@ body.is-phone #abcDrag *{pointer-events:none}
 #abcTuneTitle{text-align:center;overflow-wrap:anywhere;min-width:0;max-height:3em;overflow:auto;font-weight:700;font-size:15px}
 #abcPlayerClose{flex:0 0 36px;width:36px;min-width:36px;min-height:36px;padding:0;font-size:20px;line-height:1}
 #abcTuneHint{font-size:12px;color:#a8cbe5;margin:6px 0;overflow-wrap:anywhere}
-#abcTuneHint:not([hidden])~#abcTransport{margin-top:0}
+#abcTuneHint:not([hidden])~#abcTransport{margin-top:8px}
 #abcTempoButton{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:38px;margin-top:4px;padding:5px 8px;font-size:14px;line-height:1.3}
 #abcTempoButton svg{flex:none;width:14px;height:14px;color:#c9bba6;pointer-events:none}
 #abcTransport{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}#abcTransport button{min-height:44px;padding:5px 2px;font-size:14px}
@@ -452,7 +452,9 @@ body.is-phone #abcDrag *{pointer-events:none}
 #abcRewind:active:not(:disabled){background:#4e4335}
 #abcPlayer{max-height:calc(100dvh - 8px);overflow:auto;overscroll-behavior:contain}
 #abcLoop[aria-pressed="true"]{background:#e4be75;color:#211a12;border-color:#e4be75}
-#abcPlaybackMode,#abcChooseTune{width:100%;min-height:44px;margin-top:6px;font-size:14px}
+#abcPlaybackMode,#abcPlaybackDelay,#abcChooseTune{width:100%;min-height:44px;margin-top:6px;font-size:14px}
+#abcCountdown{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(0,0,0,.65);touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none;cursor:default}
+#abcCountdownNumber{font-size:clamp(88px,28vmin,200px);font-weight:800;line-height:1;color:#ffc43b;text-shadow:0 3px 8px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
 @media(max-height:400px){#abcPlayer{top:4px}}
 /* Fixed-height harmony readout, independent of the instrument configuration. */
 #abcCurrentChord{display:flex;flex-direction:column;align-items:center;justify-content:center;height:96px;gap:1px;margin:3px 0;color:#c9bba6;font-size:12px;line-height:1.15}
@@ -754,14 +756,14 @@ header,body.fullscreen-available header{padding-inline:380px}
 #performanceModePrev{right:calc(var(--corner-right) + 2 * (var(--display-control-width) + var(--corner-gap)))}
 body.performance-view .performance-mode-control{display:flex}
 body.performance-view header,body.performance-view :is(#modePrev,#mode,#settings){display:none!important}
-body.performance-view main,body.performance-view.upright-layout main{padding:max(4px,env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-right,0px)) max(4px,env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));gap:4px}
-/* Keep the three controls outside the playing surfaces. Landscape uses a side
-   gutter; portrait reserves just one compact row, never an extra footer. */
-@media(min-aspect-ratio: 1/1){body.performance-view main,body.performance-view.upright-layout main{padding-right:calc(3 * var(--display-control-width) + 2 * var(--corner-gap) + var(--corner-right) + 6px)}}
-@media(max-aspect-ratio: 1/1){body.performance-view main,body.performance-view.upright-layout main{padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px);padding-right:max(6px,env(safe-area-inset-right,0px))}}
-/* Add a little clearance below the mode controls for the solo accordion in portrait. */
-@media(max-aspect-ratio: 1/1){body.performance-view.upright-layout main:has(.playing-row.accordion-only){padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 53px)}}
+body.performance-view main,body.performance-view.upright-layout main{--performance-safe-side:max(6px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--performance-side-gutter:calc(3 * var(--display-control-width) + 2 * var(--corner-gap) + var(--corner-right) + 6px);padding:max(4px,env(safe-area-inset-top,0px)) max(var(--performance-safe-side),var(--performance-side-gutter)) max(4px,env(safe-area-inset-bottom,0px));gap:4px}
+body.performance-view.abc-loaded main{--performance-side-gutter:calc(4 * var(--display-control-width) + 3 * var(--corner-gap) + var(--corner-right) + 6px)}
+/* Keep the playing group centered, with equal side gutters or a compact top row. */
+body.performance-view main.performance-controls-above,body.performance-view.upright-layout main.performance-controls-above{padding-inline:var(--performance-safe-side);padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px)}
+body.performance-view.upright-layout main.performance-controls-above:has(.playing-row.accordion-only){padding-top:calc(max(10px,env(safe-area-inset-top,0px)) + 53px)}
 body.performance-view .playing-row{width:100%;max-width:none;gap:var(--performance-gap,8px);--upright-chord-width:var(--performance-chord-width,136px)}
+/* The hidden chord panel must not extend the page in solo accordion mode. */
+body.performance-view .playing-row.accordion-only .chord-panel{max-height:100%;overflow:hidden}
 body.performance-view .playing-row:not(.accordion-only) .chord-panel,body.performance-view .playing-row:not(.upright):not(.chords-only):not(.guitar-only) .chord-panel{flex:0 0 var(--performance-chord-width,136px);width:var(--performance-chord-width,136px);max-width:none;--control-gap:clamp(5px,1.4dvh,16px);--playing-control-height:clamp(23px,4dvh,44px)}
 body.performance-view .playing-row:not(.upright):not(.chords-only):not(.guitar-only) #instrument{width:var(--performance-instrument-width,180px);max-width:none;flex:0 0 auto;margin:0}
 body.performance-view .playing-row:not(.upright):not(.chords-only):not(.guitar-only) .chord-bank{height:var(--matrix-limit,320px)}
@@ -788,7 +790,6 @@ body.abc-loaded:not(.performance-view) header{padding-inline:445px}
 }
 @media(max-width:360px){body.abc-loaded.fullscreen-available:not(.performance-view) header{padding-left:88px}}
 @media(max-width:320px){body.abc-loaded.fullscreen-available:not(.performance-view) header{padding-left:82px}}
-@media(min-aspect-ratio:1/1){body.performance-view.abc-loaded main,body.performance-view.abc-loaded.upright-layout main{padding-right:calc(4 * var(--display-control-width) + 3 * var(--corner-gap) + var(--corner-right) + 6px)}}
 body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48px);max-height:calc(100dvh - max(10px,env(safe-area-inset-top,0px)) - 52px - env(safe-area-inset-bottom,0px))}
 </style>
 </head>
@@ -997,10 +998,12 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="abcCurrentChord"><span>Current Chord</span><span id="abcChordName">—</span></div>
 <button id="abcTempoButton" type="button" title="Change playback tempo" aria-haspopup="dialog" aria-controls="tempoDialog"><span id="abcTuneInfo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z"/></svg></button><p id="abcTuneHint" hidden>Melody Only</p>
 <select id="abcPlaybackMode" aria-label="ABC playback mode" hidden><option value="both">Melody + Chords</option><option value="melody">Melody Only</option><option value="chords">Chords Only</option></select>
+<select id="abcPlaybackDelay" aria-label="ABC playback delay"><option value="0">No Delay</option><option value="3">3 Second Delay</option><option value="5">5 Second Delay</option></select>
 <div id="abcTransport"><button id="abcRewind" type="button" title="Rewind to beginning" aria-label="Rewind to beginning"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="4" y="4" width="3" height="16" rx=".6"/><path d="M20 4 8 12l12 8z"/></svg></button><button id="abcPlay" type="button" title="Play tune" aria-label="Play tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPlayIcon"><path d="M7 4l13 8-13 8z"/></svg><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" id="abcPauseIcon" hidden><rect x="6" y="4" width="4" height="16" rx=".8"/><rect x="14" y="4" width="4" height="16" rx=".8"/></svg></button><button id="abcStop" type="button" title="Stop tune" aria-label="Stop tune"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button id="abcLoop" type="button" aria-pressed="false" title="Loop tune playback" aria-label="Loop tune playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><button id="abcChooseTune" type="button" hidden>Choose Tune</button></section>
+<div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 13.11</p>
+<p class="version">Version 13.15</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar and button accordion in one web-based virtual instrument.</p>
@@ -1157,6 +1160,8 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the player to adjust the playback speed, then click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the previous tempo.</p>
 <p>Your confirmed tempo changes are remembered separately for each tune while the collection is loaded. Use <span class="setting-name">Choose Tune</span> to return to a tune at your previously adjusted tempo. Closing the player retains these changes. Loading a new collection clears them.</p>
 <p>Drag the player's title to move it.</p>
+<h3>Playback Delay</h3>
+<p>Select <span class="setting-name">No Delay</span>, <span class="setting-name">3 Second Delay</span> or <span class="setting-name">5 Second Delay</span> in the ABC Player. With a delay selected, pressing Play hides the player and displays a countdown. When the countdown disappears, you have two more seconds to get ready before playback begins. Tap <span class="setting-name">ABC</span> to show the player again. Your delay selection is saved.</p>
 <h3>Hiding and Reopening the ABC Player</h3>
 <p>Once ABC tunes have been loaded, an <span class="setting-name">ABC</span> button appears in the upper-right corner in both normal and Performance View. Tap it to hide or show the player without interrupting playback. The player's visibility is preserved when changing views or playing layouts.</p>
 <p>Click <span class="setting-name">×</span> on the player to stop playback and close it, returning to your previous rhythm and tempo. Your loaded tunes, selected tune, tempo changes, search, playback mode and player position are retained. Tap <span class="setting-name">ABC</span> to reopen the player. Playback does not start until you press Play.</p>
@@ -2048,11 +2053,11 @@ function applyAccordionColor(){
  $('accordionFace').setAttribute('stroke',color.trim);
  $('accordionTexture').setAttribute('stroke',color.texture);
 }
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v13')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;melody=sanitizeMelody(s.melody);}catch(e){}}
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0});
+function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v14')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;melody=sanitizeMelody(s.melody);}catch(e){}}
 let settingsDraft=null;
-function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v13',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,melody:{...melody}};}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v14',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  selectManualChord(null);
@@ -2063,7 +2068,7 @@ function restoreDefaults(){
  $('accordionColor').value=defaultSettings.accordionColor;
  for(const k of sliderIds)$(k).value=defaultSettings[k];
  $('reverbRoom').value=defaultSettings.reverbRoom;$('labels').checked=defaultSettings.labels;
- $('strumMode').value=defaultSettings.strumMode;$('tempo').value=defaultSettings.tempo;importLoop=defaultSettings.abcLoop;
+ $('strumMode').value=defaultSettings.strumMode;$('tempo').value=defaultSettings.tempo;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;
  if(importedTune)importNormalSettings={mode:defaultSettings.strumMode,tempo:defaultSettings.tempo,manualChord:null};
  applySettings();updateAccompaniment();updateImportUI();applyChordSet("full");if(!settingsDraft)persistChordSets();save();
 }
@@ -2082,11 +2087,22 @@ function sizeHybridChordBank(){
 }
 // The performance layout uses the actual main content box, not the normal-view caps.
 function sizePerformanceView(){
- const main=playingRow.parentElement,style=getComputedStyle(main);
+ const main=playingRow.parentElement;
+ const solo=playingRow.classList.contains('accordion-only'),chordsOnly=playingRow.classList.contains('chords-only'),guitarOnly=playingRow.classList.contains('guitar-only'),upright=playingRow.classList.contains('upright');
+ // Measure the corner group independently of the playing layout. Use side
+ // gutters only when the centered group can still make good use of the height.
+ const firstControl=$('abcVisibility').hidden?$('performanceModePrev'):$('abcVisibility');
+ const sideGutter=Math.max(6,main.getBoundingClientRect().right-firstControl.getBoundingClientRect().left+6);
+ const sideWidth=Math.max(0,main.clientWidth-2*sideGutter);
+ const fullHeight=Math.max(1,main.clientHeight-8);
+ const sideGap=Math.max(4,Math.min(24,sideWidth*.018));
+ const sidePanel=Math.min(sideWidth*.50,Math.max(136,Math.min(420,sideWidth*.33)));
+ const requiredWidth=solo?fullHeight*126/254:chordsOnly?Math.min(640,Math.max(136,fullHeight*.9)):sidePanel+sideGap+1+fullHeight*(guitarOnly?380/666:upright?126/254:500/680);
+ main.classList.toggle('performance-controls-above',main.clientWidth<=main.clientHeight||sideWidth<requiredWidth);
+ const style=getComputedStyle(main);
  const width=Math.max(1,main.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight));
  const statusBox=$('status'),statusHeight=statusBox.hidden?0:statusBox.getBoundingClientRect().height+(parseFloat(style.rowGap)||0);
  const available=Math.max(1,main.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-statusHeight);
- const solo=playingRow.classList.contains('accordion-only'),chordsOnly=playingRow.classList.contains('chords-only'),guitarOnly=playingRow.classList.contains('guitar-only'),upright=playingRow.classList.contains('upright');
  const gap=Math.max(4,Math.min(24,width*.018));
  const portrait=main.clientWidth<main.clientHeight;
  const panelWidth=chordsOnly?Math.min(width,Math.max(136,Math.min(640,width*.88))):Math.min(width*.50,Math.max(136,Math.min(420,width*(portrait ? .29 : .33))));
@@ -2585,7 +2601,7 @@ window.addEventListener('click',e=>{if(demoSession&&demoModeTarget(e)){demoSuppr
 window.addEventListener('contextmenu',e=>{if(demoSession||demoSuppressClick){consumeDemoEvent(e);finishDemo();}},true);
 for(const b of demoButtons)b.onclick=()=>startDemo(b.dataset.demo);
 
-function blocked(){return iosPending||document.querySelector('dialog[open]');}
+function blocked(){return iosPending||!$('abcCountdown').hidden||document.querySelector('dialog[open]');}
 // Prevent Firefox Quick Find for slash, including during dialogs and auto-repeat.
 // Match the concertina tool's capture-phase filtering on all three key events.
 function suppressQuickFind(e){
@@ -2596,7 +2612,7 @@ function suppressQuickFind(e){
 for(const type of ['keydown','keypress','keyup'])window.addEventListener(type,suppressQuickFind,{capture:true,passive:false});
 // Stop an active automatic rhythm even if a main-screen control retains focus.
 window.addEventListener('keydown',e=>{
- if(e.code==='Space'&&(rhythm||(importRun&&!importedTune.chords.length))&&!blocked()&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target!==$('abcVisibility')&&!(importRun&&importPanel.contains(e.target))){
+ if(e.code==='Space'&&(rhythm||((importRun||importPendingStart)&&!importedTune.chords.length))&&!blocked()&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&e.target!==$('abcVisibility')&&!((importRun||importPendingStart)&&importPanel.contains(e.target))){
   e.preventDefault();e.stopImmediatePropagation();if(!stopImportedBackup())resetRhythm();
  }
 },true);
@@ -2737,7 +2753,8 @@ function updateTempoDraft(deferPreview=false){
  }
 }
 $('tempoButton').onclick=()=>{
- if(tempoDialog.open||iosPending)return;
+ if(tempoDialog.open||blocked())return;
+ if(importPendingStart)stopImported(false);
  const imported=!!importedTune;importTempoDraft=imported?{tune:importedTune,bpm:importedTune.bpm}:null;tempoSlider.min=40;tempoSlider.max=180;tempoSlider.step=1;
  tempoText.inputMode=imported?'decimal':'numeric';tempoText.pattern=imported?'[0-9]+(\\.[0-9])?':'[0-9]*';
  const limits=tempoDialog.querySelectorAll('.tempo-limits span');limits[0].textContent=tempoSlider.min;limits[1].textContent=tempoSlider.max;
@@ -2834,7 +2851,7 @@ function abandonSettings(){
  fallbackMelodyPreference=draft.fallbackMelodyPreference;melody={...s.melody};melodyBank=draft.melodyBank;updateMelodyLabel();
  applyChordSet(draft.chordSet);
  for(const k of ['configuration','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom'])$(k).value=s[k];
- $('labels').checked=s.labels;importLoop=s.abcLoop;
+ $('labels').checked=s.labels;importLoop=s.abcLoop;importDelay=s.abcPlaybackDelay;
  if(importedTune)importNormalSettings={mode:s.strumMode,tempo:s.tempo,manualChord:draft.normalManualChord};
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
@@ -3169,6 +3186,7 @@ if(typeof module!=='undefined')module.exports=ABCImport;
 let importedTune=null,importRun=null,importPosition=0,importEntries=[],importReadToken=0;
 let loadedImportEntries=[],loadedImportIndex=-1,importPlaybackMode='both',importLoop=false,importNormalSettings=null;
 let importLiveButton=null,importLiveVersion=0,importNote=null;
+let importDelay=0,importPendingStart=null;
 // Remember confirmed tempo overrides by position within the loaded collection.
 const importTuneTempos=new Map();
 // Search is scoped to a collection object, not its potentially duplicate titles.
@@ -3236,9 +3254,10 @@ function updateImportUI(){
  syncImportVisibility();
  $('abcPlayIcon').toggleAttribute('hidden',!!importRun);$('abcPauseIcon').toggleAttribute('hidden',!importRun);
  $('abcPlay').title=importRun?'Pause tune':'Play tune';$('abcPlay').setAttribute('aria-label',$('abcPlay').title);
- $('abcPlay').disabled=!importedTune||iosPending||loading||!$('loadingBanner').hidden||!!demoSession;
- $('abcStop').disabled=!importRun&&importPosition===0;
- $('abcRewind').disabled=!importedTune||(!importRun&&importPosition===0);
+ $('abcPlay').disabled=!importedTune||iosPending||loading||!$('loadingBanner').hidden||!!demoSession||!!importPendingStart;
+ $('abcPlaybackDelay').value=String(importDelay);
+ $('abcStop').disabled=!importRun&&!importPendingStart&&importPosition===0;
+ $('abcRewind').disabled=!importedTune||(!importRun&&!importPendingStart&&importPosition===0);
  $('abcChooseTune').hidden=!importedTune||loadedImportEntries.length<2;
  $('abcPlaybackMode').hidden=!(importedTune?.chords.length&&importedTune.events.length);
  $('abcPlaybackMode').value=importPlaybackMode;
@@ -3246,15 +3265,16 @@ function updateImportUI(){
  // Reflect the imported tune without overwriting the saved normal playing settings.
  if(importedTune){$('strumMode').value=importDisplayMode(importedTune);$('tempo').value=Number(importedTune.bpm.toFixed(1));updateAccompaniment();}
  $('strumMode').disabled=!!importedTune;$('tempoButton').disabled=false;
- const matrixLocked=!!importRun&&!!importedTune?.chords.length;
+ const matrixLocked=!!(importRun||importPendingStart)&&!!importedTune?.chords.length;
  chordBank.classList.toggle('abc-locked',matrixLocked);
  if(matrixLocked)chordBank.setAttribute('aria-disabled','true');else chordBank.removeAttribute('aria-disabled');
  $('stopPlaying').disabled=matrixLocked;
- if(importRun){$('manualControls').hidden=true;$('stopPlaying').hidden=false;}
+ if(importRun||importPendingStart){$('manualControls').hidden=true;$('stopPlaying').hidden=false;}
  else updateAccompaniment();
  clampImportPanel();
 }
 function stopImported(reset=true){
+ cancelImportCountdown();
  const run=importRun;
  if(run){if(!reset&&run.start!==null&&ctx)importPosition=Math.min(run.duration,Math.max(0,ctx.currentTime-run.start));importRun=null;clearTimeout(run.timer);
   if(ctx){for(const v of run.reeds)releaseVoice(v);for(const v of guitarVoices)if(v.rhythm===run)releaseVoice(v);}
@@ -3264,11 +3284,11 @@ function stopImported(reset=true){
  if(importedTune)updateImportUI();
 }
 function importSelectLive(button){
- if(!importRun)return false;
+ if(!importRun&&!importPendingStart)return false;
  if(!importedTune.chords.length){if(importLiveButton?.dataset.chord!==button.dataset.chord)importLiveVersion++;importLiveButton=button;showImportChord(button);}
  return true; // imported automatic accompaniment has exclusive chord-matrix ownership
 }
-function stopImportedBackup(){if(!importRun||importedTune.chords.length)return false;importLiveButton=null;importLiveVersion++;showImportChord(null);for(const v of guitarVoices)if(v.rhythm===importRun)releaseVoice(v);return true;}
+function stopImportedBackup(){if((!importRun&&!importPendingStart)||importedTune.chords.length)return false;importLiveButton=null;importLiveVersion++;showImportChord(null);if(importRun)for(const v of guitarVoices)if(v.rhythm===importRun)releaseVoice(v);return true;}
 // ABC playback has its own meter-relative grid, based on abcjs's default
 // boom/chick patterns. Demos use the same resolver; interactive rhythms are unchanged.
 const importBassPatterns=Object.freeze({
@@ -3366,11 +3386,54 @@ function importedTick(run){
  while(run.ci<run.guitar.length&&run.guitar[run.ci].t<=elapsed){const g=run.guitar[run.ci++];if(importedTune.chords.length)showImportChord(g.button);}
  run.timer=setTimeout(()=>importedTick(run),15);
 }
-async function startImported(tempoPreview=false){
+// Countdown belongs only to an explicit press of Play, never internal restarts.
+function cancelImportCountdown(){
+ const pending=importPendingStart;if(!pending)return;
+ importPendingStart=null;clearTimeout(pending.timer);
+ $('abcCountdown').hidden=true;$('abcCountdownNumber').textContent='';
+ scheduleIncomingABC();
+}
+function requestImportedPlay(){
+ if(!importedTune||importRun||importPendingStart||demoSession||blocked()||loading||!$('loadingBanner').hidden)return;
+ if(!importDelay){startImported();return;}
+ // Do the ordinary playback cleanup now, rather than releasing the player's
+ // newly held notes at the end of the extra preparation period.
+ const position=importPosition,live=importLiveButton;stopAll();importPosition=position;importLiveButton=live;
+ const pending={tune:importedTune,end:performance.now()+importDelay*1000,timer:null};
+ importPendingStart=pending;importPlayerHidden=true;
+ $('abcCountdownNumber').textContent=String(importDelay);$('abcCountdown').hidden=false;
+ updateImportUI();
+ const tick=()=>{
+  if(importPendingStart!==pending)return;
+  if(document.hidden||importedTune!==pending.tune){stopImported(false);return;}
+  const remaining=pending.end-performance.now();
+  if(remaining>0){
+   const seconds=Math.ceil(remaining/1000);
+   $('abcCountdownNumber').textContent=String(seconds);
+   pending.timer=setTimeout(tick,Math.max(1,remaining-(seconds-1)*1000));return;
+  }
+  // Give two full additional seconds with normal brightness and live input.
+  $('abcCountdown').hidden=true;$('abcCountdownNumber').textContent='';
+  pending.timer=setTimeout(()=>{
+   if(importPendingStart!==pending)return;
+   if(document.hidden||importedTune!==pending.tune||blocked()||loading||!$('loadingBanner').hidden||demoSession){stopImported(false);return;}
+   importPendingStart=null;
+   startImported(false,true);
+   scheduleIncomingABC();
+  },2000);
+ };
+ pending.timer=setTimeout(tick,1000);
+}
+// Prevent input from reaching the instrument or controls during the numbered
+// countdown, including gestures captured before the overlay appeared.
+for(const type of ['keydown','keypress','keyup','pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','click','dblclick','contextmenu','wheel','dragenter','dragover','drop']){
+ window.addEventListener(type,e=>{if(!$('abcCountdown').hidden){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{capture:true,passive:false});
+}
+async function startImported(tempoPreview=false,prepared=false){
  // Only internal retiming may restart an already-playing tune in the Tempo dialog.
  const allowPreview=tempoPreview&&!iosPending&&tempoDialog.open;
- if(!importedTune||importRun||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden)return;
- const position=importPosition,live=importLiveButton;stopAll();importPosition=position;importLiveButton=live;
+ if(!importedTune||importRun||importPendingStart||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden)return;
+ if(prepared){cancelRhythm();}else{const position=importPosition,live=importLiveButton;stopAll();importPosition=position;importLiveButton=live;}
  const tune=importedTune,compiled=compileImported(tune,+$('hornpipeSwing').value/100);
  // Filter only the scheduled tracks; retain the original musical clock and duration.
  if(tune.chords.length){if(importPlaybackMode==='melody')compiled.guitar=[];if(importPlaybackMode==='chords')compiled.melody=[];}
@@ -3422,7 +3485,8 @@ function installImport(){
  $('abcTuneSelect').onchange=()=>{$('abcImportError').textContent='';};$('abcCancel').onclick=()=>importDialog.close();
  $('abcTuneSearch').addEventListener('input',()=>{importTuneSearches.set(importEntries,$('abcTuneSearch').value);filterImportTunes($('abcTuneSelect').value);$('abcImportError').textContent='';positionImportDialog();});
  $('abcTuneSearchClear').onclick=()=>{$('abcTuneSearch').value='';$('abcTuneSearch').dispatchEvent(new Event('input'));if(IS_IOS)$('abcSelectTitle').focus({preventScroll:true});else $('abcTuneSearch').focus();};
- $('abcPlay').onclick=()=>{if(importRun)stopImported(false);else startImported();$('abcPlay').blur();};
+ $('abcPlay').onclick=()=>{if(importRun)stopImported(false);else requestImportedPlay();$('abcPlay').blur();};
+ $('abcPlaybackDelay').onchange=()=>{const delay=+$('abcPlaybackDelay').value;if([0,3,5].includes(delay)){importDelay=delay;save();}$('abcPlaybackDelay').blur();};
  $('abcStop').onclick=()=>{stopImported(true);$('abcStop').blur();};
  $('abcLoop').onclick=()=>{importLoop=!importLoop;updateImportUI();save();$('abcLoop').blur();};
  $('abcRewind').onclick=()=>{const playing=!!importRun,live=importLiveButton;stopImported(true);importLiveButton=live;if(playing)startImported();$('abcRewind').blur();};
@@ -3492,7 +3556,7 @@ function flushIncomingABC(){
  const pending=pendingIncomingABC;if(!pending)return;
  // A later explicit file import, tune selection or player close wins.
  if(pending.token!==importReadToken){pendingIncomingABC=null;return;}
- if(blocked()||demoSession||loading||!$('loadingBanner').hidden)return;
+ if(blocked()||importPendingStart||demoSession||loading||!$('loadingBanner').hidden)return;
  pendingIncomingABC=null;
  if(pending.error){showImportDialog([],pending.error);return;}
  // Match the file chooser: a new collection stops audio, then presents its tunes.
