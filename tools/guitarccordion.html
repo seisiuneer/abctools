@@ -1092,7 +1092,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 14.10</p>
+<p class="version">Version 14.11</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
@@ -1324,8 +1324,11 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>On some touch devices, certain playing gestures may cause the browser to exit fullscreen mode.</p>
 <p>Fullscreen mode cannot be enabled on iPhone, even with the URL parameter.</p>
 <hr>
-<section id="midiInstructions" hidden>
 <h3>Playing with a MIDI Controller</h3>
+<p>MIDI input requires a browser that supports WebMIDI. Google Chrome is recommended for the best MIDI and audio performance. Firefox also supports WebMIDI, but Chrome is preferred.</p>
+<p>Safari does not support WebMIDI. Neither Safari nor Chrome on iPhone or iPad supports MIDI input in this version of the Guitarccordion.</p>
+<p>A special version of the Guitarccordion is available for the iOS MIDIWeb browser app. Please contact me if you are interested in using it.</p>
+<section id="midiInstructions" hidden>
 <p>Connect a MIDI keyboard or wind controller. In the <span class="setting-name">Instrument</span> tab in Settings, click <span class="setting-name">MIDI</span>, then <span class="setting-name">Connect MIDI</span>. Allow MIDI access if prompted and select the input and channel.</p>
 <p>A glowing green dot beside the title indicates a connected MIDI input. Click it to reopen MIDI Settings in Normal View.</p>
 <p>MIDI plays only the selected melody instrument, not the guitar or chords. You can play multiple notes at once across the full MIDI range (0–127) in any playing configuration. The built-in accordion and melodic soundfonts use pitch-shifted samples as needed. Percussion soundfonts play only available drum sounds. Only visible accordion notes are highlighted. MIDI notes are independent of touch and ABC notes, so you can play along with ABC melodies or chords.</p>
@@ -1335,8 +1338,8 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>MIDI is blocked during the ABC countdown but is available during the two-second preparation period. Playing a MIDI note stops a demo.</p>
 <p>To clear stuck notes, click <span class="setting-name">Stop All Sounds</span> in MIDI Settings or press <span class="setting-name">Escape</span> outside a dialog. Sustain pedal messages are ignored.</p>
 <p>Click <span class="setting-name">Disconnect MIDI</span> to disconnect. MIDI preferences are saved when you click OK in MIDI Settings and, if open, the main Settings dialog, but you must connect each time you load the page. <span class="setting-name">Restore to Defaults</span> resets MIDI preferences and disconnects MIDI.</p>
-<hr>
 </section>
+<hr>
 <h3>iOS Notes</h3>
 <p>On iPhone or iPad, tap <span class="setting-name">Enable Playback</span> before playing.</p>
 <p>If the sound stops working after switching to another app and returning to Safari, force-quit Safari using the app switcher, then relaunch Safari and tap <span class="setting-name">Enable Playback</span> again if prompted.</p>
