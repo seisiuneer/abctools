@@ -11,7 +11,7 @@ gtag('js', new Date());
 gtag('config', 'G-VM0N9HL3MK');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta name="description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, WebMIDI control, and three demos.">
 <title>Guitarccordion</title>
 <link rel="icon" type="image/png" sizes="64x64" href="https://michaeleskin.com/tools/img/guitarccordion_favicon.png">
 <link rel="canonical" href="https://michaeleskin.com/tools/guitarccordion.html">
@@ -20,7 +20,7 @@ gtag('config', 'G-VM0N9HL3MK');
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Guitarccordion">
 <meta property="og:title" content="Guitarccordion">
-<meta property="og:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta property="og:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, WebMIDI control, and three demos.">
 <meta property="og:url" content="https://michaeleskin.com/tools/guitarccordion.html">
 <meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
 <meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
@@ -31,7 +31,7 @@ gtag('config', 'G-VM0N9HL3MK');
 <!-- Social media sharing -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Guitarccordion">
-<meta name="twitter:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, and three demos.">
+<meta name="twitter:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with manual chords, Irish dance accompaniment, ABC tune import and playback, WebMIDI control, and three demos.">
 <meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og7.jpg">
 <meta name="twitter:image:alt" content="Guitarccordion — a guitar and accordion hybrid.">
 <style>
@@ -163,6 +163,7 @@ header{justify-content:center;max-width:none;padding-inline:130px}
 #helpDialog .help-scroll{font-size:17px;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 12px 4px 4px}
 #helpDialog .setting-name{color:#a8cbe5}
 #helpDialog .help-scroll h3{margin:0 0 10px;font-size:19px}
+#helpDialog .help-scroll h4{margin:16px 0 8px;font-size:17px;color:#e4be75}
 #helpDialog hr{border:0;border-top:1px solid #806d54;margin:18px 0}
 #helpDialog .about{text-align:center}
 #helpDialog a{color:#8ed6ff}
@@ -735,6 +736,61 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 @media(hover:none){#instrumentDialog button:hover,#settingsDialog button:hover{background:#393229}}
 @media(max-width:470px){#instrumentDialog{padding:16px}#settingsDialog .melody-setting{grid-template-columns:1fr}#settingsDialog .melody-setting button,#melodyInstrumentName{grid-column:1}}
 
+/* Optional WebMIDI controls. The connection dot is outside the title's layout box. */
+#titleWrap{position:relative}
+#midiDot{position:absolute;top:50%;left:100%;transform:translateY(-50%);margin-left:4px;width:24px;height:26px;min-width:0;min-height:0;padding:0;background:transparent;border:0;display:grid;place-items:center}
+#midiDot::after{content:"";width:9px;height:9px;border-radius:50%;background:#71ed8b;box-shadow:0 0 5px #71ed8b,0 0 10px #44d96e}
+#midiDot:hover{background:transparent}
+#settingsDialog .midi-setting button{grid-column:2/4;min-height:42px}
+#midiSettingsSummary{grid-column:2/4;text-align:center;color:#a8cbe5;font-size:14px;overflow-wrap:anywhere}
+#midiDialog{width:min(470px,calc(100% - 24px));max-height:90dvh}
+#midiTitle:focus{outline:none;box-shadow:none}
+#midiDialog .midi-field{display:grid;gap:5px;margin:0 0 14px;min-width:0}
+#midiDialog select{width:100%;min-width:0;min-height:42px}
+#midiDialog .midi-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#midiStatus{flex:1 1 120px;text-align:right;font-size:13px;color:#c9bba6;overflow-wrap:anywhere}
+#midiDialog input[type=range]{width:100%;height:36px;accent-color:#e4be75;margin:0}
+#midiDialog output{color:#e4be75;font-variant-numeric:tabular-nums}
+#midiDialog button{min-height:42px}
+#midiDialog footer{display:flex;justify-content:center;gap:12px;margin-top:16px}
+#midiDialog footer button{min-width:96px}
+#midiDialog .midi-note{color:#c9bba6;font-size:13px}
+#midiDialog .midi-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+@media(max-width:470px){#settingsDialog .midi-setting{grid-template-columns:1fr}#settingsDialog .midi-setting button,#midiSettingsSummary{grid-column:1}#midiDialog{padding:16px}}
+/* Three settings tabs share one scrollable content area and a fixed footer. */
+#settingsDialog[open]{display:flex;flex-direction:column;overflow:hidden;height:min(510px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}
+#settingsDialog h2{flex:none;margin:0 0 14px}
+#settingsDialog .settings-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;border:1px solid #89755a;border-radius:8px;overflow:hidden;margin:0 0 16px}
+#settingsDialog .settings-tabs button{min-width:0;min-height:44px;border:0;border-radius:0;padding:8px 4px;background:#393229;color:#f5ecdc}
+#settingsDialog .settings-tabs button+button{border-left:1px solid #89755a}
+#settingsDialog .settings-tabs button[aria-selected="true"]{background:#e4be75;color:#211a12;font-weight:650}
+#settingsDialog .settings-tabs button:focus-visible{outline-offset:-4px}
+#settingsDialog .settings-pane{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 5px;margin:-4px -5px 0}
+#settingsDialog .settings-pane .setting:first-child,#settingsDialog .settings-pane .midi-setting[hidden]+.melody-setting{margin-top:6px}
+#settingsDialog footer{flex:none;margin-top:14px;gap:8px}
+#settingsDialog footer button{min-width:0;padding-inline:10px}
+#settingsDialog #confirmSettings{min-width:88px}
+#midiDialog{position:fixed;inset:0 0 auto;margin:0 auto;top:max(12px,calc((100dvh - var(--dialog-height,0px))/2 - 10dvh));max-height:calc(100dvh - 24px);overscroll-behavior:contain}
+#midiDialog button,#midiDialog select{-webkit-tap-highlight-color:transparent}
+@media(hover:none){#midiDialog button:hover{background:#393229}}
+@media(max-width:470px){#settingsDialog .settings-tabs button{font-size:14px}#settingsDialog footer{gap:6px}#settingsDialog footer button{font-size:13px;padding-inline:8px}#settingsDialog #confirmSettings{min-width:clamp(44px,calc(100vw - 280px),88px)}}
+@media(max-width:340px){#settingsDialog footer{gap:4px}}
+@media(max-height:420px){#settingsDialog{padding:12px}#settingsDialog h2{margin-bottom:8px;font-size:20px}#settingsDialog .settings-tabs{margin-bottom:12px}#settingsDialog .settings-tabs button{min-height:36px;padding-block:5px}#settingsDialog footer{margin-top:8px}#settingsDialog footer button{min-height:36px;padding-block:5px}#midiDialog{padding:12px}}
+/* Stacked settings fields on every screen. The centered content column
+   shares one fixed-height viewport across all tabs; scroll only on overflow. */
+#settingsDialog[open]{height:min(620px,calc(100dvh - 24px))}
+#settingsDialog[open]:has(#midiSettingRow:not([hidden])){height:min(652px,calc(100dvh - 24px))}
+#settingsDialog .settings-pane{overflow-x:hidden;overflow-y:auto}
+#settingsDialog .settings-pane .setting{width:min(100%,420px);margin:9px auto 12px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+#settingsDialog .settings-pane .setting>label{text-align:left;min-width:0;overflow-wrap:anywhere;grid-column:1/-1;grid-row:1}
+#settingsDialog .settings-pane .setting>select,#settingsDialog .settings-pane .setting>button{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+#settingsDialog .settings-pane :is(#melodyInstrumentName,#midiSettingsSummary){grid-column:1/-1;grid-row:3}
+#settingsDialog .settings-pane .setting:has(input[type=range])>label{grid-column:1}
+#settingsDialog .settings-pane .setting>output{grid-column:2;grid-row:1}
+#settingsDialog .settings-pane .setting>input[type=range]{grid-column:1/-1;grid-row:2}
+#settingsDialog .settings-pane .setting:has(input[type=checkbox]){grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;min-height:32px}
+#settingsDialog .settings-pane .setting:has(input[type=checkbox])>label{grid-column:2;grid-row:1}
+#settingsDialog .settings-pane .setting>input[type=checkbox]{grid-column:1;grid-row:1}
 /* Performance View: a page-layout toggle, independent of native fullscreen. */
 body{--corner-gap:8px;--display-control-width:57px;--help-width:112px;--import-width:112px;--corner-right:max(10px,env(safe-area-inset-right,0px));--fullscreen-offset:0px}
 body.fullscreen-available{--fullscreen-offset:calc(var(--display-control-width) + var(--corner-gap))}
@@ -808,7 +864,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <body>
 <header>
  <a id="donate" class="corner-control" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a>
- <div><h1>Guitarccordion</h1></div>
+ <div id="titleWrap"><h1>Guitarccordion</h1><button id="midiDot" type="button" hidden aria-label="MIDI connected — open MIDI settings" title="MIDI connected — open MIDI settings"></button></div>
  <button id="importABC" class="corner-control" type="button" title="Import an ABC tune">Import ABC</button>
  <button id="help" class="corner-control" type="button" aria-label="Instructions" title="Instructions"><span class="help-long">Instructions</span><span class="help-short" aria-hidden="true">?</span></button>
  <button id="fullscreenToggle" class="corner-control" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false" hidden>⛶</button>
@@ -925,18 +981,30 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <dialog id="enable" aria-labelledby="enableTitle" aria-describedby="enableDescription"><h2 id="enableTitle" tabindex="-1" autofocus>🔊 Enable Playback</h2><p id="enableDescription">Enable audio to play the Guitarccordion.</p><button id="enableButton">Enable Playback</button><p id="enableError" role="alert"></p></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle" tabindex="-1" autofocus>Settings</h2>
 <select hidden aria-hidden="true" tabindex="-1" id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select>
+<div class="settings-tabs" role="tablist" aria-label="Settings tabs">
+<button id="settingsTabInstrument" type="button" role="tab" aria-controls="settingsPaneInstrument" aria-selected="true" tabindex="0">Instrument</button>
+<button id="settingsTabSound" type="button" role="tab" aria-controls="settingsPaneSound" aria-selected="false" tabindex="-1">Sound</button>
+<button id="settingsTabPlaying" type="button" role="tab" aria-controls="settingsPanePlaying" aria-selected="false" tabindex="-1">Playing</button>
+</div>
+<div id="settingsPaneInstrument" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabInstrument">
+<div id="midiSettingRow" class="setting midi-setting" hidden><label for="openMidi">MIDI</label><button id="openMidi" type="button">MIDI…</button><span id="midiSettingsSummary" aria-live="polite">Not connected</span></div>
 <div class="setting melody-setting"><label for="openInstrument">Melody Instrument</label><button id="openInstrument" type="button">Instrument…</button><span id="melodyInstrumentName" aria-live="polite">Built-in Accordion</span></div>
 <div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
 <div class="setting"><label for="accordionSystem">Accordion Style</label><select id="accordionSystem"><option value="piano" selected>Piano</option><option value="c">C-System Chromatic</option><option value="b">B-System Chromatic</option></select></div>
 <div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
+</div>
+<div id="settingsPaneSound" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabSound" hidden>
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
-<div class="setting"><label for="upstrokeVolume">Manual Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
-<div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
+</div>
+<div id="settingsPanePlaying" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabPlaying" hidden>
+<div class="setting"><label for="upstrokeVolume">Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
+<div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
+</div>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
 <dialog id="instrumentDialog" aria-labelledby="instrumentTitle"><h2 id="instrumentTitle" tabindex="-1" autofocus>Instrument</h2>
 <div class="instrument-field"><label for="instrumentSource">Instrument Source</label><select id="instrumentSource"><option value="accordion">Built-in Accordion</option><option value="soundfont">ABC Transcription Tools Soundfonts</option></select></div>
@@ -955,6 +1023,15 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 </div>
 <p id="instrumentStatus" role="status" aria-live="polite"></p><progress id="instrumentProgress" max="128" value="0" hidden></progress>
 <footer><button id="instrumentOK" type="button">OK</button><button id="instrumentCancel" type="button">Cancel</button></footer></dialog>
+<dialog id="midiDialog" aria-labelledby="midiTitle"><h2 id="midiTitle" tabindex="-1" autofocus>MIDI Settings</h2>
+<div class="midi-row"><button id="midiConnect" type="button">Connect MIDI</button><span id="midiStatus" role="status" aria-live="polite">Not connected</span></div>
+<div class="midi-field"><label for="midiInput">MIDI Input</label><select id="midiInput" disabled><option value="">Connect MIDI to select a device</option></select></div>
+<div class="midi-field"><label for="midiChannel">Input Channel</label><select id="midiChannel"><option value="0">All Channels (Omni)</option></select></div>
+<div class="midi-field"><label for="midiExpression">Expression Source</label><select id="midiExpression"><option value="velocity">Note Velocity</option><option value="max">Fixed Full Volume</option><option value="cc2">Breath (CC2)</option><option value="cc11">Expression (CC11)</option><option value="cc7">Volume (CC7)</option><option value="cc74">Timbre (CC74)</option><option value="aftertouch">Channel Pressure</option></select></div>
+<div class="midi-field"><label for="midiBend">Pitch Bend Range <output id="midiBendValue" for="midiBend">±2 semitones</output></label><input id="midiBend" type="range" min="0" max="12" step="1" value="2"></div>
+<p class="midi-note">MIDI accepts all 128 notes in every playing configuration. Play your controller while adjusting these settings.</p>
+<div class="midi-actions"><button id="midiResume" type="button" hidden>Enable Audio</button><button id="midiStopAll" type="button">Stop All Sounds</button></div>
+<footer><button id="midiOK" type="button">OK</button><button id="midiCancel" type="button">Cancel</button></footer></dialog>
 <dialog id="restoreConfirm" role="alertdialog" aria-labelledby="restoreTitle" aria-describedby="restoreMessage">
 <h2 id="restoreTitle" tabindex="-1" autofocus>Restore to Defaults</h2>
 <p id="restoreMessage">Restore all settings to their original defaults? Saved chord sets will be kept.</p>
@@ -1015,7 +1092,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 13.23</p>
+<p class="version">Version 14.10</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
@@ -1141,7 +1218,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>The <span class="setting-name">comma (,)</span>, <span class="setting-name">period (.)</span> and <span class="setting-name">slash (/)</span> keys play the right chords in the last three rows; the <span class="setting-name">semicolon (;)</span> key plays the middle chord in the last row.</p>
 <p>Custom sets instead use <span class="setting-name">A S D F G H J K L ;</span> from top to bottom, regardless of chord type. Only keys for occupied set positions play chords; the original chord shortcuts are disabled while a custom set is selected.</p>
 <p>Reordering, adding or removing chords automatically updates these assignments. Switching back to a built-in layout restores the original keyboard assignments.</p>
-<p>Turn on <span class="setting-name">Show Labels</span> in <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons. The keys work even when the labels are hidden.</p>
+<p>Turn on <span class="setting-name">Show Labels</span> in the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons. The keys work even when the labels are hidden.</p>
 <hr>
 <h3>Playing the Accordion</h3>
 <p>Press and hold any accordion button or piano key to play its note. Release it to stop the note.</p>
@@ -1185,7 +1262,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Some ABC tunes use notation or chords that this player does not support, including diminished, augmented and extended ninth or higher chords. If a tune cannot be played, choose another.</p>
 <hr>
 <h3>Settings</h3>
-<p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen. Opening <span class="setting-name">Settings</span> stops playback.</p>
+<p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen. Opening <span class="setting-name">Settings</span> stops ABC playback and guitar accompaniment. The three tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span> and <span class="setting-name">Playing</span>.</p>
 <p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end. In Performance View, use the left and right arrow buttons in the upper-right corner instead.</p>
 <p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
@@ -1195,6 +1272,8 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p><span class="setting-name">Chords Only</span> hides the instrument graphic while keeping the chord controls, manual strum buttons and guitar keyboard shortcuts available.</p>
 <p><span class="setting-name">Accordion Only</span> displays the upright accordion without the chord controls or guitar playing shortcuts. Any running accompaniment continues; press <span class="setting-name">Space</span> to stop it on a computer, return to a mode with chord controls, or open <span class="setting-name">Settings</span> to stop playback.</p>
 <p>The demos still play both instruments in every configuration.</p>
+<h4>Instrument Tab</h4>
+<p id="midiTabInstruction" hidden>Use <span class="setting-name">MIDI</span> to connect and configure a MIDI controller for the melody instrument. See Playing with a MIDI Controller below.</p>
 <p>Use <span class="setting-name">Instrument</span> to choose the built-in Accordion or an instrument from the seven ABC Transcription Tools soundfonts. This sound is used for the accordion buttons and piano keys, ABC melodies and demos; guitar accompaniment is unchanged.</p>
 <p>Select <span class="setting-name">ABC Transcription Tools Soundfonts</span>, then choose a soundfont and instrument. Use <span class="setting-name">Octave Transpose</span> to play one octave lower (−8va), at the original pitch (0), or one octave higher (+8va). This changes only the soundfont melody sound, not the note labels or guitar. If the sound is too quiet or too loud, adjust the <span class="setting-name">Volume Gain</span> slider. Click <span class="setting-name">OK</span> to load the sound and return to Settings.</p>
 <p>Click <span class="setting-name">OK</span> in Settings to save your selection for next time. Choose <span class="setting-name">Cancel</span> to keep your previous settings. <span class="setting-name">Restore to Defaults</span> returns to the built-in Accordion. An internet connection is required to load soundfont sounds.</p>
@@ -1202,15 +1281,18 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment, ABC accompaniment and demo backing.</p>
 <p><span class="setting-name">Drop-D</span> gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
 <p>Use <span class="setting-name">Accordion Style</span> to choose <span class="setting-name">Piano</span> (the default), <span class="setting-name">C-System Chromatic</span> or <span class="setting-name">B-System Chromatic</span> in all three display modes that show the accordion.</p>
-<p>Changing the accordion style stops playback. ABC playback and the demos highlight notes within the displayed range; notes outside that range still sound.</p>
+<p>Changing the accordion style stops manual and ABC playback. ABC playback and the demos highlight notes within the displayed range; notes outside that range still sound.</p>
 <p>Use <span class="setting-name">Accordion Color</span> to choose Green (default), Red, Blue or Grey for the accordion’s pearloid finish. This changes only the appearance, not the sound or playing layout.</p>
+<h4>Sound Tab</h4>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
 <p>While playing, use <span class="setting-name">Shift+Up Arrow</span> and <span class="setting-name">Shift+Down Arrow</span> to raise or lower Melody Volume. Use <span class="setting-name">Shift+Right Arrow</span> and <span class="setting-name">Shift+Left Arrow</span> to raise or lower Guitar Volume.</p>
 <p>Each press changes the volume by 5 percentage points. Hold the keys for repeated adjustments. Changes take effect immediately and are saved automatically. The shortcuts also work during ABC playback and demos.</p>
-<p>Use <span class="setting-name">Manual Upstroke Volume</span> to set the loudness of <span class="setting-name">Manual</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
+<p>Use <span class="setting-name">Reverb Room</span> and <span class="setting-name">Reverb</span> to adjust the type and amount of reverberation.</p>
+<h4>Playing Tab</h4>
+<p>Use <span class="setting-name">Upstroke Volume</span> to set the loudness of <span class="setting-name">Manual</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Adjust <span class="setting-name">Hornpipe Swing</span> for <span class="setting-name">Hornpipe (Swing)</span> from 0% (straight) to 50% (more swung), with a default of 25%. <span class="setting-name">Hornpipe (Bass + Chords)</span> is straight.</p>
-<p>Use <span class="setting-name">Reverb</span> and <span class="setting-name">Reverb Room</span> to adjust the amount and type of reverberation.</p>
 <p><span class="setting-name">Show Labels</span> toggles the chromatic accordion note names and the keyboard assignments in the lower-right corners of the chord and <span class="setting-name">Manual</span> strum buttons, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>. Piano keys are always unlabeled.</p>
+<h4>Saving Settings</h4>
 <p><span class="setting-name">Rhythm</span> and <span class="setting-name">Tempo</span> are saved automatically. Changes in <span class="setting-name">Settings</span> are saved when you click <span class="setting-name">OK</span>.</p>
 <p>Changes take effect while the dialog is open. Click <span class="setting-name">OK</span> to keep and save them, or <span class="setting-name">Cancel</span> to abandon all changes and restore the settings from before the dialog was opened. Click <span class="setting-name">Restore to Defaults</span>, then click <span class="setting-name">Restore</span> to preview all original settings; click <span class="setting-name">OK</span> to keep them or <span class="setting-name">Cancel</span> to undo them.</p>
 <p>Press <span class="setting-name">Escape</span> to stop both instruments, or click <span class="setting-name">Stop</span> to stop only the automatic guitar accompaniment.</p>
@@ -1242,6 +1324,19 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>On some touch devices, certain playing gestures may cause the browser to exit fullscreen mode.</p>
 <p>Fullscreen mode cannot be enabled on iPhone, even with the URL parameter.</p>
 <hr>
+<section id="midiInstructions" hidden>
+<h3>Playing with a MIDI Controller</h3>
+<p>Connect a MIDI keyboard or wind controller. In the <span class="setting-name">Instrument</span> tab in Settings, click <span class="setting-name">MIDI</span>, then <span class="setting-name">Connect MIDI</span>. Allow MIDI access if prompted and select the input and channel.</p>
+<p>A glowing green dot beside the title indicates a connected MIDI input. Click it to reopen MIDI Settings in Normal View.</p>
+<p>MIDI plays only the selected melody instrument, not the guitar or chords. You can play multiple notes at once across the full MIDI range (0–127) in any playing configuration. The built-in accordion and melodic soundfonts use pitch-shifted samples as needed. Percussion soundfonts play only available drum sounds. Only visible accordion notes are highlighted. MIDI notes are independent of touch and ABC notes, so you can play along with ABC melodies or chords.</p>
+<p>Use <span class="setting-name">Expression Source</span> to control MIDI note volume. <span class="setting-name">Note Velocity</span> (default) responds to how hard you press each key. <span class="setting-name">Fixed Full Volume</span> ignores velocity. The other options use breath, expression, volume, timbre or channel pressure. Breath and channel pressure start at zero until a controller value is received; other continuous sources start at full level.</p>
+<p>Set <span class="setting-name">Pitch Bend Range</span> from Off to 12 semitones. Expression and pitch bend affect only MIDI notes. Master Volume, Melody Volume, reverb, and soundfont gain and octave transpose also apply to MIDI playback.</p>
+<p>You can play MIDI while adjusting Settings. Changing the MIDI input, channel or melody instrument stops MIDI notes. Click <span class="setting-name">Enable Audio</span> if audio is paused.</p>
+<p>MIDI is blocked during the ABC countdown but is available during the two-second preparation period. Playing a MIDI note stops a demo.</p>
+<p>To clear stuck notes, click <span class="setting-name">Stop All Sounds</span> in MIDI Settings or press <span class="setting-name">Escape</span> outside a dialog. Sustain pedal messages are ignored.</p>
+<p>Click <span class="setting-name">Disconnect MIDI</span> to disconnect. MIDI preferences are saved when you click OK in MIDI Settings and, if open, the main Settings dialog, but you must connect each time you load the page. <span class="setting-name">Restore to Defaults</span> resets MIDI preferences and disconnects MIDI.</p>
+<hr>
+</section>
 <h3>iOS Notes</h3>
 <p>On iPhone or iPad, tap <span class="setting-name">Enable Playback</span> before playing.</p>
 <p>If the sound stops working after switching to another app and returning to Safari, force-quit Safari using the app switcher, then relaunch Safari and tap <span class="setting-name">Enable Playback</span> again if prompted.</p>
@@ -2042,6 +2137,8 @@ let melody={...defaultMelody}, melodyBank=null, instrumentJob=null, startupMelod
 // Preserve the requested instrument if its samples temporarily fail at startup.
 let fallbackMelodyPreference=null;
 const liveMidiVoices=new Set();
+// External MIDI voices must never share ownership with touch or scheduled ABC voices.
+const externalMidiHeld=new Map(),externalMidiVoices=new Set();
 function sanitizeMelody(data){
  if(!data||typeof data!=='object')return {...defaultMelody};
  return {source:data.source==='soundfont'?'soundfont':'accordion',font:ABC_MIDI_SOUNDFONTS.some(f=>f.token===data.font)?data.font:defaultMelody.font,
@@ -2061,17 +2158,23 @@ async function prepareMelodyBank(def,signal,progress){
  return {identity:midiSampleIdentity(def),samples:bank,warning:candidate.midiWarning||''};
 }
 function setMelody(def,bank){melody={...def};melodyBank=bank;updateMelodyLabel();applySettings();}
-function makeMidiMelodyVoice(n,at,duration,owner){
+function makeMidiMelodyVoice(n,at,duration,owner,external=null){
  const pitch=n+melody.octave;
- const mode=resolveMidiPlaybackMode(melody),sample=melodyBank?.samples.get(pitch);
+ const mode=resolveMidiPlaybackMode(melody);
+ // External MIDI octave shifts may extend past the sample-bank boundaries.
+ // Use the edge sample at the requested pitch for melodic instruments only.
+ const samplePitch=external&&melody.program!==128&&melody.program!==142?Math.max(0,Math.min(127,pitch)):pitch;
+ const sample=melodyBank?.samples.get(samplePitch);
  if(mode==='mute'||!sample)return null;
  const s=ctx.createBufferSource(),g=ctx.createGain(),target=.72*midiInstrumentCompensation(melody)*melody.gain;
  s.buffer=sample.buffer;s.playbackRate.value=2**((pitch-sample.sourceNote)/12);s.loop=mode==='loop';
  if(s.loop){const loop=prepareAccordion(sample.buffer);s.loopStart=loop.start;s.loopEnd=loop.end;}
- g.gain.value=0;s.connect(g);g.connect(reedBus);g.gain.setTargetAtTime(target,at,.003);
+ g.gain.value=0;s.connect(g);g.connect(reedBus);
  const v={s,g,t:at,shot:mode==='shot',owner};
- s.onended=()=>{liveMidiVoices.delete(v);owner?.delete(v);s.disconnect();g.disconnect();};
- liveMidiVoices.add(v);owner?.add(v);
+ if(external){v.baseRate=s.playbackRate.value;v.baseGain=target;s.playbackRate.value=v.baseRate*external.rate;}
+ g.gain.setTargetAtTime(target*(external?external.level:1),at,.003);
+ s.onended=()=>{liveMidiVoices.delete(v);owner?.delete(v);s.disconnect();g.disconnect();external?.onended(v);};
+ if(!external)liveMidiVoices.add(v);owner?.add(v);
  try{s.start(at);if(duration!=null&&mode!=='shot'){const off=at+duration-Math.min(.025,duration*.14);g.gain.setTargetAtTime(0,off,.006);s.stop(off+.035);}}
  catch(e){liveMidiVoices.delete(v);owner?.delete(v);try{s.disconnect();g.disconnect();}catch(_){}return null;}
  return v;
@@ -2100,6 +2203,7 @@ function currentSettings(){return {configuration:$('configuration').value,guitar
 function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v15',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
+ if(externalMidiSupported)resetExternalMidiSettings();
  selectManualChord(null);
  fallbackMelodyPreference=null;melody={...defaultMelody};melodyBank=null;updateMelodyLabel();
  $('configuration').value=defaultSettings.configuration;
@@ -2116,7 +2220,7 @@ function configureSession(){if(IS_IOS)try{if(navigator.audioSession)navigator.au
 function normalizeRoom(value){return Object.hasOwn(REVERB_ROOMS,value)?value:'chamber';}
 function makeRoomImpulse(room){const [duration,decay,onset]=REVERB_ROOMS[normalizeRoom(room)];const ir=ctx.createBuffer(2,Math.round(ctx.sampleRate*duration),ctx.sampleRate);let seed=123456;for(let ch=0;ch<2;ch++){const data=ir.getChannelData(ch);for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const t=i/ctx.sampleRate;data[i]=(seed/4294967296*2-1)*Math.exp(-decay*t)*(1-Math.exp(-t*onset));}}return ir;}
 function applyReverbRoom(){const room=normalizeRoom($('reverbRoom').value);if(convolver&&activeReverbRoom===room)return;const next=ctx.createConvolver();next.buffer=makeRoomImpulse(room);if(convolver){bus.disconnect(convolver);convolver.disconnect();}bus.connect(next);next.connect(wet);convolver=next;activeReverbRoom=room;}
-function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');ctx=new C({latencyHint:'interactive'});master=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();});}
+function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');ctx=new C({latencyHint:'interactive'});master=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();if(externalMidiSupported)renderExternalMidiStatus();});}
 const playingRow=$('playingRow'),chordPanel=$('chordPanel'),accordionBoard=$('accordionBoard');
 const fullBoardTransform=accordionBoard.getAttribute('transform');
 function sizeHybridChordBank(){
@@ -2505,11 +2609,11 @@ function releaseVoice(v){
  v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,.006);
  try{v.s.stop(t+.045);}catch(e){}
 }
-function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote;reedButtons.forEach((b,i)=>b.classList.toggle('active',active.has(i)||note===reedNotes[i]));for(const [i,b] of pianoButtons)b.classList.toggle('active',active.has(i)||note===reedNotes[i]);$('bellows').classList.toggle('sounding',active.size>0||note!==null);}
+function render(){const active=new Set(held.values()),note=demoSession?demoSession.lastNote:importNote,midiNotes=new Set([...externalMidiHeld.values()].map(v=>v.pitch));const lit=i=>active.has(i)||note===reedNotes[i]||midiNotes.has(reedNotes[i]);reedButtons.forEach((b,i)=>b.classList.toggle('active',lit(i)));for(const [i,b] of pianoButtons)b.classList.toggle('active',lit(i));$('bellows').classList.toggle('sounding',active.size>0||note!==null||midiNotes.size>0);}
 function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);if(!v.shot)releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i];if(melody.source==='soundfont'){const v=makeMidiMelodyVoice(n,ctx.currentTime,null,null);if(v)voices.set(i,v);continue;}const s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
 function hold(id,i){if(iosPending||startupMelodyLoading)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
 function end(id){held.delete(id);sync();}
-function stopAll(){finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
+function stopAll(preserveExternalMidi=false){if(!preserveExternalMidi)clearExternalMidi(null,true);finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
 // Pointer capture permits independent multi-touch and sliding across the buttons/strings.
 function hit(e){const target=document.elementFromPoint(e.clientX,e.clientY);return target?.closest('[data-reed],[data-string]');}
 function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
@@ -2667,7 +2771,7 @@ window.addEventListener('keydown',e=>{
  }
 },true);
 window.addEventListener('keydown',e=>{
- if(e.code==='Escape'){if($('abcSelectDialog').open||$('chooseChordSetDialog').open)return;if(getFullscreenElement()&&!blocked())return;if(!$('tempoDialog').open)stopAll();return;}
+ if(e.code==='Escape'){if($('abcSelectDialog').open||$('chooseChordSetDialog').open||$('midiDialog').open)return;if(getFullscreenElement()&&!blocked())return;if(!$('tempoDialog').open)stopAll();return;}
  if(blocked()||$('configuration').value==='accordion-only'||e.metaKey||e.ctrlKey||e.altKey)return;
  const i=guitarKeys.indexOf(e.code),button=activeChordByCode.get(e.code);
  const manual=$('strumMode').value==='manual',arrowStrum=manual&&!e.shiftKey&&['ArrowDown','ArrowLeft','ArrowUp','ArrowRight'].includes(e.code);
@@ -2842,9 +2946,22 @@ $('confirmTempo').onclick=()=>{
 };
 tempoDialog.addEventListener('close',()=>{if(!tempoDialog.open){clearTempoPreview();restoreImportTempoDraft();previewRhythmTempo(Number($('tempo').value));$('tempoValue').textContent=$('tempo').value+' BPM';}});
 tempoText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('confirmTempo').click();}});
-const settingsDialog=$('settingsDialog'),instrumentDialog=$('instrumentDialog');
-function positionInstrumentDialogs(){for(const d of [settingsDialog,instrumentDialog])if(d.open)d.style.setProperty('--dialog-height',d.offsetHeight+'px');}
-if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionInstrumentDialogs);observer.observe(settingsDialog);observer.observe(instrumentDialog);}
+const settingsDialog=$('settingsDialog'),instrumentDialog=$('instrumentDialog'),midiDialog=$('midiDialog');
+const settingsTabs=['Instrument','Sound','Playing'];
+let activeSettingsTab='Instrument';
+function selectSettingsTab(name,focusHeading=true){
+ if(!settingsTabs.includes(name))return;
+ activeSettingsTab=name;
+ for(const tab of settingsTabs){const selected=tab===name,button=$('settingsTab'+tab);button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;$('settingsPane'+tab).hidden=!selected;}
+ $('settingsPane'+name).scrollTop=0;
+ if(focusHeading&&settingsDialog.open)$('settingsTitle').focus({preventScroll:true});
+}
+for(const [i,name] of settingsTabs.entries()){
+ const button=$('settingsTab'+name);button.onclick=()=>selectSettingsTab(name);
+ button.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%settingsTabs.length;else if(e.key==='ArrowLeft')j=(i+settingsTabs.length-1)%settingsTabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=settingsTabs.length-1;else return;e.preventDefault();e.stopPropagation();selectSettingsTab(settingsTabs[j],false);$('settingsTab'+settingsTabs[j]).focus({preventScroll:true});});
+}
+function positionInstrumentDialogs(){for(const d of [settingsDialog,instrumentDialog,midiDialog])if(d.open)d.style.setProperty('--dialog-height',d.offsetHeight+'px');}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionInstrumentDialogs);for(const d of [settingsDialog,instrumentDialog,midiDialog])observer.observe(d);}
 window.addEventListener('resize',positionInstrumentDialogs);
 for(const f of ABC_MIDI_SOUNDFONTS)$('melodyFont').add(new Option(f.name,f.token));
 ABC_MIDI_PROGRAM_NAMES.forEach((name,i)=>$('melodyProgram').add(new Option(name,String(i-1))));
@@ -2898,6 +3015,7 @@ function abandonSettings(){
  const draft=settingsDraft;if(!draft)return;
  settingsDraft=null;
  const s=draft.values;
+ if(externalMidiSupported){cancelExternalMidiDialog();if(JSON.stringify(melody)!==JSON.stringify(s.melody))clearExternalMidi(null,true);restoreExternalMidiSnapshot(draft.midi);}
  fallbackMelodyPreference=draft.fallbackMelodyPreference;melody={...s.melody};melodyBank=draft.melodyBank;updateMelodyLabel();
  applyChordSet(draft.chordSet);
  for(const k of ['configuration','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom'])$(k).value=s[k];
@@ -2906,14 +3024,14 @@ function abandonSettings(){
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
 }
-for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll();const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;$('settingsTitle').focus({preventScroll:true});positionInstrumentDialogs();}else $('helpTitle').focus({preventScroll:true});};
-$('confirmSettings').onclick=()=>{settingsDraft=null;save();persistChordSets();settingsDialog.close();};
+for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll(dialog==='settingsDialog');const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null,midi:externalMidiSupported?externalMidiSnapshot():null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;selectSettingsTab(activeSettingsTab);positionInstrumentDialogs();}else $('helpTitle').focus({preventScroll:true});};
+$('confirmSettings').onclick=()=>{settingsDraft=null;save();if(externalMidiSupported)saveExternalMidi();persistChordSets();settingsDialog.close();};
 $('cancelSettings').onclick=()=>{abandonSettings();settingsDialog.close();};
 settingsDialog.addEventListener('cancel',e=>{e.preventDefault();$('cancelSettings').click();});
 // Any uncommitted dismissal is equivalent to Cancel.
 settingsDialog.addEventListener('close',()=>{if(!settingsDialog.open)abandonSettings();});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{b.closest('dialog').close();document.activeElement.blur();};
-for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#instrumentDialog)'))d.addEventListener('close',()=>{
+for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#instrumentDialog):not(#midiDialog)'))d.addEventListener('close',()=>{
  // An external file drop may already have opened a replacement selector.
  const active=document.activeElement;
  if(active?.closest('#abcSelectDialog[open],#chooseChordSetDialog[open],#dropWarningDialog[open]'))return;
@@ -3009,14 +3127,14 @@ window.addEventListener('keydown',e=>{
  e.preventDefault();
  if(!e.repeat)cycleDisplayMode(e.code==='BracketLeft'?-1:1);
 });
-$('guitarTuning').onchange=()=>{stopAll();applySettings();save();};
-$('accordionSystem').onchange=()=>{stopAll();applySettings();save();};
+$('guitarTuning').onchange=()=>{stopAll(true);applySettings();save();};
+$('accordionSystem').onchange=()=>{stopAll(true);applySettings();save();};
 $('accordionColor').onchange=()=>{applyAccordionColor();save();};
 const restoreConfirm=$('restoreConfirm');
 $('defaults').onclick=()=>{if(!restoreConfirm.open)restoreConfirm.showModal();};
 $('cancelRestore').onclick=()=>restoreConfirm.close();
 $('confirmRestore').onclick=()=>{restoreDefaults();restoreConfirm.close();};
-restoreConfirm.addEventListener('close',()=>{if(!restoreConfirm.open&&$('settingsDialog').open)$('defaults').focus();});
+restoreConfirm.addEventListener('close',()=>{if(!restoreConfirm.open&&$('settingsDialog').open)$('settingsTitle').focus({preventScroll:true});});
 async function prepareSounds(){
  startupMelodyLoading=melody.source==='soundfont';
  $('loadingBanner').hidden=false;updateDemoButtons();
@@ -3479,11 +3597,11 @@ function requestImportedPlay(){
 for(const type of ['keydown','keypress','keyup','pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','click','dblclick','contextmenu','wheel','dragenter','dragover','drop']){
  window.addEventListener(type,e=>{if(!$('abcCountdown').hidden){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{capture:true,passive:false});
 }
-async function startImported(tempoPreview=false,prepared=false){
+async function startImported(tempoPreview=false,prepared=false,internalRestart=false){
  // Only internal retiming may restart an already-playing tune in the Tempo dialog.
  const allowPreview=tempoPreview&&!iosPending&&tempoDialog.open;
  if(!importedTune||importRun||importPendingStart||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden)return;
- if(prepared){cancelRhythm();}else{const position=importPosition,live=importLiveButton;stopAll();importPosition=position;importLiveButton=live;}
+ if(prepared){cancelRhythm();}else{const position=importPosition,live=importLiveButton;stopAll(tempoPreview||internalRestart);importPosition=position;importLiveButton=live;}
  const tune=importedTune,compiled=compileImported(tune,+$('hornpipeSwing').value/100);
  // Filter only the scheduled tracks; retain the original musical clock and duration.
  if(tune.chords.length){if(importPlaybackMode==='melody')compiled.guitar=[];if(importPlaybackMode==='chords')compiled.melody=[];}
@@ -3539,9 +3657,9 @@ function installImport(){
  $('abcPlaybackDelay').onchange=()=>{const delay=+$('abcPlaybackDelay').value;if([0,3,5].includes(delay)){importDelay=delay;save();}$('abcPlaybackDelay').blur();};
  $('abcStop').onclick=()=>{stopImported(true);$('abcStop').blur();};
  $('abcLoop').onclick=()=>{importLoop=!importLoop;updateImportUI();save();$('abcLoop').blur();};
- $('abcRewind').onclick=()=>{const playing=!!importRun,live=importLiveButton;stopImported(true);importLiveButton=live;if(playing)startImported();$('abcRewind').blur();};
+ $('abcRewind').onclick=()=>{const playing=!!importRun,live=importLiveButton;stopImported(true);importLiveButton=live;if(playing)startImported(false,false,true);$('abcRewind').blur();};
  $('abcChooseTune').onclick=()=>{if(!importedTune||loadedImportEntries.length<2||blocked()||demoSession)return;importReadToken++;stopImported(false);resetRhythm();showImportDialog(loadedImportEntries,'',loadedImportIndex);};
- $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;const playing=!!importRun;if(playing)stopImported(false);importPlaybackMode=mode;if(mode==='melody')showImportChord(null);updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported();};
+ $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;const playing=!!importRun;if(playing)stopImported(false);importPlaybackMode=mode;if(mode==='melody')showImportChord(null);updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported(false,false,true);};
  $('abcPlayerClose').onclick=()=>{importReadToken++;closeImportedPlayer();};
  const grip=$('abcDrag');let drag=null;
  grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const r=importPanel.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};try{grip.setPointerCapture(e.pointerId);}catch(_){}importPanel.style.transform='none';importPanel.style.left=r.left+'px';importPanel.style.top=r.top+'px';});
@@ -3960,6 +4078,110 @@ function installDesktopFileDrop(){
  },true);
 }
 installDesktopFileDrop();
+
+// WebMIDI input, adapted from Melodica. No request or UI exposure on iOS
+// (including desktop-mode iPad) or in browsers without native WebMIDI.
+const externalMidiSupported=!IS_IOS&&typeof navigator.requestMIDIAccess==='function'&&window.isSecureContext!==false;
+const externalMidiDefaults=Object.freeze({inputId:'',channel:0,expression:'velocity',bend:2});
+const externalMidiStorageKey='Guitarccordion.midi.settings.v1';
+const externalMidiModes=new Set(['velocity','max','cc2','cc11','cc7','cc74','aftertouch']);
+let externalMidiSettings={...externalMidiDefaults},externalMidiAccess=null,externalMidiInput=null,externalMidiConnecting=false,externalMidiEpoch=0,externalMidiError='',externalMidiDraft=null;
+const newExternalMidiChannel=()=>({bend:8192,cc2:0,cc7:127,cc11:127,cc74:127,aftertouch:0});
+const externalMidiChannels=Array.from({length:16},newExternalMidiChannel);
+function resetExternalMidiChannels(){for(let i=0;i<16;i++)externalMidiChannels[i]=newExternalMidiChannel();}
+function restoreExternalMidi(){try{const v=JSON.parse(localStorage.getItem(externalMidiStorageKey)||'{}');if(!v||typeof v!=='object')return;if(typeof v.inputId==='string')externalMidiSettings.inputId=v.inputId;if(Number.isInteger(v.channel)&&v.channel>=0&&v.channel<=16)externalMidiSettings.channel=v.channel;if(externalMidiModes.has(v.expression))externalMidiSettings.expression=v.expression;if(Number.isInteger(v.bend)&&v.bend>=0&&v.bend<=12)externalMidiSettings.bend=v.bend;}catch(_){} }
+function saveExternalMidi(){if(!externalMidiSupported||externalMidiDraft||settingsDraft)return;try{localStorage.setItem(externalMidiStorageKey,JSON.stringify(externalMidiSettings));}catch(_){} }
+function externalMidiRate(channel){const bend=externalMidiChannels[channel].bend-8192;return 2**(externalMidiSettings.bend*(bend<0?bend/8192:bend/8191)/12);}
+function externalMidiLevel(channel,velocity){const mode=externalMidiSettings.expression;return mode==='max'?1:(mode==='velocity'?velocity:externalMidiChannels[channel][mode])/127;}
+function externalMidiEnded(v){externalMidiVoices.delete(v);const entry=externalMidiHeld.get(v.inputKey);if(entry?.voice===v)entry.voice=null;}
+function updateExternalMidiVoices(channel=null){if(!ctx)return;const t=ctx.currentTime;for(const v of externalMidiVoices){if(v.cancelled||(channel!==null&&v.channel!==channel))continue;for(const [param,value] of [[v.s.playbackRate,v.baseRate*externalMidiRate(v.channel)],[v.g.gain,v.baseGain*externalMidiLevel(v.channel,v.velocity)]]){param.cancelScheduledValues(t);param.setTargetAtTime(value,t,.015);}}}
+function releaseExternalMidiVoice(v,immediate=false){if(!v||!ctx)return;if(immediate){v.cancelled=true;const t=ctx.currentTime;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(0,t);v.s.stop(t);}catch(_){}externalMidiVoices.delete(v);}else releaseVoice(v);}
+function stopExternalMidiNote(id,retrigger=false){const entry=externalMidiHeld.get(id);if(!entry)return;externalMidiHeld.delete(id);if(entry.voice&&(retrigger||!entry.voice.shot))releaseExternalMidiVoice(entry.voice);render();}
+function clearExternalMidi(channel=null,immediate=false){for(const [id,entry] of externalMidiHeld)if(channel===null||entry.channel===channel)externalMidiHeld.delete(id);for(const v of externalMidiVoices)if(channel===null||v.channel===channel)releaseExternalMidiVoice(v,immediate);}
+function startExternalMidiNote(channel,pitch,velocity){
+ if(!Number.isInteger(pitch)||pitch<0||pitch>127||!ctx||ctx.state!=='running')return;
+ const id=channel+':'+pitch;stopExternalMidiNote(id,true);
+ const level=externalMidiLevel(channel,velocity),rate=externalMidiRate(channel),at=ctx.currentTime;
+ let v=null;
+ if(melody.source==='soundfont')v=makeMidiMelodyVoice(pitch,at,null,null,{level,rate,onended:externalMidiEnded});
+ else{
+  const s=ctx.createBufferSource(),g=ctx.createGain(),match=findAccordionSample(pitch),sample=match?.sample;
+  s.buffer=sample?sample.buffer:makeReed(pitch);s.loop=true;
+  if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((pitch-match.pitch)/12);}
+  const baseRate=s.playbackRate.value,baseGain=.72;
+  s.playbackRate.value=baseRate*rate;g.gain.value=0;s.connect(g);g.connect(reedBus);g.gain.setTargetAtTime(baseGain*level,at,.003);
+  v={s,g,t:at,baseRate,baseGain,shot:false};s.onended=()=>{s.disconnect();g.disconnect();externalMidiEnded(v);};
+  try{s.start(at);}catch(error){s.disconnect();g.disconnect();throw error;}
+ }
+ if(v){Object.assign(v,{inputKey:id,channel,pitch,velocity});externalMidiVoices.add(v);}
+ // Match manual keys: held notes remain highlighted even for mute/one-shot voices.
+ externalMidiHeld.set(id,{pitch,channel,voice:v});render();
+}
+function externalMidiPlaybackBlocked(){return iosPending||startupMelodyLoading||!$('loadingBanner').hidden||document.hidden||!$('abcCountdown').hidden||!!document.querySelector('dialog[open]:not(#settingsDialog):not(#instrumentDialog):not(#midiDialog)')||!!instrumentJob;}
+function handleExternalMidiMessage(event){
+ const d=event.data;if(!d||d.length<2||d[0]<0x80||d[0]>=0xf0)return;
+ const type=d[0]&0xf0,channel=d[0]&15,a=d[1],b=d[2];
+ if(externalMidiSettings.channel&&externalMidiSettings.channel!==channel+1)return;
+ if(a>127||(type!==0xd0&&(d.length<3||b>127)))return;
+ try{
+  if(type===0x80||(type===0x90&&b===0)){stopExternalMidiNote(channel+':'+a);return;}
+  if(type===0x90){if(demoSession){finishDemo(true);return;}if(externalMidiPlaybackBlocked())return;if(!ctx||ctx.state!=='running'){renderExternalMidiStatus();return;}startExternalMidiNote(channel,a,b);return;}
+  if(type===0xe0)externalMidiChannels[channel].bend=(b<<7)|a;
+  else if(type===0xd0)externalMidiChannels[channel].aftertouch=a;
+  else if(type===0xb0){if(a===120||a===123){clearExternalMidi(channel,a===120);render();return;}if(a===121)externalMidiChannels[channel]=newExternalMidiChannel();else if([2,7,11,74].includes(a))externalMidiChannels[channel]['cc'+a]=b;else return;}
+  else return;
+  updateExternalMidiVoices(channel);
+ }catch(error){clearExternalMidi(null,true);render();externalMidiError='MIDI playback error. Try reconnecting MIDI.';renderExternalMidiStatus();}
+}
+function renderExternalMidiStatus(){
+ if(!externalMidiSupported)return;
+ const connected=!!externalMidiInput,paused=connected&&(!ctx||ctx.state!=='running'),channel=externalMidiSettings.channel?'Channel '+externalMidiSettings.channel:'All Channels';
+ $('midiStatus').textContent=externalMidiError||(externalMidiConnecting?'Connecting…':connected?(externalMidiInput.name||'MIDI input')+' · '+channel+(paused?' · Audio paused':''):externalMidiAccess?'Waiting for a MIDI input.':'Not connected');
+ $('midiSettingsSummary').textContent=connected?'Connected':'Not connected';$('midiConnect').textContent=externalMidiAccess?'Disconnect MIDI':'Connect MIDI';$('midiConnect').disabled=externalMidiConnecting;
+ $('midiResume').hidden=!paused;$('midiDot').hidden=!connected;
+}
+function renderExternalMidiSettings(){$('midiChannel').value=String(externalMidiSettings.channel);$('midiExpression').value=externalMidiSettings.expression;$('midiBend').value=externalMidiSettings.bend;$('midiBendValue').textContent=externalMidiSettings.bend?'±'+externalMidiSettings.bend+' semitones':'Off';renderExternalMidiStatus();}
+function detachExternalMidiInput(){if(externalMidiInput)externalMidiInput.onmidimessage=null;externalMidiInput=null;clearExternalMidi(null,true);resetExternalMidiChannels();render();}
+function refreshExternalMidiInputs(){
+ const select=$('midiInput'),inputs=externalMidiAccess?[...externalMidiAccess.inputs.values()].filter(p=>p.state!=='disconnected'):[];
+ if(externalMidiAccess&&!externalMidiSettings.inputId&&inputs.length){externalMidiSettings.inputId=inputs[0].id;saveExternalMidi();}
+ const next=inputs.find(p=>p.id===externalMidiSettings.inputId)||null;
+ if(next!==externalMidiInput){detachExternalMidiInput();externalMidiInput=next;if(next)next.onmidimessage=e=>{if(externalMidiInput===next&&externalMidiAccess)handleExternalMidiMessage(e);};}
+ select.replaceChildren();const placeholder=new Option(!externalMidiAccess?'Connect MIDI to select a device':!inputs.length?'No MIDI inputs found':'Select a MIDI input','');placeholder.disabled=true;select.add(placeholder);
+ if(externalMidiAccess&&externalMidiSettings.inputId&&!next)select.add(new Option('Saved MIDI input unavailable',externalMidiSettings.inputId));
+ for(const p of inputs)select.add(new Option(p.name||'Unknown MIDI input',p.id));
+ select.value=externalMidiAccess?externalMidiSettings.inputId:'';select.disabled=!externalMidiAccess||!inputs.length;renderExternalMidiStatus();
+}
+function setExternalMidiAccess(access){if(externalMidiAccess)externalMidiAccess.onstatechange=null;externalMidiAccess=access;if(access)access.onstatechange=()=>{if(externalMidiAccess===access)refreshExternalMidiInputs();};refreshExternalMidiInputs();}
+async function connectExternalMidi(){
+ if(!externalMidiSupported||externalMidiConnecting||externalMidiAccess)return;
+ const request=++externalMidiEpoch;externalMidiConnecting=true;externalMidiError='';renderExternalMidiStatus();
+ try{const accessPromise=navigator.requestMIDIAccess({sysex:false});const audioPromise=resume().catch(()=>{});const access=await accessPromise;if(request!==externalMidiEpoch)return;setExternalMidiAccess(access);await audioPromise;}
+ catch(error){if(request===externalMidiEpoch)externalMidiError='Unable to connect MIDI: '+(error.message||error);}
+ finally{if(request===externalMidiEpoch){externalMidiConnecting=false;renderExternalMidiStatus();}}
+}
+function disconnectExternalMidi(){++externalMidiEpoch;externalMidiConnecting=false;externalMidiError='';setExternalMidiAccess(null);}
+function externalMidiSnapshot(){return {settings:{...externalMidiSettings},access:externalMidiAccess};}
+function restoreExternalMidiSnapshot(snapshot){if(!snapshot)return;++externalMidiEpoch;externalMidiConnecting=false;externalMidiError='';const changed=externalMidiSettings.inputId!==snapshot.settings.inputId||externalMidiSettings.channel!==snapshot.settings.channel||externalMidiAccess!==snapshot.access;if(changed){clearExternalMidi(null,true);resetExternalMidiChannels();render();}externalMidiSettings={...snapshot.settings};setExternalMidiAccess(snapshot.access);updateExternalMidiVoices();renderExternalMidiSettings();}
+function resetExternalMidiSettings(){disconnectExternalMidi();externalMidiSettings={...externalMidiDefaults};renderExternalMidiSettings();refreshExternalMidiInputs();saveExternalMidi();}
+function openExternalMidiDialog(){if(!externalMidiSupported||$('midiDialog').open||demoSession||startupMelodyLoading||!$('abcCountdown').hidden)return;externalMidiDraft=externalMidiSnapshot();renderExternalMidiSettings();refreshExternalMidiInputs();midiDialog.showModal();midiDialog.scrollTop=0;$('midiTitle').focus({preventScroll:true});positionInstrumentDialogs();}
+function cancelExternalMidiDialog(){if(externalMidiDraft){const snapshot=externalMidiDraft;externalMidiDraft=null;restoreExternalMidiSnapshot(snapshot);}if($('midiDialog').open)$('midiDialog').close();}
+if(externalMidiSupported){
+ restoreExternalMidi();$('midiSettingRow').hidden=false;$('midiInstructions').hidden=false;$('midiTabInstruction').hidden=false;
+ for(let i=1;i<=16;i++)$('midiChannel').add(new Option('Channel '+i,String(i)));
+ $('openMidi').onclick=openExternalMidiDialog;$('midiDot').onclick=()=>{if(!blocked())openExternalMidiDialog();};
+ $('midiConnect').onclick=()=>externalMidiAccess?disconnectExternalMidi():connectExternalMidi();
+ $('midiResume').onclick=async()=>{try{await resume();externalMidiError='';}catch(_){externalMidiError='Unable to resume audio. Try again.';}renderExternalMidiStatus();};
+ $('midiStopAll').onclick=()=>{stopAll();$('midiStopAll').blur();};
+ $('midiInput').onchange=()=>{externalMidiSettings.inputId=$('midiInput').value;externalMidiError='';refreshExternalMidiInputs();saveExternalMidi();};
+ $('midiChannel').onchange=()=>{clearExternalMidi(null,true);resetExternalMidiChannels();render();externalMidiSettings.channel=+$('midiChannel').value;renderExternalMidiSettings();saveExternalMidi();};
+ $('midiExpression').onchange=()=>{externalMidiSettings.expression=$('midiExpression').value;updateExternalMidiVoices();renderExternalMidiSettings();saveExternalMidi();};
+ $('midiBend').oninput=()=>{externalMidiSettings.bend=+$('midiBend').value;updateExternalMidiVoices();renderExternalMidiSettings();saveExternalMidi();};
+ $('midiOK').onclick=()=>{if(externalMidiConnecting){++externalMidiEpoch;externalMidiConnecting=false;renderExternalMidiStatus();}externalMidiDraft=null;saveExternalMidi();$('midiDialog').close();};
+ $('midiCancel').onclick=cancelExternalMidiDialog;$('midiDialog').addEventListener('cancel',e=>{e.preventDefault();cancelExternalMidiDialog();});
+ $('midiDialog').addEventListener('close',()=>{if($('midiDialog').open)return;if(externalMidiDraft)cancelExternalMidiDialog();if(settingsDialog.open)$('settingsTitle').focus({preventScroll:true});else document.activeElement?.blur();});
+ renderExternalMidiSettings();refreshExternalMidiInputs();
+}
 
 restoreChordSets();restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
 // Register layout observers only after all DOM references and startup settings are initialized.
