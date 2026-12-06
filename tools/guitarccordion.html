@@ -990,7 +990,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="midiSettingRow" class="setting midi-setting" hidden><label for="openMidi">MIDI</label><button id="openMidi" type="button">MIDI…</button><span id="midiSettingsSummary" aria-live="polite">Not connected</span></div>
 <div class="setting melody-setting"><label for="openInstrument">Melody Instrument</label><button id="openInstrument" type="button">Instrument…</button><span id="melodyInstrumentName" aria-live="polite">Built-in Accordion</span></div>
 <div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
-<div class="setting"><label for="accordionSystem">Accordion Style</label><select id="accordionSystem"><option value="piano" selected>Piano</option><option value="c">C-System Chromatic</option><option value="b">B-System Chromatic</option></select></div>
+<div class="setting"><label for="accordionSystem">Accordion Style</label><select id="accordionSystem"><option value="piano">Piano</option><option value="c" selected>C-System Chromatic</option><option value="b">B-System Chromatic</option></select></div>
 <div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
 </div>
 <div id="settingsPaneSound" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabSound" hidden>
@@ -1223,10 +1223,10 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <h3>Playing the Accordion</h3>
 <p>Press and hold any accordion button or piano key to play its note. Release it to stop the note.</p>
 <p>Slide between buttons or keys to change notes, or use multiple fingers to play several notes together.</p>
-<p><strong><span class="setting-name">Piano</span> (default)</strong> — A two-octave piano keyboard from C4 at the bottom to B5 at the top. Piano keys are always unlabeled.</p>
-<p>The accordion also supports the three primary rows of both <span class="setting-name">C-System Chromatic</span> and <span class="setting-name">B-System Chromatic</span> button accordions, covering B3–C6 with 26 buttons in either system.</p>
+<p><strong><span class="setting-name">Piano</span></strong> — A two-octave piano keyboard from C4 at the bottom to B5 at the top. Piano keys are always unlabeled.</p>
+<p>The accordion supports the three primary rows of both <span class="setting-name">C-System Chromatic</span> and <span class="setting-name">B-System Chromatic</span> button accordions, covering B3–C6 with 26 buttons in either system.</p>
 <p>In the chromatic styles, notes ascend from bottom to top, with each column ascending in minor thirds.</p>
-<p><strong><span class="setting-name">C-System Chromatic</span></strong> — The outer (right) column plays C, E♭, F♯ and A; the middle column plays C♯, E, G and B♭; and the inner (left) column plays B, D, F and G♯.</p>
+<p><strong><span class="setting-name">C-System Chromatic</span> (default)</strong> — The outer (right) column plays C, E♭, F♯ and A; the middle column plays C♯, E, G and B♭; and the inner (left) column plays B, D, F and G♯.</p>
 <p><strong><span class="setting-name">B-System Chromatic</span></strong> — The outer (right) column plays B, D, F and G♯; the middle column plays C♯, E, G and B♭; and the inner (left) column plays C, E♭, F♯ and A.</p>
 <p>The B-System mirrors the C-System button arrangement horizontally, with B3 at the bottom of the outer column and C6 at the top of the inner column.</p>
 <p>On the button accordions, natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when <span class="setting-name">Show Labels</span> is off.</p>
@@ -1280,7 +1280,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>Use <span class="setting-name">Guitar Tuning</span> to choose <span class="setting-name">Standard</span> (E2, A2, D3, G3, B3, E4) or <span class="setting-name">Drop-D</span> (D2, A2, D3, G3, B3, E4), the default.</p>
 <p>The tuning applies to open strings, manual chord voicings, automatic accompaniment, ABC accompaniment and demo backing.</p>
 <p><span class="setting-name">Drop-D</span> gives D and Dm chords a low D bass; alternating bass patterns use the lower fifth when playable, otherwise the upper fifth.</p>
-<p>Use <span class="setting-name">Accordion Style</span> to choose <span class="setting-name">Piano</span> (the default), <span class="setting-name">C-System Chromatic</span> or <span class="setting-name">B-System Chromatic</span> in all three display modes that show the accordion.</p>
+<p>Use <span class="setting-name">Accordion Style</span> to choose <span class="setting-name">Piano</span>, <span class="setting-name">C-System Chromatic</span> (the default) or <span class="setting-name">B-System Chromatic</span> in all three display modes that show the accordion.</p>
 <p>Changing the accordion style stops manual and ABC playback. ABC playback and the demos highlight notes within the displayed range; notes outside that range still sound.</p>
 <p>Use <span class="setting-name">Accordion Color</span> to choose Green (default), Red, Blue or Grey for the accordion’s pearloid finish. This changes only the appearance, not the sound or playing layout.</p>
 <h4>Sound Tab</h4>
@@ -1737,7 +1737,7 @@ for(let i=1;i<pianoWhiteNotes.length;i++){
 // Keep the note indices, sample pitches, labels and DOM identities fixed.
 let activeAccordionSystem='c';
 function applyAccordionSystem(){
- const value=$('accordionSystem').value,system=['c','b','piano'].includes(value)?value:'piano';
+ const value=$('accordionSystem').value,system=['c','b','piano'].includes(value)?value:'c';
  if(system===activeAccordionSystem)return;
  $('reedButtons').toggleAttribute('hidden',system==='piano');
  pianoKeys.toggleAttribute('hidden',system!=='piano');
@@ -2199,11 +2199,16 @@ function applyAccordionColor(){
  $('accordionFace').setAttribute('stroke',color.trim);
  $('accordionTexture').setAttribute('stroke',color.texture);
 }
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"piano",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0});
-function restore(){try{const s=JSON.parse(localStorage.getItem('Guitarccordion.settings.v15')||'{}');if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;melody=sanitizeMelody(s.melody);}catch(e){}}
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0});
+function restore(){
+ // Explicitly initialize the controls before reading the current settings key.
+ for(const k of ['configuration','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
+ $('labels').checked=defaultSettings.labels;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;melody={...defaultMelody};
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v16');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+}
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v15',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v16',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  if(externalMidiSupported)resetExternalMidiSettings();
@@ -4186,7 +4191,8 @@ if(externalMidiSupported){
  renderExternalMidiSettings();refreshExternalMidiInputs();
 }
 
-restoreChordSets();restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
+restoreChordSets();const restoredSettings=restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
+if(!restoredSettings)save();
 // Register layout observers only after all DOM references and startup settings are initialized.
 if(typeof ResizeObserver!=='undefined'){
  const boardObserver=new ResizeObserver(sizeUprightBoard);boardObserver.observe(chordBank);boardObserver.observe(chordPanel);boardObserver.observe(playingRow.parentElement);
