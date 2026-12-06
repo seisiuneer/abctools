@@ -1055,7 +1055,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
-<div class="setting"><label for="countInVolume">Count-in Volume</label><input id="countInVolume" type="range" min="0" max="100" step="1" value="60"><output id="countInVolumeValue" for="countInVolume">60%</output></div>
+<div class="setting"><label for="countInVolume">Count-in Volume</label><input id="countInVolume" type="range" min="0" max="100" step="1" value="75"><output id="countInVolumeValue" for="countInVolume">75%</output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 </div>
@@ -1445,7 +1445,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>This changes only the appearance, not the sound or playing layout.</p>
 <h4>Sound Tab</h4>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
-<p>Use <span class="setting-name">Count-in Volume</span> to adjust the audible ABC count-in from 0% (silent) to 100%, with a default of 60%.</p>
+<p>Use <span class="setting-name">Count-in Volume</span> to adjust the audible ABC count-in from 0% (silent) to 100%, with a default of 75%.</p>
 <p>Setting it to 0% silences the clicks without removing the count-in time.</p>
 <p>While playing, use <span class="setting-name">Shift+Up Arrow</span> and <span class="setting-name">Shift+Down Arrow</span> to raise or lower Melody Volume.</p>
 <p>Use <span class="setting-name">Shift+Right Arrow</span> and <span class="setting-name">Shift+Left Arrow</span> to raise or lower Guitar Volume.</p>
@@ -1961,7 +1961,7 @@ function applyAccordionSystem(){
  render();
 }
 // Web Audio mixer and impulse response adapted from English Concertina.
-let ctx,master,dry,wet,bus,convolver,guitarBus,reedBus,activeReverbRoom;
+let ctx,master,clickMaster,dry,wet,bus,convolver,guitarBus,reedBus,activeReverbRoom;
 const samples=new Map(),pluckBuffers=new Map(),fallbackBuffers=new Map(),held=new Map(),voices=new Map(),guitarVoices=new Set(),pointerState=new Map(),flashTimers=new Map();
 let loading=false,epoch=0,iosPending=IS_IOS;
     const ABC_MIDI_PROGRAM_NAMES = [
@@ -2412,16 +2412,16 @@ function applyAccordionColor(){
  $('accordionFace').setAttribute('stroke',color.trim);
  $('accordionTexture').setAttribute('stroke',color.texture);
 }
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:75,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
 function restore(){
  // Explicitly initialize the controls before reading the current settings key.
  for(const k of ['configuration','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
  $('labels').checked=defaultSettings.labels;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};
- try{const raw=localStorage.getItem('Guitarccordion.settings.v20');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v21');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
 }
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v20',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v21',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  if(externalMidiSupported)resetExternalMidiSettings();
@@ -2441,7 +2441,7 @@ function configureSession(){if(IS_IOS)try{if(navigator.audioSession)navigator.au
 function normalizeRoom(value){return Object.hasOwn(REVERB_ROOMS,value)?value:'chamber';}
 function makeRoomImpulse(room){const [duration,decay,onset]=REVERB_ROOMS[normalizeRoom(room)];const ir=ctx.createBuffer(2,Math.round(ctx.sampleRate*duration),ctx.sampleRate);let seed=123456;for(let ch=0;ch<2;ch++){const data=ir.getChannelData(ch);for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const t=i/ctx.sampleRate;data[i]=(seed/4294967296*2-1)*Math.exp(-decay*t)*(1-Math.exp(-t*onset));}}return ir;}
 function applyReverbRoom(){const room=normalizeRoom($('reverbRoom').value);if(convolver&&activeReverbRoom===room)return;const next=ctx.createConvolver();next.buffer=makeRoomImpulse(room);if(convolver){bus.disconnect(convolver);convolver.disconnect();}bus.connect(next);next.connect(wet);convolver=next;activeReverbRoom=room;}
-function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');ctx=new C({latencyHint:'interactive'});master=ctx.createGain();dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();if(externalMidiSupported)renderExternalMidiStatus();});}
+function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');ctx=new C({latencyHint:'interactive'});master=ctx.createGain();clickMaster=ctx.createGain();clickMaster.connect(ctx.destination);dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();if(externalMidiSupported)renderExternalMidiStatus();});}
 const playingRow=$('playingRow'),chordPanel=$('chordPanel'),accordionBoard=$('accordionBoard');
 const fullBoardTransform=accordionBoard.getAttribute('transform');
 function sizeHybridChordBank(){
@@ -2549,7 +2549,7 @@ function updateRangeAppearance(input){
  input.style.setProperty('--range-fill',`${fraction*100}%`);
  input.style.setProperty('--range-offset',`${15-30*fraction}px`);
 }
-function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+'%';updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const values=[[master,.42*$('volume').value/100],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
+function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+'%';updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const masterLevel=.42*$('volume').value/100;const values=[[master,masterLevel],[clickMaster,masterLevel],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
 async function resume(){configureSession();engine();if(ctx.state!=='running')await ctx.resume();}
 function status(message,warn=false){$('status').textContent=message;$('status').classList.toggle('warn',warn);$('status').hidden=!message;}
 const remoteAssets='https://michaeleskin.com/celtic-sounds/samples/accordion/';
@@ -3823,7 +3823,7 @@ function planImportCountIn(tune,measures){
  for(let u=0;u<units-1e-7;u+=step)clicks.push({t:u*seconds,accent:u%tune.measure===0});
  return {lead:units*seconds,clicks};
 }
-// A dry 40 ms woodblock-like sound, routed straight to the master gain.
+// A dry 40 ms woodblock-like sound, routed through its own master-scaled gain, bypassing the compressor.
 // Buffers are cached per audio context; no samples or soundfont dependencies.
 const importClickBuffers=new Map();
 function importClickBuffer(accent){
@@ -3837,12 +3837,12 @@ function importClickBuffer(accent){
 }
 function scheduleImportClicks(run,plan,base){
  const volume=+$('countInVolume').value;
- // Keep 0–75% unchanged; ramp to twice the 75% amplitude at 100%.
- const level=volume<=75?volume/75:1+(volume-75)/25;
+ // Keep 0–75% unchanged; ramp to 2.5 times the 75% amplitude at 100%.
+ const level=volume<=75?volume/75:1+1.5*(volume-75)/25;
  if(level===0)return; // Keep the count-in timing even when the clicks are muted.
  for(const click of plan.clicks){
   const at=base+click.t,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=importClickBuffer(click.accent);
-  s.connect(g);g.connect(master);g.gain.value=(click.accent?.48:.30)*level;
+  s.connect(g);g.connect(clickMaster);g.gain.value=(click.accent?.48:.30)*level;
   const end=Math.min(at+.04,run.start),fade=Math.min(.005,(end-at)/2);
   g.gain.setValueAtTime(g.gain.value,end-fade);g.gain.linearRampToValueAtTime(0,end);
   const voice={s,g};run.clicks.add(voice);
