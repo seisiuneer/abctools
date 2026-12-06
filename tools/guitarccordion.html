@@ -1055,7 +1055,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
-<div class="setting"><label for="countInVolume">Count-in Volume</label><input id="countInVolume" type="range" min="0" max="100" step="1" value="75"><output id="countInVolumeValue" for="countInVolume">75%</output></div>
+<div class="setting"><label for="countInVolume">Count-in Volume</label><input id="countInVolume" type="range" min="0" max="100" step="1" value="60"><output id="countInVolumeValue" for="countInVolume">60%</output></div>
 <div class="setting"><label for="reverbRoom">Reverb Room</label><select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select></div>
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 </div>
@@ -1445,7 +1445,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>This changes only the appearance, not the sound or playing layout.</p>
 <h4>Sound Tab</h4>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
-<p>Use <span class="setting-name">Count-in Volume</span> to adjust the audible ABC count-in from 0% (silent) to 100%, with a default of 75%.</p>
+<p>Use <span class="setting-name">Count-in Volume</span> to adjust the audible ABC count-in from 0% (silent) to 100%, with a default of 60%.</p>
 <p>Setting it to 0% silences the clicks without removing the count-in time.</p>
 <p>While playing, use <span class="setting-name">Shift+Up Arrow</span> and <span class="setting-name">Shift+Down Arrow</span> to raise or lower Melody Volume.</p>
 <p>Use <span class="setting-name">Shift+Right Arrow</span> and <span class="setting-name">Shift+Left Arrow</span> to raise or lower Guitar Volume.</p>
@@ -2412,16 +2412,16 @@ function applyAccordionColor(){
  $('accordionFace').setAttribute('stroke',color.trim);
  $('accordionTexture').setAttribute('stroke',color.texture);
 }
-const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:75,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
+const defaultSettings=Object.freeze({configuration:"full",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:120,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
 function restore(){
  // Explicitly initialize the controls before reading the current settings key.
  for(const k of ['configuration','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
  $('labels').checked=defaultSettings.labels;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};
- try{const raw=localStorage.getItem('Guitarccordion.settings.v21');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v23');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
 }
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v21',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v23',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  if(externalMidiSupported)resetExternalMidiSettings();
@@ -3837,8 +3837,8 @@ function importClickBuffer(accent){
 }
 function scheduleImportClicks(run,plan,base){
  const volume=+$('countInVolume').value;
- // Keep 0–75% unchanged; ramp to 2.5 times the 75% amplitude at 100%.
- const level=volume<=75?volume/75:1+1.5*(volume-75)/25;
+ // At 60%, match the former 80% gain (1.3); ramp to 3.0 at 100%.
+ const level=volume<=60?1.3*volume/60:1.3+1.7*(volume-60)/40;
  if(level===0)return; // Keep the count-in timing even when the clicks are muted.
  for(const click of plan.clicks){
   const at=base+click.t,s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=importClickBuffer(click.accent);
