@@ -1081,6 +1081,7 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <div class="setting"><label for="guitarHandedness">Guitar Handedness</label><select id="guitarHandedness"><option value="right" selected>Right Handed</option><option value="left">Left Handed</option></select></div>
 <div class="setting"><label for="upstrokeVolume">Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
 <div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
+<div class="setting"><label for="chordAnticipation">Chord Anticipation</label><input id="chordAnticipation" type="range" min="0" max="300" step="10" value="150"><output id="chordAnticipationValue" for="chordAnticipation">150 ms</output></div>
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
 </div>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
@@ -1365,40 +1366,93 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <p>If the selected tune does not match, the first matching tune appears automatically.</p>
 <p>Tap <span class="setting-name">Choose</span> to load it, or <span class="setting-name">×</span> to clear the search.</p>
 <p>The search is remembered while the collection is loaded and clears when you load a new collection.</p>
+<p>Cancelling an import or selecting an unsupported tune does not discard the previous collection.</p>
+<p>Reloading the page clears the loaded tunes.</p>
+<hr>
+<h3>Using the ABC Player</h3>
 <p>Use <span class="setting-name">Play</span>/<span class="setting-name">Pause</span> to start or pause playback, <span class="setting-name">Rewind</span> to return to the beginning, and <span class="setting-name">Stop</span> to stop playback.</p>
 <p>You can also use the <span class="setting-name">Stop</span> button below the chord grid to stop ABC playback, even when the <span class="setting-name">ABC Player</span> is hidden.</p>
 <p>Either <span class="setting-name">Stop</span> button returns the tune to its beginning.</p>
 <p>Turn on <span class="setting-name">Loop</span> to repeat the tune until you stop playback.</p>
 <p>The <span class="setting-name">Loop</span> setting is saved between sessions.</p>
-<p>For tunes with both melody and chords, select <span class="setting-name">Melody + Chords</span>, <span class="setting-name">Melody Only</span> or <span class="setting-name">Chords Only</span>.</p>
+<p>Drag the player's title to move it.</p>
+<h4>Hiding and Reopening the ABC Player</h4>
+<p>Once ABC tunes have been loaded, an <span class="setting-name">ABC</span> button appears in the upper-right corner in both normal and <span class="setting-name">Performance View</span>.</p>
+<p>Tap it to hide or show the player without interrupting playback.</p>
+<p>The player's visibility is preserved when changing views or playing layouts.</p>
+<p>Click <span class="setting-name">×</span> on the player to stop playback and close it, returning to your previous rhythm and tempo.</p>
+<p>Your loaded tunes, selected tune, tempo changes, search, playback mode and player position are retained.</p>
+<p>Tap <span class="setting-name">ABC</span> to reopen the player.</p>
+<p>Playback does not start until you press <span class="setting-name">Play</span>.</p>
+<hr>
+<h3>ABC Playback Modes</h3>
+<p>For tunes with both melody and chords, choose one of the following playback modes:</p>
+<p><span class="setting-name">Melody + Chords</span> plays both the melody and the automatic guitar accompaniment.</p>
+<p><span class="setting-name">Melody Only</span> plays the melody without automatic guitar accompaniment.</p>
+<p><span class="setting-name">Chords Only</span> plays the automatic guitar accompaniment without the melody.</p>
 <p>Tunes containing only chords display <span class="setting-name">Chords Only</span>.</p>
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
+<h4>Automatic Rhythm Selection</h4>
 <p>Imported ABC tunes use measure-based bass and chord rhythms modeled on the ABC Transcription Tools.</p>
 <p>Imported slip jigs, waltzes and 2/4 tunes use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection.</p>
 <p>For tunes with chords, the <span class="setting-name">Rhythm</span> menu shows the corresponding pattern during ABC playback.</p>
 <p>The <span class="setting-name">Rhythm</span> menu is disabled during countdowns, count-ins, playback and pauses.</p>
+<hr>
+<h3>ABC Chord Display</h3>
 <p>The <span class="setting-name">Current Chord</span> display shows the current ABC chord, or the chord you select while playing manual accompaniment.</p>
 <p>During playback of a tune with chords, the chord set temporarily displays <span class="setting-name">ABC Tune Chords</span>.</p>
 <p>Up to ten chords are shown in order of how often they occur in the tune.</p>
 <p>The current chord lights up in gold, including in <span class="setting-name">Melody Only</span> mode.</p>
-<p>The stack is for visual feedback only and cannot be played by touch or keyboard.</p>
-<p>When playback is paused, the highlight stays in place.</p>
-<p>When playback stops or the tune ends, your selected chord set returns.</p>
+<p>The stack is for visual feedback only and its chord buttons cannot be played by touch or keyboard.</p>
+<hr>
+<h3>Playing Guitar Along with ABC Tunes</h3>
+<p>You can strum the guitar or pluck individual strings while an ABC tune is playing.</p>
+<h4>Tunes with Chords — Manual Accompaniment</h4>
+<p>Select <span class="setting-name">Melody Only</span> to provide your own guitar accompaniment.</p>
+<p>Strum the guitar or pluck individual strings to play the currently indicated chord.</p>
+<p>The guitar follows the tune’s chord changes, so you can concentrate on your strumming and fingerpicking.</p>
+<h4>Tunes with Chords — Automatic Accompaniment</h4>
+<p>In <span class="setting-name">Chords Only</span> and <span class="setting-name">Melody + Chords</span> modes, you can add your own strumming or fingerpicking to the automatic accompaniment.</p>
+<p>Your manual playing follows the current ABC chord without interrupting the automatic accompaniment.</p>
+<h4>Playing in Any Mode with ABC Chords</h4>
+<p>The guitar plays the correct chord even if it is not shown in the ten-chord stack.</p>
+<p>Before the first indicated chord, the guitar plays open strings.</p>
+<p>When playback is paused, the highlight stays in place and you can continue playing the last indicated chord.</p>
+<h4>Tunes without Chords</h4>
 <p>If the ABC tune has no chords, playback temporarily switches to <span class="setting-name">Free Strum</span> rhythm mode.</p>
-<p>Select a chord using the chord buttons or their keyboard shortcuts, then strum using <span class="setting-name">Strum ↓</span>, <span class="setting-name">Strum ↑</span>, <span class="setting-name">Space</span> or the <span class="setting-name">arrow keys</span>.</p>
-<p>You can also play individual strings.</p>
-<p>Automatic guitar rhythms are not available during playback.</p>
-<p>Stopping or finishing ABC playback restores your normal rhythm and tempo without starting automatic accompaniment, even when the <span class="setting-name">ABC Player</span> is hidden.</p>
-<p>You can select any <span class="setting-name">Rhythm</span>, change the normal <span class="setting-name">Tempo</span>, and play the guitar without closing the <span class="setting-name">ABC Player</span>.</p>
-<p>Starting ABC playback again stops normal accompaniment and temporarily uses the tune’s rhythm and tempo.</p>
-<p>When ABC playback is stopped, the main <span class="setting-name">Tempo</span> button adjusts your normal playing tempo.</p>
+<p>Select your own chords using the chord buttons or their keyboard shortcuts.</p>
+<p>Strum the guitar or pluck individual strings to provide your own accompaniment.</p>
+<p>Automatic guitar rhythms are not available during playback of tunes without chords.</p>
+<h4>Using the Computer Keyboard</h4>
+<p>Use <span class="setting-name">Space</span>, <span class="setting-name">Shift+Space</span> or the <span class="setting-name">arrow keys</span> to strum.</p>
+<p>Use <span class="setting-name">1–6</span> to play individual strings.</p>
+<p>For tunes without chords, you can also use the <span class="setting-name">Strum ↓</span> and <span class="setting-name">Strum ↑</span> buttons.</p>
+<hr>
+<h3>Chord Anticipation</h3>
+<p>In <span class="setting-name">Melody Only</span> mode, <span class="setting-name">Chord Anticipation</span> changes the highlighted chord and the guitar chord slightly ahead of the beat.</p>
+<p>This makes it easier to strum the correct chord on the beat, including the first chord at the end of a count-in.</p>
+<p>Adjust <span class="setting-name">Chord Anticipation</span> on the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>.</p>
+<p>The range is 0 to 300 milliseconds (ms), with a default of 150 ms.</p>
+<p>Set it to 0 ms to change chords exactly on the beat.</p>
+<p>The anticipation time is automatically shortened for very rapid chord changes so that no chord is skipped.</p>
+<p>In <span class="setting-name">Chords Only</span> and <span class="setting-name">Melody + Chords</span> modes, chords change on the beat without anticipation.</p>
+<p>This setting does not affect melody playback or automatic guitar accompaniment.</p>
+<hr>
+<h3>Adjusting ABC Playback Tempo</h3>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the <span class="setting-name">ABC Player</span> to adjust the tune’s tempo independently, even when playback is stopped.</p>
 <p>Click <span class="setting-name">OK</span> to keep the new tempo or <span class="setting-name">Cancel</span> to restore the previous tempo.</p>
 <p>Your confirmed tempo changes are remembered separately for each tune while the collection is loaded.</p>
 <p>Use <span class="setting-name">Choose Tune</span> to return to a tune at your previously adjusted tempo.</p>
 <p>Closing the player retains these changes.</p>
 <p>Loading a new collection clears them.</p>
-<p>Drag the player's title to move it.</p>
+<p>When ABC playback is stopped, the main <span class="setting-name">Tempo</span> button adjusts your normal playing tempo.</p>
+<hr>
+<h3>Returning to Normal Playing</h3>
+<p>When playback stops or the tune ends, your selected chord set returns.</p>
+<p>Stopping or finishing ABC playback restores your normal rhythm and tempo without starting automatic accompaniment, even when the <span class="setting-name">ABC Player</span> is hidden.</p>
+<p>You can select any <span class="setting-name">Rhythm</span>, change the normal <span class="setting-name">Tempo</span>, and play the guitar without closing the <span class="setting-name">ABC Player</span>.</p>
+<p>Starting ABC playback again stops normal accompaniment and temporarily uses the tune’s rhythm and tempo.</p>
+<hr>
 <h3>Playback Delay and Count-In</h3>
 <p>Use the <span class="setting-name">Delay</span> selector in the <span class="setting-name">ABC Player</span> to select <span class="setting-name">None</span>, <span class="setting-name">3 Sec</span>, <span class="setting-name">5 Sec</span>, <span class="setting-name">3 Sec + Hide</span> or <span class="setting-name">5 Sec + Hide</span>.</p>
 <p>With a delay selected, pressing <span class="setting-name">Play</span> displays a countdown.</p>
@@ -1424,17 +1478,8 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <p>There is no new count-in when resuming a paused tune, rewinding during playback, changing tempo during playback or looping.</p>
 <p>Changes to these two selectors apply the next time you start a tune.</p>
 <p>Both selections are saved and default to <span class="setting-name">None</span> for <span class="setting-name">Delay</span> and <span class="setting-name">Off</span> for <span class="setting-name">Count-in Click</span>.</p>
-<h3>Hiding and Reopening the ABC Player</h3>
-<p>Once ABC tunes have been loaded, an <span class="setting-name">ABC</span> button appears in the upper-right corner in both normal and <span class="setting-name">Performance View</span>.</p>
-<p>Tap it to hide or show the player without interrupting playback.</p>
-<p>The player's visibility is preserved when changing views or playing layouts.</p>
-<p>Click <span class="setting-name">×</span> on the player to stop playback and close it, returning to your previous rhythm and tempo.</p>
-<p>Your loaded tunes, selected tune, tempo changes, search, playback mode and player position are retained.</p>
-<p>Tap <span class="setting-name">ABC</span> to reopen the player.</p>
-<p>Playback does not start until you press <span class="setting-name">Play</span>.</p>
-<p>Importing a new collection replaces the previous one only when a tune is successfully loaded.</p>
-<p>Cancelling an import or selecting an unsupported tune does not discard the previous collection.</p>
-<p>Reloading the page clears the loaded tunes.</p>
+<hr>
+<h3>Supported ABC Notation and Chords</h3>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored.</p>
 <p>Swing directives are supported.</p>
 <p>Playback uses the Guitarccordion sounds and volume settings.</p>
@@ -1505,6 +1550,9 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <p>Use <span class="setting-name">Upstroke Volume</span> to set the loudness of <span class="setting-name">Free Strum</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Adjust <span class="setting-name">Hornpipe Swing</span> for <span class="setting-name">Hornpipe (Swing)</span> from 0% (straight) to 50% (more swung), with a default of 25%.</p>
 <p><span class="setting-name">Hornpipe (Bass + Chords)</span> is straight.</p>
+<p>Use <span class="setting-name">Chord Anticipation</span> to adjust how early chords change when playing along with an ABC tune in <span class="setting-name">Melody Only</span> mode.</p>
+<p>The range is 0 to 300 ms, with a default of 150 ms.</p>
+<p>See the <span class="setting-name">Chord Anticipation</span> section above for details.</p>
 <p><span class="setting-name">Show Labels</span> toggles the chromatic accordion note names and the keyboard assignments in the lower-right corners of the chord buttons and strum buttons in <span class="setting-name">Free Strum</span> mode, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>.</p>
 <p>Piano keys are always unlabeled.</p>
 <h4>Saving Settings</h4>
@@ -2458,7 +2506,7 @@ function makeMidiMelodyVoice(n,at,duration,owner,external=null){
 }
 function stopLiveMidi(manualOnly=false){for(const v of liveMidiVoices)if(!manualOnly||!v.owner)releaseVoice(v);}
 
-const sliderIds=['volume','guitarVolume','reedVolume','countInVolume','upstrokeVolume','hornpipeSwing','reverb'];
+const sliderIds=['volume','guitarVolume','reedVolume','countInVolume','upstrokeVolume','hornpipeSwing','chordAnticipation','reverb'];
 const configurationModes=["full","chords-guitar","chords-accordion","chords-only","accordion-only"];
 // Traditional pearloid finishes. Keep the original green exactly as before.
 const accordionColors=Object.freeze({
@@ -2475,16 +2523,16 @@ function applyAccordionColor(){
 }
 // Factory tempo in the displayed beat units for each automatic backing pattern.
 const rhythmDefaultTempos=Object.freeze({reelchords:100,reel:100,hornpipe:110,hornpipebass:110,jig:100,jigbass:100,slipjig:100,slipjigbass:100,slipjigalt:100,polka:120,polkabass:120,slide:120,waltzroot:120,waltz:120});
-const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
+const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,chordAnticipation:150,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
 function restore(){
  // Explicitly initialize the controls before reading the current settings key.
  for(const k of ['configuration','guitarHandedness','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
  $('labels').checked=defaultSettings.labels;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};
- try{const raw=localStorage.getItem('Guitarccordion.settings.v26');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v27');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=0&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
 }
 let settingsDraft=null;
 function currentSettings(){return {configuration:$('configuration').value,guitarHandedness:$('guitarHandedness').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v26',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v27',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
 function restoreDefaults(){
  stopAll();
  if(externalMidiSupported)resetExternalMidiSettings();
@@ -2632,7 +2680,7 @@ function updateRangeAppearance(input){
  input.style.setProperty('--range-fill',`${fraction*100}%`);
  input.style.setProperty('--range-offset',`${15-30*fraction}px`);
 }
-function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+'%';updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const masterLevel=.42*$('volume').value/100;const values=[[master,masterLevel],[clickMaster,masterLevel],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
+function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+(k==='chordAnticipation'?' ms':'%');updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const masterLevel=.42*$('volume').value/100;const values=[[master,masterLevel],[clickMaster,masterLevel],[guitarBus,.85*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
 async function resume(){configureSession();engine();if(ctx.state!=='running')await ctx.resume();}
 function status(message,warn=false){$('status').textContent=message;$('status').classList.toggle('warn',warn);$('status').hidden=!message;}
 const remoteAssets='https://michaeleskin.com/celtic-sounds/samples/accordion/';
@@ -2792,6 +2840,12 @@ function selectManualChord(button){
  }
 }
 function manualStringNotes(){
+ // Manual playing follows the ABC harmony without changing the user's latched chord.
+ if(importChordStrumActive()){
+  // Use the audio clock at the moment of input, rather than waiting for a UI tick.
+  if(importRun)syncPracticeChord(importRun,ctx.currentTime-importRun.start);
+  return guitarChords[importCurrentChord]??stringNotes;
+ }
  return $('strumMode').value==='manual'&&manualChord?guitarChords[manualChord.dataset.chord]:stringNotes;
 }
 function updateManualControls(){
@@ -3105,7 +3159,7 @@ window.addEventListener('keydown',e=>{
  if(blocked()||$('configuration').value==='accordion-only'||e.metaKey||e.ctrlKey||e.altKey)return;
  const i=guitarKeys.indexOf(e.code),button=activeChordByCode.get(e.code);
  if(button&&importChordDisplayLocked()){if(!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))e.preventDefault();return;}
- const manual=$('strumMode').value==='manual',arrowStrum=manual&&!e.shiftKey&&['ArrowDown','ArrowLeft','ArrowUp','ArrowRight'].includes(e.code);
+ const manual=$('strumMode').value==='manual'||importChordStrumActive(),arrowStrum=manual&&!e.shiftKey&&['ArrowDown','ArrowLeft','ArrowUp','ArrowRight'].includes(e.code);
  // Native controls can retain focus after use. Only musical shortcuts on the
  // main-screen rhythm selector may transfer focus back to playing.
  // Leave arrows, Tab, Enter and Space available for native control navigation.
@@ -3154,7 +3208,7 @@ function chordPointerEnd(e){chordPointers.delete(e.pointerId);chordRelease('p'+e
 for(const type of ['pointerup','pointercancel','lostpointercapture'])chordBank.addEventListener(type,chordPointerEnd);
 for(const button of allChordButtons){
  // Focused buttons also support held Space/Enter and accessible click activation.
- button.addEventListener('keydown',e=>{if(e.code!=='Space'&&e.code!=='Enter')return;if(e.code==='Space'&&$('strumMode').value==='manual')return;e.preventDefault();if(e.code==='Space'){resetRhythm();return;}if(!e.repeat)chordPress('k'+e.code,button);});
+ button.addEventListener('keydown',e=>{if(e.code!=='Space'&&e.code!=='Enter')return;if(e.code==='Space'&&($('strumMode').value==='manual'||importChordStrumActive()))return;e.preventDefault();if(e.code==='Space'){resetRhythm();return;}if(!e.repeat)chordPress('k'+e.code,button);});
  button.addEventListener('keyup',e=>{if(e.code!=='Space'&&e.code!=='Enter')return;e.preventDefault();chordRelease('k'+e.code);});
  button.addEventListener('blur',()=>{for(const [id,b] of chordHeld)if(b===button&&(id==='kSpace'||id==='kEnter'))chordRelease(id);});
  button.addEventListener('click',e=>{if(e.detail===0&&!iosPending){if(importChordDisplayLocked())return;if($('strumMode').value==='manual')selectManualChord(button);else startRhythm(button);}});
@@ -3697,7 +3751,7 @@ if(typeof module!=='undefined')module.exports=ABCImport;
 // synthesis stay unchanged. This transport uses the same audio clock and buses.
 let importedTune=null,importRun=null,importPosition=0,importEntries=[],importReadToken=0;
 let loadedImportEntries=[],loadedImportIndex=-1,importPlaybackMode='both',importLoop=false,importNormalSettings=null;
-let importManualChord=null,importNote=null;
+let importManualChord=null,importNote=null,importCurrentChord=null;
 let importDelay=0,importCountIn=0,importPendingStart=null,importPlaybackPaused=false;
 // Visual state only: never use the temporary stack as a playable chord set.
 let abcChordStack=null,abcChordStackTune=null,abcChordEntries=new Map(),abcHighlightedChord=null;
@@ -3754,6 +3808,55 @@ function importCountingIn(){return !!importRun?.countInActive&&(importRun.start=
 function importChordButton(name){return chordButtons.find(b=>b.dataset.chord===name)||extraChordButtons.get(name);}
 function importPlaybackActive(){return !!(importRun||importPendingStart||importPlaybackPaused);}
 function importManualActive(){return !!importedTune&&!importedTune.chords.length&&importPlaybackActive();}
+// Derive manual-playing chord changes from the existing visual timeline.
+// Repeated grid events do not shorten the anticipation window. Limit each
+// advance to half the preceding harmony's duration (including unchorded pickups).
+function makePracticeChords(timeline,duration,margin){
+ const changes=[];let previous=null;
+ for(const event of timeline){
+  const name=event.button?.dataset.chord??null;
+  if(name===previous)continue;
+  const t=event.t,prior=changes.length?changes[changes.length-1].t:0;
+  const lead=!changes.length&&t===0?margin:Math.min(margin,Math.max(0,(t-prior)/2));
+  changes.push({t,at:t-lead,button:event.button??null});previous=name;
+ }
+ const first=changes[0],last=changes[changes.length-1];
+ const loopLead=first?.t===0?Math.min(margin,Math.max(0,(duration-last.t)/2)):0;
+ return {changes,loopLead,duration};
+}
+// Read-only lookup; can be called between display ticks and across a loop boundary.
+function practiceChordAt(practice,elapsed,loop){
+ const {changes,loopLead,duration}=practice;
+ if(loop&&duration>0&&elapsed>=0){
+  elapsed%=duration;
+  if(loopLead>0&&elapsed>=duration-loopLead)return changes[0].button;
+ }
+ let lo=0,hi=changes.length;
+ while(lo<hi){const mid=(lo+hi)>>>1;if(changes[mid].at<=elapsed)lo=mid+1;else hi=mid;}
+ return lo?changes[lo-1].button:null;
+}
+function syncPracticeChord(run,elapsed){
+ if(!run.practiceChords)return;
+ const button=practiceChordAt(run.practiceChords,elapsed,importLoop);
+ if((button?.dataset.chord??null)!==importCurrentChord)showImportChord(button);
+}
+function practiceMargin(){return +$('chordAnticipation').value/1000;}
+// The visual countdown remains untouched. Only Melody Only may make the
+// first chord playable before its beat (including during an audible count-in).
+function importChordStrumActive(){
+ if(!importedTune?.chords.length||importPendingStart)return false;
+ if(importPlaybackPaused)return true;
+ if(!importRun?.practiceChords||!ctx||importRun.start===null)return false;
+ const elapsed=ctx.currentTime-importRun.start;
+ return elapsed>=0||(importPlaybackMode==='melody'&&!!practiceChordAt(importRun.practiceChords,elapsed,false));
+}
+// A paused mode switch must not carry an early chord into automatic playback.
+function refreshPausedImportChord(){
+ if(!importPlaybackPaused||!importedTune?.chords.length)return;
+ const compiled=compileImported(importedTune,+$('hornpipeSwing').value/100);
+ const practice=makePracticeChords(compiled.guitar,compiled.duration,importPlaybackMode==='melody'?practiceMargin():0);
+ showImportChord(practiceChordAt(practice,importPosition,importLoop));
+}
 function importNormalControls(){return !!importedTune&&!importPlaybackActive();}
 function importChordDisplayLocked(){return !!importedTune?.chords.length&&importPlaybackActive();}
 function rankedImportChords(tune){
@@ -3793,10 +3896,15 @@ function syncABCChordStack(locked){
   const label=document.createElement('span');label.textContent=displayChordName(name);entry.appendChild(label);stack.appendChild(entry);abcChordEntries.set(name,entry);
  }
  abcChordStack=stack;chordBank.appendChild(stack);
- // On pause/resume the existing player label is the source of truth.
- for(const name of names)if(displayChordName(name)===$('abcChordName').textContent){highlightABCChord(name);break;}
+ // Restore the highlight from the same internal chord used by manual strumming.
+ highlightABCChord(importCurrentChord);
 }
-function showImportChord(button){const name=button?displayChordName(button.dataset.chord):'—';const label=$('abcChordName');if(label.textContent!==name)label.textContent=name;highlightABCChord(button?.dataset.chord??null);}
+function showImportChord(button){
+ importCurrentChord=button?.dataset.chord??null;
+ const name=importCurrentChord?displayChordName(importCurrentChord):'—';
+ const label=$('abcChordName');if(label.textContent!==name)label.textContent=name;
+ highlightABCChord(importCurrentChord);
+}
 // Fit the displayed title inside the symmetric header, without shrinking
 // below a readable size. Exceptionally long titles wrap instead.
 function fitImportTitle(){
@@ -3839,6 +3947,8 @@ function updateImportUI(){
 function stopImported(reset=true,keepChordDisplay=false){
  // Only a deliberate pause (or an internal playback restart) retains the
  // read-only display. Stop, close, cancellation and errors always restore it.
+ if(!reset&&keepChordDisplay&&importRun?.practiceChords&&ctx&&importRun.start!==null)
+  syncPracticeChord(importRun,ctx.currentTime-importRun.start);
  importPlaybackPaused=!reset&&keepChordDisplay&&!!importedTune;
  cancelImportCountdown();
  const run=importRun;
@@ -3978,7 +4088,7 @@ function importedTick(run){
  if(importLoop&&elapsed>=run.duration&&run.duration>0){
   const cycles=Math.floor(elapsed/run.duration);run.start+=cycles*run.duration;elapsed=now-run.start;
   run.mi=run.gi=run.vi=run.ci=0;run.currentNote=null;
-  importPosition=0;importNote=null;showImportChord(importedTune.chords.length?null:importManualChord);render();
+  importPosition=0;importNote=null;if(!run.practiceChords)showImportChord(importedTune.chords.length?null:importManualChord);render();
  }
  const limit=elapsed+.055;
  if(elapsed>=run.duration+.20){stopImported(true);return;}
@@ -3986,7 +4096,8 @@ function importedTick(run){
  while(run.vi<run.melody.length&&run.melody[run.vi].t<=elapsed)run.currentNote=run.melody[run.vi++];
  const e=run.currentNote,n=e&&elapsed<e.t+e.d-Math.min(.025,e.d*.14)?e.n:null;
  if(n!==importNote){importNote=n;render();}
- while(run.ci<run.chordTimeline.length&&run.chordTimeline[run.ci].t<=elapsed)showImportChord(run.chordTimeline[run.ci++].button);
+ if(run.practiceChords)syncPracticeChord(run,elapsed);
+ else while(run.ci<run.chordTimeline.length&&run.chordTimeline[run.ci].t<=elapsed)showImportChord(run.chordTimeline[run.ci++].button);
  run.timer=setTimeout(()=>importedTick(run),15);
 }
 // Countdown belongs only to an explicit press of Play, never internal restarts.
@@ -4007,8 +4118,8 @@ function requestImportedPlay(){
  }
  // Do the ordinary playback cleanup now, rather than releasing the player's
  // newly held notes at the end of the extra preparation period.
- const position=importPosition,live=importManualChord??(importNormalControls()&&importNormalSettings.mode==='manual'?manualChord:null),previousChord=$('abcChordName').textContent;stopAll();importPosition=position;importManualChord=live;
- if(position>0)$('abcChordName').textContent=previousChord;
+ const position=importPosition,live=importManualChord??(importNormalControls()&&importNormalSettings.mode==='manual'?manualChord:null),previousChord=importCurrentChord;stopAll();importPosition=position;importManualChord=live;
+ if(position>0)showImportChord(importChordButton(previousChord));
  const pending={tune:importedTune,end:performance.now()+delay*1000,timer:null};
  importPendingStart=pending;if(hide)importPlayerHidden=true;
  $('abcCountdownNumber').textContent=String(delay);$('abcCountdown').hidden=false;
@@ -4045,11 +4156,13 @@ async function startImported(tempoPreview=false,prepared=false,internalRestart=f
  if(!importedTune||importRun||importPendingStart||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden){if(importPlaybackPaused&&(tempoPreview||internalRestart))stopImported(true);return;}
  if(prepared){cancelRhythm();}else{const position=importPosition,live=importManualChord??(importNormalControls()&&importNormalSettings.mode==='manual'?manualChord:null);stopAll(tempoPreview||internalRestart);importPosition=position;importManualChord=live;}
  const tune=importedTune,compiled=compileImported(tune,+$('hornpipeSwing').value/100);
- // Keep the original chord timeline for visual feedback in Melody Only mode.
+ // Keep the original chord timeline for manual playing and visual feedback.
  const chordTimeline=tune.chords.length?compiled.guitar:[];
+ // Automatic accompaniment modes always follow the exact musical beat.
+ const practiceChords=tune.chords.length?makePracticeChords(chordTimeline,compiled.duration,importPlaybackMode==='melody'?practiceMargin():0):null;
  // Filter only the scheduled tracks; retain the original musical clock and duration.
  if(tune.chords.length){if(importPlaybackMode==='melody')compiled.guitar=[];if(importPlaybackMode==='chords')compiled.melody=[];}
- const offset=Math.min(importPosition,compiled.duration);const run={...compiled,chordTimeline,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,countInActive:!!countIn,clicks:new Set()};
+ const offset=Math.min(importPosition,compiled.duration);const run={...compiled,chordTimeline,practiceChords,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,countInActive:!!countIn,clicks:new Set()};
  importPlaybackPaused=false;importRun=run;updateImportUI();
  try{await resume();if(importRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
   const plan=planImportCountIn(tune,countIn);
@@ -4065,7 +4178,7 @@ async function startImported(tempoPreview=false,prepared=false,internalRestart=f
   run.vi=run.mi;
   // Initialize the visual cursor independently of the audio scheduling cursor.
   while(run.ci<run.chordTimeline.length&&run.chordTimeline[run.ci].t<offset)run.ci++;
-  if(tune.chords.length)showImportChord(run.ci?run.chordTimeline[run.ci-1].button:null);else showImportChord(importManualChord);
+  if(!run.practiceChords){if(tune.chords.length)showImportChord(run.ci?run.chordTimeline[run.ci-1].button:null);else showImportChord(importManualChord);}
   // Choose the time origin after synchronous preparation and visual updates.
   const now=ctx.currentTime,base=now+(tempoPreview?.004:.045);
   run.start=base+plan.lead-offset;
@@ -4122,7 +4235,7 @@ function installImport(){
  $('abcLoop').onclick=()=>{importLoop=!importLoop;updateImportUI();save();$('abcLoop').blur();};
  $('abcRewind').onclick=()=>{if(importCountingIn()){stopImported(true);$('abcRewind').blur();return;}const playing=!!importRun,manual=importManualActive(),live=importManualChord;if(manual){stopImported(false,true);importPosition=0;importManualChord=live;}else stopImported(true);if(playing)startImported(false,false,true);else updateImportUI();$('abcRewind').blur();};
  $('abcChooseTune').onclick=()=>{if(!importedTune||loadedImportEntries.length<2||blocked()||demoSession)return;importReadToken++;stopImported(false);resetRhythm();showImportDialog(loadedImportEntries,'',loadedImportIndex);};
- $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;if(importCountingIn())stopImported(true);const playing=!!importRun;if(playing)stopImported(false,true);importPlaybackMode=mode;updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported(false,false,true);};
+ $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;if(importCountingIn())stopImported(true);const playing=!!importRun;if(playing)stopImported(false,true);const previousMode=importPlaybackMode;importPlaybackMode=mode;if(!playing&&previousMode!==mode&&(previousMode==='melody'||mode==='melody'))refreshPausedImportChord();updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported(false,false,true);};
  $('abcPlayerClose').onclick=()=>{importReadToken++;closeImportedPlayer();};
  const grip=$('abcDrag');let drag=null;
  grip.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const r=importPanel.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};try{grip.setPointerCapture(e.pointerId);}catch(_){}importPanel.style.transform='none';importPanel.style.left=r.left+'px';importPanel.style.top=r.top+'px';});
