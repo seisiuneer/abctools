@@ -465,6 +465,10 @@ body.phone-portrait-board #performanceFooter {margin-top:max(0px,calc(60px - var
 #welcomeOverlay .welcome-keys .welcome-key:first-child {transform:translate(calc(50% + 6px),calc(-100% - 6px));}
 #welcomeOverlay .welcome-keys .welcome-key:last-child {transform:translate(calc(-50% - 6px),calc(-100% - 6px));}
 #welcomeOverlay .welcome-key:nth-child(3) {background:#394b40;}
+#welcomeOverlay .welcome-combined{display:grid;grid-template-columns:1fr .75fr 1fr;gap:6px;margin:12px auto 18px;width:min(100%,340px);}
+#welcomeOverlay .welcome-combined .welcome-key{background:#394b40;}
+#welcomeOverlay .welcome-combined .welcome-key:nth-child(2){grid-column:3;}
+#welcomeOverlay .welcome-combined .welcome-key:nth-child(n+3){grid-column:1/-1;}
 /* Tablet portrait: retain the full 15% enlargement with or without settings.
    Keep the board in normal flow so shorter viewports can scroll safely. */
 @media (orientation:portrait) {
@@ -509,10 +513,137 @@ body.hide-key-labels #board .key-label {visibility:hidden;}
 body.hide-key-labels #performanceFooter .play small {display:none;}
 #mappingPane .display-option {margin:12px 0;align-items:center;}
 #mappingPane .display-option input {margin:0;width:18px;height:18px;flex-shrink:0;}
+
+/* Performance View is independent of the saved Hide Controls preference. */
+body{--performance-corner-width:57px;--performance-corner-height:38px;--performance-corner-top:max(10px,env(safe-area-inset-top,0px));--performance-corner-gap:8px;--performance-corner-right:max(10px,env(safe-area-inset-right,0px));}
+#performanceToggle{position:fixed;top:var(--performance-corner-top);right:var(--performance-corner-right);width:var(--performance-corner-width);min-width:var(--performance-corner-width);height:var(--performance-corner-height);min-height:var(--performance-corner-height);padding:0;display:flex;align-items:center;justify-content:center;background:#393229;border-color:#89755a;z-index:6;-webkit-tap-highlight-color:transparent;}
+#performanceToggle svg{width:23px;height:23px;pointer-events:none;}
+@media(hover:hover){#performanceToggle:hover{background:#4e4335;}}
+#help .help-short{display:none;}
+@media(min-width:961px){
+ header{grid-template-columns:minmax(320px,1fr) minmax(0,1.5fr) minmax(320px,1fr);}
+ header #help{margin-right:calc(var(--performance-corner-width) + var(--performance-corner-gap));}
+ header #settingsButton{margin-right:calc(128px + var(--performance-corner-width) + var(--performance-corner-gap));}
+}
+@media(max-width:960px){
+ header{grid-template-columns:minmax(0,1fr) auto auto;column-gap:8px;padding-right:calc(var(--performance-corner-right) + var(--performance-corner-width) + var(--performance-corner-gap));grid-template-rows:minmax(var(--performance-corner-height),auto) auto auto;}
+ header .tip{grid-column:1;grid-row:1;}
+ header #settingsButton{grid-column:2;grid-row:1;margin-right:0;}
+ header #help{grid-column:3;grid-row:1;margin-right:0;}
+ header .header-title{grid-column:1/-1;grid-row:2;gap:7px;margin-right:calc(-1 * (var(--performance-corner-width) + var(--performance-corner-gap)));}
+ header #loadState{grid-row:3;margin-right:calc(-1 * (var(--performance-corner-width) + var(--performance-corner-gap)));}
+ body{--corner-reserve:max(180px,calc(env(safe-area-inset-top,0px) + 170px),calc(env(safe-area-inset-bottom,0px) + 52px));}
+}
+@media(max-width:650px),(orientation:landscape) and (max-height:560px){body{--performance-corner-width:44px;--performance-corner-gap:5px;}}
+@media(max-width:500px){
+ /* Fit four matching corner buttons even on 320px phones and within safe areas. */
+ body{--performance-corner-height:34px;--performance-corner-width:min(76px,calc((100vw - max(8px,env(safe-area-inset-left,0px)) - var(--performance-corner-right) - 3 * var(--performance-corner-gap)) / 4));}
+ header{column-gap:var(--performance-corner-gap);}
+ header .tip,header #settingsButton,header #help{width:var(--performance-corner-width);height:var(--performance-corner-height);min-height:var(--performance-corner-height);}
+ header #help{padding:0;}
+ header #help .help-long{display:none;}header #help .help-short{display:inline;font-size:19px;font-weight:650;}
+}
+@media(orientation:landscape) and (max-height:560px){body{--performance-corner-top:max(4px,env(safe-area-inset-top,0px));}}
+@media(orientation:landscape) and (max-height:560px) and (max-width:960px){body{--corner-reserve:max(140px,calc(env(safe-area-inset-top,0px) + 136px));}header .header-title{gap:4px;}}
+/* Leave the toggle in its original position and remove all other page chrome. */
+body.performance-view{--performance-reserve:max(58px,calc(env(safe-area-inset-top,0px) + 50px),calc(env(safe-area-inset-bottom,0px) + 8px));--performance-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--performance-board-budget:calc(100dvh - 2 * var(--performance-reserve) - 136px);padding-block:var(--performance-reserve);}
+body.performance-view header{display:block;height:0;padding:0;background:transparent;pointer-events:none;}
+body.performance-view header > :not(#performanceToggle),body.performance-view #controls,body.performance-view #cornerFooter{display:none!important;}
+body.performance-view #performanceToggle{pointer-events:auto;}
+body.performance-view main{width:100%;max-width:none;padding:0 var(--performance-side);gap:8px;margin:auto;overflow:visible;}
+body.performance-view #noteRow{position:static;top:auto;margin:0;}
+body.performance-view #note{font-size:clamp(28px,5dvh,44px);}
+body.performance-view #board{width:min(100%,760px,calc(max(75px,var(--performance-board-budget)) * 420 / 460))!important;height:auto!important;aspect-ratio:420/460!important;margin:0!important;}
+/* On portrait phones, retain the width but halve the extra vertical finger spread. */
+body.performance-view.phone-portrait-board main{--phone-performance-height-limit:min(calc(min(100vw - 2 * var(--performance-side),420px) * 460 / 420),max(75px,var(--performance-board-budget)));}
+body.performance-view.phone-portrait-board #board{width:min(100%,420px)!important;height:min(var(--phone-performance-height-limit),calc((var(--phone-board-height) + var(--phone-performance-height-limit)) / 2))!important;aspect-ratio:auto!important;}
+body.performance-view #performanceFooter{margin:0;}
+body.performance-view #performanceFooter .play-row{width:min(100%,max(280px,var(--live-board-width,320px)),760px);max-width:none;}
+body.performance-view:not(.hide-octave-buttons):not(.combined-blow-mode) #performanceFooter .play-row,body.performance-view.demo-active #performanceFooter .play-row{width:min(100%,max(280px,calc(var(--live-board-width,320px) * 1.12)),800px);grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2.25fr) repeat(2,minmax(0,1fr));}
+body.performance-view #performanceFooter .play{font-size:clamp(13px,2.1dvh,20px);min-height:54px;}
+body.performance-view #performanceFooter .play small{font-size:clamp(10px,1.4dvh,14px);}
+@media(orientation:landscape) and (max-height:560px){
+ body.performance-view{--performance-reserve:max(8px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));--performance-side:max(64px,calc(var(--performance-corner-right) + var(--performance-corner-width) + 6px),env(safe-area-inset-left,0px));--performance-board-budget:calc(100dvh - 2 * var(--performance-reserve) - 112px);}
+ body.performance-view main{gap:5px;}
+ body.performance-view #note{font-size:28px;}
+ body.performance-view #performanceFooter .play{min-height:42px;font-size:13px;}
+}
+
+/* Combined controls: mirrored raised octave-up buttons and two full-width rows. */
+body.combined-blow-mode:not(.demo-active) #performanceFooter .play-row{
+ /* Size the center clearance from the actual instrument, not the button row.
+    The lower stem fits within 14% of the board width at this raised row. */
+ grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--live-board-width,320px) * .14 + 10px - 2 * var(--octave-gap))) minmax(0,1fr);grid-auto-rows:1fr;
+ width:min(100%,max(280px,var(--live-board-width,320px)));
+ /* The upper row occupies only the empty sides of the tapered mouthpiece. */
+ margin-top:calc(-1 * min(54px,calc(var(--live-board-height,0px) * .10)));
+}
+#blowUpLeft{grid-area:1/1;}#blowUp{grid-area:1/3;}#blowNormal{grid-area:2/1/3/4;}#blowDown{grid-area:3/1/4/4;}
+/* Reserve the additional playing rows, allowing for the raised upper row. */
+body.performance-view.combined-blow-mode:not(.demo-active){--performance-board-budget:calc(100dvh - 2 * var(--performance-reserve) - 250px);}
+@media(orientation:landscape) and (max-height:560px){
+ body.performance-view.combined-blow-mode:not(.demo-active){--performance-board-budget:calc(100dvh - 2 * var(--performance-reserve) - 210px);}
+}
+/* Share the comfortable portrait-phone board height in both display modes. */
+body.phone-portrait-board{
+ --phone-reference-reserve:max(180px,calc(env(safe-area-inset-top,0px) + 170px),calc(env(safe-area-inset-bottom,0px) + 52px));
+ --phone-performance-reserve:max(58px,calc(env(safe-area-inset-top,0px) + 50px),calc(env(safe-area-inset-bottom,0px) + 8px));
+ --phone-performance-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+ --phone-combined-extra:0px;
+}
+body.phone-portrait-board.combined-blow-mode:not(.demo-active){--phone-combined-extra:114px;}
+body.phone-portrait-board main{
+ --phone-board-base:min(calc(100vw - 24px),420px,calc(max(110px,100dvh - 2 * var(--phone-reference-reserve) - 155px)*0.913043));
+ --phone-performance-height-limit:min(calc(min(100vw - 2 * var(--phone-performance-side),420px) * 460 / 420),max(75px,calc(100dvh - 2 * var(--phone-performance-reserve) - 136px - var(--phone-combined-extra))));
+ --phone-shared-board-height:min(var(--phone-performance-height-limit),calc((var(--phone-board-height) + var(--phone-performance-height-limit)) / 2));
+}
+body.phone-portrait-board:not(.performance-view) #board,body.phone-portrait-board.performance-view #board{height:var(--phone-shared-board-height)!important;}
+/* Use the actual header/footer clearance; allow settings to scroll on short phones. */
+body.phone-portrait-board:not(.performance-view){padding-top:var(--phone-header-clearance,var(--phone-reference-reserve));padding-bottom:calc(52px + env(safe-area-inset-bottom,0px));}
+/* A little more scroll clearance above the fixed footer for iPhone sliders. */
+body.is-iphone.phone-portrait-board:not(.performance-view):not(.focus-mode){padding-bottom:calc(70px + env(safe-area-inset-bottom,0px));}
+body.phone-portrait-board:not(.performance-view) header .header-title{margin-top:8px;}
+body.phone-portrait-board:not(.performance-view) .settings{gap:9px 8px;padding-top:9px;}
+body.phone-portrait-board:not(.performance-view) .setting{gap:4px;}
+@media(min-width:380px){body.phone-portrait-board:not(.performance-view) .settings>.setting:not(.slider-setting)>label{min-height:1.4em;}}
+body.phone-portrait-board:not(.performance-view) header:has(#status:empty):has(#retry[hidden]) #loadState{display:none;}
+body.phone-portrait-board:not(.performance-view) #performanceFooter{margin-top:max(0px,calc(60px - var(--phone-shared-board-height) * .23));}
+/* Compact silhouette on all non-portrait-phone layouts: retain the existing width budget and circular
+   finger holes, while removing 80 viewBox units from the lower body and neck. */
+body:not(.phone-portrait-board) #board,body:not(.phone-portrait-board).performance-view #board{aspect-ratio:420/380!important;height:auto!important;}
+body:not(.phone-portrait-board).focus-mode #board{margin-top:0;}
+body:not(.phone-portrait-board).focus-mode #noteRow{top:0;}
+/* Thumb reach: put the normal Blow row just below the visible stem.
+   The compact artwork ends at y=370 in its 380-unit viewBox. */
+body:not(.phone-portrait-board) main{--compact-main-gap:var(--main-gap,9px);}
+body:not(.phone-portrait-board).performance-view main{--compact-main-gap:8px;}
+@media(orientation:landscape) and (max-height:560px){
+ body:not(.phone-portrait-board).performance-view main{--compact-main-gap:5px;}
+}
+body:not(.phone-portrait-board) #performanceFooter{
+ margin-top:calc(3px - var(--compact-main-gap) - var(--live-board-height,0px) / 38);
+}
+/* Raise the combined upper row alongside the tapered neck, but not into the
+   wider body on very short screens. Expand the central clearance only as needed. */
+body:not(.phone-portrait-board).combined-blow-mode:not(.demo-active) #performanceFooter .play-row{
+ --compact-raise:min(calc(var(--compact-blow-height,54px) + var(--octave-gap)),calc(var(--live-board-height,0px) * .142105263 + 3px));
+ --compact-stem-clearance:max(calc(var(--live-board-width,320px) * .14 + 10px),calc(4 * (var(--compact-raise) - 3px) - var(--live-board-width,320px) * .30 + 8px));
+ margin-top:calc(-1 * var(--compact-raise));
+ grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--compact-stem-clearance) - 2 * var(--octave-gap))) minmax(0,1fr);
+}
+/* Tablet Performance: shrink the entire instrument uniformly and center the
+   complete playing area using the standard Performance layout. */
+body.is-tablet.performance-view #board{
+ width:min(80%,608px,calc(max(75px,var(--performance-board-budget)) * 420 / 460 * .8))!important;
+}
+/* Add breathing room below the tablet corner controls in stacked headers. */
+@media(max-width:960px){
+ body.is-tablet:not(.performance-view) header .header-title{margin-top:8px;}
+}
 </style>
 </head>
 <body>
-<header><a class="tip standard" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a><div class="header-title"><h1>Ocarina Studio</h1><div class="range-row"><span id="rangeInfo"></span></div></div><button id="settingsButton" class="standard">Settings</button><button id="help" class="standard">Instructions</button>
+<header><a class="tip standard" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a><div class="header-title"><h1>Ocarina Studio</h1><div class="range-row"><span id="rangeInfo"></span></div></div><button id="settingsButton" class="standard">Settings</button><button id="help" class="standard" aria-label="Instructions"><span class="help-long">Instructions</span><span class="help-short" aria-hidden="true">?</span></button><button id="performanceToggle" class="standard" type="button" title="Enter Performance View" aria-label="Enter Performance View" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"/><circle cx="12" cy="12" r="3.5"/></svg></button>
 <div id="loadState"><div id="status" role="status" aria-live="polite">Loading sounds…</div><button id="retry" class="standard" hidden>Retry loading sounds</button></div>
 </header>
 <main id="main">
@@ -544,7 +675,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 </g>
 </svg>
 <div id="performanceFooter">
-<div class="play-row"><button class="standard play oct" id="octLeft" type="button" aria-label="Octave down, left side">8va ↓<small id="octLeftLabel">V</small></button><button class="standard play oct" id="octUpLeft" type="button" aria-label="Octave up, left side">8va ↑<small id="octUpLeftLabel">B</small></button><button class="standard play" id="blow" type="button">Blow<small>Space</small></button><button class="standard play oct" id="octRight" type="button" aria-label="Octave up, right side">8va ↑<small id="octRightLabel">B</small></button><button class="standard play oct" id="octDownRight" type="button" aria-label="Octave down, right side">8va ↓<small id="octDownRightLabel">V</small></button><button class="standard play combined-blow" id="blowDown" type="button" aria-label="Blow one octave lower">Blow 8va ↓<small id="blowDownLabel">V + Space</small></button><button class="standard play combined-blow" id="blowNormal" type="button" aria-label="Blow at normal pitch">Blow<small>Space</small></button><button class="standard play combined-blow" id="blowUp" type="button" aria-label="Blow one octave higher">Blow 8va ↑<small id="blowUpLabel">B + Space</small></button></div>
+<div class="play-row"><button class="standard play oct" id="octLeft" type="button" aria-label="Octave down, left side">8va ↓<small id="octLeftLabel">V</small></button><button class="standard play oct" id="octUpLeft" type="button" aria-label="Octave up, left side">8va ↑<small id="octUpLeftLabel">B</small></button><button class="standard play" id="blow" type="button">Blow<small>Space</small></button><button class="standard play oct" id="octRight" type="button" aria-label="Octave up, right side">8va ↑<small id="octRightLabel">B</small></button><button class="standard play oct" id="octDownRight" type="button" aria-label="Octave down, right side">8va ↓<small id="octDownRightLabel">V</small></button><button class="standard play combined-blow" id="blowUpLeft" type="button" aria-label="Blow one octave higher, left side">Blow 8va ↑<small id="blowUpLeftLabel">B + Space</small></button><button class="standard play combined-blow" id="blowUp" type="button" aria-label="Blow one octave higher, right side">Blow 8va ↑<small id="blowUpLabel">B + Space</small></button><button class="standard play combined-blow" id="blowNormal" type="button" aria-label="Blow at normal pitch">Blow<small>Space</small></button><button class="standard play combined-blow" id="blowDown" type="button" aria-label="Blow one octave lower">Blow 8va ↓<small id="blowDownLabel">V + Space</small></button></div>
 
 </div>
 <div id="controls">
@@ -595,7 +726,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p id="mappingError" role="alert"></p><footer><button id="cancelMapping" class="standard">Cancel</button><button id="applyMapping" class="standard primary">OK</button></footer></section></div>
 <div id="chartOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="chartTitle"><h2 id="chartTitle">Fingering Chart</h2><div class="help-scroll"><p id="chartIntro"></p><div class="chart" id="chartGrid"></div><p class="chart-note">Filled = covered; half-filled = half-covered; empty = open.</p><p class="chart-note">Highlighted fingerings are synthesized; their pitches can be changed in Settings → Fingering Pitches.</p><p>Space to blow · <span id="chartOctaveKey">V / B</span></p></div><footer><button id="closeChart" class="standard">OK</button></footer></section></div>
 <div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2>
-<p class="version">Version 1.9</p>
+<p class="version">Version 1.10</p>
 <div class="help-scroll">
 <div class="welcome-launch"><button id="showWelcome" class="standard" type="button">Show Welcome Screen</button></div>
 <h3>Getting Started</h3>
@@ -631,10 +762,11 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>Choose a Touchscreen Playing Mode in Settings → Keyboard Mapping.</p>
 <p>Blow Only shows a single full-width Blow button.</p>
 <p>Separate Octave Buttons shows Blow and two mirrored pairs of octave shift buttons.</p>
-<p>Combined Blow and Octave Buttons shows three equal-width buttons: Blow 8va ↓, Blow and Blow 8va ↑.</p>
+<p>Combined Blow and Octave Buttons shows two Blow 8va ↑ buttons beside the mouthpiece, with full-width Blow and Blow 8va ↓ buttons below them.</p>
 <p>Hold Blow 8va ↓ to play one octave lower, Blow to play at normal pitch, or Blow 8va ↑ to play one octave higher.</p>
-<p>Slide your thumb between the three combined buttons without lifting it to change octaves while continuing to blow.</p>
-<p>Release the combined button to stop blowing.</p>
+<p>Slide your thumb upward from Blow to either Blow 8va ↑ button, or downward to Blow 8va ↓, without lifting your thumb.</p>
+<p>Both sides provide the same octave-up control, and the two full-width buttons can be reached with either thumb.</p>
+<p>Release all held combined Blow buttons to stop blowing.</p>
 <p>If more than one combined button is held, the most recently activated button takes precedence.</p>
 <hr>
 <h3>Changing Octaves</h3>
@@ -644,7 +776,7 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>Physical keyboard commands and the Momentary and Toggle settings work as before in all touchscreen playing modes.</p>
 <p>With Momentary selected and the default keyboard mapping, hold V + Space for Blow 8va ↓, Space for Blow, or B + Space for Blow 8va ↑.</p>
 <p>With Toggle selected, use the octave keys to select or clear the octave before or while holding Space.</p>
-<p>Both sides of Blow have a pair of octave controls, with 8va ↓ above and slightly outward from 8va ↑, so you can use whichever side is most comfortable.</p>
+<p>In Separate Octave Buttons mode, both sides of Blow have a pair of octave controls, with 8va ↓ above and slightly outward from 8va ↑, so you can use whichever side is most comfortable.</p>
 <p>With Octave Shift Mode set to Momentary, hold an octave control to shift the pitch and release it to return to normal.</p>
 <p>With Octave Shift Mode set to Toggle, press an octave control to select that octave, press it again to return to normal, or press the other control to change direction.</p>
 <hr>
@@ -688,6 +820,14 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>Click OK in Settings to save changes or Cancel to discard them.</p>
 <p>Your saved settings are restored when you reopen the tool.</p>
 <p>To reset everything, open Settings → Defaults, click Restore All Settings to Defaults and confirm.</p>
+<hr>
+<h3>Performance Mode</h3>
+<p>Click or touch the Performance mode icon in the upper-right corner to hide everything except the instrument, note display, playing buttons and the Performance mode icon.</p>
+<p>The instrument and playing buttons use the available screen space while preserving your selected Touchscreen Playing Mode.</p>
+<p>Click or touch the same icon again to return to the normal display.</p>
+<p>Your previous Hide Controls or Show Controls state is restored when you exit Performance mode.</p>
+<p>Press Escape on a physical keyboard to stop all sounds, or exit Performance mode to access the Stop All Sounds button.</p>
+<p>Performance mode is not browser fullscreen, and the tool always opens in normal mode.</p>
 <hr>
 <h3>Finding Four-Hole Ocarina Tabs</h3>
 <p>For tunes to play on Ocarina Studio, visit <a href="https://ocarinatabs.com" target="_blank" rel="noopener noreferrer">OcarinaTabs.com</a> and look for four-hole ocarina tablature.</p>
@@ -748,7 +888,9 @@ body.hide-key-labels #performanceFooter .play small {display:none;}
 <p>On phones in portrait orientation, the playing surface has larger, more widely spaced holes, with the half-hole areas immediately to the left of the right-hand holes.</p>
 <p>With separate octave buttons, use either pair beside Blow to shift up or down, with 8va ↓ above 8va ↑.</p>
 <p>With combined buttons, hold Blow 8va ↓, Blow or Blow 8va ↑ to play in the lower, normal or upper octave.</p>
-<p>Slide between the combined buttons to change octaves without lifting your thumb.</p>
+<p>In the combined layout, the two Blow 8va ↑ buttons sit beside the mouthpiece above the full-width Blow and Blow 8va ↓ buttons.</p>
+<div class="welcome-combined" aria-label="Combined Blow and Octave Buttons layout"><div class="welcome-key">Blow 8va ↑</div><div class="welcome-key">Blow 8va ↑</div><div class="welcome-key">Blow</div><div class="welcome-key">Blow 8va ↓</div></div>
+<p>Slide your thumb between these buttons to change octaves without lifting it.</p>
 <p>Click or tap Stop All Sounds at the bottom center to silence the instrument immediately and clear all playing highlights.</p>
 <p>You can also press Escape on a computer keyboard.</p>
 <p>Combined Blow and Octave Buttons requires up to five simultaneous touches rather than six with separate octave buttons.</p>
@@ -1056,6 +1198,8 @@ const IS_MOBILE_TOUCH=IS_IOS||/Android/i.test(navigator.userAgent);
 // Use the shorter screen dimension so Android phone rotation does not change the default.
 const IS_ANDROID_TABLET=/Android/i.test(navigator.userAgent)&&Math.min(screen.width,screen.height)>=600;
 const IS_PHONE=IS_IPHONE||(/Android/i.test(navigator.userAgent)&&!IS_ANDROID_TABLET);
+// Touch-first tablets use the compact tablet artwork, including in split view.
+const IS_TABLET=IS_IPAD||IS_ANDROID_TABLET||(!IS_PHONE&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)>=600);
 const defaults={showKeyLabels:!IS_MOBILE_TOUCH,touchPlayingMode:IS_PHONE?'combined':'separate',ocarinaColor:'original',fingeringPitches:[...DEFAULT_PITCHES],mapping:'5t8u',customMapping:[...PRESETS['5t8u']],key:0,baseOctave:5,volume:80,reverb:30,reverbRoom:'chamber',overallGain:2.0,controlsVisible:true,octaveMode:'momentary',font:'arachno',program:DEFAULT_PROGRAM,custom:true};
 const num=(value,min,max,fallback)=>Number.isFinite(Number(value))&&value!==null&&value!==''?Math.max(min,Math.min(max,Number(value))):fallback;
 function normalize(raw){
@@ -1121,7 +1265,11 @@ function renderControls(){
 // The focus-mode board keeps its original flow height. Measure the actual
 // title/header clearance so the note label stays visible even on short phones.
 function updatePortraitClearance(){
- if(!document.body.classList.contains('focus-mode')||!matchMedia('(orientation: portrait)').matches||
+ if(document.body.classList.contains('phone-portrait-board')&&!document.body.classList.contains('performance-view')){
+  const clearance=Math.ceil(document.querySelector('header').getBoundingClientRect().bottom+8)+'px';
+  if(document.body.style.getPropertyValue('--phone-header-clearance')!==clearance)document.body.style.setProperty('--phone-header-clearance',clearance);
+ }
+ if(document.body.classList.contains('performance-view')||!document.body.classList.contains('focus-mode')||!matchMedia('(orientation: portrait)').matches||
     !(document.body.classList.contains('is-mobile-touch')||matchMedia('(pointer: coarse)').matches))return;
  const main=$('main'),header=document.querySelector('header');
  const room=Math.max(0,main.getBoundingClientRect().top+window.scrollY-header.getBoundingClientRect().bottom-4);
@@ -1136,6 +1284,7 @@ function renderMapping(){
  for(const [id,direction] of OCTAVE_BUTTONS)$(id+'Label').textContent=octaveLabel(direction);
  $('blowDownLabel').textContent=octaveLabel(-1)+' + Space';
  $('blowUpLabel').textContent=octaveLabel(1)+' + Space';
+ $('blowUpLeftLabel').textContent=octaveLabel(1)+' + Space';
  $('chartOctaveKey').textContent=octaveLabel(-1)+' (octave down) / '+octaveLabel(1)+' (octave up)';
  $('activeOctaveHelp').textContent='Octave down: '+octaveLabel(-1)+'; octave up: '+octaveLabel(1)+'.';
  drawChart('helpChart',72,true);
@@ -1176,6 +1325,7 @@ function buildPitchFields(){
 // Audio: a single active sampled note, short envelopes, and the same
 // deterministic stereo convolution design used by Uilleann Pipes Keyboard.
 document.body.classList.toggle('is-ipad',IS_IPAD);
+document.body.classList.toggle('is-tablet',IS_TABLET);
 document.body.classList.toggle('is-iphone',IS_IPHONE);
 document.body.classList.toggle('is-mobile-touch',IS_MOBILE_TOUCH);
 if(IS_MOBILE_TOUCH){
@@ -1527,7 +1677,7 @@ function playMidi(m){
 function validCode(code){return code==='Space'||octaveCodes().includes(code)||activeMapping().slice(0,6).includes(code);}
 const OCTAVE_BUTTONS=[['octLeft',-1],['octUpLeft',1],['octRight',1],['octDownRight',-1]];
 const PLAY_BUTTONS=[...OCTAVE_BUTTONS.map(([id,direction])=>[id,direction<0?'TouchOctaveDown':'TouchOctaveUp']),['blow','Space']];
-const COMBINED_BUTTONS=[['blowDown',-1],['blowNormal',0],['blowUp',1]];
+const COMBINED_BUTTONS=[['blowUpLeft',1],['blowUp',1],['blowNormal',0],['blowDown',-1]];
 const keys=new Set(),pointers=new Map();let octaveLatch=0,resumePending=false,combinedOrder=0;
 // The most recently activated combined breath control overrides the keyboard octave
 // while held, without changing the keyboard's momentary state or toggle latch.
@@ -1717,7 +1867,7 @@ window.addEventListener('blur',()=>clearInput(true));document.addEventListener('
 function boardCode(x,y){const el=document.elementFromPoint(x,y);return el&&el.closest('#board [data-key]')?.dataset.key||null;}
 const board=$('board');
 
-// Responsive phone artwork only; existing pointer hit-testing and note state are shared.
+// Responsive phone and iPad artwork; existing pointer hit-testing and note state are shared.
 const phoneBoardMedia=matchMedia('(orientation: portrait) and (max-width: 599px)');
 const coarseBoardMedia=matchMedia('(pointer: coarse)');
 const boardGroup=board.querySelector('g[transform="translate(0 20)"]');
@@ -1734,14 +1884,39 @@ const standardBoardGeometry=geometryNodes.map(el=>[el,geometryAttrs.map(a=>[a,el
 const standardBodyPath=bodyArt[0].getAttribute('d');
 let phoneBoardSignature='';
 function boardAttrs(el,attrs){for(const [name,value] of Object.entries(attrs))el.setAttribute(name,String(value));}
+let compactBoardApplied=false;
+function compactBoard(){
+ if(compactBoardApplied)return;
+ compactBoardApplied=true;
+ // Retain platform-specific finger positions and shorten the lower body
+ // and neck instead of changing the hole geometry.
+ const factor=IS_TABLET?1.12:1, widenX=x=>210+(x-210)*factor;
+ boardAttrs(board,{viewBox:'0 0 420 380'});
+ boardAttrs(bodyArt[0],{d:'M210 12 C132 12 32 44 12 110 C0 151 1 221 17 254 C35 285 137 301 178 322 C187 327 188 339 188 359 Q188 370 210 370 Q232 370 232 359 C232 339 233 327 242 322 C283 301 385 285 403 254 C419 221 420 151 408 110 C388 44 288 12 210 12Z'});
+ boardAttrs(bodyArt[1],{d:'M29 105 Q101 24 210 26 Q319 24 391 105'});
+ boardAttrs(bodyArt[2],{cy:37});
+ boardAttrs(bodyArt[3],{y:301});
+ for(const el of boardRects)boardAttrs(el,{x:widenX(Number(el.getAttribute('x'))),width:Number(el.getAttribute('width'))*factor});
+ for(const el of boardHoles)boardAttrs(el,{cx:widenX(Number(el.getAttribute('cx')))});
+ for(const el of [...boardLabels,...halfLabels,...halfKeys])boardAttrs(el,{x:widenX(Number(el.getAttribute('x')))});
+ for(const el of halfPaths)boardAttrs(el,{transform:`translate(${widenX(267)-267} 0)`});
+}
 function updatePhoneBoard(){
- const phone=phoneBoardMedia.matches&&!IS_IPAD&&(IS_MOBILE_TOUCH||coarseBoardMedia.matches);
+ const phone=phoneBoardMedia.matches&&!IS_TABLET&&(IS_MOBILE_TOUCH||coarseBoardMedia.matches);
  document.body.classList.toggle('phone-portrait-board',phone);
- const width=board.getBoundingClientRect().width;
- if(width>0){const value=width+'px';if($('main').style.getPropertyValue('--live-board-width')!==value)$('main').style.setProperty('--live-board-width',value);}
+ if(phone&&!document.body.classList.contains('performance-view'))updatePortraitClearance();
+ const bounds=board.getBoundingClientRect();
+ for(const [prop,dimension] of [['--live-board-width',bounds.width],['--live-board-height',bounds.height]])if(dimension>0){const value=dimension+'px';if($('main').style.getPropertyValue(prop)!==value)$('main').style.setProperty(prop,value);}
+ const height=$('blowNormal').getBoundingClientRect().height;
+ if(height>0){const value=height+'px';if($('main').style.getPropertyValue('--compact-blow-height')!==value)$('main').style.setProperty('--compact-blow-height',value);}
  if(!phone){
   if(phoneBoardSignature){for(const [el,attrs] of standardBoardGeometry)for(const [name,value] of attrs){if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);}phoneBoardSignature='';}
+  compactBoard();
   return;
+ }
+ if(compactBoardApplied){
+  for(const [el,attrs] of standardBoardGeometry)for(const [name,value] of attrs){if(value===null)el.removeAttribute(name);else el.setAttribute(name,value);}
+  compactBoardApplied=false;
  }
  const size=board.getBoundingClientRect();if(size.width<=0||size.height<=0)return;
  // Fit the coordinate system to the actual element aspect ratio, so holes remain circular.
@@ -1789,11 +1964,18 @@ for(const [id,code] of PLAY_BUTTONS){
 }
 // Captured pointers can slide between combined buttons; assign the small gaps to
 // the nearest button so crossing them does not interrupt breath.
+// Use the raised upper row and both full-width rows in their actual on-screen positions.
 function combinedDirectionAt(x,y){
  const rect=$('blowNormal').parentElement.getBoundingClientRect();
  if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return null;
  let closest=null,distance=Infinity;
- for(const [id,direction] of COMBINED_BUTTONS){const r=$(id).getBoundingClientRect();const d=Math.abs(x-(r.left+r.right)/2);if(d<distance){closest=direction;distance=d;}}
+ for(const [id,direction] of COMBINED_BUTTONS){
+  const r=$(id).getBoundingClientRect();
+  // Distance to the rectangle handles both axes and keeps breath continuous in gaps.
+  const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom);
+  const d=dx*dx+dy*dy;
+  if(d<distance){closest=direction;distance=d;}
+ }
  return closest;
 }
 for(const [id,direction] of COMBINED_BUTTONS){
@@ -1830,6 +2012,25 @@ stopAllButton.addEventListener('click',e=>{if(e.detail===0)stopAllSounds();});
 let overlayTrigger=null;
 function openOverlay(id,trigger){clearInput(true);overlayTrigger=trigger;document.querySelector('header').inert=true;$('main').inert=true;$('cornerFooter').inert=true;$(id).hidden=false;$(id).querySelector('button,select')?.focus({preventScroll:true});}
 function closeOverlay(id){if(id==='mappingOverlay')$('mapping').value=settings.mapping;$(id).hidden=true;document.querySelector('header').inert=false;$('main').inert=false;$('cornerFooter').inert=false;overlayTrigger?.focus();overlayTrigger=null;document.activeElement?.blur();renderPlay();}
+const performanceButton=$('performanceToggle');
+function setPerformanceView(active){
+ clearInput(true);
+ document.body.classList.toggle('performance-view',active);
+ performanceButton.title=active?'Exit Performance View':'Enter Performance View';
+ performanceButton.setAttribute('aria-label',performanceButton.title);
+ performanceButton.setAttribute('aria-pressed',String(active));
+ performanceButton.blur();
+ window.scrollTo(0,0);
+ updatePortraitClearance();updatePhoneBoard();
+ requestAnimationFrame(()=>{updatePortraitClearance();updatePhoneBoard();});
+}
+performanceButton.addEventListener('keydown',e=>{
+ if(e.code==='Space'||e.code==='Enter')e.stopPropagation();
+});
+performanceButton.onclick=()=>{
+ if(blocked()||demoActive)return;
+ setPerformanceView(!document.body.classList.contains('performance-view'));
+};
 $('toggleControls').onclick=()=>{settings.controlsVisible=!settings.controlsVisible;save();renderControls();window.scrollTo(0,0);$('toggleControls').blur();};
 $('help').onclick=()=>openOverlay('helpOverlay',$('help'));$('closeHelp').onclick=()=>closeOverlay('helpOverlay');
 // Welcome has its own persistence flag and can sit above Instructions.
@@ -1959,6 +2160,7 @@ if(typeof ResizeObserver==='function'){
  portraitLayoutObserver.observe($('main'));
  const phoneBoardObserver=new ResizeObserver(updatePhoneBoard);
  phoneBoardObserver.observe(board);
+ phoneBoardObserver.observe($('blowNormal'));
 }
 showStartupDialog();
 if(enabled)loadBank();else setStatus('Enable playback to load sounds.');
