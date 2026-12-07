@@ -4750,8 +4750,6 @@ function generateWebsite(){
 
     var modal_msg  = '<p style="text-align:center;margin-bottom:28px;font-size:18pt;font-family:helvetica;margin-left:15px;">Export Website&nbsp;&nbsp;<span style="font-size:24pt;" title="View documentation in new tab"><a href="https://michaeleskin.com/abctools/userguide.html#generate_website" target="_blank" style="text-decoration:none;position:absolute;left:20px;top:20px" class="dialogcornerbutton">?</a></span></p>';
     
-    modal_msg  += '<p style="font-size:18px;line-height:28px;">Clicking a tune in an exported website will play the tune. Playback instruments may be optionally specified.</p>';
-
     modal_msg  += '<p style="font-size:18px;line-height:28px;">Click <strong>Export Basic Tune List Website</strong> to export a basic website with a list of all tune names in the ABC vertically down the center of the page. </p>';
 
     if (isPureDesktopBrowser()){
@@ -4764,7 +4762,9 @@ function generateWebsite(){
         modal_msg  += '<p style="font-size:18px;line-height:28px;">Click <strong>Export Full-Featured Tunebook Website</strong> to export a website with a dropdown list of tune names and optional tablature styles.</p>';
     }
 
-    modal_msg  += '<p style="font-size:18px;line-height:28px;margin-bottom:36px;">Click <strong>Open abcjs-eskin Website Builder</strong> to open the abcjs-eskin Website Builder in a new browser tab and send all the tunes in the ABC editor to it automatically.</p>';
+    modal_msg  += '<p style="font-size:18px;line-height:28px;">Click <strong>Open abcjs-eskin Website Builder</strong> to send all the tunes to the standalone Website Builder in a new tab.</p>';
+
+    modal_msg  += '<p style="font-size:18px;line-height:28px;margin-bottom:36px;">Click <strong>Open ABC Tunebook Viewer</strong> to send all the tunes to the Viewer in a new tab. Use the website export feature on its <strong>Share</strong> dialog to export a website.</p>';
 
     modal_msg  += '<p style="text-align:center;margin-top:24px;"><input id="websitesimple" class="advancedcontrols btn btn-websiteexport" onclick="generateWebsiteSimple()" type="button" value="Export Basic Tune List Website" title="Generates a website that has a list of tunes that open in a new browser tab when clicked."></p>';
     
@@ -4777,11 +4777,12 @@ function generateWebsite(){
 
     // Are we showing the Full-Featured website exporter?
     if (gShowFullFeaturedWebsiteExporter){
-        modal_msg  += '<p style="text-align:center;margin-top:24px;"><input id="websitefull" class="advancedcontrols btn btn-websiteexport" onclick="generateWebsiteFull()" type="button" value="Export Full-Featured Tunebook Website" title="Generates a website that has dropdowns for the tunes and optional display tablature selection.&nbsp;&nbsp;When a tune is selected from the dropdown, the tune opens in an iframe on the page."><input id="websiteabcjseskin" class="advancedcontrols btn btn-websiteexport" onclick="launchAbcjsEskinWebsiteBuilder()" type="button" value="Open abcjs-eskin Website Builder" title="Opens the standalone abcjs-eskin Website Builder in a new tab and sends the full ABC editor contents to it."></p>';
+        modal_msg  += '<p style="text-align:center;margin-top:24px;"><input id="websitefull" class="advancedcontrols btn btn-websiteexport" onclick="generateWebsiteFull()" type="button" value="Export Full-Featured Tunebook Website" title="Generates a website that has dropdowns for the tunes and optional display tablature selection.&nbsp;&nbsp;When a tune is selected from the dropdown, the tune opens in an iframe on the page."></p>';
     }
-    else{
-        modal_msg  += '<p style="text-align:center;margin-top:24px;"><input id="websiteabcjseskin" class="advancedcontrols btn btn-websiteexport" onclick="launchAbcjsEskinWebsiteBuilder()" type="button" value="Open abcjs-eskin Website Builder" title="Opens the standalone abcjs-eskin Website Builder in a new tab and sends the full ABC editor contents to it."></p>';
-    }
+
+    // Both standalone tools receive the full editor contents in a new tab.
+    modal_msg  += '<p style="text-align:center; margin-top:24px;"><input id="websiteabcjseskin" class="advancedcontrols btn btn-websiteexport" onclick="launchAbcjsEskinWebsiteBuilder()" type="button" value="Open abcjs-eskin Website Builder" title="Opens the standalone abcjs-eskin Website Builder in a new tab and sends the full ABC editor contents to it.">';
+    modal_msg  += '<input id="websitetunebookviewer" class="advancedcontrols btn btn-websiteexport" onclick="OpenABCTunebookMode()" type="button" value="Open ABC Tunebook Viewer" title="Opens the ABC Tunebook Viewer in a new tab and sends all the tunes in the ABC editor to it for website export."></p>';
 
     modal_msg  += '<p style="font-size:4px;">&nbsp;</p>';
 

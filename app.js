@@ -31,7 +31,7 @@
  **/
 
 // Version number for the settings dialog
-var gVersionNumber = "3398_120426_2100";
+var gVersionNumber = "3399_120726_1400";
 
 var gMIDIInitStillWaiting = false;
 
@@ -31762,13 +31762,13 @@ async function processShareLink() {
       // Show update message?
       if (gLocalStorageAvailable){
 
-        var updatePresented = localStorage.sawUpdate_4Dec2026;
+        var updatePresented = localStorage.sawUpdate_7Dec2026;
 
         if (updatePresented != "true") {
 
           showWhatsNewScreen();
 
-          localStorage.sawUpdate_4Dec2026 = true;
+          localStorage.sawUpdate_7Dec2026 = true;
 
         }
 
@@ -61463,7 +61463,18 @@ function showWhatsNewScreen() {
   modal_msg += 'background:linear-gradient(135deg, #0b1f3a 0%, #145ca8 52%, #2f9df5 100%);';
   modal_msg += 'box-shadow:0 6px 16px rgba(0,0,0,0.14); color:#fff;">';
   modal_msg += '<div style="font-size:20pt; line-height:24pt; font-weight:bold;">What&apos;s New</div>';
-  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 4 December 2026</div>';
+  modal_msg += '<div style="font-size:12pt; opacity:0.92; margin-top:3px;">Version ' + gVersionNumber + ' released 7 December 2026</div>';
+  modal_msg += '</div>';
+
+  // Feature card
+  modal_msg += '<div style="margin:10px 0 6px 0; padding:6px 12px; border-radius:12px;';
+  modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
+
+  // ABC Tunebook Viewer website export integration
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>ABC Tunebook Viewer Website Export</strong></p>';
+  modal_msg += '<p style="font-size:12pt;">The <strong>Export Website</strong> dialog now includes an <strong>Open ABC Tunebook Viewer</strong> button that sends all the tunes in the ABC editor to the Viewer in a new browser tab.</p>';
+  modal_msg += '<p style="font-size:12pt;">Use the Viewer&apos;s website export feature to create a standalone tunebook website.</p>';
+
   modal_msg += '</div>';
 
   // Feature card
@@ -61471,14 +61482,11 @@ function showWhatsNewScreen() {
   modal_msg += 'background:#fff; border:1px solid #e7e7e7; box-shadow:0 2px 10px rgba(0,0,0,0.06); font-size:12pt;">';
 
   // Guitarccordion integration
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Guitarccordion</strong></p>';
+  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Guitarccordion</strong> now available on the <strong>Open Tune in Another Tool</strong> dialog</p>';
   modal_msg += '<p style="font-size:12pt;">The <strong>Guitarccordion</strong>, a virtual guitar and chromatic button accordion with ABC tune playback and guitar accompaniment, is now available on the <strong>Michael&apos;s Tools</strong> tab of the <strong>Open Tune in Another Tool</strong> dialog. Send the current tune from the Player or Tune Trainer, or transfer the complete tunebook from Sharing Controls. You can also add it to your <strong>My Tools</strong> tab.</p>';
 
-  // PDF Tunebook Features dialog updates
-  modal_msg += '<p style="font-size:12pt; margin-bottom:6px;"><strong>Inject All PDF Tunebook Features Dialog</strong></p>';
-  modal_msg += '<p style="font-size:12pt;">The redesigned dialog now organizes PDF options into three tabs: <strong>General</strong> for tunebook formatting, <strong>Tune Title Share Links</strong> for selecting either None, ABC Transcription Tools Player, Editor, Fullscreen, or ABC Tunebook Viewer as PDF tune title links, Melody/Bass/Chord playback instruments and volumes, and <strong>QR Codes</strong> for QR code options. All settings are applied together when clicking <strong>Inject</strong>.</p>';
-
   modal_msg += '</div>';
+
   modal_msg += '</div>';
 
   DayPilot.Modal.alert(modal_msg, {
@@ -68297,13 +68305,13 @@ async function DoStartup() {
   // Show update message?
   if (gLocalStorageAvailable && (!isFromShare)){
 
-    var updatePresented = localStorage.sawUpdate_4Dec2026;
+    var updatePresented = localStorage.sawUpdate_7Dec2026;
 
     if (updatePresented != "true") {
 
       showWhatsNewScreen();
 
-      localStorage.sawUpdate_4Dec2026 = true;
+      localStorage.sawUpdate_7Dec2026 = true;
 
     }
 
