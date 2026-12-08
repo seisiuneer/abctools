@@ -1203,7 +1203,7 @@ body.performance-view #instrument {
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 1.8</p>
+                <p class="version">Version 2.0</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>Anglo Concertina</b> is a web-based port of ConcertinaXL for iOS and simulates a 30-button C/G Anglo concertina using the original sampled concertina sounds.</p>
@@ -1231,11 +1231,16 @@ body.performance-view #instrument {
                     <p>Holding the space bar for push also counts as an additional key press.</p>
                     <p>For the best results when playing chords with both hands, use a keyboard that supports full N-key rollover (NKRO), a feature available on many gaming keyboards.</p>
                     <hr>
-                    <h3>Mouse</h3>
-                    <p>Click and hold any concertina button to play it using the current bellows direction.</p>
-                    <p>With the mouse button held down, slide between note buttons to play different notes.</p>
-                    <p>Click and hold either bottom corner below the note buttons to push the bellows while playing notes with the computer keyboard.</p>
-                    <p>Release the mouse button to draw unless Space is still held.</p>
+                    <h3>Mouse and Touchscreen</h3>
+                    <p>Click or touch on or near a concertina button to play the closest note using the current bellows direction.</p>
+                    <p>You do not need to hit the exact button circle, but areas far from the buttons remain silent.</p>
+                    <p>Slide between note buttons without lifting your finger or releasing the mouse button to play different notes.</p>
+                    <p>Moving away from the note playing area stops the note until you return to it.</p>
+                    <p>Use multiple fingers to play chords or slide between notes independently.</p>
+                    <p>Click or touch and hold either bottom corner below the note buttons to push the bellows.</p>
+                    <p>A touch starting in a bellows corner controls only the bellows until released, even if it moves over a note button.</p>
+                    <p>Sliding a note-playing finger into a bellows corner stops that note without changing the bellows direction.</p>
+                    <p>Release all bellows touches or mouse presses to draw unless Space is still held.</p>
                     <hr>
                     <h3>Settings</h3>
                     <p>Click the information (i) button to change the instrument style, transposition, volume, reverb amount, reverb room, audio latency options, and note labels.</p>
@@ -1958,10 +1963,32 @@ function inBellowsCorner(e) {
 }
 const instrument = $('instrument');
 // Capture each playing pointer independently; hit-test its actual position while sliding.
+// Nearest button center in the original artwork coordinate system.
+// Bound the invisible playing area to keep decorative areas silent.
+const NOTE_HIT_RADIUS = 1024 * 0.068359375 / 2 * 1.7;
 function pointerNote(e) {
     const hit = document.elementFromPoint(e.clientX, e.clientY);
-    const b = hit && hit.closest('.note');
-    return b && instrument.contains(b) ? +b.dataset.index : null;
+    if (!hit || !instrument.contains(hit) || hit.closest('#settings'))
+        return null;
+    if (inBellowsCorner(e))
+        return null;
+    const r = instrument.getBoundingClientRect();
+    if (!r.width || !r.height)
+        return null;
+    const x = (e.clientX - r.left) * 1024 / r.width;
+    const y = (e.clientY - r.top) * 768 / r.height;
+    if (x < 0 || x > 1024 || y < 0 || y > 768)
+        return null;
+    let nearest = null, best = NOTE_HIT_RADIUS * NOTE_HIT_RADIUS;
+    for (let i = 0; i < buttons.length; i++) {
+        const dx = x - coords[0][i], dy = y - coords[1][i];
+        const distance = dx * dx + dy * dy;
+        if (distance <= best && (nearest === null || distance < best)) {
+            nearest = i;
+            best = distance;
+        }
+    }
+    return nearest;
 }
 function releasePointer(e) {
     const p = e.pointerId;
@@ -1973,7 +2000,7 @@ function releasePointer(e) {
 instrument.addEventListener('pointerdown', e => {
     if (blocked() || e.button !== 0 || e.target.closest('#settings'))
         return;
-    const i = pointerNote(e), corner = i === null && inBellowsCorner(e);
+    const corner = inBellowsCorner(e), i = corner ? null : pointerNote(e);
     if (i === null && !corner)
         return;
     e.preventDefault();
