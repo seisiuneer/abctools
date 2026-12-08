@@ -3056,7 +3056,32 @@ function hold(id,i){if(iosPending||startupMelodyLoading)return;held.set(id,i);sy
 function end(id){held.delete(id);sync();}
 function stopAll(preserveExternalMidi=false){if(!preserveExternalMidi)clearExternalMidi(null,true);finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
 // Pointer capture permits independent multi-touch and sliding across the buttons/strings.
-function hit(e){const target=document.elementFromPoint(e.clientX,e.clientY);return target?.closest('[data-reed],[data-string]');}
+// Expand chromatic button hits without changing the artwork or piano/string hit tests.
+const chromaticHitRadiusSquared=(12.3*1.7)**2;
+function hit(e){
+ const target=document.elementFromPoint(e.clientX,e.clientY);
+ const direct=target?.closest('[data-reed],[data-string]');
+ if(activeAccordionSystem==='piano'||!target||!accordionBoard.contains(target)||
+    svg.hidden||playingRow.classList.contains('guitar-only')||playingRow.classList.contains('chords-only'))return direct;
+ // The hybrid board is rotated and scaled; upright views have a different viewBox.
+ // Use its own coordinate system, and mirror C-system centers for B-system.
+ const matrix=accordionBoard.getScreenCTM();
+ if(!matrix)return direct;
+ const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const local=p.matrixTransform(matrix.inverse());
+ if(!Number.isFinite(local.x)||!Number.isFinite(local.y))return direct;
+ // Confine expanded zones to the playing face, not the guitar or decorative surround.
+ if(local.x< -6||local.x>120||local.y< -8||local.y>246)return direct;
+ const x=activeAccordionSystem==='b'?114-local.x:local.x;
+ let best=null,bestDistance=chromaticHitRadiusSquared;
+ for(let i=0;i<reedPositions.length;i++){
+  const center=reedPositions[i],dx=x-center.x,dy=local.y-center.y,distance=dx*dx+dy*dy;
+  if(distance<=chromaticHitRadiusSquared&&(best===null||distance<bestDistance)){
+   best=reedButtons[i];bestDistance=distance;
+  }
+ }
+ return best;
+}
 // Use guitar-local coordinates for rotated strings, keeping the original crossing logic.
 function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const surface=playingRow.classList.contains('upright')?svg:$('strings');return p.matrixTransform(surface.getScreenCTM().inverse());}
 function horizontalStrumming(){return playingRow.classList.contains('guitar-only');}
