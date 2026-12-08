@@ -1448,6 +1448,35 @@
     .instructions-scroll {
       min-height: 0;
     }
+    /* Application-wide audio settings. */
+    .hero-settings { right: 112px; }
+    @media (max-width: 1000px) and (min-width: 561px) {
+      .hero { padding-top: 62px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding-top: 64px; }
+      .hero-title { margin-top: 0; }
+    }
+    #audioSettingsDialog {
+      box-sizing: border-box; width: min(480px, calc(100vw - 32px));
+      max-height: calc(100dvh - min(24vh, 150px) - 16px); margin: min(24vh, 150px) auto auto;
+      padding: 24px; border: 1px solid #d0d0d0; border-radius: 16px;
+      background: #fff; color: #111; overflow: auto; box-shadow: 0 20px 50px #0007;
+      color-scheme: light; font-size: 16px; line-height: 1.45;
+    }
+    #audioSettingsDialog::backdrop { background: rgba(0,0,0,.5); }
+    #audioSettingsDialog [hidden] { display: none !important; }
+    #audioSettingsTitle { text-align: center; font-size: 1.35rem; margin: 0 0 22px; outline: none; }
+    #audioSettingsDialog label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; color: #111; }
+    #audioSettingsDialog input { width: 18px; height: 18px; flex: 0 0 18px; margin: 3px 0 0; accent-color: #2563eb; }
+    #audioSettingsDialog small { display: block; color: #555; font-size: .85rem; }
+    #audioSettingsDialog p { margin: 12px 0; }
+    #audioSettingsDialog hr { border: 0; border-top: 1px solid #ddd; margin: 18px 0; }
+    .audio-settings-buttons { display: flex; justify-content: center; gap: 12px; margin-top: 20px; }
+    .audio-settings-buttons button { background: #e8f1ff; color: #000; border: 1px solid #9dbaf2; border-radius: 10px; width: 110px; min-height: 42px; padding: 8px; font-weight: 600; }
+    .audio-settings-buttons button:hover { background: #dbe8ff; transform: none; }
+    #audioSettingsError { color: #9b1c1c; }
+    @media (max-height: 700px) { #audioSettingsDialog { margin-top: 12px; max-height: calc(100dvh - 24px); padding: 16px; } }
   </style>
 
 </head>
@@ -1479,6 +1508,8 @@
     >
       ⛶
     </button>
+
+    <button id="btnAudioSettings" class="hero-help hero-settings" title="Settings" aria-label="Settings" type="button">⚙</button>
 
     <button
       id="btnInstructions"
@@ -2306,9 +2337,31 @@
   </div>
 </div>
 
+<dialog id="audioSettingsDialog" aria-labelledby="audioSettingsTitle">
+  <h2 id="audioSettingsTitle" tabindex="-1" autofocus>Settings</h2>
+  <div id="audioSettingsEdit">
+    <label for="minimumAudioLatency"><input type="checkbox" id="minimumAudioLatency"><span><strong>Minimum Audio Latency</strong><small>(uncheck if you hear audio clicks or dropouts)</small></span></label>
+    <p>This option is most likely to improve playing responsiveness in Google Chrome.</p>
+    <hr>
+    <label for="audioCompressorEnabled"><input type="checkbox" id="audioCompressorEnabled"><span><strong>Enable Audio Compressor</strong><small>(enable if you hear audio distortion)</small></span></label>
+    <p>Disabling the compressor may further reduce audio latency.</p>
+    <p>Automatic gain compensation helps maintain normal playing volume when the compressor is disabled.</p>
+    <hr>
+    <small style="text-align:center">Changing either setting requires restarting WARBL Sound Lab.</small>
+    <div class="audio-settings-buttons"><button type="button" id="btnAudioSettingsOK">OK</button><button type="button" id="btnAudioSettingsCancel">Cancel</button></div>
+  </div>
+  <div id="audioSettingsRestart" hidden>
+    <p style="text-align:center">Changing the audio settings requires restarting WARBL Sound Lab.</p>
+    <p style="text-align:center">You will need to reconnect your MIDI controller.</p>
+    <div class="audio-settings-buttons"><button type="button" id="btnAudioSettingsRestart">Restart</button><button type="button" id="btnAudioSettingsBack">Cancel</button></div>
+  </div>
+  <p id="audioSettingsError" role="alert" hidden></p>
+</dialog>
+
 <div id="instructionsOverlay" class="instructions-overlay" aria-hidden="true">
   <div class="instructions-modal" role="dialog" aria-modal="true" aria-labelledby="instructionsTitle">
     <div class="instructions-title" id="instructionsTitle">Instructions</div>
+    <div style="text-align:center;color:#555;margin:-10px 0 15px">Version 1.1</div>
     <div id="instructionsScroll" class="instructions-scroll">
       <div class="instructions-body">
         <div class="instructions-subtitle">Getting Started</div>
@@ -2321,6 +2374,27 @@
             <li>Adjust controls across the tabs, then play your WARBL and watch the <b>Live Status</b> panel and optional <b>Output Level</b> and <b>MIDI Stream</b> displays.</li>
             <li>If the <b>Audio</b> status still shows <b>Suspended</b>, click or play again after connecting MIDI so the browser can start audio.</li>
           </ol>
+        </div>
+
+        <hr class="instructions-divider"/>
+
+        <div class="instructions-subtitle">Settings</div>
+        <div class="instructions-subbody">
+          <p>Click the gear button to the left of the Instructions (?) button to open Settings.</p>
+          <p>Changing either audio setting requires restarting WARBL Sound Lab and reconnecting your MIDI controller.</p>
+          <p><b>Minimum Audio Latency</b></p>
+          <p>Enable Minimum Audio Latency to request the lowest audio latency supported by your browser and device.</p>
+          <p>Google Chrome, particularly on desktop computers, is most likely to benefit from this option.</p>
+          <p>Other browsers may provide little or no improvement.</p>
+          <p>Uncheck this option if you hear audio clicks or dropouts.</p>
+          <p>This option is unchecked by default.</p>
+          <p><b>Enable Audio Compressor</b></p>
+          <p>The audio compressor helps prevent distortion at high audio signal levels.</p>
+          <p>Disabling the compressor may reduce audio latency by approximately 6 milliseconds.</p>
+          <p>Automatic gain compensation helps maintain normal playing volume when the compressor is disabled.</p>
+          <p>Reduce Master Volume if loud sounds distort, particularly when playing with the drone.</p>
+          <p>Enable the compressor if you hear audio distortion.</p>
+          <p>This option is unchecked by default.</p>
         </div>
 
         <hr class="instructions-divider"/>
@@ -3351,6 +3425,8 @@
     currentNote:null,
     currentVelocity:0,
     audioCtx:null,
+    minimumAudioLatency:false,
+    audioCompressorEnabled:false,
     voice:null,
     voiceSpatial:null,
     droneVoice:null,
@@ -5083,7 +5159,10 @@
 
   async function ensureAudio(){
     if (!state.audioCtx){
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
+      const ctx = state.minimumAudioLatency
+        ? new AudioContextCtor({ latencyHint: 0 })
+        : new AudioContextCtor();
       state.audioCtx = ctx;
       buildAudioGraph();
     }
@@ -5109,12 +5188,15 @@
     state.masterGain = ctx.createGain();
     state.droneLevelGain = null;
 
-    state.comp = ctx.createDynamicsCompressor();
-    state.comp.threshold.value = -18;
-    state.comp.knee.value = 12;
-    state.comp.ratio.value = 8;
-    state.comp.attack.value = 0.003;
-    state.comp.release.value = 0.2;
+    state.comp = null;
+    if (state.audioCompressorEnabled) {
+      state.comp = ctx.createDynamicsCompressor();
+      state.comp.threshold.value = -18;
+      state.comp.knee.value = 12;
+      state.comp.ratio.value = 8;
+      state.comp.attack.value = 0.003;
+      state.comp.release.value = 0.2;
+    }
 
     // Main voice -> spatial block -> shared dry/reverb mix
     state.voice.output.connect(state.voiceSpatial.input);
@@ -5125,7 +5207,7 @@
     state.wetGain.connect(state.reverbSumGain);
 
     state.reverbSumGain.connect(state.masterGain);
-    state.masterGain.connect(state.comp);
+    if (state.comp) state.masterGain.connect(state.comp);
 
     updateMeterRouting();
     updateReverb();
@@ -5350,8 +5432,11 @@
       );
     }
 
+    // Compensate for the compressor's built-in makeup gain when bypassed.
+    // This does not alter the saved preset or the Master Volume slider value.
+    const compressorMakeupGain = state.audioCompressorEnabled ? 1.0 : 2.0;
     state.masterGain.gain.setTargetAtTime(
-      state.masterVolume,
+      state.masterVolume * compressorMakeupGain,
       state.audioCtx.currentTime,
       0.02
     );
@@ -6869,6 +6954,8 @@
     try{
       captureCurrentPresetOverrides();
       localStorage.setItem('warblSoundLabState_v37', JSON.stringify({
+        minimumAudioLatency: state.minimumAudioLatency,
+        audioCompressorEnabled: state.audioCompressorEnabled,
         patch: state.patch,
         midiChannel: state.midiChannel,
         midiInputId: state.midiInputId || '',
@@ -6895,10 +6982,13 @@
         patchDisplayNames: state.patchDisplayNames || { ...DEFAULT_PATCH_DISPLAY_NAMES },
         presetOverrides: state.presetOverrides || {}
       }));
-    } catch(e){}
+      return true;
+    } catch(e){ return false; }
   }
 
   function loadState(){
+    state.minimumAudioLatency = false;
+    state.audioCompressorEnabled = false;
     try{
       const raw = localStorage.getItem('warblSoundLabState_v37');
 
@@ -6935,11 +7025,14 @@
         state.subOscLevel = DEFAULTS.subOscLevel;
         state.presetOverrides = {};
         state.patchDisplayNames = { ...DEFAULT_PATCH_DISPLAY_NAMES };
+        saveState();
         return;
       }
 
       const saved = JSON.parse(raw);
-      const savedObj = saved && typeof saved === 'object' ? saved : {};
+      const savedObj = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+      state.minimumAudioLatency = savedObj.minimumAudioLatency === true;
+      state.audioCompressorEnabled = savedObj.audioCompressorEnabled === true;
 
       state.patch = sanitizePatchName(savedObj.patch, 'whistle');
       state.presetOverrides = sanitizePresetOverridesObject(savedObj.presetOverrides);
@@ -7026,7 +7119,18 @@
       state.droneVolume = sanitizePresetSettingValue('droneVolume', state.droneVolume, DEFAULTS.droneVolume);
       state.subOscLevel = sanitizePresetSettingValue('subOscLevel', state.subOscLevel, DEFAULTS.subOscLevel);
 
+      // Migrate only the two new fields; preserve the existing record verbatim otherwise.
+      if (saved === savedObj && (typeof savedObj.minimumAudioLatency !== 'boolean' || typeof savedObj.audioCompressorEnabled !== 'boolean')) {
+        try {
+          localStorage.setItem('warblSoundLabState_v37', JSON.stringify({ ...savedObj,
+            minimumAudioLatency: state.minimumAudioLatency,
+            audioCompressorEnabled: state.audioCompressorEnabled
+          }));
+        } catch (e) {}
+      }
     } catch(e){
+      state.minimumAudioLatency = false;
+      state.audioCompressorEnabled = false;
       state.ccValues = createDefaultCcValues();
       state.channelPressure = 0;
 
@@ -7262,20 +7366,30 @@
   }
 
   async function factoryResetToFirstRun() {
+    const restartNeeded = state.minimumAudioLatency || state.audioCompressorEnabled;
     const confirmed = await confirmResetDialog(
       "Factory Reset",
-      "Replace the saved local settings with a first-run state?<br/>This will erase all saved presets, display names, global settings, and remembered UI options."
+      "Replace the saved local settings with a first-run state?<br/>This will erase all saved presets, display names, global settings, and remembered UI options." +
+      (restartNeeded ? "<br/>WARBL Sound Lab will restart and you will need to reconnect MIDI." : "")
     );
 
     if (!confirmed) return;
 
     try {
       localStorage.removeItem('warblSoundLabState_v37');
-    } catch (e) {}
+    } catch (e) {
+      await showErrorDialog('Unable to clear saved settings. WARBL Sound Lab was not reset.', 'Settings Not Saved');
+      return;
+    }
 
     try {
       localStorage.removeItem(LAST_SETTINGS_FILENAME_KEY);
     } catch (e) {}
+
+    if (restartNeeded) {
+      restartForAudioSettings();
+      return;
+    }
 
     stopDrone();
     state.pitchBend = 0;
@@ -7414,10 +7528,11 @@
 
   function updateMeterRouting() {
     const ctx = state.audioCtx;
-    if (!ctx || !state.comp) return;
+    const output = state.comp || state.masterGain;
+    if (!ctx || !output) return;
 
     try {
-      state.comp.disconnect();
+      output.disconnect();
     } catch (e) {}
 
     if (state.analyser) {
@@ -7438,7 +7553,7 @@
         state.meterBuf = new Float32Array(state.analyser.fftSize);
       }
 
-      state.comp.connect(state.analyser);
+      output.connect(state.analyser);
       state.analyser.connect(ctx.destination);
     } else {
       state.analyser = null;
@@ -7449,7 +7564,7 @@
       const meterEl = $('outputMeter');
       if (meterEl) meterEl.style.width = '0%';
 
-      state.comp.connect(ctx.destination);
+      output.connect(ctx.destination);
     }
   }
 
@@ -7835,10 +7950,64 @@
     showMainTab('tab-global');
   }
 
+  function restartForAudioSettings() {
+    try { allNotesOff(); } finally { window.location.reload(); }
+  }
+
+  function showAudioSettingsPhase(restart) {
+    $('audioSettingsEdit').hidden = restart;
+    $('audioSettingsRestart').hidden = !restart;
+    $('audioSettingsTitle').textContent = restart ? 'Restart Required' : 'Settings';
+    $('audioSettingsError').hidden = true;
+    $('audioSettingsTitle').focus();
+  }
+
+  function openAudioSettings() {
+    $('minimumAudioLatency').checked = state.minimumAudioLatency;
+    $('audioCompressorEnabled').checked = state.audioCompressorEnabled;
+    $('audioSettingsDialog').showModal();
+    showAudioSettingsPhase(false);
+  }
+
+  function commitAudioSettings(confirmed = false) {
+    const minimum = $('minimumAudioLatency').checked;
+    const compressor = $('audioCompressorEnabled').checked;
+    if (minimum === state.minimumAudioLatency && compressor === state.audioCompressorEnabled) {
+      $('audioSettingsDialog').close();
+      return;
+    }
+    if (!confirmed) { showAudioSettingsPhase(true); return; }
+    const previousMinimum = state.minimumAudioLatency;
+    const previousCompressor = state.audioCompressorEnabled;
+    state.minimumAudioLatency = minimum;
+    state.audioCompressorEnabled = compressor;
+    if (!saveState()) {
+      state.minimumAudioLatency = previousMinimum;
+      state.audioCompressorEnabled = previousCompressor;
+      $('audioSettingsError').textContent = 'Unable to save audio settings. WARBL Sound Lab was not restarted.';
+      $('audioSettingsError').hidden = false;
+      return;
+    }
+    restartForAudioSettings();
+  }
+
+  function initAudioSettings() {
+    const dialog = $('audioSettingsDialog');
+    $('btnAudioSettings').addEventListener('click', openAudioSettings);
+    $('btnAudioSettingsOK').addEventListener('click', () => commitAudioSettings());
+    $('btnAudioSettingsCancel').addEventListener('click', () => dialog.close());
+    $('btnAudioSettingsRestart').addEventListener('click', () => commitAudioSettings(true));
+    $('btnAudioSettingsBack').addEventListener('click', () => showAudioSettingsPhase(false));
+    dialog.addEventListener('cancel', e => {
+      if (!$('audioSettingsRestart').hidden) { e.preventDefault(); showAudioSettingsPhase(false); }
+    });
+  }
+
   function init(){
     populateChannels();
     populateDroneNoteSelect();
     loadState();
+    initAudioSettings();
     applyStateToUi();
     initMainTabs();
     renderMidiLog();
