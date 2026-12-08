@@ -207,6 +207,11 @@ body.is-mobile-touch input:not([type]),body.is-mobile-touch input[type=text],bod
 html.is-ios,html.is-ios body,html.is-ios body *{touch-action:pan-x pan-y!important;}
 html.is-ios #instrument,html.is-ios #instrument *,html.is-ios .touch-bar,html.is-ios .touch-bar *{touch-action:none!important;}
 html.is-ios input[type=range]{touch-action:pan-y!important;}
+/* Suppress native long-press gestures throughout the playing area and range controls. */
+html.is-ios #instrumentRow,html.is-ios #instrumentRow *,html.is-ios #rangeButtons,html.is-ios #rangeButtons *{touch-action:none!important;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;}
+/* Keep hit targets stable when SVG keys highlight or unhighlight on iOS. */
+html.is-ios #instrument{pointer-events:auto;}
+html.is-ios #instrument *{pointer-events:none;}
 
 
 </style>
@@ -343,7 +348,7 @@ html.is-ios input[type=range]{touch-action:pan-y!important;}
   <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <h2 id="helpTitle">Instructions</h2>
     <div class="help-scroll">
-      <p class="version">Version 2.5</p>
+      <p class="version">Version 2.6</p>
       <p>Touch or click the keyboard to play the Melodica.</p>
       <p>You can play several notes at once for simple chords.</p>
       <p>Slide across the keys without lifting your finger or releasing the mouse button to move between notes.</p>
@@ -466,10 +471,12 @@ if(IS_IOS){
  const captureTouch={capture:true,passive:false};
  const preventZoom=e=>{if(e.cancelable)e.preventDefault();};
  for(const type of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(type,preventZoom,captureTouch);
- // Never cancel touchstart: additional fingers must reach the instrument's
+ // Never cancel touchstart globally: additional fingers must reach the instrument's
  // pointer handlers. Cancel native multi-finger movement, not single-finger scrolling.
  let tapStart=null,lastTap=null;
  document.addEventListener('touchstart',e=>{
+  // The playing surface and range buttons handle their own native gestures.
+  if(e.target instanceof Element&&e.target.closest('#instrumentRow,#rangeButtons')){tapStart=null;lastTap=null;return;}
   if(e.touches.length!==1){tapStart=null;lastTap=null;return;}
   const t=e.touches[0];tapStart={id:t.identifier,x:t.clientX,y:t.clientY,time:performance.now()};
  },captureTouch);
@@ -873,6 +880,27 @@ function setRange(range) {
 }
 $('rangeLow').onclick = () => { if (!blocked()) setRange('low'); };
 $('rangeHigh').onclick = () => { if (!blocked()) setRange('high'); };
+// Respond to an iOS range-button touch immediately, while suppressing the
+// native long-press magnifier and compatibility click. Use the existing click
+// path synchronously so demo cancellation, modal guards and keyboard/mouse
+// accessibility behavior remain intact. Finger release does not activate again.
+if (IS_IOS) {
+  for (const id of ['rangeLow','rangeHigh']) {
+    const button = $(id);
+    const opts = {passive:false};
+    button.addEventListener('touchstart', event => {
+      if (!event.cancelable || !event.changedTouches.length) return;
+      event.preventDefault();
+      if (blocked() || button.disabled || event.changedTouches.length !== 1) return;
+      button.click();
+    }, opts);
+    const suppressNativeTouch = event => {
+      if (event.cancelable) event.preventDefault();
+    };
+    button.addEventListener('touchmove', suppressNativeTouch, opts);
+    button.addEventListener('touchend', suppressNativeTouch, opts);
+  }
+}
 function pointToSvg(event) {
   const r = instrument.getBoundingClientRect();
   return { x: (event.clientX - r.left) * 1040 / r.width, y: (event.clientY - r.top) * 350 / r.height };
@@ -889,16 +917,12 @@ function handleNotePointer(event) {
   if (note === null) { setNote(id, null); return; }
   setNote(id, note);
 }
-// On iOS, cancel the native long-press gesture only for touches starting
-// outside the playable keys. Leave musical touchstarts and other controls alone.
+// On iOS, suppress native long-press handling across the entire playing row.
+// Musical notes and expression continue to use the existing Pointer Events;
+// do not cancel touchstart outside this surface or stop event propagation.
 if (IS_IOS) {
-  instrument.addEventListener('touchstart', event => {
-    if (!event.cancelable || !event.changedTouches.length) return;
-    const surroundOnly = Array.from(event.changedTouches).every(touch => {
-      const p = pointToSvg(touch);
-      return hitKey(p.x, p.y) === null;
-    });
-    if (surroundOnly) event.preventDefault();
+  $('instrumentRow').addEventListener('touchstart', event => {
+    if (event.cancelable) event.preventDefault();
   }, {passive:false});
 }
 instrument.addEventListener('pointerdown', event => {
