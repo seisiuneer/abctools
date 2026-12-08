@@ -800,9 +800,9 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 @media(max-height:420px){#settingsDialog{padding:12px}#settingsDialog h2{margin-bottom:8px;font-size:20px}#settingsDialog .settings-tabs{margin-bottom:12px}#settingsDialog .settings-tabs button{min-height:36px;padding-block:5px}#settingsDialog footer{margin-top:8px}#settingsDialog footer button{min-height:36px;padding-block:5px}#midiDialog{padding:12px}}
 /* Stacked settings fields on every screen. The centered content column
    shares one fixed-height viewport across all tabs; scroll only on overflow. */
-#settingsDialog[open]{height:min(704px,calc(100dvh - 24px))}
+#settingsDialog[open]{height:min(700px,calc(100dvh - 24px))}
 #settingsDialog .settings-pane{overflow-x:hidden;overflow-y:auto}
-#settingsDialog .settings-pane .setting{width:min(100%,420px);margin:9px auto 12px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+#settingsDialog .settings-pane .setting{width:min(100%,420px);margin:7px auto 8px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
 #settingsDialog .settings-pane .setting>label{text-align:left;min-width:0;overflow-wrap:anywhere;grid-column:1/-1;grid-row:1}
 #settingsDialog .settings-pane .setting>select,#settingsDialog .settings-pane .setting>button{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
 #settingsDialog .settings-pane :is(#melodyInstrumentName,#midiSettingsSummary){grid-column:1/-1;grid-row:3}
@@ -813,7 +813,8 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 #settingsDialog .settings-pane .setting:has(input[type=checkbox])>label{grid-column:2;grid-row:1}
 #settingsDialog .settings-pane .setting>input[type=checkbox]{grid-column:1;grid-row:1}
 /* Settings: retain the full-size touch sliders and use compact rows on short screens. */
-@media(max-height:700px) and (min-width:480px){
+@media(max-height:800px) and (min-width:480px){
+ #settingsDialog[open]{height:min(560px,calc(100dvh - 24px))}
  #settingsDialog .settings-pane .setting{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) 42px;gap:6px;margin:6px auto;align-items:center;width:100%;max-width:480px}
  #settingsDialog .settings-pane .setting>label,#settingsDialog .settings-pane .setting:has(input[type=range])>label{grid-column:1;grid-row:1}
  #settingsDialog .settings-pane .setting>input[type=range]{grid-column:2;grid-row:1}
@@ -857,6 +858,26 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
  #settingsDialog .settings-pane .setting:has(input[type=checkbox])>label{grid-column:2;grid-row:1}
  #settingsDialog .settings-pane .setting:has(input[type=checkbox])>input[type=checkbox]{grid-column:1;grid-row:1}
 }
+/* Instrument tab: use available vertical space without increasing dialog height. */
+@media(min-height:801px){
+ #settingsDialog #settingsPaneInstrument .setting{margin-bottom:20px}
+ #settingsDialog #settingsPaneInstrument .setting:last-child{margin-bottom:8px}
+}
+/* Keep the new checkbox compact, with a readable full-row label on narrow layouts. */
+#settingsDialog .minimum-latency-setting .latency-hint{display:block;font-size:.9em;color:#c9bba6;line-height:1.35;margin-top:2px}
+#settingsDialog .settings-pane .minimum-latency-setting{align-items:start}
+#settingsDialog #minimumAudioLatency{align-self:start}
+#settingsDialog .minimum-latency-setting>label{cursor:pointer}
+#settingsDialog :is(#labels,#minimumAudioLatency){width:18px;height:18px;margin:2px 0 0;cursor:pointer}
+@media(max-height:540px) and (min-width:480px){#settingsDialog .minimum-latency-setting{grid-column:1/-1}}
+#latencyRestartTitle:focus{outline:none;box-shadow:none}
+#latencyRestartConfirm{width:min(420px,calc(100% - 24px));text-align:center;max-height:calc(100dvh - 24px)}
+#latencyRestartConfirm footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#latencyRestartConfirm footer button{min-width:100px;min-height:44px}
+#confirmLatencyRestart{background:#5a4830;border-color:#b3925d}
+#confirmLatencyRestart:hover{background:#70583b}
+#latencyRestartError{color:#f4ba9c}
+#latencyRestartError:empty{display:none}
 /* Performance View: a page-layout toggle, independent of native fullscreen. */
 body{--corner-gap:8px;--display-control-width:57px;--help-width:112px;--import-width:112px;--corner-right:max(10px,env(safe-area-inset-right,0px));--fullscreen-offset:0px}
 body.fullscreen-available{--fullscreen-offset:calc(var(--display-control-width) + var(--corner-gap))}
@@ -1078,6 +1099,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div class="setting"><label for="hornpipeSwing">Hornpipe Swing</label><input id="hornpipeSwing" type="range" min="0" max="50" step="1" value="25"><output id="hornpipeSwingValue" for="hornpipeSwing">25%</output></div>
 <div class="setting"><label for="chordAnticipation">Chord Anticipation</label><input id="chordAnticipation" type="range" min="0" max="300" step="10" value="150"><output id="chordAnticipationValue" for="chordAnticipation">150 ms</output></div>
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
+<div class="setting minimum-latency-setting"><label for="minimumAudioLatency">Minimum Audio Latency <span class="latency-hint">(uncheck if you hear audio clicks or dropouts)</span></label><input id="minimumAudioLatency" type="checkbox"></div>
 </div>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
 <dialog id="instrumentDialog" aria-labelledby="instrumentTitle"><h2 id="instrumentTitle" tabindex="-1" autofocus>Instrument</h2>
@@ -1110,6 +1132,13 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <h2 id="restoreTitle" tabindex="-1" autofocus>Restore to Defaults</h2>
 <p id="restoreMessage">Restore all settings to their original defaults? Saved chord sets will be kept.</p>
 <footer><button id="cancelRestore" type="button">Cancel</button><button id="confirmRestore" type="button">Restore</button></footer>
+</dialog>
+<dialog id="latencyRestartConfirm" role="alertdialog" aria-labelledby="latencyRestartTitle" aria-describedby="latencyRestartMessage">
+<h2 id="latencyRestartTitle" tabindex="-1" autofocus>Restart Required</h2>
+<p id="latencyRestartMessage">Changing the Minimum Audio Latency setting requires restarting the Guitarccordion.</p>
+<p>Any currently loaded ABC tunes will need to be reloaded.</p>
+<p id="latencyRestartError" role="alert"></p>
+<footer><button id="cancelLatencyRestart" type="button">Cancel</button><button id="confirmLatencyRestart" type="button">Restart</button></footer>
 </dialog>
 <dialog id="chooseChordSetDialog" class="chord-set-dialog" aria-labelledby="chooseChordSetTitle">
 <h2 id="chooseChordSetTitle" tabindex="-1" autofocus>Choose Chord Set</h2>
@@ -1169,7 +1198,7 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 14.14</p>
+<p class="version">Version 14.15</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
@@ -1559,10 +1588,17 @@ body.abc-loaded #abcPlayer{top:calc(max(10px,env(safe-area-inset-top,0px)) + 48p
 <p>See the <span class="setting-name">Chord Anticipation</span> section above for details.</p>
 <p><span class="setting-name">Show Labels</span> toggles the chromatic accordion note names and the keyboard assignments in the lower-right corners of the chord buttons and strum buttons in <span class="setting-name">Free Strum</span> mode, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>.</p>
 <p>Piano keys are always unlabeled.</p>
+<p><span class="setting-name">Minimum Audio Latency</span> requests the lowest audio latency supported by your browser and device.</p>
+<p>This may improve responsiveness when playing the guitar, accordion, or an external MIDI controller.</p>
+<p>Google Chrome, particularly on desktop computers, is most likely to benefit from this option based on latency testing.</p>
+<p>Other browsers may provide little or no additional improvement.</p>
+<p>Uncheck this option if you experience audio clicks or dropouts.</p>
+<p>Changing this setting requires restarting the tool after you confirm the change.</p>
+<p>This option is unchecked by default.</p>
 <h4>Saving Settings</h4>
 <p><span class="setting-name">Rhythm</span> and <span class="setting-name">Tempo</span> are saved automatically.</p>
 <p>Changes in <span class="setting-name">Settings</span> are saved when you click <span class="setting-name">OK</span>.</p>
-<p>Changes take effect while the dialog is open.</p>
+<p>Changes take effect while the dialog is open, except for <span class="setting-name">Minimum Audio Latency</span>, which takes effect after restarting.</p>
 <p>Click <span class="setting-name">OK</span> to keep and save them, or <span class="setting-name">Cancel</span> to abandon all changes and restore the settings from before the dialog was opened.</p>
 <p>Click <span class="setting-name">Restore to Defaults</span>, then click <span class="setting-name">Restore</span> to preview all original settings; click <span class="setting-name">OK</span> to keep them or <span class="setting-name">Cancel</span> to undo them.</p>
 <p>Press <span class="setting-name">Escape</span> to stop both instruments, or click <span class="setting-name">Stop</span> to stop the automatic guitar accompaniment or ABC playback.</p>
@@ -2065,6 +2101,7 @@ function applyAccordionSystem(){
 }
 // Web Audio mixer and impulse response adapted from English Concertina.
 let ctx,master,clickMaster,dry,wet,bus,convolver,guitarBus,reedBus,activeReverbRoom;
+let activeMinimumAudioLatency=false;
 const samples=new Map(),pluckBuffers=new Map(),fallbackBuffers=new Map(),held=new Map(),voices=new Map(),guitarVoices=new Set(),pointerState=new Map(),flashTimers=new Map();
 let loading=false,epoch=0,iosPending=IS_IOS;
     const ABC_MIDI_PROGRAM_NAMES = [
@@ -2517,16 +2554,17 @@ function applyAccordionColor(){
 }
 // Factory tempo in the displayed beat units for each automatic backing pattern.
 const rhythmDefaultTempos=Object.freeze({reelchords:100,reel:100,hornpipe:110,hornpipebass:110,jig:100,jigbass:100,slipjig:100,slipjigbass:100,slipjigalt:100,polka:120,polkabass:120,slide:120,waltzroot:120,waltz:120});
-const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarZoom:100,guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,chordAnticipation:150,reverb:30,reverbRoom:'chamber',labels:true,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
+const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarZoom:100,guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:80,reedVolume:65,countInVolume:60,upstrokeVolume:60,hornpipeSwing:25,chordAnticipation:150,reverb:30,reverbRoom:'chamber',labels:true,minimumAudioLatency:false,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
 function restore(){
  // Explicitly initialize the controls before reading the current settings key.
  for(const k of ['configuration','guitarHandedness','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
- $('labels').checked=defaultSettings.labels;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};
- try{const raw=localStorage.getItem('Guitarccordion.settings.v27');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=+$(k).min&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+ $('labels').checked=defaultSettings.labels;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v28');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=+$(k).min&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(typeof s.minimumAudioLatency==='boolean')$('minimumAudioLatency').checked=s.minimumAudioLatency;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slide','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=40&&s.tempo<=180)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
 }
 let settingsDraft=null;
-function currentSettings(){return {configuration:$('configuration').value,guitarHandedness:$('guitarHandedness').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,melody:{...melody}};}
-function save(){if(settingsDraft)return;try{localStorage.setItem('Guitarccordion.settings.v27',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));}catch(e){}}
+function currentSettings(){return {configuration:$('configuration').value,guitarHandedness:$('guitarHandedness').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,minimumAudioLatency:$('minimumAudioLatency').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,melody:{...melody}};}
+function writeSettings(){try{localStorage.setItem('Guitarccordion.settings.v28',JSON.stringify({...currentSettings(),melody:{...(fallbackMelodyPreference??melody)}}));return true;}catch(e){return false;}}
+function save(){if(settingsDraft)return;return writeSettings();}
 function restoreDefaults(){
  stopAll();
  if(externalMidiSupported)resetExternalMidiSettings();
@@ -2538,7 +2576,7 @@ function restoreDefaults(){
  $('accordionSystem').value=defaultSettings.accordionSystem;
  $('accordionColor').value=defaultSettings.accordionColor;
  for(const k of sliderIds)$(k).value=defaultSettings[k];
- $('reverbRoom').value=defaultSettings.reverbRoom;$('labels').checked=defaultSettings.labels;
+ $('reverbRoom').value=defaultSettings.reverbRoom;$('labels').checked=defaultSettings.labels;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;
  $('strumMode').value=defaultSettings.strumMode;$('tempo').value=defaultSettings.tempo;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;
  if(importedTune)importNormalSettings={mode:defaultSettings.strumMode,tempo:defaultSettings.tempo,manualChord:null};
  applySettings();updateAccompaniment();updateImportUI();applyChordSet("full");if(!settingsDraft)persistChordSets();save();
@@ -2547,7 +2585,7 @@ function configureSession(){if(IS_IOS)try{if(navigator.audioSession)navigator.au
 function normalizeRoom(value){return Object.hasOwn(REVERB_ROOMS,value)?value:'chamber';}
 function makeRoomImpulse(room){const [duration,decay,onset]=REVERB_ROOMS[normalizeRoom(room)];const ir=ctx.createBuffer(2,Math.round(ctx.sampleRate*duration),ctx.sampleRate);let seed=123456;for(let ch=0;ch<2;ch++){const data=ir.getChannelData(ch);for(let i=0;i<data.length;i++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const t=i/ctx.sampleRate;data[i]=(seed/4294967296*2-1)*Math.exp(-decay*t)*(1-Math.exp(-t*onset));}}return ir;}
 function applyReverbRoom(){const room=normalizeRoom($('reverbRoom').value);if(convolver&&activeReverbRoom===room)return;const next=ctx.createConvolver();next.buffer=makeRoomImpulse(room);if(convolver){bus.disconnect(convolver);convolver.disconnect();}bus.connect(next);next.connect(wet);convolver=next;activeReverbRoom=room;}
-function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');ctx=new C({latencyHint:'interactive'});master=ctx.createGain();clickMaster=ctx.createGain();clickMaster.connect(ctx.destination);dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();if(externalMidiSupported)renderExternalMidiStatus();});}
+function engine(){if(ctx)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error('Web Audio is not supported.');const minimum=settingsDraft?.values.minimumAudioLatency??$('minimumAudioLatency').checked;ctx=new C({latencyHint:minimum?0:'interactive'});activeMinimumAudioLatency=minimum;master=ctx.createGain();clickMaster=ctx.createGain();clickMaster.connect(ctx.destination);dry=ctx.createGain();wet=ctx.createGain();bus=ctx.createGain();guitarBus=ctx.createGain();reedBus=ctx.createGain();guitarBus.connect(bus);reedBus.connect(bus);bus.connect(dry);dry.connect(master);wet.connect(master);applyReverbRoom();applySettings(true);master.connect(ctx.destination);ctx.addEventListener('statechange',()=>{if(ctx.state!=='running')stopAll();if(externalMidiSupported)renderExternalMidiStatus();});}
 const playingRow=$('playingRow'),chordPanel=$('chordPanel'),accordionBoard=$('accordionBoard');
 const fullBoardTransform=accordionBoard.getAttribute('transform');
 function sizeHybridChordBank(){
@@ -2782,7 +2820,7 @@ async function strum(reverse=false){
  if(accent===0)return;
  const order=(reverse?[5,4,3,2,1,0]:[0,1,2,3,4,5]).filter(i=>notes[i]!==null);
  try{await resume();if(token!==epoch||ctx.state!=='running')return;
-  const base=ctx.currentTime+.012;
+  const base=ctx.currentTime+.003; // Small scheduling lead preserves manual strum spacing.
   order.forEach((i,j)=>pluckNow(i,j*STRUM_SPACING,base,notes[i],{accent}));
  }catch(e){status(e.message,true);}
 }
@@ -2795,7 +2833,7 @@ async function strumChord(name,button){
   if(token!==epoch||ctx.state!=='running')return;
   const order=notes.map((note,i)=>({note,i})).filter(v=>v.note!==null);
   for(const {note} of order)makePluck(note);
-  const base=ctx.currentTime+.012;
+  const base=ctx.currentTime+.003; // Small scheduling lead preserves manual strum spacing.
   order.forEach(({i,note},j)=>pluckNow(i,j*STRUM_SPACING,base,note));
   visualChord(button)?.classList.add('active');
   clearTimeout(chordTimers.get(button));
@@ -3431,19 +3469,38 @@ function abandonSettings(){
  fallbackMelodyPreference=draft.fallbackMelodyPreference;melody={...s.melody};melodyBank=draft.melodyBank;updateMelodyLabel();
  applyChordSet(draft.chordSet);
  for(const k of ['configuration','guitarHandedness','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom'])$(k).value=s[k];
- $('labels').checked=s.labels;importLoop=s.abcLoop;importDelay=s.abcPlaybackDelay;importCountIn=s.abcCountIn;
+ $('labels').checked=s.labels;$('minimumAudioLatency').checked=s.minimumAudioLatency;importLoop=s.abcLoop;importDelay=s.abcPlaybackDelay;importCountIn=s.abcCountIn;
  if(importedTune)importNormalSettings={mode:s.strumMode,tempo:s.tempo,manualChord:draft.normalManualChord};
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
 }
 for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll(dialog==='settingsDialog');const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null,midi:externalMidiSupported?externalMidiSnapshot():null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;selectSettingsTab(activeSettingsTab);positionInstrumentDialogs();}else $('helpTitle').focus({preventScroll:true});};
-$('confirmSettings').onclick=()=>{settingsDraft=null;save();if(externalMidiSupported)saveExternalMidi();persistChordSets();settingsDialog.close();};
+const latencyRestartConfirm=$('latencyRestartConfirm');
+function commitSettings(){settingsDraft=null;save();if(externalMidiSupported)saveExternalMidi();persistChordSets();settingsDialog.close();}
+$('confirmSettings').onclick=()=>{
+ if(!settingsDraft||latencyRestartConfirm.open)return;
+ if(ctx&&$('minimumAudioLatency').checked!==activeMinimumAudioLatency){
+  $('latencyRestartError').textContent='';latencyRestartConfirm.showModal();return;
+ }
+ commitSettings();
+};
+$('cancelLatencyRestart').onclick=()=>latencyRestartConfirm.close();
+$('confirmLatencyRestart').onclick=()=>{
+ if(!settingsDraft||!settingsDialog.open||!latencyRestartConfirm.open)return;
+ // Do not reload unless the new hint and all other Settings values were saved.
+ if(!writeSettings()){$('latencyRestartError').textContent='Unable to save settings in browser storage. The tool has not been restarted.';return;}
+ settingsDraft=null;
+ if(externalMidiSupported)saveExternalMidi();
+ persistChordSets();
+ location.reload();
+};
+latencyRestartConfirm.addEventListener('close',()=>{if(!latencyRestartConfirm.open&&settingsDialog.open)$('settingsTitle').focus({preventScroll:true});});
 $('cancelSettings').onclick=()=>{abandonSettings();settingsDialog.close();};
 settingsDialog.addEventListener('cancel',e=>{e.preventDefault();$('cancelSettings').click();});
 // Any uncommitted dismissal is equivalent to Cancel.
 settingsDialog.addEventListener('close',()=>{if(!settingsDialog.open)abandonSettings();});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{b.closest('dialog').close();document.activeElement.blur();};
-for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#instrumentDialog):not(#midiDialog)'))d.addEventListener('close',()=>{
+for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#latencyRestartConfirm):not(#instrumentDialog):not(#midiDialog)'))d.addEventListener('close',()=>{
  // An external file drop may already have opened a replacement selector.
  const active=document.activeElement;
  if(active?.closest('#abcSelectDialog[open],#chooseChordSetDialog[open],#dropWarningDialog[open]'))return;
@@ -4056,7 +4113,7 @@ function planImportCountIn(tune,measures){
  for(let u=0;u<units-1e-7;u+=step)clicks.push({t:u*seconds,accent:u%tune.measure===0});
  return {lead:units*seconds,clicks};
 }
-// A dry 40 ms woodblock-like sound, routed through its own master-scaled gain, bypassing the compressor.
+// A dry 40 ms woodblock-like sound, routed through its own master-scaled gain directly to the destination.
 // Buffers are cached per audio context; no samples or soundfont dependencies.
 const importClickBuffers=new Map();
 function importClickBuffer(accent){
