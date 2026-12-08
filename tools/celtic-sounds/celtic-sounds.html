@@ -1086,6 +1086,38 @@
     max-height: calc(100vh - 80px);
   }
 
+  /* Application-wide audio settings, separate from instrument controls. */
+  #btnAudioSettings{left:auto;right:112px;width:40px;height:40px;padding:0;}
+  #btnDonate{right:160px}
+  @media(min-width:781px) and (max-width:820px){.hero-card h1{margin-top:20px}}
+  #btnAudioSettings svg{width:23px;height:23px;pointer-events:none}
+  @media(max-width:400px){
+    #btnWarblConfig{left:8px;width:40px;height:40px}
+    #btnAudioSettings{right:88px;width:34px;height:40px}
+    #btnInstructions{right:8px}
+    #btnDonate{right:128px;width:64px}
+  }
+  @media(max-width:400px){
+    #btnFullscreen{right:8px;width:34px;height:40px}
+    #btnInstructions{right:48px;width:34px;height:40px}
+  }
+  #audioSettingsDialog{position:fixed;inset: min(25dvh,130px) 0 auto;margin:0 auto;
+    width:min(460px,calc(100vw - 32px));max-height:calc(100dvh - min(25dvh,130px) - 16px);
+    padding:22px;border:1px solid #d0d0d0;border-radius:16px;background:#fff;color:#111827;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);overflow:auto;overscroll-behavior:contain;color-scheme:light}
+  #audioSettingsDialog::backdrop{background:rgba(0,0,0,.55)}
+  #audioSettingsDialog h2{text-align:center;font-size:1.55rem;margin:0 0 20px;outline:none}
+  #audioSettingsDialog p{margin:0 0 14px;line-height:1.45}
+  #audioSettingsDialog label{display:flex;align-items:flex-start;gap:10px;color:#111827;cursor:pointer;margin-bottom:16px}
+  #audioSettingsDialog label span{margin:0}
+  #audioSettingsDialog input[type=checkbox]{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:#2563eb}
+  #audioSettingsDialog .audio-setting-hint{display:block;color:#475569;font-size:.88rem;margin-top:4px}
+  #audioSettingsDialog .audio-settings-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+  #audioSettingsDialog button{background:#e8f1ff;color:#000;border-color:#9dbaf2;font-weight:600;min-width:100px;min-height:42px}
+  #audioSettingsDialog [hidden]{display:none!important}
+  #audioSettingsError{color:#b91c1c;font-size:.9rem;text-align:center}
+  #audioSettingsError:empty{display:none}
+
   /* ABC soundfont loader: intentionally scoped to the new dialog. */
   #midiInstrumentDialog {
     position: fixed; inset: var(--midi-dialog-top, 16px) 0 auto; margin: 0 auto;
@@ -1166,6 +1198,9 @@
         rel="noopener noreferrer"
         title="Support the development of Celtic Sounds."
       >Donate</a>
+      <button id="btnAudioSettings" class="hero-help" type="button" title="Settings" aria-label="Settings" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M9.6 3h4.8l.6 2.5 2 .9 2.3-1.3 2.4 4.2-1.8 1.8v2.2l1.8 1.8-2.4 4.2-2.3-1.3-2 .9-.6 2.5H9.6L9 18.9l-2-.9-2.3 1.3-2.4-4.2 1.8-1.8v-2.2L2.3 9.3l2.4-4.2L7 6.4l2-.9L9.6 3Z"/></svg>
+      </button>
 			<button
 			  id="btnInstructions"
 			  class="hero-help"
@@ -1601,6 +1636,21 @@
 
   </div>
 
+  <dialog id="audioSettingsDialog" aria-labelledby="audioSettingsTitle">
+    <h2 id="audioSettingsTitle" tabindex="-1">Settings</h2>
+    <div id="audioSettingsEdit">
+      <label for="minimumAudioLatency"><input id="minimumAudioLatency" type="checkbox" /><span><strong>Minimum Audio Latency</strong><small class="audio-setting-hint">(uncheck if you hear audio clicks or dropouts)</small></span></label>
+      <p>This option is most likely to improve playing responsiveness in Google Chrome.</p>
+      <div class="audio-settings-buttons"><button id="btnAudioSettingsOk" type="button">OK</button><button id="btnAudioSettingsCancel" type="button">Cancel</button></div>
+    </div>
+    <div id="audioSettingsRestart" hidden>
+      <p style="text-align:center">Changing the Minimum Audio Latency setting requires restarting Celtic Sounds.</p>
+      <p style="text-align:center">You will need to reconnect your MIDI controller.</p>
+      <div class="audio-settings-buttons"><button id="btnAudioSettingsRestart" type="button">Restart</button><button id="btnAudioSettingsBack" type="button">Cancel</button></div>
+    </div>
+    <p id="audioSettingsError" role="alert"></p>
+  </dialog>
+
   <dialog id="midiInstrumentDialog" aria-labelledby="midiInstrumentDialogTitle">
     <h2 id="midiInstrumentDialogTitle">Load MIDI Instrument</h2>
     <p>Choose a soundfont and instrument from ABC Transcription Tools.</p>
@@ -1637,7 +1687,7 @@
   <div id="instructionsOverlay" class="instructions-overlay" aria-hidden="true">
     <div id="instructionsModal" class="instructions-modal" role="dialog" aria-modal="true" aria-label="Instructions">
       <div class="instructions-title">Instructions</div>
-      <div class="instructions-version">Version 1.5</div>
+      <div class="instructions-version">Version 1.6</div>
 
       <div id="instructionsScroll" class="instructions-scroll">
         <div class="instructions-body">
@@ -2123,6 +2173,19 @@
 
             The <b>WARBL Configuration Tool</b> runs separately from <b>Celtic Sounds</b>, so you can switch between the two
             browser tabs as needed when adjusting WARBL settings.
+          </div>
+
+          <hr class="instructions-divider"/>
+
+          <div class="instructions-subtitle">Minimum Audio Latency</div>
+          <div class="instructions-subbody">
+            <p>Click the gear button to the right of the Donate button to open Settings.</p>
+            <p>Enable <b>Minimum Audio Latency</b> to request the lowest audio latency supported by your browser and device.</p>
+            <p>Google Chrome, particularly on desktop computers, is most likely to benefit from this option.</p>
+            <p>Other browsers may provide little or no improvement.</p>
+            <p>Uncheck this option if you hear audio clicks or dropouts.</p>
+            <p>Changing this setting may require restarting Celtic Sounds and reconnecting your MIDI controller.</p>
+            <p>This option is unchecked by default.</p>
           </div>
 
           <hr class="instructions-divider"/>
@@ -2701,6 +2764,8 @@
 
     const state = {
       audioContext: null,
+      minimumAudioLatency: false,
+      activeMinimumAudioLatency: false,
       midiAccess: null,
       midiInputs: [],
       selectedMidiInputId: "",
@@ -4403,6 +4468,7 @@
       saveCurrentInstrumentSettingsToStateStore();
 
       return {
+        minimumAudioLatency: state.minimumAudioLatency,
         selectedMidiChannel: state.selectedMidiChannel,
         selectedInstrumentKey: state.selectedInstrumentKey,
         selectedReverbKey: state.selectedReverbKey,
@@ -4416,11 +4482,12 @@
     }
 
     function saveSettingsToLocalStorage() {
-      if (!gLocalStorageAvailable) return;
+      if (!gLocalStorageAvailable) return false;
       try {
         localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(getPersistedSettingsObject()));
+        return true;
       } catch (err) {
-        // ignore storage failures
+        return false;
       }
     }
 
@@ -4471,7 +4538,14 @@
         if (!raw) return;
 
         const parsed = JSON.parse(raw);
+        state.minimumAudioLatency = isPlainObject(parsed) && parsed.minimumAudioLatency === true;
         applyLoadedSettings(parsed);
+        // Patch the existing record in place; do not rewrite any instrument settings
+        // before the independently stored custom instrument has been restored.
+        if (isPlainObject(parsed) && typeof parsed.minimumAudioLatency !== "boolean") {
+          parsed.minimumAudioLatency = false;
+          localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(parsed));
+        }
       } catch (err) {
         // ignore malformed storage
       }
@@ -4570,6 +4644,8 @@
     }
 
     async function resetAllSettingsToFirstRunDefaults() {
+      const latencyRestartNeeded = !!state.audioContext && state.activeMinimumAudioLatency;
+      const previousLatency = state.minimumAudioLatency;
       allNotesOff();
 
       if (gLocalStorageAvailable) {
@@ -4597,6 +4673,7 @@
       state.liveStatusHidden = false;
       state.instrumentSettingsByInstrument = {};
       state.customInstrument = null;
+      state.minimumAudioLatency = false;
 
       loadInstrumentSettingsIntoState(DEFAULTS.selectedInstrumentKey);
 
@@ -4612,7 +4689,14 @@
       applyMixerSettings();
       applyTuningToAllVoices();
       logLiveStatus();
-      saveSettingsToLocalStorage();
+      const saved = saveSettingsToLocalStorage();
+      if (latencyRestartNeeded) {
+        if (saved) restartForAudioLatency();
+        else {
+          state.minimumAudioLatency = previousLatency;
+          showErrorDialog("Unable to save the default latency setting. Celtic Sounds was not restarted.", "Settings Not Saved");
+        }
+      }
     }
 
     function midiToName(midi) {
@@ -5232,7 +5316,10 @@
         if (!AudioContextCtor) {
           throw new Error("Web Audio API is not supported in this browser.");
         }
-        state.audioContext = new AudioContextCtor();
+        state.audioContext = state.minimumAudioLatency
+          ? new AudioContextCtor({latencyHint: 0})
+          : new AudioContextCtor();
+        state.activeMinimumAudioLatency = state.minimumAudioLatency;
       }
 
       if (!state.outputChain) {
@@ -6210,7 +6297,63 @@
       apply(false);
     }
 
+    function showAudioSettingsPhase(restart) {
+      $("audioSettingsEdit").hidden = restart;
+      $("audioSettingsRestart").hidden = !restart;
+      $("audioSettingsTitle").textContent = restart ? "Restart Required" : "Settings";
+      $("audioSettingsError").textContent = "";
+      $("audioSettingsTitle").focus();
+    }
+
+    function openAudioSettings() {
+      const dialog = $("audioSettingsDialog");
+      if (dialog.open) return;
+      $("minimumAudioLatency").checked = state.minimumAudioLatency;
+      showAudioSettingsPhase(false);
+      dialog.showModal();
+      $("audioSettingsTitle").focus();
+    }
+
+    function restartForAudioLatency() {
+      allNotesOff();
+      window.location.reload();
+    }
+
+    function commitAudioSettings(restartConfirmed = false) {
+      const desired = $("minimumAudioLatency").checked;
+      const dialog = $("audioSettingsDialog");
+      if (desired === state.minimumAudioLatency) {
+        dialog.close();
+        return;
+      }
+      const restartNeeded = !!state.audioContext && desired !== state.activeMinimumAudioLatency;
+      if (restartNeeded && !restartConfirmed) {
+        showAudioSettingsPhase(true);
+        return;
+      }
+      const previous = state.minimumAudioLatency;
+      state.minimumAudioLatency = desired;
+      if (!saveSettingsToLocalStorage()) {
+        state.minimumAudioLatency = previous;
+        $("audioSettingsError").textContent = "Unable to save the setting. No change was made.";
+        return;
+      }
+      dialog.close();
+      if (restartNeeded) restartForAudioLatency();
+    }
+
     function wireUi() {
+      $("btnAudioSettings").addEventListener("click", openAudioSettings);
+      $("btnAudioSettingsOk").addEventListener("click", () => commitAudioSettings());
+      $("btnAudioSettingsCancel").addEventListener("click", () => $("audioSettingsDialog").close());
+      $("btnAudioSettingsRestart").addEventListener("click", () => commitAudioSettings(true));
+      $("btnAudioSettingsBack").addEventListener("click", () => showAudioSettingsPhase(false));
+      $("audioSettingsDialog").addEventListener("cancel", e => {
+        if (!$("audioSettingsRestart").hidden) {
+          e.preventDefault();
+          showAudioSettingsPhase(false);
+        }
+      });
       wireMidiInstrumentUi();
 
       $("btnConnectMidi").addEventListener("click", async () => {
@@ -6336,7 +6479,7 @@
 
         if (e.shiftKey) {
           const confirmed = await showConfirmDialog(
-            "Reset all saved settings to factory defaults?\n\nThis will replace the saved local settings with default values as if the tool were being run for the first time.",
+            "Reset all saved settings to factory defaults?\n\nThis will replace the saved local settings with default values as if the tool were being run for the first time. If minimum audio latency is active, Celtic Sounds will restart and you will need to reconnect MIDI.",
             "Reset All Saved Settings to Defaults",
             "Reset",
             "Cancel"
@@ -7250,6 +7393,13 @@
       populateReverbSelect();
       syncUiFromState();
       wireUi();
+      // For a genuinely fresh install, persist the complete initial settings only
+      // after custom-instrument restoration and UI initialization have finished.
+      if (gLocalStorageAvailable) {
+        try {
+          if (localStorage.getItem(SETTINGS_STORAGE_KEY) === null) saveSettingsToLocalStorage();
+        } catch (_) { /* Storage may be unavailable. */ }
+      }
       renderLiveStatusVisibility();
       logLiveStatus();
       renderMidiLog();
