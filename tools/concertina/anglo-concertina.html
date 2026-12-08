@@ -360,8 +360,24 @@ main {
     margin: 0 0 12px;
 }
 
+#helpOverlay .panel {
+    --help-footer-gap: 20px;
+    padding-bottom: var(--help-footer-gap);
+}
+
 #helpOverlay .panel footer {
-    margin-top: 12px;
+    margin-top: var(--help-footer-gap);
+}
+
+#helpOverlay #closeHelp,
+#settingsOverlay #closeSettings {
+    min-width: 120px;
+}
+
+@media (max-width:360px), (orientation:landscape) and (max-height:550px) {
+    #helpOverlay .panel {
+        --help-footer-gap: 14px;
+    }
 }
 
 #helpOverlay h3 {
@@ -1002,6 +1018,18 @@ html,body {
 #settingsOverlay .panel footer, #resetOverlay .panel footer { flex-wrap: wrap; }
 #resetOverlay { z-index: 20; text-align: center; }
 #resetOverlay #confirmReset { background: #e4be75; color: #211a12; font-weight: 600; }
+
+/* Audio engine options are applied only at startup. */
+#settingsOverlay .audio-options { grid-column: 1 / -1; display: grid; gap: 9px; min-width: 0; }
+#settingsOverlay .audio-options label { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; white-space: normal; cursor: pointer; }
+#settingsOverlay .audio-options input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: #e4be75; }
+#settingsOverlay .audio-options p { font-size: 13px; color: #d7c9b4; margin: 0 0 4px; }
+#settingsOverlay .sound-heading { grid-column: 1 / -1; margin: 0; font-size: 16px; }
+#restartOverlay { z-index: 20; text-align: center; }
+#restartOverlay .panel { width: min(440px,100%); }
+#restartOverlay #confirmRestart { background: #e4be75; color: #211a12; font-weight: 600; }
+#restartError { color: #f4ba9c; }
+#restartError:empty { display: none; }
 </style>
     </head>
     <body>
@@ -1055,6 +1083,7 @@ html,body {
                         <option value="modified" selected>Modified Jeffries</option>
                         <option value="wheatstone">Wheatstone</option>
                     </select>
+                    <h3 class="sound-heading">Sound</h3>
                     <label for="transpose">Transpose (semitones):</label>
                     <select id="transpose">
                     </select>
@@ -1070,6 +1099,13 @@ html,body {
                     </div>
                     <label for="reverbRoom">Reverb Room:</label>
                     <select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select>
+                    <div class="audio-options">
+                        <label><input id="minimumAudioLatency" type="checkbox"> Minimum Audio Latency (Chrome)</label>
+                        <p>Requests the smallest audio buffer in Chrome and other Chromium browsers, which may reduce latency but can cause audio glitches on some devices.</p>
+                        <label><input id="disableAudioCompressor" type="checkbox"> Disable Audio Compressor</label>
+                        <p>Bypasses the audio compressor to reduce processing latency, which may change the volume and increase the risk of distortion.</p>
+                        <p>Changing either option requires restarting the tool when you close Settings.</p>
+                    </div>
                     <label for="labels">Labels:</label>
                     <select id="labels">
                         <option value="off">Off</option>
@@ -1087,16 +1123,28 @@ html,body {
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
                 <h2 id="resetTitle">Reset all to Defaults?</h2>
                 <p>This will restore all instrument, sound, and display settings to their defaults.</p>
+                <p>If either audio latency option is enabled, the tool will also restart.</p>
                 <footer>
                     <button id="confirmReset" class="standard" type="button">Reset</button>
                     <button id="cancelReset" class="standard" type="button">Cancel</button>
                 </footer>
             </section>
         </div>
+        <div id="restartOverlay" class="overlay" hidden>
+            <section class="panel" role="dialog" aria-modal="true" aria-labelledby="restartTitle" aria-describedby="restartMessage">
+                <h2 id="restartTitle">Restart Required</h2>
+                <p id="restartMessage">The tool must restart to apply the audio setting change.</p>
+                <p id="restartError" role="alert"></p>
+                <footer>
+                    <button id="confirmRestart" class="standard" type="button">Restart</button>
+                    <button id="cancelRestart" class="standard" type="button">Cancel</button>
+                </footer>
+            </section>
+        </div>
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 1.6</p>
+                <p class="version">Version 1.7</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>Anglo Concertina</b> is a web-based port of ConcertinaXL for iOS and simulates a 30-button C/G Anglo concertina using the original sampled concertina sounds.</p>
@@ -1123,7 +1171,7 @@ html,body {
                     <p>Release the mouse button to draw unless Space is still held.</p>
                     <hr>
                     <h3>Settings</h3>
-                    <p>Click the information (i) button to change the instrument style, transposition, volume, reverb amount, reverb room, and note labels.</p>
+                    <p>Click the information (i) button to change the instrument style, transposition, volume, reverb amount, reverb room, audio latency options, and note labels.</p>
                     <p>Select <b>Jeffries</b>, <b>Modified Jeffries</b>, or <b>Wheatstone</b> to match your concertina layout.</p>
                     <p><b>Jeffries</b> has D#4 on the Push and C#4 on the Draw of the first right-hand accidental-row button (Y), and B5 on the Push and F#5 on the Draw of the outermost right-hand G-row button (/).</p>
                     <p><b>Modified Jeffries</b> is the default and differs from <b>Jeffries</b> in two Push notes: C#4 instead of D#4 on Y, and F5 instead of B5 on /.</p>
@@ -1133,7 +1181,14 @@ html,body {
                     <p>Adjust Reverb from 0% (dry sound) to 100% (reverberated sound only).</p>
                     <p>Choose Small Room, Large Room, Chamber, Hall, or Church to change the character of the reverb.</p>
                     <p>Chamber and 10% are the default reverb settings.</p>
-                    <p>Click Reset all to Defaults in Settings to restore the original instrument style, transposition, volume, reverb amount, reverb room, and note labels.</p>
+                    <p>Enable Minimum Audio Latency (Chrome) to request the smallest available audio buffer in Chrome and other Chromium browsers.</p>
+                    <p>Turn this option off if you hear audio glitches or dropouts.</p>
+                    <p>Enable Disable Audio Compressor to bypass the compressor and reduce its processing latency.</p>
+                    <p>Bypassing the compressor may change the playing volume, so reduce Volume if you hear distortion.</p>
+                    <p>Both options are off by default.</p>
+                    <p>Changing either option requires restarting the tool when you close Settings, and Cancel leaves the audio options unchanged.</p>
+                    <p>Restoring defaults also restarts the tool if either audio option was enabled.</p>
+                    <p>Click Reset all to Defaults in Settings to restore the original instrument style, sound settings, and note labels.</p>
                     <p>Settings are saved automatically in your browser.</p>
                     <hr>
                     <h3>iOS and Android</h3>
@@ -1222,7 +1277,9 @@ function updateBellows() {
 for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
 try {
-    const s = JSON.parse(localStorage.getItem('Concertina.settings.v2') || '{}');
+    const s = JSON.parse(localStorage.getItem('Concertina.settings.v3') || '{}');
+    $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
+    $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
     if (Object.hasOwn(layouts, s.instrumentStyle))
         $('instrumentStyle').value = s.instrumentStyle;
     if ([
@@ -1240,15 +1297,24 @@ try {
 }
 catch (e) {
 }
+// Keep committed engine settings separate from the pending checkbox edit.
+const audioOptions = {
+    minimumAudioLatency: $('minimumAudioLatency').checked,
+    disableAudioCompressor: $('disableAudioCompressor').checked
+};
+const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('Concertina.settings.v2', JSON.stringify({
-            instrumentStyle: $('instrumentStyle').value, labels: $('labels').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value
+        localStorage.setItem('Concertina.settings.v3', JSON.stringify({
+            instrumentStyle: $('instrumentStyle').value, labels: $('labels').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, ...audioOptions
         }));
+        return true;
     }
     catch (e) {
+        return false;
     }
 }
+try { if (localStorage.getItem('Concertina.settings.v3') === null) save(); } catch (_) {}
 function note(i) {
     return layouts[$('instrumentStyle').value][push ? 'Push' : 'Pull'][i];
 }
@@ -1388,9 +1454,13 @@ function engine() {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C)
         throw Error('Web Audio is not supported.');
-    ctx = new C({
-        latencyHint: 'interactive'
-    });
+    const useMinimumLatency = chromiumAudio && audioOptions.minimumAudioLatency;
+    try {
+        ctx = new C({ latencyHint: useMinimumLatency ? 0 : 'interactive' });
+    } catch (error) {
+        if (!useMinimumLatency) throw error;
+        ctx = new C({ latencyHint: 'interactive' });
+    }
     master = ctx.createGain();
     master.gain.value = +$('volume').value / 100 * .42;
     dry = ctx.createGain();
@@ -1401,7 +1471,10 @@ function engine() {
     wet.connect(master);
     applyReverbRoom();
     applyReverb();
-    master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    if (audioOptions.disableAudioCompressor)
+        master.connect(ctx.destination);
+    else
+        master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
     ctx.addEventListener('statechange', () => {
         if (ctx.state !== 'running')
             clear();
@@ -1575,6 +1648,7 @@ function openPanel(id) {
     (id === 'settingsOverlay' ? $('closeSettings') : $(id).querySelector('button')).focus();
 }
 function closePanel(id) {
+    if (id === 'settingsOverlay' && audioOptionsChanged()) { showRestart(); return; }
     $(id).hidden = true;
     inert(false);
     document.activeElement.blur();
@@ -1582,6 +1656,43 @@ function closePanel(id) {
 $('settings').onclick = () => openPanel('settingsOverlay');
 $('help').onclick = () => openPanel('helpOverlay');
 $('closeSettings').onclick = () => closePanel('settingsOverlay');
+
+function audioOptionsChanged() {
+    return Object.keys(audioOptions).some(key => $(key).checked !== audioOptions[key]);
+}
+function showRestart() {
+    $('restartError').textContent = '';
+    $('settingsOverlay').inert = true;
+    $('restartOverlay').hidden = false;
+    $('cancelRestart').focus();
+}
+function closeRestart() {
+    for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+    $('restartOverlay').hidden = true;
+    $('settingsOverlay').inert = false;
+    $('closeSettings').focus();
+}
+$('cancelRestart').onclick = closeRestart;
+$('restartOverlay').addEventListener('click', e => {
+    if (e.target === $('restartOverlay')) closeRestart();
+});
+$('restartOverlay').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    (document.activeElement === $('confirmRestart') ? $('cancelRestart') : $('confirmRestart')).focus();
+});
+$('confirmRestart').onclick = () => {
+    if ($('restartOverlay').hidden || !audioOptionsChanged()) return;
+    const previous = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) audioOptions[key] = $(key).checked;
+    if (!save()) {
+        Object.assign(audioOptions, previous);
+        $('restartError').textContent = 'Unable to save settings in this browser. Cancel and check your browser storage settings.';
+        return;
+    }
+    clear();
+    location.reload();
+};
 function closeReset() {
     $('resetOverlay').hidden = true;
     $('settingsOverlay').inert = false;
@@ -1610,12 +1721,26 @@ $('confirmReset').onclick = () => {
     $('reverb').value = '0.10';
     $('reverbRoom').value = 'chamber';
     $('labels').value = 'notes';
+    const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
+    const previousAudioOptions = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) {
+        audioOptions[key] = false;
+        $(key).checked = false;
+    }
     if (master) master.gain.setTargetAtTime(.75 * .42, ctx.currentTime, .015);
     if (ctx) applyReverbRoom();
     applyReverb();
-    save();
+    const saved = save();
     render();
     closeReset();
+    if (restartNeeded) {
+        if (saved) location.reload();
+        else {
+            Object.assign(audioOptions, previousAudioOptions);
+            for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+            alert('Unable to save audio defaults in this browser. The previous audio options remain active.');
+        }
+    }
 };
 $('closeHelp').onclick = () => closePanel('helpOverlay');
 $('instrumentStyle').onchange = () => {
@@ -1663,7 +1788,9 @@ for (const type of [
 window.addEventListener('keydown', e => {
     if (e.code === 'Escape') {
         clear();
-        if (!$('resetOverlay').hidden)
+        if (!$('restartOverlay').hidden)
+            closeRestart();
+        else if (!$('resetOverlay').hidden)
             closeReset();
         else if (!$('helpOverlay').hidden)
             closePanel('helpOverlay');

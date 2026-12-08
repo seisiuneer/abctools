@@ -360,8 +360,24 @@ main {
     margin: 0 0 12px;
 }
 
+#helpOverlay .panel {
+    --help-footer-gap: 20px;
+    padding-bottom: var(--help-footer-gap);
+}
+
 #helpOverlay .panel footer {
-    margin-top: 12px;
+    margin-top: var(--help-footer-gap);
+}
+
+#helpOverlay #closeHelp,
+#settingsOverlay #closeSettings {
+    min-width: 120px;
+}
+
+@media (max-width:360px), (orientation:landscape) and (max-height:550px) {
+    #helpOverlay .panel {
+        --help-footer-gap: 14px;
+    }
 }
 
 #helpOverlay h3 {
@@ -1080,6 +1096,18 @@ main { padding-top: 14px; }
     #settingsOverlay .setting { margin-bottom: 12px; }
 }
 
+
+/* Audio engine options are applied only at startup. */
+#settingsOverlay .audio-options { grid-column: 1 / -1; display: grid; gap: 9px; min-width: 0; }
+#settingsOverlay .audio-options label { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; white-space: normal; cursor: pointer; }
+#settingsOverlay .audio-options input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: #e4be75; }
+#settingsOverlay .audio-options p { font-size: 13px; color: #d7c9b4; margin: 0 0 4px; }
+#settingsOverlay .sound-heading { grid-column: 1 / -1; margin: 0; font-size: 16px; }
+#restartOverlay { z-index: 20; text-align: center; }
+#restartOverlay .panel { width: min(440px,100%); }
+#restartOverlay #confirmRestart { background: #e4be75; color: #211a12; font-weight: 600; }
+#restartError { color: #f4ba9c; }
+#restartError:empty { display: none; }
 </style>
     </head>
     <body>
@@ -1148,6 +1176,13 @@ main { padding-top: 14px; }
                     </div>
                     <label for="reverbRoom">Reverb Room:</label>
                     <select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option value="chamber" selected>Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select>
+                    <div class="audio-options">
+                        <label><input id="minimumAudioLatency" type="checkbox"> Minimum Audio Latency (Chrome)</label>
+                        <p>Requests the smallest audio buffer in Chrome and other Chromium browsers, which may reduce latency but can cause audio glitches on some devices.</p>
+                        <label><input id="disableAudioCompressor" type="checkbox"> Disable Audio Compressor</label>
+                        <p>Bypasses the audio compressor to reduce processing latency, which may change the volume and increase the risk of distortion.</p>
+                        <p>Changing either option requires restarting the tool when you close Settings.</p>
+                    </div>
                 </div>
                 </div>
                 <div id="displayPane" class="settings-scroll" role="tabpanel" aria-labelledby="displayTab" hidden>
@@ -1188,16 +1223,28 @@ main { padding-top: 14px; }
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
                 <h2 id="resetTitle">Restore Defaults?</h2>
                 <p>This will reset the keyboard range, sound, display and MIDI settings, and disconnect MIDI.</p>
+                <p>If either audio latency option is enabled, the tool will also restart.</p>
                 <footer>
                     <button id="confirmReset" class="standard" type="button">Reset</button>
                     <button id="cancelReset" class="standard" type="button">Cancel</button>
                 </footer>
             </section>
         </div>
+        <div id="restartOverlay" class="overlay" hidden>
+            <section class="panel" role="dialog" aria-modal="true" aria-labelledby="restartTitle" aria-describedby="restartMessage">
+                <h2 id="restartTitle">Restart Required</h2>
+                <p id="restartMessage">The tool must restart to apply the audio setting change.</p>
+                <p id="restartError" role="alert"></p>
+                <footer>
+                    <button id="confirmRestart" class="standard" type="button">Restart</button>
+                    <button id="cancelRestart" class="standard" type="button">Cancel</button>
+                </footer>
+            </section>
+        </div>
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 1.1</p>
+                <p class="version">Version 1.2</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>English Concertina</b> is a web-based port of Englitina XL for iOS, simulating a 48-button English concertina using the original sampled instrument sounds.</p>
@@ -1406,10 +1453,17 @@ main { padding-top: 14px; }
                     <hr>
                     <h3>Settings</h3>
                     <p>Click the information (i) button to open the tabbed Settings dialog.</p>
-                    <p>The Sounds tab contains transposition, volume, reverb amount, and reverb room.</p>
+                    <p>The Sounds tab contains transposition, volume, reverb amount, reverb room, and audio latency options.</p>
                     <p>Adjust Reverb from 0% (dry sound) to 100% (reverberated sound only).</p>
                     <p>Choose Small Room, Large Room, Chamber, Hall, or Church to change the character of the reverb.</p>
                     <p>Chamber is the default and matches the original concertina reverb.</p>
+                    <p>Enable Minimum Audio Latency (Chrome) to request the smallest available audio buffer in Chrome and other Chromium browsers.</p>
+                    <p>Turn this option off if you hear audio glitches or dropouts.</p>
+                    <p>Enable Disable Audio Compressor to bypass the compressor and reduce its processing latency.</p>
+                    <p>Bypassing the compressor may change the playing volume, so reduce Volume if you hear distortion.</p>
+                    <p>Both options are off by default.</p>
+                    <p>Changing either option requires restarting the tool when you close Settings, and Cancel leaves the audio options unchanged.</p>
+                    <p>Restoring defaults also restarts the tool if either audio option was enabled.</p>
                     <p>The Display tab contains Labels and Show Ranges.</p>
                     <p>The MIDI tab contains the MIDI connection and playback settings.</p>
                     <p>Use Restore Defaults in the Defaults tab to reset all sound, display and MIDI settings, return to the Middle keyboard range, and disconnect MIDI.</p>
@@ -1421,7 +1475,7 @@ main { padding-top: 14px; }
       <h3>Playing with a MIDI Controller</h3>
       <p>In a browser that supports WebMIDI, connect a MIDI keyboard or wind controller, open the MIDI tab in Settings, and click Connect MIDI.</p>
       <p>Allow MIDI access if prompted, then select the MIDI input and input channel.</p>
-      <p>You can play your MIDI controller while any Settings tab is displayed to hear the effect of changes as you make them.</p>
+      <p>You can play your MIDI controller while any Settings tab is displayed to hear the effect of volume, transposition and reverb changes as you make them.</p>
       <p>Opening or closing Settings and switching between tabs does not stop sounding MIDI notes, but changing the MIDI input or channel does stop them.</p>
       <p>Computer keyboard and touch playing remain disabled while Settings is open.</p>
       <p>All 42 pitches from G3 through C7 (MIDI notes 55 through 96) are available simultaneously, regardless of the selected computer keyboard range.</p>
@@ -1597,7 +1651,9 @@ const notePointers = new Set();
 for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
 try {
-    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v1') || '{}');
+    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v2') || '{}');
+    $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
+    $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
     if ([
         'off', 'notes'
     ].includes(s.labels))
@@ -1617,15 +1673,24 @@ try {
 }
 catch (e) {
 }
+// Keep committed engine settings separate from the pending checkbox edit.
+const audioOptions = {
+    minimumAudioLatency: $('minimumAudioLatency').checked,
+    disableAudioCompressor: $('disableAudioCompressor').checked
+};
+const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('EnglishConcertina.settings.v1', JSON.stringify({
-            labels: $('labels').value, showRanges: $('showRanges').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value
+        localStorage.setItem('EnglishConcertina.settings.v2', JSON.stringify({
+            labels: $('labels').value, showRanges: $('showRanges').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, ...audioOptions
         }));
+        return true;
     }
     catch (e) {
+        return false;
     }
 }
+try { if (localStorage.getItem('EnglishConcertina.settings.v2') === null) save(); } catch (_) {}
 function note(i) {
     return notes[i];
 }
@@ -1708,9 +1773,13 @@ function engine() {
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C)
         throw Error('Web Audio is not supported.');
-    ctx = new C({
-        latencyHint: 'interactive'
-    });
+    const useMinimumLatency = chromiumAudio && audioOptions.minimumAudioLatency;
+    try {
+        ctx = new C({ latencyHint: useMinimumLatency ? 0 : 'interactive' });
+    } catch (error) {
+        if (!useMinimumLatency) throw error;
+        ctx = new C({ latencyHint: 'interactive' });
+    }
     master = ctx.createGain();
     master.gain.value = +$('volume').value / 100 * .42;
     dry = ctx.createGain();
@@ -1721,7 +1790,10 @@ function engine() {
     wet.connect(master);
     applyReverbRoom();
     applyReverb();
-    master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    if (audioOptions.disableAudioCompressor)
+        master.connect(ctx.destination);
+    else
+        master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
     ctx.addEventListener('statechange', () => {
         if (ctx.state !== 'running') { clear(); clearMidi(null,true); }
         renderMidiStatus();
@@ -1895,6 +1967,7 @@ function openPanel(id) {
     $(id).querySelector('button').focus();
 }
 function closePanel(id) {
+    if (id === 'settingsOverlay' && audioOptionsChanged()) { showRestart(); return; }
     $(id).hidden = true;
     inert(false);
     document.activeElement.blur();
@@ -1928,6 +2001,44 @@ for (const name of settingsTabs) {
 $('settings').onclick = () => { openPanel('settingsOverlay'); activateTab(activeSettingsTab,true); };
 $('help').onclick = () => openPanel('helpOverlay');
 $('closeSettings').onclick = () => closePanel('settingsOverlay');
+
+function audioOptionsChanged() {
+    return Object.keys(audioOptions).some(key => $(key).checked !== audioOptions[key]);
+}
+function showRestart() {
+    $('restartError').textContent = '';
+    $('settingsOverlay').inert = true;
+    $('restartOverlay').hidden = false;
+    $('cancelRestart').focus();
+}
+function closeRestart() {
+    for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+    $('restartOverlay').hidden = true;
+    $('settingsOverlay').inert = false;
+    $('closeSettings').focus();
+}
+$('cancelRestart').onclick = closeRestart;
+$('restartOverlay').addEventListener('click', e => {
+    if (e.target === $('restartOverlay')) closeRestart();
+});
+$('restartOverlay').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    (document.activeElement === $('confirmRestart') ? $('cancelRestart') : $('confirmRestart')).focus();
+});
+$('confirmRestart').onclick = () => {
+    if ($('restartOverlay').hidden || !audioOptionsChanged()) return;
+    const previous = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) audioOptions[key] = $(key).checked;
+    if (!save()) {
+        Object.assign(audioOptions, previous);
+        $('restartError').textContent = 'Unable to save settings in this browser. Cancel and check your browser storage settings.';
+        return;
+    }
+    clear();
+    clearMidi(null,true);
+    location.reload();
+};
 function closeReset() {
     $('resetOverlay').hidden = true;
     $('settingsOverlay').inert = false;
@@ -1960,12 +2071,26 @@ $('confirmReset').onclick = () => {
     $('reverbRoom').value = 'chamber';
     $('labels').value = 'notes';
     $('showRanges').value = 'enabled';
+    const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
+    const previousAudioOptions = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) {
+        audioOptions[key] = false;
+        $(key).checked = false;
+    }
     if (master) master.gain.setTargetAtTime(.75 * .42, ctx.currentTime, .015);
     if (ctx) applyReverbRoom();
     applyReverb();
-    save();
+    const saved = save();
     render();
     closeReset();
+    if (restartNeeded) {
+        if (saved) location.reload();
+        else {
+            Object.assign(audioOptions, previousAudioOptions);
+            for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+            alert('Unable to save audio defaults in this browser. The previous audio options remain active.');
+        }
+    }
 };
 $('closeHelp').onclick = () => closePanel('helpOverlay');
 $('labels').onchange = $('showRanges').onchange = () => {
@@ -2012,7 +2137,9 @@ for (const type of [
 window.addEventListener('keydown', e => {
     if (e.code === 'Escape') {
         clear();
-        if (!$('resetOverlay').hidden)
+        if (!$('restartOverlay').hidden)
+            closeRestart();
+        else if (!$('resetOverlay').hidden)
             closeReset();
         else if (!$('helpOverlay').hidden)
             closePanel('helpOverlay');
@@ -2148,7 +2275,7 @@ function noteToMidi(n) {
 }
 const midiPitchNames = new Map(names.map(n => [noteToMidi(n),n]));
 const midiDefaults = Object.freeze({inputId:'', channel:0, expression:'velocity', bend:2});
-const midiStorageKey = 'EnglishConcertina.web.midi.settings.v1';
+const midiStorageKey = 'EnglishConcertina.web.midi.settings.v2';
 const midiModes = new Set(['velocity','max','cc2','cc11','cc7','cc74','aftertouch']);
 let midiSettings = {...midiDefaults};
 try {
