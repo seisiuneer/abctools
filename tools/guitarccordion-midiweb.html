@@ -75,8 +75,7 @@ dialog{width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 .chord-bank button{position:relative}
 .chord-key{position:absolute;bottom:5px;right:7px;font-size:clamp(8px,1.2vw,10px);line-height:1;font-weight:500;opacity:.65;pointer-events:none}
 .chord-bank.hide-labels .chord-key{visibility:hidden}
-@media(max-width:500px){.chord-bank:not(.hide-labels) button{padding-right:12px}}
-@media(orientation:landscape) and (max-height:550px){.chord-bank:not(.hide-labels) button{padding-right:12px}.chord-key{bottom:3px;right:5px;font-size:8px}}
+@media(orientation:landscape) and (max-height:550px){.chord-key{bottom:3px;right:5px;font-size:8px}}
 /* Mobile: suppress native touch callouts and selection; iOS zoom is blocked separately below. */
 body.is-mobile-touch,body.is-mobile-touch *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
 body.is-mobile-touch{touch-action:manipulation;}
@@ -951,6 +950,19 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 #unsupportedOverlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:#000;overflow:auto}
 #unsupportedOverlay section{width:min(520px,100%);max-height:100%;overflow:auto;text-align:center;background:#29251f;border:1px solid #806d54;border-radius:12px;padding:20px}
 #unsupportedOverlay a{color:#8ed6ff}
+/* Phone chord controls: equal touch heights, including Stop and Free Strum.
+   The existing layout measurement reserves the space before sizing the grid. */
+body.is-phone .chord-panel{--playing-control-height:44px;--performance-control-min:44px;--playing-control-font:13px}
+body.is-phone .chord-panel :is(#strumMode,#tempoButton,#chordSet,#stopPlaying,#manualStrums button){font-size:var(--playing-control-font)}
+body.is-phone .chord-panel #manageChordSets{flex:0 0 var(--playing-control-height);width:var(--playing-control-height);min-width:var(--playing-control-height)}
+body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button){box-sizing:border-box;height:var(--playing-control-height);min-height:var(--playing-control-height);max-height:var(--playing-control-height);flex-shrink:0;padding:0 2px;line-height:1.2;text-align:center}
+@media(orientation:landscape) and (max-height:550px){
+ body.is-phone .chord-panel{--playing-control-height:32px;--performance-control-min:32px;--playing-control-font:12px}
+}
+/* Very short phone windows need the original compact top-control height. */
+@media(orientation:landscape) and (max-height:400px){
+ body.is-phone .chord-panel{--playing-control-height:28px;--performance-control-min:28px;--playing-control-gap:3px}
+}
 </style>
 </head>
 <body>
@@ -1091,7 +1103,7 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
 </div>
 <div id="settingsPaneSound" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabSound" hidden>
-<div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="100" value="75"><output id="volumeValue"></output></div>
+<div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="125" value="75"><output id="volumeValue"></output></div>
 <div class="setting"><label for="guitarVolume">Guitar Volume</label><input id="guitarVolume" type="range" min="0" max="100" value="80"><output id="guitarVolumeValue"></output></div>
 <div class="setting"><label for="reedVolume">Melody Volume</label><input id="reedVolume" type="range" min="0" max="100" value="65"><output id="reedVolumeValue"></output></div>
 <div class="setting"><label for="countInVolume">Count-in Volume</label><input id="countInVolume" type="range" min="0" max="100" step="1" value="60"><output id="countInVolumeValue" for="countInVolume">60%</output></div>
@@ -1570,6 +1582,8 @@ body.midiweb-unsupported > :not(#unsupportedOverlay){display:none!important}
 <p>This changes only the appearance, not the sound or playing layout.</p>
 <h4>Sound Tab</h4>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
+<p>Master Volume can be increased to 125% if additional volume is needed.</p>
+<p>Reduce Master Volume if you hear audio distortion.</p>
 <p>Use <span class="setting-name">Count-in Volume</span> to adjust the audible ABC count-in from 0% (silent) to 100%, with a default of 60%.</p>
 <p>Setting it to 0% silences the clicks without removing the count-in time.</p>
 <p>While playing, use <span class="setting-name">Shift+Up Arrow</span> and <span class="setting-name">Shift+Down Arrow</span> to raise or lower <span class="setting-name">Melody Volume</span>.</p>
