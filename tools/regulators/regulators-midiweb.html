@@ -197,7 +197,7 @@ body:has(#boardFrame[data-orientation="vertical"]) #settingsOverlay .panel,#sett
 @media(min-width:1160px){.midi-diagram-hint{display:none}}
 /* Preview the current MIDI assignment draft without applying it. */
 #settingsOverlay .panel footer{flex-wrap:wrap;align-items:center}
-#closeSettings,#closeAssignmentPreview{width:140px;max-width:100%;min-height:38px}
+#closeSettings,#closeHelp,#closeAssignmentPreview{width:140px;max-width:100%;min-height:38px}
 #previewAssignments{min-height:38px}
 #previewAssignments:disabled{opacity:.45;cursor:default}
 #assignmentPreviewOverlay{z-index:16}
@@ -212,7 +212,7 @@ body:has(#boardFrame[data-orientation="vertical"]) #settingsOverlay .panel,#sett
 #assignmentPreviewRange,#assignmentPreviewHint{text-align:center;color:#d7c9b4;font-size:13px}
 #assignmentPreviewOverlay .midi-piano-legend{justify-content:center}
 #assignmentPreviewScroll:focus-visible{outline-offset:-3px}
-@media(max-width:360px){#settingsOverlay .panel footer{gap:6px}#closeSettings{width:110px}#previewAssignments{font-size:14px;padding-inline:8px}}
+@media(max-width:360px){#settingsOverlay .panel footer{gap:6px}#closeSettings,#closeHelp{width:110px}#previewAssignments{font-size:14px;padding-inline:8px}}
 /* MIDIWeb-only browser gate. */
 #unsupportedOverlay{z-index:40;text-align:center}
 #unsupportedOverlay .panel{width:min(520px,100%)}
@@ -224,11 +224,65 @@ main #settings{position:absolute;right:max(10px,env(safe-area-inset-right));bott
 @media(max-width:360px){main #settings{width:78px}}
 @media(orientation:landscape) and (max-height:550px){main #settings{padding:4px 10px} }
 @media(orientation:landscape) and (max-height:550px) and (min-width:401px){main #settings{width:116px}}
+
+/* Performance mode: a layout-only toggle, independent of browser fullscreen. */
+body{--performance-width:57px;--performance-height:44px;--performance-right:max(10px,env(safe-area-inset-right,0px));--performance-gap:8px;--header-extra:4px}
+header{min-height:58px;padding-inline:calc(var(--performance-right) + var(--performance-width) + var(--performance-gap) + 120px + 8px)}
+header #help{right:calc(var(--performance-right) + var(--performance-width) + var(--performance-gap))}
+header #performanceToggle{position:absolute;top:50%;right:var(--performance-right);transform:translateY(-50%);width:var(--performance-width);height:var(--performance-height);min-height:44px;padding:0;display:grid;place-items:center;background:#393229;color:#f5ecdc;border:1px solid #89755a;border-radius:7px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#performanceToggle svg{width:23px;height:23px;pointer-events:none}
+@media(hover:hover){#performanceToggle:hover{background:#4e4335}}
+.board-frame{width:min(100%,480px,calc(max(100px,100dvh - 209px - var(--header-extra))*2/3))}
+.board-frame[data-orientation="right"],.board-frame[data-orientation="left"]{width:min(100%,720px,calc(max(100px,100dvh - 209px - var(--header-extra))*3/2))}
+@media(orientation:landscape) and (max-height:550px){
+ body{--header-extra:16px}
+ header{min-height:54px}
+ .board-frame{width:min(100%,480px,calc(max(100px,100dvh - 151px - var(--header-extra))*2/3))}
+ .board-frame[data-orientation="right"],.board-frame[data-orientation="left"]{width:min(100%,720px,calc(max(100px,100dvh - 151px - var(--header-extra))*3/2))}
+}
+/* On narrow screens put the title below the three header controls. */
+@media(max-width:580px){
+ body{--header-extra:28px}
+ header{min-height:82px;padding:54px 8px 4px}
+ header .tip,header #help,header #performanceToggle{top:6px;transform:none}
+ header .tip,header #help{height:44px;display:grid;place-items:center;padding:4px}
+ header #performanceToggle{width:44px}
+ body{--performance-width:44px;--performance-gap:6px}
+}
+@media(max-width:580px) and (orientation:landscape) and (max-height:550px){body{--header-extra:44px}}
+
+/* Performance controls share a fixed, safe-area-aware top-right row. */
+header #performanceSettings,header #performanceAllNotesOff{display:none;position:absolute;width:var(--performance-width);height:44px;min-height:44px;padding:0;background:#393229;color:#f5ecdc;border:1px solid #89755a;border-radius:7px;-webkit-tap-highlight-color:transparent}
+#performanceSettings svg,#performanceAllNotesOff svg{width:23px;height:23px;pointer-events:none}
+@media(hover:hover){#performanceSettings:hover,#performanceAllNotesOff:hover{background:#4e4335}}
+body.performance-view{--performance-top:max(6px,env(safe-area-inset-top,0px));--performance-bottom:max(8px,env(safe-area-inset-bottom,0px));--performance-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--performance-layout-top:max(8px,var(--performance-top))}
+body.performance-view.performance-controls-above{--performance-layout-top:calc(var(--performance-top) + 44px + 8px)}
+body.performance-view header{position:fixed;inset:0 0 auto;z-index:4;min-height:0;height:0;padding:0;background:transparent;pointer-events:none}
+body.performance-view header > :not(#performanceToggle):not(#performanceSettings):not(#performanceAllNotesOff),body.performance-view main > :not(#boardFrame){display:none!important}
+body.performance-view header #performanceToggle,body.performance-view header #performanceSettings,body.performance-view header #performanceAllNotesOff{top:var(--performance-top);transform:none;pointer-events:auto}
+body.performance-view header #performanceSettings{right:calc(var(--performance-right) + var(--performance-width) + var(--performance-gap));display:grid;place-items:center}
+body.performance-view header #performanceAllNotesOff:not([hidden]){right:calc(var(--performance-right) + 2 * (var(--performance-width) + var(--performance-gap)));display:grid;place-items:center}
+body.performance-view main{flex:0 0 auto;width:100%;height:100dvh;min-height:0;gap:0;padding:var(--performance-layout-top) var(--performance-side) var(--performance-bottom)}
+body.performance-view .board-frame{width:min(100%,calc(max(1px,100dvh - var(--performance-layout-top) - var(--performance-bottom))*2/3))}
+body.performance-view .board-frame[data-orientation="right"],body.performance-view .board-frame[data-orientation="left"]{width:min(100%,calc(max(1px,100dvh - var(--performance-layout-top) - var(--performance-bottom))*3/2))}
+
+/* Balance the Instructions footer and give the short Settings tabs breathing room. */
+#helpOverlay .panel{--help-footer-gap:20px;padding-bottom:var(--help-footer-gap)}
+#helpOverlay .panel footer{margin-top:var(--help-footer-gap)}
+#settingsOverlay #displayPane{padding-block:12px}
+#settingsOverlay #displayPane .settings-grid{row-gap:26px}
+#settingsOverlay #defaultsPane p{margin-bottom:26px}
+@media(max-width:360px), (orientation:landscape) and (max-height:550px){
+ #helpOverlay .panel{--help-footer-gap:14px}
+ #settingsOverlay #displayPane{padding-block:8px}
+ #settingsOverlay #displayPane .settings-grid{row-gap:16px}
+ #settingsOverlay #defaultsPane p{margin-bottom:20px}
+}
 </style>
 </head>
 <body>
 <div id="unsupportedOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="unsupportedTitle"><h2 id="unsupportedTitle">Unsupported Browser</h2><p>This version is only for the MIDIWeb browser iOS app.</p><p id="unsupportedDetail" hidden>MIDI support is unavailable in this instance of MIDIWeb.</p><p><a id="standardVersion" href="https://michaeleskin.com/tools/regulators/regulators.html">Open the standard version of Regulators</a></p></section></div>
-<header><a class="tip standard" href="https://michaeleskin.com/tipjars.html">Donate</a><h1>Regulators</h1><button id="midiMainStatus" type="button" title="Open MIDI Settings" hidden></button><button id="help" class="standard">Instructions</button></header>
+<header><a class="tip standard" href="https://michaeleskin.com/tipjars.html">Donate</a><h1>Regulators</h1><button id="midiMainStatus" type="button" title="Open MIDI Settings" hidden></button><button id="help" class="standard">Instructions</button><button id="performanceAllNotesOff" class="standard" type="button" title="All Notes Off" aria-label="All Notes Off" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5zM16 9l6 6m0-6-6 6"/></svg></button><button id="performanceSettings" class="standard" type="button" title="Settings" aria-label="Open Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.09a2 2 0 0 1 1 1.73v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.73l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="performanceToggle" class="standard" type="button" title="Enter Performance Mode" aria-label="Enter Performance Mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"/><circle cx="12" cy="12" r="3.5"/></svg></button></header>
 <main><div id="boardFrame" class="board-frame" data-orientation="vertical"><div id="board" class="board" aria-label="Uilleann pipe regulator keyboard">
 <button id="drone" class="board-btn" style="left:4.0625%;top:1.25%;width:20.3125%;height:13.541667%" aria-label="Toggle drones" aria-pressed="false"><img src="regulators-assets/drone_off.png" alt=""></button>
 <button id="mode" class="board-btn" style="left:4.6875%;top:26.6667%;width:18.75%;height:9.375%" aria-label="Switch playing mode"><img src="regulators-assets/1regbutton_60_45.png" alt=""></button>
@@ -271,11 +325,19 @@ main #settings{position:absolute;right:max(10px,env(safe-area-inset-right));bott
 <div id="alertOverlay" class="overlay" hidden><section class="panel" role="alertdialog" aria-modal="true" aria-labelledby="alertTitle" aria-describedby="alertMessage"><h2 id="alertTitle">Alert</h2><p id="alertMessage"></p><footer><button id="alertOK" class="standard" type="button">OK</button></footer></section></div>
 <div id="resetOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="resetTitle"><h2 id="resetTitle">Restore Defaults?</h2><p>This will reset all settings and disconnect MIDI.</p><footer><button id="confirmReset" class="standard" type="button">Reset</button><button id="cancelReset" class="standard" type="button">Cancel</button></footer></section></div>
 <div id="helpOverlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><h2 id="helpTitle">Instructions</h2>
-<p class="version">Version 1.3 (MIDIWeb)</p>
+<p class="version">Version 1.4 (MIDIWeb)</p>
 <div class="help-scroll">
 <h3>Introduction</h3>
 <p><b>Regulators</b> simulates the drones and the tenor, baritone, and bass regulators of a full set of Irish Uilleann pipes in five keys: D, C#, C, B, and Bb.</p>
 <p>All drone and regulator sounds are sampled from actual instruments.</p>
+<hr>
+<h3>Performance Mode</h3>
+<p>Tap the Performance Mode button in the upper-right corner to maximize the instrument and hide the surrounding text and controls.</p>
+<p>The instrument stays centered, and all playing controls remain available.</p>
+<p>Tap the gear button to open Settings without leaving Performance Mode.</p>
+<p>When MIDI is connected, tap the crossed-out speaker button to stop all drones and regulators.</p>
+<p>Tap the Performance Mode button again to return to the normal view.</p>
+<p>Press Escape on a computer keyboard to exit Performance Mode when no dialog is open.</p>
 <hr>
 <h3>Playing the Drones</h3>
 <p>Tap the drone puck to turn the drones on or off.</p>
@@ -497,11 +559,17 @@ main #settings{position:absolute;right:max(10px,env(safe-area-inset-right));bott
 <p>Each assignment must use a different whole number from 0 to 127.</p>
 <p>Click Restore Default Assignments and confirm, then click Apply Assignments and confirm to return to the layout shown above.</p>
 <p>Your assignments and MIDI input preferences are saved, but you must click Connect MIDI each time you open the tool.</p>
-<p>Click All Notes Off at the bottom of the playing screen to stop all drones and regulators.</p>
+<p>Click All Notes Off at the bottom of the playing screen or tap the crossed-out speaker button in Performance Mode to stop all drones and regulators.</p>
 <hr>
 <h3>iOS Notes</h3>
 <p>This version requires the MIDIWeb browser app for iOS and does not run in Safari or other browsers.</p>
 <p>For other browsers, use the <a href="https://michaeleskin.com/tools/regulators/regulators.html">standard version of Regulators</a>.</p>
+<p>The following advice applies when using the standard version in Safari.</p>
+<p>If the sound stops working after switching to another app and returning to Safari, force-quit Safari using the app switcher, then relaunch Safari and tap Enable Playback again if prompted.</p>
+<p>This should restore the sound and is a workaround for a well-known bug in Safari on iOS and iPadOS that affects browser-based musical instruments and other tools that use Web Audio.</p>
+<p>If the instrument becomes sluggish or there is a noticeable delay between touching the playing surface and hearing a note, completely quit Safari using the app switcher, then reopen Safari and return to Regulators.</p>
+<p>Simply reloading the page may not resolve the issue.</p>
+<p>If you experience similar audio problems in MIDIWeb, try completely quitting and reopening MIDIWeb using the app switcher.</p>
 <hr>
 <div class="about"><h3>About</h3>
 <p>This tool was created by <a href="https://michaeleskin.com">Michael Eskin</a></p>
@@ -838,6 +906,37 @@ window.addEventListener('keydown',e=>{
     items[index<0?(e.shiftKey?items.length-1:0):(index+(e.shiftKey?items.length-1:1))%items.length].focus();
 },true);
 $('enable').onclick=()=>{if(iosStartupPending&&!audioTask){configureSession();ensureAudio()}};
+
+// Keep the board centered, reserving a top strip only when the centered board would overlap the controls.
+function fitPerformanceView(){
+    if(!document.body.classList.contains('performance-view'))return;
+    const main=document.querySelector('main'),frame=$('boardFrame'),leftmost=($('performanceAllNotesOff').hidden?$('performanceSettings'):$('performanceAllNotesOff')).getBoundingClientRect(),exit=$('performanceToggle').getBoundingClientRect();
+    const style=getComputedStyle(main),side=parseFloat(style.paddingLeft)||0,bottom=parseFloat(style.paddingBottom)||0;
+    const top=Math.max(8,exit.top),height=main.clientHeight,width=main.clientWidth;
+    const ratio=frame.dataset.orientation==='vertical'?2/3:3/2;
+    const boardWidth=Math.min(Math.max(0,width-2*side),Math.max(0,height-top-bottom)*ratio),boardHeight=boardWidth/ratio;
+    const bounds=main.getBoundingClientRect();
+    const right=bounds.left+(width+boardWidth)/2;
+    const upper=bounds.top+top+(height-top-bottom-boardHeight)/2;
+    const overlaps=right+8>leftmost.left&&upper<exit.bottom+8;
+    document.body.classList.toggle('performance-controls-above',overlaps);
+}
+// Release pointer-owned notes before moving their coordinate system; preserve keyboard and MIDI voices and drones.
+function setPerformanceView(on){
+    if(!primaryPanelAvailable())return;
+    for(const id of [...pointers]){release(id);pointers.delete(id);try{if(board.hasPointerCapture(id))board.releasePointerCapture(id)}catch(e){}}
+    document.body.classList.toggle('performance-view',on);
+    if(on)fitPerformanceView();else document.body.classList.remove('performance-controls-above');
+    const button=$('performanceToggle'),label=on?'Exit Performance Mode':'Enter Performance Mode';
+    button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',label);button.title=label;
+}
+$('performanceToggle').onclick=e=>{setPerformanceView(!document.body.classList.contains('performance-view'));if(e.detail>0)$('performanceToggle').blur()};
+$('performanceSettings').onclick=()=>openSettings(settingsTab,'performanceSettings');
+window.addEventListener('resize',fitPerformanceView);
+if(window.visualViewport)window.visualViewport.addEventListener('resize',fitPerformanceView);
+if(typeof ResizeObserver==='function')new ResizeObserver(fitPerformanceView).observe(document.querySelector('main'));
+new MutationObserver(fitPerformanceView).observe($('boardFrame'),{attributes:true,attributeFilter:['data-orientation']});
+
 $('drone').onclick=()=>toggleDrone();$('mode').onclick=switchMode;$('settings').onclick=()=>openSettings();$('closeSettings').onclick=()=>finishSettings(true);$('help').onclick=()=>openPanel('helpOverlay');$('closeHelp').onclick=()=>closePanel('helpOverlay','help');
 function closeMidiDiagram(){$('midiDiagramOverlay').hidden=true;$('helpOverlay').inert=false;$('enlargeMidiDiagram').focus({preventScroll:true})}
 $('enlargeMidiDiagram').onclick=()=>{$('helpOverlay').inert=true;$('midiDiagramOverlay').hidden=false;$('closeMidiDiagram').focus()};$('closeMidiDiagram').onclick=closeMidiDiagram;
@@ -854,7 +953,7 @@ function suppressSlashSearch(e){
 }
 window.addEventListener('keydown',suppressSlashSearch,{capture:true,passive:false});
 window.addEventListener('keypress',suppressSlashSearch,{capture:true,passive:false});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('alertOverlay').hidden){e.preventDefault();closeToolAlert();return}if(!$('assignmentConfirmOverlay').hidden){e.preventDefault();closeAssignmentConfirm(false);return}if(!$('assignmentPreviewOverlay').hidden){e.preventDefault();closeAssignmentPreview();return}if(!$('midiDiagramOverlay').hidden){closeMidiDiagram();return}if(!$('resetOverlay').hidden){cancelReset();return}if(!$('helpOverlay').hidden)closePanel('helpOverlay','help');else if(!$('settingsOverlay').hidden&&!loading)finishSettings(false);return}if(e.repeat||loading||!active||iosStartupPending||!$('settingsOverlay').hidden||!$('helpOverlay').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=keyboardKey(e);if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleDrone();return}let id=keyboard[k];if(!id)return;if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();if(S.mode===2){if(id[0]==='s')return;id=(id[0]==='t'?'l':'r')+id[1]}e.preventDefault();keyOwners.set(k,id);queueHit('key:'+k,id,true)});window.addEventListener('keyup',e=>{const k=keyboardKey(e);if(keyOwners.has(k)){release('key:'+k);keyOwners.delete(k)}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('alertOverlay').hidden){e.preventDefault();closeToolAlert();return}if(!$('assignmentConfirmOverlay').hidden){e.preventDefault();closeAssignmentConfirm(false);return}if(!$('assignmentPreviewOverlay').hidden){e.preventDefault();closeAssignmentPreview();return}if(!$('midiDiagramOverlay').hidden){closeMidiDiagram();return}if(!$('resetOverlay').hidden){cancelReset();return}if(!$('helpOverlay').hidden)closePanel('helpOverlay','help');else if(!$('settingsOverlay').hidden&&!loading)finishSettings(false);else if(document.body.classList.contains('performance-view')&&primaryPanelAvailable()){e.preventDefault();setPerformanceView(false);$('performanceToggle').focus({preventScroll:true})}return}if(e.repeat||loading||!active||iosStartupPending||!$('settingsOverlay').hidden||!$('helpOverlay').hidden||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=keyboardKey(e);if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggleDrone();return}let id=keyboard[k];if(!id)return;if(document.activeElement instanceof HTMLButtonElement)document.activeElement.blur();if(S.mode===2){if(id[0]==='s')return;id=(id[0]==='t'?'l':'r')+id[1]}e.preventDefault();keyOwners.set(k,id);queueHit('key:'+k,id,true)});window.addEventListener('keyup',e=>{const k=keyboardKey(e);if(keyOwners.has(k)){release('key:'+k);keyOwners.delete(k)}});
 function deactivate(){active=false;pointers.clear();stopAll();save()}
 window.addEventListener('blur',()=>{pointers.clear();stopRegs()});window.addEventListener('pagehide',deactivate);document.addEventListener('visibilitychange',()=>{if(document.hidden)deactivate();else{active=true;configureSession();if(ready&&ctx.state!=='running'){ready=false;updateStatus()}else if(ready)requestWake()}});window.addEventListener('pageshow',()=>{active=!document.hidden});
 // MIDI connection and assignment editor.
@@ -890,6 +989,8 @@ function renderMidiStatus(){
     $('midiConnect').textContent=midiConnecting?'Cancel MIDI Connection':midiAccess?'Disconnect MIDI':'Connect MIDI';$('midiConnect').disabled=loading||!midiSupported();
     $('midiResume').hidden=!paused||!!audioTask||loading;$('midiMainStatus').hidden=!connected;$('allNotesOff').hidden=!connected;
     $('midiMainStatus').textContent='● MIDI connected · '+channel+(paused?' · Audio paused':'');
+    const panic=$('performanceAllNotesOff');
+    if(panic.hidden===connected){panic.hidden=!connected;fitPerformanceView()}
 }
 function clearMidiSounds(){clearMidiRegs();if(droneOrigin)stopDrone();updateStatus()}
 function detachMidiInput(){if(midiInput)midiInput.onmidimessage=null;midiInput=null;clearMidiSounds()}
@@ -1099,7 +1200,7 @@ $('restoreAssignments').onclick=()=>showAssignmentConfirm('Restore Default Assig
 $('midiConnect').onclick=()=>midiAccess||midiConnecting?disconnectMidi():connectMidi();$('midiResume').onclick=()=>{midiError='';ensureAudio();renderMidiStatus()};
 $('midiInput').onchange=()=>{S.midiInputId=$('midiInput').value;midiError='';save();refreshMidiInputs()};
 $('midiChannel').onchange=()=>{clearMidiSounds();S.midiChannel=Number($('midiChannel').value);save();renderMidiStatus()};
-$('midiMainStatus').onclick=()=>openSettings('midi','midiMainStatus');$('allNotesOff').onclick=()=>{pointers.clear();stopAll();updateStatus()};
+$('midiMainStatus').onclick=()=>openSettings('midi','midiMainStatus');$('performanceAllNotesOff').onclick=$('allNotesOff').onclick=()=>{pointers.clear();stopAll();updateStatus()};
 $('reverbRoom').onchange=()=>{S.reverbRoom=normalizeRoom($('reverbRoom').value);save();if(ctx)applyReverbRoom()};
 for(let i=1;i<=16;i++)$('midiChannel').append(new Option('Channel '+i,String(i)));
 buildAssignments();rebuildMapping();populateMapping();$('midiChannel').value=String(S.midiChannel);refreshMidiInputs();
