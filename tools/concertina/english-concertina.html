@@ -1108,6 +1108,66 @@ main { padding-top: 14px; }
 #restartOverlay #confirmRestart { background: #e4be75; color: #211a12; font-weight: 600; }
 #restartError { color: #f4ba9c; }
 #restartError:empty { display: none; }
+
+/* Performance Mode: presentation only, independent of browser fullscreen. */
+body {
+    --performance-button-width: 57px;
+    --performance-button-right: max(10px, env(safe-area-inset-right, 0px));
+    --performance-button-gap: 8px;
+    --performance-top: max(6px, env(safe-area-inset-top, 0px));
+    --performance-side: max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --performance-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    --normal-header-extra: 4px;
+}
+header { min-height: 58px; padding-inline: calc(var(--performance-button-right) + var(--performance-button-width) + var(--performance-button-gap) + 128px); }
+header #help { right: calc(var(--performance-button-right) + var(--performance-button-width) + var(--performance-button-gap)); }
+header #performanceToggle {
+    position: absolute; top: 50%; right: var(--performance-button-right); transform: translateY(-50%);
+    width: var(--performance-button-width); height: 44px; min-height: 44px; padding: 0;
+    display: grid; place-items: center; background: #393229; color: #f5ecdc;
+    border: 1px solid #89755a; border-radius: 7px; -webkit-tap-highlight-color: transparent;
+}
+#performanceToggle svg { width: 23px; height: 23px; pointer-events: none; }
+@media (hover:hover) { #performanceToggle:hover { background: #4e4335; } }
+#instrument { width: min(100%, 1024px, calc(max(100px, 100dvh - 169px - var(--normal-header-extra)) * 4 / 3)); }
+@media (orientation:landscape) and (max-height:550px) {
+    body { --normal-header-extra: 16px; }
+    header { min-height: 54px; }
+}
+@media (max-height:450px) {
+    #instrument { width: min(100%, 1024px, calc(max(100px, 100dvh - 143px - var(--normal-header-extra)) * 4 / 3)); }
+}
+/* The title gets its own row when the three top controls cannot fit alongside it. */
+@media (max-width:660px) {
+    body { --performance-button-width: 44px; --performance-button-gap: 6px; --normal-header-extra: 34px; }
+    header { min-height: 88px; padding: calc(var(--performance-top) + 48px) 8px 4px; }
+    header .tip, header #help, header #performanceToggle { top: var(--performance-top); transform: none; }
+    header .tip, header #help { height: 44px; display: grid; place-items: center; padding: 4px; }
+}
+@media (max-width:660px) and (orientation:landscape) and (max-height:550px) {
+    body { --normal-header-extra: 50px; }
+}
+/* Use the full viewport unless the centered instrument would meet the exit button. */
+body.performance-view {
+    --performance-layout-top: max(8px, var(--performance-top));
+}
+body.performance-view.performance-controls-above {
+    --performance-layout-top: calc(var(--performance-top) + 44px + 8px);
+}
+body.performance-view header {
+    position: fixed; inset: 0 0 auto; z-index: 4;
+    min-height: 0; height: 0; padding: 0; background: transparent; pointer-events: none;
+}
+body.performance-view header > :not(#performanceToggle),
+body.performance-view main > :not(#instrument) { display: none !important; }
+body.performance-view header #performanceToggle { top: var(--performance-top); transform: none; pointer-events: auto; }
+body.performance-view main {
+    flex: 0 0 auto; width: 100%; height: 100dvh; min-height: 0; gap: 0;
+    padding: var(--performance-layout-top) var(--performance-side) var(--performance-bottom);
+}
+body.performance-view #instrument {
+    width: min(100%, calc(max(1px, 100dvh - var(--performance-layout-top) - var(--performance-bottom)) * 4 / 3));
+}
 </style>
     </head>
     <body>
@@ -1116,6 +1176,7 @@ main { padding-top: 14px; }
             <h1>English Concertina</h1>
             <button id="midiMainStatus" type="button" title="Open MIDI Settings" hidden></button>
             <button id="help" class="standard">Instructions</button>
+            <button id="performanceToggle" class="standard" type="button" title="Enter Performance Mode" aria-label="Enter Performance Mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"/><circle cx="12" cy="12" r="3.5"/></svg></button>
         </header>
         <main>
             <div id="instrument" aria-label="48-button English concertina" data-labels="notes" data-show-ranges="enabled">
@@ -1244,11 +1305,19 @@ main { padding-top: 14px; }
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 1.2</p>
+                <p class="version">Version 1.3</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>English Concertina</b> is a web-based port of Englitina XL for iOS, simulating a 48-button English concertina using the original sampled instrument sounds.</p>
                     <p>Play using a computer keyboard, mouse, touchscreen, or MIDI keyboard or wind controller.</p>
+                    <hr>
+                    <h3>Performance Mode</h3>
+                    <p>Tap the Performance Mode button in the upper-right corner to maximize the instrument and hide the title, Instructions, and other non-playing controls and text.</p>
+                    <p>The note buttons, keyboard range selection, and MIDI playing remain available in Performance Mode.</p>
+                    <p>The Controls (i) button remains available in Performance Mode so you can change settings without leaving the performance view.</p>
+                    <p>Tap the same button again to return to the normal view.</p>
+                    <p>The instrument uses the full available height whenever possible and moves below the Performance Mode button only when needed to avoid overlap.</p>
+                    <p>Performance Mode changes the page layout without entering the browser's native fullscreen mode.</p>
                     <hr>
                     <h3>Computer Keyboard</h3>
                     <p>Each hand uses four computer keys per row to match the four buttons in each instrument row.</p>
@@ -2000,6 +2069,58 @@ for (const name of settingsTabs) {
 }
 $('settings').onclick = () => { openPanel('settingsOverlay'); activateTab(activeSettingsTab,true); };
 $('help').onclick = () => openPanel('helpOverlay');
+// Test the hypothetical full-height, centered layout, not the current reduced layout.
+// This prevents repeated switching when the viewport is near the collision boundary.
+function updatePerformanceLayout() {
+    const body = document.body;
+    if (!body.classList.contains('performance-view')) return;
+    const main = instrument.parentElement;
+    const area = main.getBoundingClientRect();
+    const button = $('performanceToggle').getBoundingClientRect();
+    const style = getComputedStyle(main);
+    const left = parseFloat(style.paddingLeft);
+    const right = parseFloat(style.paddingRight);
+    const bottom = parseFloat(style.paddingBottom);
+    const top = Math.max(8, button.top - area.top);
+    const width = Math.min(Math.max(0, area.width - left - right), Math.max(0, area.height - top - bottom) * 4 / 3);
+    const height = width * 3 / 4;
+    const x = area.left + left + (area.width - left - right - width) / 2;
+    const y = area.top + top + (area.height - top - bottom - height) / 2;
+    const gap = 8;
+    const collides = x + width > button.left - gap && x < button.right + gap &&
+        y + height > button.top - gap && y < button.bottom + gap;
+    body.classList.toggle('performance-controls-above', collides);
+}
+window.addEventListener('resize', updatePerformanceLayout);
+// Dynamic browser chrome and safe-area changes can resize the viewport independently.
+if (typeof ResizeObserver !== 'undefined') {
+    const performanceLayoutObserver = new ResizeObserver(updatePerformanceLayout);
+    performanceLayoutObserver.observe($('instrument').parentElement);
+    performanceLayoutObserver.observe($('performanceToggle'));
+}
+// Switch layout without changing audio settings, keyboard voices or MIDI voices.
+function setPerformanceView(on) {
+    if (blocked() || !$('loadOverlay').hidden || !$('enableOverlay').hidden || !$('resetOverlay').hidden || !$('restartOverlay').hidden)
+        return;
+    // End only pointer-driven notes/bellows before moving their playing surface.
+    for (const pointerId of new Set([...notePointers])) {
+        releasePointer({pointerId});
+        try { if (instrument.hasPointerCapture(pointerId)) instrument.releasePointerCapture(pointerId); } catch (_) {}
+    }
+    document.body.classList.toggle('performance-view', on);
+    if (on) updatePerformanceLayout();
+    else document.body.classList.remove('performance-controls-above');
+    const button = $('performanceToggle');
+    const label = on ? 'Exit Performance Mode' : 'Enter Performance Mode';
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+}
+$('performanceToggle').onclick = e => {
+    setPerformanceView(!document.body.classList.contains('performance-view'));
+    if (e.detail > 0) $('performanceToggle').blur();
+};
+
 $('closeSettings').onclick = () => closePanel('settingsOverlay');
 
 function audioOptionsChanged() {
@@ -2249,7 +2370,7 @@ for (const type of [
 // Safari's Touch Events can trigger native magnification even when Pointer
 // Events are captured. Cancel native touch gestures on the performance surface.
 // Pointer Events still drive the notes; allow ordinary single taps
-// on the three actual UI controls (Donate, Instructions and Settings).
+// on the non-playing UI controls, including the Performance Mode button.
 function preventPlayingTouch(e) {
     if (!onPlayingScreen(e) || !e.cancelable)
         return;
