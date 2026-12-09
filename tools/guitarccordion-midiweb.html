@@ -789,30 +789,31 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 #midiDialog .midi-note{color:#c9bba6;font-size:13px}
 #midiDialog .midi-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
 @media(max-width:470px){#settingsDialog .midi-setting{grid-template-columns:1fr}#settingsDialog .midi-setting button,#midiSettingsSummary{grid-column:1}#midiDialog{padding:16px}}
-/* Three settings tabs share one scrollable content area and a fixed footer. */
+/* Four settings tabs share one scrollable content area and a fixed footer. */
 #settingsDialog[open]{display:flex;flex-direction:column;overflow:hidden;height:min(510px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}
 #settingsDialog h2{flex:none;margin:0 0 14px}
-#settingsDialog .settings-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:none;border:1px solid #89755a;border-radius:8px;overflow:hidden;margin:0 0 16px}
+#settingsDialog .settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:none;border:1px solid #89755a;border-radius:8px;overflow:hidden;margin:0 0 16px}
 #settingsDialog .settings-tabs button{min-width:0;min-height:44px;border:0;border-radius:0;padding:8px 4px;background:#393229;color:#f5ecdc}
 #settingsDialog .settings-tabs button+button{border-left:1px solid #89755a}
 #settingsDialog .settings-tabs button[aria-selected="true"]{background:#e4be75;color:#211a12;font-weight:650}
 #settingsDialog .settings-tabs button:focus-visible{outline-offset:-4px}
 #settingsDialog .settings-pane{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 5px;margin:-4px -5px 0}
 #settingsDialog .settings-pane .setting:first-child,#settingsDialog .settings-pane .midi-setting[hidden]+.melody-setting{margin-top:6px}
-#settingsDialog footer{flex:none;margin-top:14px;gap:8px}
+#settingsDialog footer{flex:none;margin-top:14px;gap:16px}
+#settingsSaveError{flex:none;margin:8px 0 0;color:#ffbd9a;text-align:center;font-size:13px}
 #settingsDialog footer button{min-width:0;padding-inline:10px}
 #settingsDialog #confirmSettings{min-width:88px}
 #midiDialog{position:fixed;inset:0 0 auto;margin:0 auto;top:max(12px,calc((100dvh - var(--dialog-height,0px))/2 - 10dvh));max-height:calc(100dvh - 24px);overscroll-behavior:contain}
 #midiDialog button,#midiDialog select{-webkit-tap-highlight-color:transparent}
 @media(hover:none){#midiDialog button:hover{background:#393229}}
-@media(max-width:470px){#settingsDialog .settings-tabs button{font-size:14px}#settingsDialog footer{gap:6px}#settingsDialog footer button{font-size:13px;padding-inline:8px}#settingsDialog #confirmSettings{min-width:clamp(44px,calc(100vw - 280px),88px)}}
-@media(max-width:340px){#settingsDialog footer{gap:4px}}
+@media(max-width:470px){#settingsDialog .settings-tabs button{font-size:14px}#settingsDialog footer{gap:10px}#settingsDialog footer button{font-size:13px;padding-inline:8px}#settingsDialog #confirmSettings{min-width:clamp(44px,calc(100vw - 280px),88px)}}
+@media(max-width:340px){#settingsDialog footer{gap:6px}}
 @media(max-height:420px){#settingsDialog{padding:12px}#settingsDialog h2{margin-bottom:8px;font-size:20px}#settingsDialog .settings-tabs{margin-bottom:12px}#settingsDialog .settings-tabs button{min-height:36px;padding-block:5px}#settingsDialog footer{margin-top:8px}#settingsDialog footer button{min-height:36px;padding-block:5px}#midiDialog{padding:12px}}
 /* Stacked settings fields on every screen. The centered content column
    shares one fixed-height viewport across all tabs; scroll only on overflow. */
 #settingsDialog[open]{height:min(700px,calc(100dvh - 24px))}
 #settingsDialog .settings-pane{overflow-x:hidden;overflow-y:auto}
-#settingsDialog .settings-pane .setting{width:min(100%,420px);margin:7px auto 8px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
+#settingsDialog .settings-pane .setting{width:min(100%,480px);margin:7px auto 8px;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px}
 #settingsDialog .settings-pane .setting>label{text-align:left;min-width:0;overflow-wrap:anywhere;grid-column:1/-1;grid-row:1}
 #settingsDialog .settings-pane .setting>select,#settingsDialog .settings-pane .setting>button{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
 #settingsDialog .settings-pane :is(#melodyInstrumentName,#midiSettingsSummary){grid-column:1/-1;grid-row:3}
@@ -1006,6 +1007,79 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
  #abcVolumeSection{margin-top:10px;padding-top:8px}
  #tempoDialog.abc-volume-dialog footer{margin-top:8px}
 }
+
+/* Rhythm Pattern Editor */
+/* Advanced rhythm editor access and nested dialogs. */
+#settingsDialog.rhythm-editor-active{visibility:hidden}
+#settingsDialog.rhythm-editor-active::backdrop{background:transparent}
+#settingsDialog .advanced-rhythm-setting{box-sizing:border-box;width:min(100%,480px);margin:22px auto 12px;grid-column:1/-1}
+#settingsDialog .advanced-rhythm-setting h3{margin:0 0 16px;font-size:15px;text-align:left}
+#settingsDialog .advanced-rhythm-setting button{width:100%;min-height:42px}
+#settingsDialog .advanced-rhythm-setting p{margin:16px 0 0;font-size:13px;line-height:1.5;color:#d4c4ad;text-align:left}
+#rhythmConfirmDialog,#rhythmSaveDialog{box-sizing:border-box;position:fixed;inset:0 0 auto;top:clamp(12px,calc(var(--rhythm-editor-center,50dvh) - var(--rhythm-subdialog-height,180px)/2),max(12px,calc(100dvh - var(--rhythm-subdialog-height,180px) - 12px)));margin:0 auto;max-height:calc(100dvh - 24px)}
+#rhythmConfirmDialog footer,#rhythmSaveDialog footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+#rhythmConfirmDialog footer button,#rhythmSaveDialog footer button{min-width:100px;min-height:42px}
+#rhythmConfirmOK,#rhythmSaveOK{background:#e4be75;color:#211a12;font-weight:700}
+#rhythmConfirmTitle:focus,#rhythmSaveTitle:focus{outline:none;box-shadow:none}
+/* Balance the filename prompt without affecting the main Settings dialogs. */
+#rhythmSaveDialog{width:min(560px,calc(100% - 24px));padding:28px}
+#rhythmSaveDialog h2{margin:0 0 24px}
+#rhythmSaveDialog label{display:block;margin:0 0 8px}
+#rhythmSaveDialog #rhythmFilename{padding:10px 12px;min-height:46px;background:#393229;border:1px solid #89755a;border-radius:7px;color:#f5ecdc}
+#rhythmSaveDialog .set-caption{margin:12px 0 0;line-height:1.4}
+#rhythmSaveDialog #rhythmSaveError:not(:empty){margin-top:10px}
+#rhythmSaveDialog footer{margin-top:26px;gap:14px}
+@media(max-width:400px),(max-height:550px){#rhythmSaveDialog{padding:18px}#rhythmSaveDialog h2{margin-bottom:18px}#rhythmSaveDialog footer{margin-top:20px}}
+@media(max-height:540px){#settingsDialog .advanced-rhythm-setting{width:min(100%,480px);margin-top:10px}#settingsDialog .advanced-rhythm-setting h3{margin-bottom:10px}#settingsDialog .advanced-rhythm-setting p{margin-top:10px}}
+/* In-dialog navigation never changes the page URL. */
+#helpDialog .help-toc{margin:0 0 18px}
+#helpDialog .help-toc ul{list-style:none;padding:0;margin:0;column-count:2;column-gap:16px}
+#helpDialog .help-toc li{break-inside:avoid;-webkit-column-break-inside:avoid;margin-bottom:3px}
+#helpDialog .help-toc a{display:block;padding:6px 0;line-height:1.35;font-size:15px}
+#helpDialog .help-topic-back{font-size:13px;margin:0 0 10px;line-height:1.4;text-align:left}
+#helpDialog .help-topic-back a{display:inline-block;padding:4px 0}
+#helpDialog .help-toc a,#helpDialog .help-topic-back a{color:#fff}
+@media(max-width:500px){#helpDialog .help-toc ul{column-count:1}#helpDialog .help-toc a{padding:7px 0}}
+
+#rhythmEditor{--rhythm-editor-edge:12px;position:fixed;inset:0 0 auto;margin:0 auto;top:max(var(--rhythm-editor-edge),calc((100dvh - var(--rhythm-subdialog-height,0px))/2 - 5dvh));box-sizing:border-box;width:min(1080px,calc(100% - 40px));max-height:calc(100dvh - 32px);padding:24px;overflow:hidden;overscroll-behavior:contain}
+#rhythmEditor[open]{display:flex;flex-direction:column;gap:16px}
+#rhythmEditor h2{margin:0;font-size:24px;flex:none}
+#rhythmEditor label{display:block;font-size:15px;color:#e4be75;margin-bottom:6px}
+#rhythmEditor select,#rhythmEditor input:not([type=range]),#rhythmFilename{box-sizing:border-box;min-width:0;width:100%;font-size:16px;min-height:44px}
+#rhythmEditor select{padding-left:10px;padding-right:25px;background-position:right 8px center}
+#rhythmEditor .rhythm-edit-scroll{overflow:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 4px 4px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+#rhythmEditor .rhythm-edit-main,#rhythmEditor .rhythm-edit-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+#rhythmEditor .rhythm-edit-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+#rhythmEditor th{font-weight:600;text-align:left;color:#e4be75;background:#29251f;padding:7px 4px}
+#rhythmEditor td{padding:5px 4px;border-bottom:1px solid #514536;text-align:center}
+#rhythmEditor th:first-child{width:28px;text-align:center}#rhythmEditor th:nth-child(2){width:29%}#rhythmEditor th:nth-child(3),#rhythmEditor th:nth-child(4){width:auto}
+#rhythmEditor .rhythm-step-slider{display:grid;grid-template-columns:minmax(0,1fr) 6.2ch;align-items:center;gap:8px;min-width:0}
+#rhythmEditor .rhythm-step-slider output,#rhythmPreviewBPM{font-size:14px;color:#f5ecdc;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rhythmEditor .rhythm-step-slider:has(input:disabled) output{opacity:.45}
+#rhythmEditor input[type=range]{--range-fill:0%;--range-offset:15px;appearance:none;-webkit-appearance:none;-moz-appearance:none;display:block;width:100%;min-width:0;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+#rhythmEditor input[type=range]::-webkit-slider-runnable-track{height:8px;border:1px solid #89755a;border-radius:6px;background:linear-gradient(to right,#e4be75 0%,#e4be75 calc(var(--range-fill) + var(--range-offset)),#51483a calc(var(--range-fill) + var(--range-offset)),#51483a 100%)}
+#rhythmEditor input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;margin-top:-12px;border:2px solid #fff4dc;border-radius:50%;background:#a68a60;box-shadow:0 2px 4px #0007}
+#rhythmEditor input[type=range]::-moz-range-track{height:8px;box-sizing:border-box;border:1px solid #89755a;border-radius:6px;background:#51483a}
+#rhythmEditor input[type=range]::-moz-range-progress{height:8px;box-sizing:border-box;border-radius:6px;background:#e4be75}
+#rhythmEditor input[type=range]::-moz-range-thumb{box-sizing:border-box;width:30px;height:30px;border:2px solid #fff4dc;border-radius:50%;background:#a68a60;box-shadow:0 2px 4px #0007}
+#rhythmEditor input[type=range]:disabled{opacity:.35;cursor:default}
+#rhythmEditor .rhythm-edit-table td select{font-size:15px}
+#rhythmEditorTitle:focus,#rhythmSaveTitle:focus,#rhythmConfirmTitle:focus{outline:none}
+#rhythmEditor tr.preview-step td{background:#69532e}#rhythmEditor tr.preview-step td:first-child{color:#ffdc91;font-weight:bold}
+#rhythmGraph{--rhythm-bar-height:60px;display:flex;align-items:flex-end;gap:5px;height:104px;padding:4px 1px;flex:none;box-sizing:border-box}
+.rhythm-graph-cell{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;line-height:15px;gap:2px;border-radius:4px;padding:1px;box-sizing:border-box}
+.rhythm-graph-cell>span{flex:none}.rhythm-graph-cell.active{background:#69532e;color:#fff0c8}.rhythm-graph-bar{width:65%;min-width:3px;background:#cda663;border-radius:3px 3px 0 0;flex:none;height:calc(var(--rhythm-bar-height)*var(--rhythm-accent,0))}
+#rhythmEditor .rhythm-preview-row{display:flex;align-items:center;gap:9px;flex:none;margin-bottom:12px}#rhythmEditor .rhythm-preview-row select{flex:1;width:0}#rhythmEditor .rhythm-preview-row button{min-height:44px;padding:6px 14px}
+#rhythmEditor .rhythm-preview-tempo{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center;gap:10px;margin-bottom:6px}#rhythmEditor .rhythm-preview-tempo output{font-size:16px;text-align:right}
+#rhythmEditor .rhythm-edit-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}#rhythmEditor .rhythm-edit-actions button{flex:1 1 auto;min-height:44px;font-size:14px;padding:8px 10px}
+#rhythmEditor .rhythm-edit-section{border-top:1px solid #806d54;padding-top:12px}#rhythmEditor .rhythm-edit-caption{font-size:13px;color:#d4c4ad;line-height:1.4;margin:6px 0 0}
+#rhythmEditor footer{display:flex;justify-content:center;gap:14px;margin:0;flex:none;padding-top:12px;border-top:1px solid #806d54}#rhythmEditor footer button{min-width:110px;min-height:46px}#applyRhythmPatterns{background:#e4be75;color:#211a12;font-weight:700}
+#rhythmEditorError,#rhythmSaveError{color:#f4ba9c;font-size:13px;margin:0;overflow-wrap:anywhere}#rhythmEditorError:empty,#rhythmSaveError:empty{display:none}
+#rhythmEditor :is(input,select,button):focus-visible{outline:1px solid #e4be75;outline-offset:1px}
+@media(min-width:1000px){#rhythmEditor .rhythm-edit-scroll{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px}#rhythmEditor .rhythm-edit-side{border-left:1px solid #806d54;padding-left:22px;position:sticky;top:0}#rhythmEditor .rhythm-edit-side .rhythm-edit-section:first-child{border-top:0;padding-top:0}#rhythmEditor .rhythm-edit-actions button{flex-basis:100%}}
+@media(min-width:501px) and (max-width:999px){#rhythmEditor{width:min(900px,calc(100% - 32px));padding:22px}#rhythmEditor .rhythm-edit-main,#rhythmEditor .rhythm-edit-side{gap:12px}#rhythmEditor .rhythm-edit-scroll{gap:14px}#rhythmGraph{--rhythm-bar-height:48px;height:92px}}
+@media(max-width:500px){#rhythmEditor{--rhythm-editor-edge:8px;width:calc(100% - 16px);max-height:calc(100dvh - 16px);padding:12px;gap:10px}#rhythmEditor h2{font-size:20px}#rhythmEditor label{font-size:13px}#rhythmEditor .rhythm-edit-table{font-size:12px}#rhythmEditor th:first-child{width:22px}#rhythmEditor .rhythm-edit-table,#rhythmEditor .rhythm-edit-table tbody{display:block}#rhythmEditor .rhythm-edit-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#rhythmEditor .rhythm-edit-table tr{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr);column-gap:8px;align-items:center;border-bottom:1px solid #514536;padding:5px 0}#rhythmEditor .rhythm-edit-table td{border:0;min-width:0}#rhythmEditor .rhythm-edit-table td:nth-child(2){grid-column:2/4}#rhythmEditor .rhythm-edit-table td:nth-child(3){grid-column:2}#rhythmEditor .rhythm-edit-table td:nth-child(4){grid-column:3}#rhythmEditor .rhythm-step-slider{display:flex;flex-direction:column;gap:0;align-items:stretch}#rhythmEditor .rhythm-step-slider output{font-size:12px;text-align:center;order:-1}#rhythmEditor .rhythm-step-slider output::before{content:attr(data-label) " ";color:#e4be75}#rhythmEditor td,#rhythmEditor th{padding-left:2px;padding-right:2px}#rhythmEditor select{padding-left:5px;padding-right:19px;background-position:right 3px center}#rhythmEditor .rhythm-edit-actions button{font-size:13px;padding:6px}#rhythmEditor .rhythm-edit-main,#rhythmEditor .rhythm-edit-side{gap:10px}#rhythmGraph{--rhythm-bar-height:40px;height:84px;gap:2px}.rhythm-graph-cell{font-size:10px}#rhythmEditor footer{padding-top:8px}}
+@media(max-height:600px){#rhythmEditor{--rhythm-editor-edge:6px;padding:10px;max-height:calc(100dvh - 12px);gap:8px}#rhythmEditor h2{font-size:19px}#rhythmEditor footer{padding-top:6px}#rhythmEditor footer button{min-height:40px}}
 </style>
 </head>
 <body>
@@ -1137,6 +1211,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <button id="settingsTabInstrument" type="button" role="tab" aria-controls="settingsPaneInstrument" aria-selected="true" tabindex="0">Instrument</button>
 <button id="settingsTabSound" type="button" role="tab" aria-controls="settingsPaneSound" aria-selected="false" tabindex="-1">Sound</button>
 <button id="settingsTabPlaying" type="button" role="tab" aria-controls="settingsPanePlaying" aria-selected="false" tabindex="-1">Playing</button>
+<button id="settingsTabCustom" type="button" role="tab" aria-controls="settingsPaneCustom" aria-selected="false" tabindex="-1">Custom</button>
 </div>
 <div id="settingsPaneInstrument" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabInstrument">
 <div id="midiSettingRow" class="setting midi-setting"><label for="openMidi">MIDI</label><button id="openMidi" type="button">MIDI…</button><span id="midiSettingsSummary" aria-live="polite">Not connected</span></div>
@@ -1161,6 +1236,10 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
 <div class="setting minimum-latency-setting"><label for="minimumAudioLatency">Minimum Audio Latency <span class="latency-hint">(uncheck if you hear audio clicks or dropouts)</span></label><input id="minimumAudioLatency" type="checkbox"></div>
 </div>
+<div id="settingsPaneCustom" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabCustom" hidden>
+<div class="advanced-rhythm-setting"><h3>Advanced Rhythm Customization</h3><button id="editRhythmPatterns" type="button" aria-haspopup="dialog" aria-controls="rhythmEditor">Rhythm Pattern Editor</button><p>Customize the strokes, emphasis and duration of automatic guitar accompaniment.</p></div>
+</div>
+<p id="settingsSaveError" role="alert" hidden></p>
 <footer><button id="confirmSettings" type="button">OK</button><button id="cancelSettings" type="button">Cancel</button><button id="defaults" type="button">Restore to Defaults</button></footer></dialog>
 <dialog id="instrumentDialog" aria-labelledby="instrumentTitle"><h2 id="instrumentTitle" tabindex="-1" autofocus>Instrument</h2>
 <div class="instrument-field"><label for="instrumentSource">Instrument Source</label><select id="instrumentSource"><option value="accordion">Built-in Accordion</option><option value="soundfont">ABC Transcription Tools Soundfonts</option></select></div>
@@ -1190,7 +1269,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <footer><button id="midiOK" type="button">OK</button><button id="midiCancel" type="button">Cancel</button></footer></dialog>
 <dialog id="restoreConfirm" role="alertdialog" aria-labelledby="restoreTitle" aria-describedby="restoreMessage">
 <h2 id="restoreTitle" tabindex="-1" autofocus>Restore to Defaults</h2>
-<p id="restoreMessage">Restore all settings to their original defaults? Saved chord sets will be kept.</p>
+<p id="restoreMessage">Restore all settings to their original defaults? All custom rhythm definitions will be reset to factory defaults. Saved chord sets will be kept. Changes are saved when you click OK in Settings.</p>
 <footer><button id="cancelRestore" type="button">Cancel</button><button id="confirmRestore" type="button">Restore</button></footer>
 </dialog>
 <dialog id="latencyRestartConfirm" role="alertdialog" aria-labelledby="latencyRestartTitle" aria-describedby="latencyRestartMessage">
@@ -1232,6 +1311,20 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <dialog id="stackSaveDialog" class="chord-set-dialog" aria-labelledby="stackSaveTitle"><h2 id="stackSaveTitle" tabindex="-1" autofocus>Save Collection</h2><label id="stackFilenameLabel" for="stackFilename">Filename</label><input id="stackFilename" type="text" maxlength="120" autocomplete="off"><p class="set-caption">The collection will be saved as a .txt file.</p><p id="stackSaveError" class="set-error" role="alert"></p><footer><button id="cancelStackSave" type="button">Cancel</button><button id="confirmStackSave" type="button">Save</button></footer></dialog>
 <dialog id="stackLoadDialog" class="chord-set-dialog" aria-labelledby="stackLoadTitle"><h2 id="stackLoadTitle" tabindex="-1" autofocus>Load Collection</h2><p id="stackLoadMessage"></p><p><strong>Merge</strong> keeps existing sets. Identical sets are skipped and conflicting names are renamed. <strong>Replace</strong> removes all existing custom sets.</p><p id="stackLoadError" class="set-error" role="alert"></p><footer><button id="cancelStackLoad" type="button">Cancel</button><button id="mergeStackCollection" type="button">Merge</button><button id="replaceStackCollection" type="button">Replace</button></footer></dialog>
 <input id="stackFileInput" type="file" accept=".txt,.json,text/plain,application/json" hidden>
+<dialog id="rhythmEditor" aria-labelledby="rhythmEditorTitle">
+<h2 id="rhythmEditorTitle" tabindex="-1" autofocus>Rhythm Pattern Editor</h2>
+<div class="rhythm-edit-scroll" id="rhythmEditScroll"><div class="rhythm-edit-main"><div><label for="rhythmEditMode">Rhythm Pattern</label><select id="rhythmEditMode"></select><p id="rhythmEditMeter" class="rhythm-edit-caption"></p></div>
+<div id="rhythmGraph" aria-hidden="true"></div>
+<div><table class="rhythm-edit-table"><thead><tr><th>#</th><th>Stroke</th><th>Emphasis %</th><th>Duration %</th></tr></thead><tbody id="rhythmEditRows"></tbody></table><p class="rhythm-edit-caption">Duration controls when the sound begins to fade, as a percentage of the step (0 = Auto).</p>
+</div></div>
+<div class="rhythm-edit-side"><div class="rhythm-edit-section"><label for="rhythmPreviewChord">Preview</label><div class="rhythm-preview-row"><select id="rhythmPreviewChord" aria-label="Preview chord"></select><button id="rhythmPreviewPlay" type="button">Play</button><button id="rhythmPreviewStop" type="button" disabled>Stop</button></div><label for="rhythmPreviewTempo">Preview Tempo (BPM)</label><div class="rhythm-preview-tempo"><input id="rhythmPreviewTempo" type="range" min="25" max="200" step="1" value="110"><output id="rhythmPreviewBPM" for="rhythmPreviewTempo">110 BPM</output></div><p class="rhythm-edit-caption">Preview tempo does not change the tool’s tempo.</p></div>
+<div class="rhythm-edit-section"><label>Restore Defaults</label><div class="rhythm-edit-actions"><button id="rhythmResetOne" type="button">This Pattern</button><button id="rhythmResetFamily" type="button">This Family</button><button id="rhythmResetAll" type="button">All Patterns</button></div></div>
+<div class="rhythm-edit-section"><label>Rhythm Pattern Backup</label><div class="rhythm-edit-actions"><button id="rhythmSave" type="button">Save Patterns</button><button id="rhythmLoad" type="button">Load Patterns</button></div></div></div></div>
+<p id="rhythmEditorError" role="alert"></p><footer><button id="cancelRhythmPatterns" type="button">Cancel</button><button id="applyRhythmPatterns" type="button">Apply</button></footer>
+</dialog>
+<dialog id="rhythmConfirmDialog" aria-labelledby="rhythmConfirmTitle"><h2 id="rhythmConfirmTitle" tabindex="-1" autofocus>Restore Defaults</h2><div id="rhythmConfirmMessage"></div><footer><button id="rhythmConfirmCancel" type="button">Cancel</button><button id="rhythmConfirmOK" type="button">Restore</button></footer></dialog>
+<dialog id="rhythmSaveDialog" aria-labelledby="rhythmSaveTitle"><h2 id="rhythmSaveTitle" tabindex="-1" autofocus>Save Rhythm Patterns</h2><label for="rhythmFilename">Filename</label><input id="rhythmFilename" type="text" maxlength="120" autocomplete="off"><p class="set-caption">Save all 16 patterns, including unapplied edits, as a .txt file.</p><p id="rhythmSaveError" role="alert"></p><footer><button id="rhythmSaveCancel" type="button">Cancel</button><button id="rhythmSaveOK" type="button">Save</button></footer></dialog>
+<input id="rhythmFileInput" type="file" hidden>
 <dialog id="tempoDialog" aria-labelledby="tempoTitle">
 <div id="abcBackingRow" hidden><label id="abcBackingHeading" for="abcBackingStyle" tabindex="-1">Backing Style</label><select id="abcBackingStyle"></select></div>
 <h2 id="tempoTitle" tabindex="-1" autofocus>Tempo</h2>
@@ -1264,15 +1357,53 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 15.0 (MIDIWeb)</p>
+<p class="version">Version 15.1 (MIDIWeb)</p>
 <div class="help-scroll">
-<h3>Introduction</h3>
+<nav class="help-toc" aria-labelledby="help-contents"><h3 id="help-contents">Table of Contents</h3>
+<ul>
+<li><a href="#help-topic-introduction" data-help-jump="help-topic-introduction">Introduction</a></li>
+<li><a href="#help-topic-listen-to-a-demo" data-help-jump="help-topic-listen-to-a-demo">Listen to a Demo</a></li>
+<li><a href="#help-topic-getting-started" data-help-jump="help-topic-getting-started">Getting Started</a></li>
+<li><a href="#help-topic-playing-the-guitarccordion-on-your-lap" data-help-jump="help-topic-playing-the-guitarccordion-on-your-lap">Playing the Guitarccordion on Your Lap</a></li>
+<li><a href="#help-topic-playing-the-guitar" data-help-jump="help-topic-playing-the-guitar">Playing the Guitar</a></li>
+<li><a href="#help-topic-free-strum-chord-playing" data-help-jump="help-topic-free-strum-chord-playing">Free Strum Chord Playing</a></li>
+<li><a href="#help-topic-automatic-accompaniment" data-help-jump="help-topic-automatic-accompaniment">Automatic Accompaniment</a></li>
+<li><a href="#help-topic-chord-sets" data-help-jump="help-topic-chord-sets">Chord Sets</a></li>
+<li><a href="#help-topic-creating-and-editing-custom-chord-sets" data-help-jump="help-topic-creating-and-editing-custom-chord-sets">Creating and Editing Custom Chord Sets</a></li>
+<li><a href="#help-topic-saving-and-loading-chord-set-collections" data-help-jump="help-topic-saving-and-loading-chord-set-collections">Saving and Loading Chord Set Collections</a></li>
+<li><a href="#help-topic-computer-keyboard-chord-assignments" data-help-jump="help-topic-computer-keyboard-chord-assignments">Computer Keyboard Chord Assignments</a></li>
+<li><a href="#help-topic-playing-the-accordion" data-help-jump="help-topic-playing-the-accordion">Playing the Accordion</a></li>
+<li><a href="#help-topic-importing-abc-tunes" data-help-jump="help-topic-importing-abc-tunes">Importing ABC Tunes</a></li>
+<li><a href="#help-topic-using-the-abc-player" data-help-jump="help-topic-using-the-abc-player">Using the ABC Player</a></li>
+<li><a href="#help-topic-abc-playback-modes" data-help-jump="help-topic-abc-playback-modes">ABC Playback Modes</a></li>
+<li><a href="#help-topic-abc-chord-display" data-help-jump="help-topic-abc-chord-display">ABC Chord Display</a></li>
+<li><a href="#help-topic-playing-guitar-along-with-abc-tunes" data-help-jump="help-topic-playing-guitar-along-with-abc-tunes">Playing Guitar Along with ABC Tunes</a></li>
+<li><a href="#help-topic-chord-anticipation" data-help-jump="help-topic-chord-anticipation">Chord Anticipation</a></li>
+<li><a href="#help-topic-adjusting-abc-backing-style-tempo-and-volumes" data-help-jump="help-topic-adjusting-abc-backing-style-tempo-and-volumes">Adjusting ABC Backing Style, Tempo and Volumes</a></li>
+<li><a href="#help-topic-returning-to-normal-playing" data-help-jump="help-topic-returning-to-normal-playing">Returning to Normal Playing</a></li>
+<li><a href="#help-topic-playback-delay-and-count-in" data-help-jump="help-topic-playback-delay-and-count-in">Playback Delay and Count-In</a></li>
+<li><a href="#help-topic-supported-abc-notation-and-chords" data-help-jump="help-topic-supported-abc-notation-and-chords">Supported ABC Notation and Chords</a></li>
+<li><a href="#help-topic-settings" data-help-jump="help-topic-settings">Settings</a></li>
+<li><a href="#help-topic-rhythm-pattern-editor" data-help-jump="help-topic-rhythm-pattern-editor">Rhythm Pattern Editor</a></li>
+<li><a href="#help-topic-performance-view" data-help-jump="help-topic-performance-view">Performance View</a></li>
+<li><a href="#help-topic-fullscreen-mode" data-help-jump="help-topic-fullscreen-mode">Fullscreen Mode</a></li>
+<li><a href="#help-topic-forcing-or-disabling-the-fullscreen-option" data-help-jump="help-topic-forcing-or-disabling-the-fullscreen-option">Forcing or Disabling the Fullscreen Option</a></li>
+<li><a href="#help-topic-playing-with-a-midi-controller" data-help-jump="help-topic-playing-with-a-midi-controller">Playing with a MIDI Controller</a></li>
+<li><a href="#help-topic-ios-midiweb-notes" data-help-jump="help-topic-ios-midiweb-notes">iOS MIDIWeb Notes</a></li>
+<li><a href="#help-topic-abc-transcription-tools-integration" data-help-jump="help-topic-abc-transcription-tools-integration">ABC Transcription Tools Integration</a></li>
+<li><a href="#help-topic-credits" data-help-jump="help-topic-credits">Credits</a></li>
+<li><a href="#help-topic-about" data-help-jump="help-topic-about">About</a></li>
+</ul></nav>
+<hr>
+<h3 id="help-topic-introduction">Introduction</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
 <p>Play the melody on the accordion while accompanying it with guitar chords, either by strumming the strings yourself or using the automatic rhythms.</p>
 <p>Import ABC tunes to hear the melody, guitar accompaniment, or both.</p>
 <p style="text-align:center"><a href="https://michaeleskin.com/documents/Guitarccordion-Instructions.pdf" target="_blank" rel="noopener noreferrer">View or download the instructions (PDF)</a></p>
 <hr>
-<h3>Listen to a Demo</h3>
+<h3 id="help-topic-listen-to-a-demo">Listen to a Demo</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Hear the accordion play a traditional Irish tune with quieter automatic guitar accompaniment.</p>
 <div class="demo-buttons"><button type="button" data-demo="cooleys">Cooley's (Reel)</button><button type="button" data-demo="banish">Banish Misfortune (Jig)</button><button type="button" data-demo="johnryan">John Ryan's Polka</button></div>
 <p>All three demos use the same adaptive bass-and-chord accompaniment as imported ABC tunes.</p>
@@ -1282,7 +1413,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Use <span class="setting-name">Shift+Arrow</span> keys to adjust the guitar or melody volume without interrupting the demo.</p>
 <p>Click or touch elsewhere, or press another key (other than <span class="setting-name">Shift</span>), to stop the demo and return to normal playing.</p>
 <hr>
-<h3>Getting Started</h3>
+<h3 id="help-topic-getting-started">Getting Started</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Wait for the loading banner to disappear before playing.</p>
 <p>Use the <span class="setting-name">← Mode</span> and <span class="setting-name">Mode →</span> buttons at the bottom of the screen to switch between the five playing layouts.</p>
 <p>Tap the <span class="setting-name">focus icon</span> (a circle inside four corner brackets) in the upper-right corner to enter <span class="setting-name">Performance View</span> and make the playing surfaces larger.</p>
@@ -1290,7 +1422,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Tap the <span class="setting-name">focus icon</span> again to return to the normal view.</p>
 <p>After importing ABC tunes, tap the <span class="setting-name">ABC</span> button at the top of the screen to hide, show or reopen the <span class="setting-name">ABC Player</span> in either view.</p>
 <hr>
-<h3>Playing the Guitarccordion on Your Lap</h3>
+<h3 id="help-topic-playing-the-guitarccordion-on-your-lap">Playing the Guitarccordion on Your Lap</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>For a more natural playing position on a tablet or phone, try placing the device upside down on your lap, with the screen facing up and the instrument facing away from you.</p>
 <p>Lock the screen orientation before turning the device around so the instrument does not rotate automatically.</p>
 <p>On iPhone and iPad, open <span class="setting-name">Control Center</span> and turn on <span class="setting-name">Orientation Lock</span> (the padlock with a circular arrow).</p>
@@ -1298,7 +1431,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Select your preferred screen orientation before locking it; iPhone orientation lock locks the screen in portrait.</p>
 <p>Turn off <span class="setting-name">Orientation Lock</span> or re-enable <span class="setting-name">Auto-rotate</span> when you want the screen to rotate normally again.</p>
 <hr>
-<h3>Playing the Guitar</h3>
+<h3 id="help-topic-playing-the-guitar">Playing the Guitar</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Click or touch individual strings to pluck them, or swipe across the strings to strum.</p>
 <p>Start your swipe well outside the outermost strings to make it easier to strum all six strings; in the combined view, touching an accordion button or piano key still plays that note.</p>
 <p>Use the <span class="setting-name">← Mode</span> and <span class="setting-name">Mode →</span> buttons to select <span class="setting-name">Chords + Guitar</span> for a dedicated guitar playing layout without the accordion.</p>
@@ -1315,7 +1449,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>In the combined Guitarccordion view, the lowest string is on the left in <span class="setting-name">Right Handed</span> mode and on the right in <span class="setting-name">Left Handed</span> mode.</p>
 <p>Use keys <span class="setting-name">1–6</span> to pluck the strings from lowest to highest.</p>
 <hr>
-<h3>Free Strum Chord Playing</h3>
+<h3 id="help-topic-free-strum-chord-playing">Free Strum Chord Playing</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Select <span class="setting-name">Free Strum</span> in the <span class="setting-name">Rhythm</span> menu.</p>
 <p>Click, tap or press a chord key to select a chord silently; it remains selected after release.</p>
 <p>Pluck or strum the strings to play the selected chord, with muted strings remaining silent.</p>
@@ -1328,7 +1463,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Until you select a chord, the guitar plays its six open strings.</p>
 <p>Select another chord or slide between chord buttons to change the chord.</p>
 <hr>
-<h3>Automatic Accompaniment</h3>
+<h3 id="help-topic-automatic-accompaniment">Automatic Accompaniment</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Select one of the 16 automatic accompaniment patterns in the <span class="setting-name">Rhythm</span> menu:</p>
 <p><span class="setting-name">Reel (Chords)</span>, <span class="setting-name">Reel (Bass + Chords)</span>, <span class="setting-name">Hornpipe (Chords)</span>, <span class="setting-name">Hornpipe (Bass + Chords)</span>, <span class="setting-name">Jig (Chords)</span>, <span class="setting-name">Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Chords)</span>, <span class="setting-name">Slip Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Polka (Chords)</span>, <span class="setting-name">Polka (Bass + Chords)</span>, <span class="setting-name">Slide (Chords)</span>, <span class="setting-name">Slide (Bass + Chords)</span>, <span class="setting-name">Waltz (Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> or <span class="setting-name">Waltz (Alternating Bass)</span>.</p>
 <p>Click, tap or press a chord key to start accompaniment, which continues after you release the button or key.</p>
@@ -1365,7 +1501,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>The <span class="setting-name">Jig (Bass + Chords)</span>, <span class="setting-name">Slip Jig (Bass + Chords)</span> and <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span> variants use straight subdivisions, like both slide rhythms, and count dotted-quarter-note beats.</p>
 <p>Selecting <span class="setting-name">Free Strum</span> leaves the current tempo unchanged, but free strumming is not timed by this setting.</p>
 <hr>
-<h3>Chord Sets</h3>
+<h3 id="help-topic-chord-sets">Chord Sets</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Tap the <span class="setting-name">Chord Set</span> button below <span class="setting-name">Tempo</span> to open <span class="setting-name">Choose Chord Set</span>.</p>
 <p>Tap a preset chord set or a saved custom chord set to select it and return to playing.</p>
 <p>Enter a name or chord in <span class="setting-name">Search chord sets</span> to filter the saved sets.</p>
@@ -1380,7 +1517,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>When playing an ABC tune with chord annotations, the accompaniment can play any of the 96 supported chords, even if they are not in the selected chord set.</p>
 <p>During ABC playback, the floating player shows the <span class="setting-name">Current Chord</span>, even if that chord is not in the selected chord set.</p>
 <hr>
-<h3>Creating and Editing Custom Chord Sets</h3>
+<h3 id="help-topic-creating-and-editing-custom-chord-sets">Creating and Editing Custom Chord Sets</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Create a custom set of one to ten different chords for a particular tune or group of tunes, arranged from top to bottom in any order you like.</p>
 <p>Tap the <span class="setting-name">⚙</span> button next to <span class="setting-name">Chord Set</span> to open <span class="setting-name">Manage Chord Sets</span>.</p>
 <p>Choose <span class="setting-name">New Chord Set</span> and enter a <span class="setting-name">Set Name</span>.</p>
@@ -1403,7 +1541,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Your saved sets are available the next time you open the tool in the same browser.</p>
 <p><span class="setting-name">Restore to Defaults</span> selects <span class="setting-name">All Chords</span> without deleting your saved sets.</p>
 <hr>
-<h3>Saving and Loading Chord Set Collections</h3>
+<h3 id="help-topic-saving-and-loading-chord-set-collections">Saving and Loading Chord Set Collections</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>To back up or share your custom chord sets, tap the <span class="setting-name">⚙</span> button and choose <span class="setting-name">Save Collection</span> under <span class="setting-name">Chord Set Backup</span>.</p>
 <p>Accept or change the suggested filename, then choose <span class="setting-name">Save</span> to export all your custom sets in a single text file, even when the list is filtered.</p>
 <p>On iPhone and iPad, choose <span class="setting-name">Save to Files</span> in the share sheet when available.</p>
@@ -1416,7 +1555,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>On a desktop browser, drag and drop a single saved chord set collection file anywhere on the tool to stop playback, replace all custom chord sets without confirmation, and open the chord set selector.</p>
 <p>Invalid files are not imported.</p>
 <hr>
-<h3>Computer Keyboard Chord Assignments</h3>
+<h3 id="help-topic-computer-keyboard-chord-assignments">Computer Keyboard Chord Assignments</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>The chart below shows the keyboard shortcuts for the <span class="setting-name">All Chords</span>, <span class="setting-name">Major</span>, <span class="setting-name">Mixolydian</span> and <span class="setting-name">Dorian</span> presets.</p>
 <p>Press the assigned key to select or play a chord, including chords not displayed in the smaller preset chord sets.</p>
 <table class="chord-key-map" aria-label="Chord and computer keyboard key assignments">
@@ -1442,7 +1582,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Turn on <span class="setting-name">Show Labels</span> in the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons.</p>
 <p>The keys work even when the labels are hidden.</p>
 <hr>
-<h3>Playing the Accordion</h3>
+<h3 id="help-topic-playing-the-accordion">Playing the Accordion</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Press and hold any accordion button or piano key to play its note.</p>
 <p>Release it to stop the note.</p>
 <p>Slide between buttons or keys to change notes, or use multiple fingers to play several notes together.</p>
@@ -1456,7 +1597,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>On the button accordions, natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when <span class="setting-name">Show Labels</span> is off.</p>
 <p>Play the accordion using a mouse or touchscreen, not the computer keyboard.</p>
 <hr>
-<h3>Importing ABC Tunes</h3>
+<h3 id="help-topic-importing-abc-tunes">Importing ABC Tunes</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Click <span class="setting-name">Import ABC</span> to open an ABC file from your device.</p>
 <p>If prompted, select a tune and click <span class="setting-name">Choose</span>.</p>
 <p>On a desktop browser, you can also drag and drop a single ABC file anywhere on the tool.</p>
@@ -1471,7 +1613,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Cancelling an import or selecting an unsupported tune does not discard the previous collection.</p>
 <p>Reloading the page clears the loaded tunes.</p>
 <hr>
-<h3>Using the ABC Player</h3>
+<h3 id="help-topic-using-the-abc-player">Using the ABC Player</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Use <span class="setting-name">Play</span>/<span class="setting-name">Pause</span> to start or pause playback, <span class="setting-name">Rewind</span> to return to the beginning, and <span class="setting-name">Stop</span> to stop playback.</p>
 <p>You can also use the <span class="setting-name">Stop</span> button below the chord grid to stop ABC playback, even when the <span class="setting-name">ABC Player</span> is hidden.</p>
 <p>Either <span class="setting-name">Stop</span> button returns the tune to its beginning.</p>
@@ -1487,7 +1630,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Tap <span class="setting-name">ABC</span> to reopen the player.</p>
 <p>Playback does not start until you press <span class="setting-name">Play</span>.</p>
 <hr>
-<h3>ABC Playback Modes</h3>
+<h3 id="help-topic-abc-playback-modes">ABC Playback Modes</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>For tunes with both melody and chords, choose one of the following playback modes:</p>
 <p><span class="setting-name">Melody + Chords</span> plays both the melody and the automatic guitar accompaniment.</p>
 <p><span class="setting-name">Melody Only</span> plays the melody without automatic guitar accompaniment.</p>
@@ -1501,14 +1645,16 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>For tunes with chords, the <span class="setting-name">Rhythm</span> menu shows the corresponding pattern during ABC playback.</p>
 <p>The <span class="setting-name">Rhythm</span> menu is disabled during countdowns, count-ins, playback and pauses.</p>
 <hr>
-<h3>ABC Chord Display</h3>
+<h3 id="help-topic-abc-chord-display">ABC Chord Display</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>The <span class="setting-name">Current Chord</span> display shows the current ABC chord, or the chord you select while playing manual accompaniment.</p>
 <p>During playback of a tune with chords, the chord set temporarily displays <span class="setting-name">ABC Tune Chords</span>.</p>
 <p>Up to ten chords are shown in order of how often they occur in the tune.</p>
 <p>The current chord lights up in gold, including in <span class="setting-name">Melody Only</span> mode.</p>
 <p>The stack is for visual feedback only and its chord buttons cannot be played by touch or keyboard.</p>
 <hr>
-<h3>Playing Guitar Along with ABC Tunes</h3>
+<h3 id="help-topic-playing-guitar-along-with-abc-tunes">Playing Guitar Along with ABC Tunes</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>You can strum the guitar or pluck individual strings while an ABC tune is playing.</p>
 <h4>Tunes with Chords — Manual Accompaniment</h4>
 <p>Select <span class="setting-name">Melody Only</span> to provide your own guitar accompaniment.</p>
@@ -1531,7 +1677,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Use <span class="setting-name">1–6</span> to play individual strings.</p>
 <p>For tunes without chords, you can also use the <span class="setting-name">Strum ↓</span> and <span class="setting-name">Strum ↑</span> buttons.</p>
 <hr>
-<h3>Chord Anticipation</h3>
+<h3 id="help-topic-chord-anticipation">Chord Anticipation</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>In <span class="setting-name">Melody Only</span> mode, <span class="setting-name">Chord Anticipation</span> changes the highlighted chord and the guitar chord slightly ahead of the beat.</p>
 <p>This makes it easier to strum the correct chord on the beat, including the first chord at the end of a count-in.</p>
 <p>Adjust <span class="setting-name">Chord Anticipation</span> on the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>.</p>
@@ -1541,7 +1688,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>In <span class="setting-name">Chords Only</span> and <span class="setting-name">Melody + Chords</span> modes, chords change on the beat without anticipation.</p>
 <p>This setting does not affect melody playback or automatic guitar accompaniment.</p>
 <hr>
-<h3>Adjusting ABC Backing Style, Tempo and Volumes</h3>
+<h3 id="help-topic-adjusting-abc-backing-style-tempo-and-volumes">Adjusting ABC Backing Style, Tempo and Volumes</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Click the <span class="setting-name">rhythm and tempo button</span> in the <span class="setting-name">ABC Player</span> to adjust the backing style, tempo and volumes, even when playback is stopped.</p>
 <p>Choose a <span class="setting-name">Backing Style</span> at the top of the dialog and adjust the tempo below it.</p>
 <p>All seven rhythm families offer both chord-only and bass-and-chord backing styles.</p>
@@ -1560,13 +1708,15 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Loading a new collection clears them.</p>
 <p>When ABC playback is stopped, the main <span class="setting-name">Tempo</span> button adjusts your normal playing tempo.</p>
 <hr>
-<h3>Returning to Normal Playing</h3>
+<h3 id="help-topic-returning-to-normal-playing">Returning to Normal Playing</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>When playback stops or the tune ends, your selected chord set returns.</p>
 <p>Stopping or finishing ABC playback restores your normal rhythm and tempo without starting automatic accompaniment, even when the <span class="setting-name">ABC Player</span> is hidden.</p>
 <p>You can select any <span class="setting-name">Rhythm</span>, change the normal <span class="setting-name">Tempo</span>, and play the guitar without closing the <span class="setting-name">ABC Player</span>.</p>
 <p>Starting ABC playback again stops normal accompaniment and temporarily uses the tune’s rhythm and tempo.</p>
 <hr>
-<h3>Playback Delay and Count-In</h3>
+<h3 id="help-topic-playback-delay-and-count-in">Playback Delay and Count-In</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Use the <span class="setting-name">Delay</span> selector in the <span class="setting-name">ABC Player</span> to select <span class="setting-name">None</span>, <span class="setting-name">3 Sec</span>, <span class="setting-name">5 Sec</span>, <span class="setting-name">3 Sec + Hide</span> or <span class="setting-name">5 Sec + Hide</span>.</p>
 <p>With a delay selected, pressing <span class="setting-name">Play</span> displays a countdown.</p>
 <p>When the countdown disappears, you have one more second to get ready before the count-in clicks or tune begins.</p>
@@ -1592,7 +1742,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Changes to these two selectors apply the next time you start a tune.</p>
 <p>Both selections are saved and default to <span class="setting-name">None</span> for <span class="setting-name">Delay</span> and <span class="setting-name">Off</span> for <span class="setting-name">Count-in Click</span>.</p>
 <hr>
-<h3>Supported ABC Notation and Chords</h3>
+<h3 id="help-topic-supported-abc-notation-and-chords">Supported ABC Notation and Chords</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored.</p>
 <p>Swing directives are supported.</p>
 <p>Playback uses the Guitarccordion sounds and volume settings.</p>
@@ -1603,10 +1754,11 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Some ABC tunes use notation or chords that this player does not support, including diminished, augmented and extended ninth or higher chords.</p>
 <p>If a tune cannot be played, choose another.</p>
 <hr>
-<h3>Settings</h3>
+<h3 id="help-topic-settings">Settings</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen.</p>
 <p>Opening <span class="setting-name">Settings</span> stops ABC playback and guitar accompaniment.</p>
-<p>The three tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span> and <span class="setting-name">Playing</span>.</p>
+<p>The four tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span>, <span class="setting-name">Playing</span> and <span class="setting-name">Custom</span>.</p>
 <p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
 <p>In <span class="setting-name">Performance View</span>, use the left and right arrow buttons in the upper-right corner instead.</p>
@@ -1678,16 +1830,48 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Uncheck this option if you experience audio clicks or dropouts.</p>
 <p>Changing this setting requires restarting the tool after you confirm the change.</p>
 <p>This option is unchecked by default.</p>
+<h4>Custom Tab</h4>
+<p>Open the <span class="setting-name">Rhythm Pattern Editor</span> to customize the automatic guitar rhythms.</p>
 <h4>Saving Settings</h4>
 <p><span class="setting-name">Rhythm</span> and <span class="setting-name">Tempo</span> are saved automatically.</p>
 <p>Changes in <span class="setting-name">Settings</span> are saved when you click <span class="setting-name">OK</span>.</p>
 <p>Changes take effect while the dialog is open, except for <span class="setting-name">Minimum Audio Latency</span>, which takes effect after restarting.</p>
 <p>Click <span class="setting-name">OK</span> to keep and save them, or <span class="setting-name">Cancel</span> to abandon all changes and restore the settings from before the dialog was opened.</p>
-<p>Click <span class="setting-name">Restore to Defaults</span>, then click <span class="setting-name">Restore</span> to preview all original settings; click <span class="setting-name">OK</span> to keep them or <span class="setting-name">Cancel</span> to undo them.</p>
+<p>Click <span class="setting-name">Restore to Defaults</span>, then click <span class="setting-name">Restore</span> to preview the factory settings, including all rhythm patterns.</p>
+<p>Click <span class="setting-name">OK</span> to keep the defaults or <span class="setting-name">Cancel</span> to undo the reset.</p>
 <p>Press <span class="setting-name">Escape</span> to stop both instruments, or click <span class="setting-name">Stop</span> to stop the automatic guitar accompaniment or ABC playback.</p>
 <p>Playback also stops when you switch away from the page.</p>
 <hr>
-<h3>Performance View</h3>
+<h3 id="help-topic-rhythm-pattern-editor">Rhythm Pattern Editor</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
+<p>The Rhythm Pattern Editor is an expert feature for customizing the 16 automatic guitar accompaniment patterns available in the tool.</p>
+<p>It lets you change the stroke type, emphasis and duration of each step in a pattern.</p>
+<p>You do not need to use the editor to play the built-in rhythm patterns.</p>
+<p>Open <span class="setting-name">Settings</span>, select <span class="setting-name">Custom</span> and tap <span class="setting-name">Rhythm Pattern Editor</span>.</p>
+<p>Choose one of the 16 automatic rhythm patterns.</p>
+<p>Choose a stroke for each step: Root Bass, Alternate Bass, Full ↓, Full ↑, Upper ↓, Upper ↑, Brush or Rest.</p>
+<p>Use the <span class="setting-name">Emphasis</span> slider to adjust each stroke from 0 to 100%.</p>
+<p>Use the <span class="setting-name">Duration</span> slider to adjust the duration from 5 to 300% of the step in 5% increments.</p>
+<p>Set Duration to 0 for Auto.</p>
+<p>Duration controls when the sound begins to fade without changing the timing of the next step.</p>
+<p>Choose a preview chord and tap <span class="setting-name">Play</span> to hear the pattern repeat.</p>
+<p>Changes are heard during playback, and the current step is highlighted.</p>
+<p>Adjust <span class="setting-name">Preview Tempo</span> without affecting the main instrument or ABC tempo.</p>
+<p>Tap <span class="setting-name">Stop</span> to stop the preview.</p>
+<p>The meter, swing and pattern length remain unchanged.</p>
+<p>Use the restore buttons to restore the current pattern, its rhythm family or all patterns after confirmation.</p>
+<p>Use <span class="setting-name">Save Patterns</span> to save all 16 working patterns, including unapplied changes, to a named .txt file.</p>
+<p>On iPhone and iPad, save using the file share sheet when available.</p>
+<p>Use <span class="setting-name">Load Patterns</span> to load a saved collection.</p>
+<p>Confirm that you want to replace all 16 working patterns.</p>
+<p>Invalid rhythm pattern files are rejected without changing your patterns.</p>
+<p>Tap <span class="setting-name">Apply</span> to save your changes for automatic accompaniment and ABC playback and return to Settings.</p>
+<p>Tap <span class="setting-name">Cancel</span> to discard your edits and return to Settings.</p>
+<p>Applied patterns are saved separately and are not undone by <span class="setting-name">Cancel</span> in Settings.</p>
+<p><span class="setting-name">Restore to Defaults</span> in Settings resets all 16 rhythm patterns when you click <span class="setting-name">OK</span>.</p>
+<hr>
+<h3 id="help-topic-performance-view">Performance View</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Tap the <span class="setting-name">focus icon</span> (a circle inside four corner brackets) in the upper-right corner to enter <span class="setting-name">Performance View</span>.</p>
 <p>Tap the same button again to return to the normal view.</p>
 <p><span class="setting-name">Performance View</span> hides the title and surrounding controls to make the playing surfaces as large as possible.</p>
@@ -1702,7 +1886,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>The normal view is restored when you reload the page.</p>
 <p>On narrow screens, the <span class="setting-name">Instructions</span> button is labeled <span class="setting-name">?</span>.</p>
 <hr>
-<h3>Fullscreen Mode</h3>
+<h3 id="help-topic-fullscreen-mode">Fullscreen Mode</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>On supported browsers, tap the <span class="setting-name">⛶</span> button immediately to the left of the <span class="setting-name">Performance View</span> button to enter or exit fullscreen.</p>
 <p>Automatic guitar accompaniment continues during fullscreen transitions, and the current display mode and settings are preserved.</p>
 <p>Fullscreen mode is enabled by default on supported desktop and Android browsers, but disabled by default on iPad due to potential conflicts between native fullscreen gestures and playing gestures.</p>
@@ -1711,7 +1896,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>The button is hidden on browsers that do not support page fullscreen.</p>
 <p>Use the <span class="setting-name">⛶</span> button to exit without stopping playback; the browser may also offer its own exit gesture or <span class="setting-name">Escape</span> shortcut.</p>
 <hr>
-<h3>Forcing or Disabling the Fullscreen Option</h3>
+<h3 id="help-topic-forcing-or-disabling-the-fullscreen-option">Forcing or Disabling the Fullscreen Option</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>If you are willing to work around the potential fullscreen gesture limitations on your device, you can force the fullscreen option to be available by adding the following parameter to the Guitarccordion URL:</p>
 <p><span class="setting-name">?allow-fullscreen=1</span></p>
 <p>To disable the fullscreen option on any device, add:</p>
@@ -1722,7 +1908,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Fullscreen mode cannot be enabled on iPhone, even with the URL parameter.</p>
 <hr>
 <section id="midiInstructions">
-<h3>Playing with a MIDI Controller</h3>
+<h3 id="help-topic-playing-with-a-midi-controller">Playing with a MIDI Controller</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Open this version in the MIDIWeb browser app on your iPhone or iPad and connect your MIDI keyboard or wind controller.</p>
 <p>Tap <span class="setting-name">Enable Playback</span>.</p>
 <p>In the <span class="setting-name">Instrument</span> tab in <span class="setting-name">Settings</span>, tap <span class="setting-name">MIDI</span>, then <span class="setting-name">Connect MIDI</span>.</p>
@@ -1759,7 +1946,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p><span class="setting-name">Restore to Defaults</span> resets MIDI preferences and disconnects MIDI.</p>
 <hr>
 </section>
-<h3>iOS MIDIWeb Notes</h3>
+<h3 id="help-topic-ios-midiweb-notes">iOS MIDIWeb Notes</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>This version requires the MIDIWeb browser app for iOS.</p>
 <p>For Safari and other browsers, use the <a href="https://michaeleskin.com/tools/guitarccordion.html">standard version of Guitarccordion</a>.</p>
 <p>Tap <span class="setting-name">Enable Playback</span> before playing.</p>
@@ -1768,7 +1956,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Tap <span class="setting-name">Enable Playback</span> and reconnect MIDI.</p>
 <p>Reloading the page alone may not resolve audio problems.</p>
 <hr>
-<h3>ABC Transcription Tools Integration</h3>
+<h3 id="help-topic-abc-transcription-tools-integration">ABC Transcription Tools Integration</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>You can send a single ABC tune or an entire ABC tunebook directly from the ABC Transcription Tools to the Guitarccordion without having to save and import an ABC file.</p>
 <p>To send a single tune, use <span class="setting-name">Open Tune in...</span> in the <span class="setting-name">Player</span> or <span class="setting-name">Tune Trainer</span> and choose <span class="setting-name">Guitarccordion</span>.</p>
 <p>To send all the tunes in the ABC editor, open the <span class="setting-name">More ABC Tools</span> dialog, select the <span class="setting-name">Other Tools</span> tab, and use <span class="setting-name">Open Tune in Another Tool</span>.</p>
@@ -1778,7 +1967,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p style="text-align:center;overflow-wrap:anywhere"><a href="https://michaeleskin.com/abctools/abctools.html" target="_blank" rel="noopener noreferrer">https://michaeleskin.com/abctools/abctools.html</a></p>
 <hr>
 <div class="about" style="overflow-wrap:anywhere">
-<h3>Credits</h3>
+<h3 id="help-topic-credits">Credits</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p style="text-wrap:balance">The Guitarccordion was inspired by a real "Guitardion" instrument<br>created by Eric Coquin Poirier.</p>
 <p>Here is a link to a YouTube video of the instrument prototype:</p>
 <p><a href="https://www.youtube.com/watch?v=kKETcfpzegg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=kKETcfpzegg</a></p>
@@ -1788,7 +1978,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 </div>
 <hr>
 <div class="about">
-<h3>About</h3>
+<h3 id="help-topic-about">About</h3>
+<p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>This tool was created by <a href="https://michaeleskin.com" target="_blank" rel="noopener noreferrer">Michael Eskin</a>.</p>
 <p>If you find it useful,<br>please consider making a contribution via:</p>
 <p><a href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Support Michael Eskin's Music Tools</a></p>
@@ -2667,6 +2858,7 @@ function writeSettings(){try{localStorage.setItem('Guitarccordion.settings.v32',
 function save(){if(settingsDraft)return;return writeSettings();}
 function restoreDefaults(){
  stopAll();
+ if(settingsDraft){settingsDraft.resetRhythms=true;rhythmPatterns=buildRhythmPatterns(factoryRhythmCollection());}
  if(externalMidiSupported)resetExternalMidiSettings();
  selectManualChord(null);
  fallbackMelodyPreference=null;melody={...defaultMelody};melodyBank=null;clearMelodyLoadWarning();updateMelodyLabel();
@@ -2948,7 +3140,7 @@ async function strumChord(name,button){
 // Each pattern step is a subdivision of the selected beat.
 // Mark upper-string strokes independently of their accent and optional gate multiplier.
 const upperStringStroke=(kind,accent)=>[kind,accent,undefined,true];
-const rhythmPatterns=Object.freeze({
+const factoryRhythmPatterns=Object.freeze({
  reelchords:{div:4,steps:[['down',.90],upperStringStroke('up',.26),upperStringStroke('down',.26),upperStringStroke('up',.26),['down',.50],upperStringStroke('up',.22),upperStringStroke('down',.22),upperStringStroke('up',.22)]},
  reel:{div:2,steps:[['root',.92],['brush',.72],['fifth',.92],['brush',.72]]},
  hornpipe:{div:2,steps:[['down',.25,1.4725],['brush',.90],['down',.25,1.4725],['brush',.75]]},
@@ -2966,6 +3158,34 @@ const rhythmPatterns=Object.freeze({
  waltzroot:{div:1,steps:[['root',.92],['brush',.60],['brush',.60]]},
  waltz:{div:1,steps:[['root',.92],['brush',.60],['brush',.60],['fifth',.92],['brush',.60],['brush',.60]]}
 });
+
+const rhythmPatternStorage='Guitarccordion.rhythmPatterns.v1';
+const rhythmPatternFormat='Guitarccordion Rhythm Patterns';
+const rhythmStrokeKinds=['root','fifth','down','up','brush','rest'];
+function copyRhythmSteps(steps){return steps.map(s=>[s[0],s[1],s[2]??null,!!s[3]]);}
+function factoryRhythmCollection(){return Object.fromEntries(Object.entries(factoryRhythmPatterns).map(([k,p])=>[k,copyRhythmSteps(p.steps)]));}
+function rhythmPatternDocument(patterns){return {format:rhythmPatternFormat,version:1,patterns};}
+function validateRhythmPatternDocument(data){
+ if(!data||data.format!==rhythmPatternFormat||data.version!==1||!data.patterns||typeof data.patterns!=='object'||Array.isArray(data.patterns))throw Error('Not a supported rhythm pattern collection.');
+ const keys=Object.keys(factoryRhythmPatterns);if(Object.keys(data.patterns).length!==keys.length)throw Error('Expected all 16 rhythm patterns.');
+ const result={};for(const k of keys){const list=data.patterns[k];if(!Object.hasOwn(data.patterns,k)||!Array.isArray(list)||list.length!==factoryRhythmPatterns[k].steps.length)throw Error('Incorrect step count for '+k+'.');
+  result[k]=list.map(s=>{if(!Array.isArray(s)||s.length!==4||!rhythmStrokeKinds.includes(s[0])||typeof s[1]!=='number'||!Number.isFinite(s[1])||s[1]<0||s[1]>1||!(s[2]===null||typeof s[2]==='number'&&Number.isFinite(s[2])&&s[2]>=.05&&s[2]<=3)||typeof s[3]!=='boolean'||s[3]&&!['down','up'].includes(s[0]))throw Error('Invalid stroke, emphasis or duration in '+k+'.');return s.slice();});
+ }return result;
+}
+function equalRhythmStep(a,b){return a[0]===b[0]&&a[1]===b[1]&&(a[2]??null)===(b[2]??null)&&!!a[3]===!!b[3];}
+function rhythmIsCustomized(mode){return !!rhythmPatterns[mode]?.custom;}
+// Auto duration must not change when only the emphasis is edited. Resolve its
+// policy from the original stroke (or the normal default for a new stroke).
+function autoRhythmGatePolicy(mode,kind,accent){return kind==='brush'?'brush':(mode==='jig'&&accent>=.56||mode==='reelchords'&&accent>=.50)?'short':mode==='slipjig'&&accent>=.72?'slip':'normal';}
+function editorRhythmStroke(mode,index,step){const f=factoryRhythmPatterns[mode].steps[index];if(equalRhythmStep(step,f))return f;
+ const policy=step[0]===f[0]&&!!step[3]===!!f[3]?autoRhythmGatePolicy(mode,f[0],f[1]):autoRhythmGatePolicy(mode,step[0],0);
+ return [step[0],step[1],step[2]??undefined,!!step[3],policy];
+}
+function buildRhythmPatterns(collection){return Object.fromEntries(Object.entries(factoryRhythmPatterns).map(([mode,p])=>{const steps=collection[mode],custom=steps.some((s,i)=>!equalRhythmStep(s,p.steps[i]));return [mode,custom?{div:p.div,steps:steps.map((s,i)=>editorRhythmStroke(mode,i,s)),custom:true}:p];}));}
+let savedRhythmCollection=factoryRhythmCollection();
+try{const raw=localStorage.getItem(rhythmPatternStorage);if(raw!==null)savedRhythmCollection=validateRhythmPatternDocument(JSON.parse(raw));}catch(_){}
+let rhythmPatterns=buildRhythmPatterns(savedRhythmCollection);
+
 const JIG_SWING=.10,REEL_CHORD_SWING=.15;
 function rhythmStepWeight(mode,step){
  const i=step%rhythmPatterns[mode].steps.length;
@@ -3046,7 +3266,7 @@ function cancelRhythm(){
  }
 }
 function playRhythmStep(run,at,step,interval){
- const [kind,accent,gateMultiplier,weakStrum=false]=step;
+ const [kind,accent,gateMultiplier,weakStrum=false,autoPolicy]=step;
  const name=run.button.dataset.chord;
  if(kind==='rest')return;
  let order=guitarChords[name].map((note,i)=>({note,i})).filter(v=>v.note!==null);
@@ -3072,7 +3292,8 @@ function playRhythmStep(run,at,step,interval){
  if(kind==='root'||kind==='fifth')order=[alternatingBass[name][kind]];
  if(kind==='brush'&&!extended)order=order.slice(-3);
  const spacing=Math.min(STRUM_SPACING,interval*.60/Math.max(1,order.length-1));
- const gate=gateMultiplier!==undefined?interval*gateMultiplier:kind==='brush'?Math.min(.18,interval*.85):(run.mode==='jig'&&accent>=.56||run.mode==='reelchords'&&accent>=.50)?interval*.85:run.mode==='slipjig'&&accent>=.72?interval*1.35:Math.max(.14,interval*1.65);
+ const policy=autoPolicy??autoRhythmGatePolicy(run.mode,kind,accent);
+ const gate=gateMultiplier!=null?interval*gateMultiplier:policy==='brush'?Math.min(.18,interval*.85):policy==='short'?interval*.85:policy==='slip'?interval*1.35:Math.max(.14,interval*1.65);
  order.forEach(({i,note},j)=>pluckNow(i,j*spacing,at,note,{accent:accent*(run.gainScale??1),gate,rhythm:run}));
 }
 function rhythmTick(run){
@@ -3092,7 +3313,7 @@ function rhythmTick(run){
  while(run.next<=now+.055){
   const duration=stepDuration();
   // Polka sounds its root on each explicit chord activation, never on later cycles.
-  const step=run.mode==='polka'&&run.step===0&&run.initialBass?['root',.92]:pattern.steps[run.step%pattern.steps.length];
+  const step=run.mode==='polka'&&run.step===0&&run.initialBass&&equalRhythmStep(pattern.steps[0],factoryRhythmPatterns.polka.steps[0])?['root',.92]:pattern.steps[run.step%pattern.steps.length];
   playRhythmStep(run,Math.max(run.next,now+.004),step,run.mode==='jig'||run.mode==='slipjig'||run.mode==='reelchords'?duration:interval);
   run.next+=duration;run.step++;
  }
@@ -3131,7 +3352,7 @@ function render(){const active=new Set(held.values()),note=demoSession?demoSessi
 function sync(){render();if(!ctx||ctx.state!=='running')return;const active=new Set(held.values());for(const [i,v] of voices)if(!active.has(i)){voices.delete(i);if(!v.shot)releaseVoice(v);}for(const i of active)if(!voices.has(i)){const n=reedNotes[i];if(melody.source==='soundfont'){const v=makeMidiMelodyVoice(n,ctx.currentTime,null,null);if(v)voices.set(i,v);continue;}const s=ctx.createBufferSource(),g=ctx.createGain();const match=findAccordionSample(n),sample=match?.sample;s.buffer=sample?sample.buffer:makeReed(n);s.loop=true;if(sample){s.loopStart=sample.start;s.loopEnd=sample.end;s.playbackRate.value=2**((n-match.pitch)/12);}g.gain.value=0;s.connect(g);g.connect(reedBus);s.onended=()=>{s.disconnect();g.disconnect();};g.gain.setTargetAtTime(.72,ctx.currentTime,.003);s.start();voices.set(i,{s,g,samplePitch:match?.pitch??null});}}
 function hold(id,i){if(iosPending||startupMelodyLoading)return;held.set(id,i);sync();resume().then(()=>sync()).catch(e=>{held.delete(id);sync();status(e.message,true);});}
 function end(id){held.delete(id);sync();}
-function stopAll(preserveExternalMidi=false){if(!preserveExternalMidi)clearExternalMidi(null,true);finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
+function stopAll(preserveExternalMidi=false){stopRhythmEditorPreview();if(!preserveExternalMidi)clearExternalMidi(null,true);finishDemo(false);stopImported(true);epoch++;resetRhythm();held.clear();pointerState.clear();if(ctx){for(const v of voices.values())releaseVoice(v);stopLiveMidi();for(const v of guitarVoices)releaseVoice(v);}voices.clear();guitarVoices.clear();for(const [i,t] of flashTimers){clearTimeout(t);stringArts[i].classList.remove('active');}flashTimers.clear();for(const [button,t] of chordTimers){clearTimeout(t);visualChord(button)?.classList.remove('active');}chordTimers.clear();render();}
 // Pointer capture permits independent multi-touch and sliding across the buttons/strings.
 // Expand chromatic button hits without changing the artwork or piano/string hit tests.
 const chromaticHitRadiusSquared=(12.3*1.7)**2;
@@ -3611,7 +3832,7 @@ $('confirmTempo').onclick=()=>{
 tempoDialog.addEventListener('close',()=>{if(!tempoDialog.open){clearTempoPreview();restoreABCVolumeDraft();restoreImportTempoDraft();previewRhythmTempo(Number($('tempo').value));$('tempoValue').textContent=$('tempo').value+' BPM';}});
 tempoText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('confirmTempo').click();}});
 const settingsDialog=$('settingsDialog'),instrumentDialog=$('instrumentDialog'),midiDialog=$('midiDialog');
-const settingsTabs=['Instrument','Sound','Playing'];
+const settingsTabs=['Instrument','Sound','Playing','Custom'];
 let activeSettingsTab='Instrument';
 function selectSettingsTab(name,focusHeading=true){
  if(!settingsTabs.includes(name))return;
@@ -3679,6 +3900,7 @@ function abandonSettings(){
  cancelInstrumentDialog();
  const draft=settingsDraft;if(!draft)return;
  settingsDraft=null;
+ if(draft.resetRhythms)rhythmPatterns=buildRhythmPatterns(savedRhythmCollection);
  const s=draft.values;
  if(externalMidiSupported){cancelExternalMidiDialog();if(JSON.stringify(melody)!==JSON.stringify(s.melody))clearExternalMidi(null,true);restoreExternalMidiSnapshot(draft.midi);}
  fallbackMelodyPreference=draft.fallbackMelodyPreference;melody={...s.melody};melodyBank=draft.melodyBank;updateMelodyLabel();
@@ -3690,9 +3912,19 @@ function abandonSettings(){
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
 }
-for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll(dialog==='settingsDialog');const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,melodyLoadWarning:currentMelodyLoadWarning(),chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null,midi:externalMidiSupported?externalMidiSnapshot():null};d.showModal();if(dialog==='settingsDialog'){d.scrollTop=0;selectSettingsTab(activeSettingsTab);positionInstrumentDialogs();}else $('helpTitle').focus({preventScroll:true});};
+for(const [button,dialog] of [['settings','settingsDialog'],['help','helpDialog']])$(button).onclick=()=>{if(demoSession||blocked()||(dialog==='settingsDialog'&&startupMelodyLoading))return;stopAll(dialog==='settingsDialog');const d=$(dialog);if(dialog==='settingsDialog')settingsDraft={values:currentSettings(),melodyBank,fallbackMelodyPreference,melodyLoadWarning:currentMelodyLoadWarning(),chordSet:selectedChordSet,manualChord,normalManualChord:importNormalSettings?.manualChord??null,midi:externalMidiSupported?externalMidiSnapshot():null};d.showModal();if(dialog==='settingsDialog'){$('settingsSaveError').hidden=true;d.scrollTop=0;selectSettingsTab(activeSettingsTab);positionInstrumentDialogs();}else {d.querySelector('.help-scroll').scrollTop=0;$('helpTitle').focus({preventScroll:true});}};
+$('helpDialog').addEventListener('click',e=>{const link=e.target.closest('a[data-help-jump]');if(!link)return;const target=$(link.dataset.helpJump),scroll=$('helpDialog').querySelector('.help-scroll');if(!target||!scroll.contains(target))return;e.preventDefault();scroll.scrollTop+=target.getBoundingClientRect().top-scroll.getBoundingClientRect().top-4;});
 const latencyRestartConfirm=$('latencyRestartConfirm');
-function commitSettings(){settingsDraft=null;save();if(externalMidiSupported)saveExternalMidi();persistChordSets();settingsDialog.close();}
+// Save a pending factory rhythm reset with the general Settings transaction.
+function commitSettingsRhythmReset(){
+ if(!settingsDraft?.resetRhythms)return writeSettings();
+ const next=factoryRhythmCollection();let previous=null,wrote=false;
+ try{previous=localStorage.getItem(rhythmPatternStorage);localStorage.removeItem(rhythmPatternStorage);wrote=true;
+  if(!writeSettings())throw Error('Unable to save settings');
+ }catch(_){if(wrote)try{if(previous===null)localStorage.removeItem(rhythmPatternStorage);else localStorage.setItem(rhythmPatternStorage,previous);}catch(_){}return false;}
+ savedRhythmCollection=next;rhythmPatterns=buildRhythmPatterns(next);return true;
+}
+function commitSettings(){const reset=!!settingsDraft?.resetRhythms;if(reset&&!commitSettingsRhythmReset()){const error=$('settingsSaveError');error.textContent='Unable to save settings or rhythm patterns in browser storage.';error.hidden=false;return;}settingsDraft=null;if(!reset)save();if(externalMidiSupported)saveExternalMidi();persistChordSets();settingsDialog.close();}
 $('confirmSettings').onclick=()=>{
  if(!settingsDraft||latencyRestartConfirm.open)return;
  if(ctx&&$('minimumAudioLatency').checked!==activeMinimumAudioLatency){
@@ -3704,7 +3936,7 @@ $('cancelLatencyRestart').onclick=()=>latencyRestartConfirm.close();
 $('confirmLatencyRestart').onclick=()=>{
  if(!settingsDraft||!settingsDialog.open||!latencyRestartConfirm.open)return;
  // Do not reload unless the new hint and all other Settings values were saved.
- if(!writeSettings()){$('latencyRestartError').textContent='Unable to save settings in browser storage. The tool has not been restarted.';return;}
+ if(!commitSettingsRhythmReset()){$('latencyRestartError').textContent='Unable to save settings in browser storage. The tool has not been restarted.';return;}
  settingsDraft=null;
  if(externalMidiSupported)saveExternalMidi();
  persistChordSets();
@@ -3714,7 +3946,7 @@ latencyRestartConfirm.addEventListener('close',()=>{if(!latencyRestartConfirm.op
 $('cancelSettings').onclick=()=>{abandonSettings();settingsDialog.close();};
 settingsDialog.addEventListener('cancel',e=>{e.preventDefault();$('cancelSettings').click();});
 // Any uncommitted dismissal is equivalent to Cancel.
-settingsDialog.addEventListener('close',()=>{if(!settingsDialog.open)abandonSettings();});
+settingsDialog.addEventListener('close',()=>{if(!settingsDialog.open){settingsDialog.classList.remove('rhythm-editor-active');abandonSettings();}});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{b.closest('dialog').close();document.activeElement.blur();};
 for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#latencyRestartConfirm):not(#instrumentDialog):not(#midiDialog)'))d.addEventListener('close',()=>{
  // An external file drop may already have opened a replacement selector.
@@ -4287,15 +4519,23 @@ function resolveImportBass(kind,root,explicit,nextExplicit,state,multiple){
  if(kind==='rest'&&explicit&&multiple)return 'brush';
  return kind;
 }
-function compileLegacyImported(tune){
- const backupMode=importRhythmMode(tune.mode),seconds=60/tune.bpm/tune.beat;
+// Customized hornpipe variants span two full 2/4 bars, without changing the
+// factory meter-relative grid. Partial bars break the pair (including pickups).
+function customHornpipePair(mode,tune){return tune.meter==='2/4'&&(mode==='hornpipe'||mode==='hornpipebass')&&rhythmIsCustomized(mode);}
+function intentionalRhythmRest(mode,index,stroke){return !!mode&&stroke?.[0]==='rest'&&!equalRhythmStep(stroke,factoryRhythmPatterns[mode].steps[index%factoryRhythmPatterns[mode].steps.length]);}
+function compileLegacyImported(tune,customMode=null){
+ const backupMode=customMode??importRhythmMode(tune.mode),seconds=60/tune.bpm/tune.beat;
  const pattern=importBassPatterns[tune.meter],step=8/Number(tune.meter.split('/')[1]);
  const melody=tune.events.map(e=>({t:e.t*seconds,d:e.d*seconds,n:e.n}));
- const guitar=[],chordEvents=tune.chords,eps=1e-7;let ci=0,carry=null;
+ const guitar=[],chordEvents=tune.chords,eps=1e-7;let ci=0,carry=null,hornpipePhase=0;
+ const pair=customHornpipePair(customMode,tune);
  if(!chordEvents.length)return {melody,guitar,duration:tune.length*seconds,backupMode};
  for(let i=0;i<tune.barStarts.length;i++){
   const bar=tune.barStarts[i],end=bar.t+bar.d,count=Math.ceil(bar.d/step-eps);
   if(count<=0)continue;
+  const full=bar.d>=tune.measure-eps;
+  const phase=pair&&full?hornpipePhase:0;
+  if(pair)hornpipePhase=full?(hornpipePhase+2)%4:0;
   const short=bar.d<tune.measure-eps&&bar.d/step<=importBassThresholds[tune.meter]+eps;
   const slots=new Map();let declarations=0,firstOffset=null;
   // Carry the previous harmony across barlines, without re-starting the rhythm.
@@ -4312,17 +4552,19 @@ function compileLegacyImported(tune){
   const chordFragment=tune.barStarts.length===1&&!tune.events.length&&chordEvents.length>0&&short;
   for(let j=0;j<count;j++){
    const explicit=slots.has(j);if(explicit)button=slots.get(j);
-   const kind=short&&!chordFragment?'rest':pattern[j%pattern.length];
-   let resolved=button?resolveImportBass(kind,importBassRoot(button),explicit,slots.has(j+1),state,multiple):kind;
-   if(chordFragment&&explicit&&(!guitar.length||!guitar.some(e=>e.button&&e.stroke[0]!=='rest')))resolved='root';
+   const index=j+phase,customStroke=customMode?rhythmPatterns[customMode].steps[index%rhythmPatterns[customMode].steps.length]:null;
+   const deliberateRest=intentionalRhythmRest(customMode,index,customStroke);
+   const kind=short&&!chordFragment?'rest':customStroke?customStroke[0]:pattern[j%pattern.length];
+   let resolved=button&&!deliberateRest?resolveImportBass(kind,importBassRoot(button),explicit,slots.has(j+1),state,multiple):kind;
+   if(chordFragment&&!deliberateRest&&explicit&&(!guitar.length||!guitar.some(e=>e.button&&e.stroke[0]!=='rest')))resolved='root';
    const at=bar.t+j*step,d=Math.min(step,end-at);
    // Retain silent grid events for chord highlighting.
-   guitar.push({t:at*seconds,d:d*seconds,step:j,button,initialBass:explicit,bar:i,kind,stroke:importBassStroke(resolved,backupMode),short:short&&!chordFragment});
+   guitar.push({t:at*seconds,d:d*seconds,step:j,button,initialBass:explicit,bar:i,kind,stroke:customStroke&&!(short&&!chordFragment)&& (resolved===customStroke[0]||['root','fifth'].includes(resolved)&&['root','fifth'].includes(customStroke[0]))?[resolved,...customStroke.slice(1)]:importBassStroke(resolved,backupMode),short:short&&!chordFragment});
   }
   // A chord rounded beyond a short bar becomes the carried harmony, rather
   // than generating an event past the written barline.
   if(slots.size)carry=[...slots.values()].pop();else carry=button;
-  if(chordFragment&&!guitar.some(e=>e.button&&e.stroke[0]!=='rest')&&carry){const e=guitar[guitar.length-1];e.button=carry;e.stroke=importBassStroke('root',backupMode);}
+  if(chordFragment&&!guitar.some(e=>e.button&&e.stroke[0]!=='rest')&&carry){const e=guitar[guitar.length-1],index=e.step+phase;const stroke=customMode?rhythmPatterns[customMode].steps[index%rhythmPatterns[customMode].steps.length]:null;if(!intentionalRhythmRest(customMode,index,stroke)){e.button=carry;e.stroke=importBassStroke('root',backupMode);}}
  }
  return {melody,guitar,duration:tune.length*seconds,backupMode};
 }
@@ -4331,17 +4573,24 @@ function compileLegacyImported(tune){
 function compileImported(tune){
  const base=compileLegacyImported(tune),family=importBackingFamily(tune),variants=abcBackingVariants[family];
  const mode=importDisplayMode(tune);
- if(!variants||mode===variants[0]||!base.guitar.length)return base;
+ if(!variants||!base.guitar.length)return base;
+ if(mode===variants[0])return rhythmIsCustomized(mode)?{...compileLegacyImported(tune,mode),chordTimeline:base.guitar}:base;
  const seconds=60/tune.bpm/tune.beat,pattern=rhythmPatterns[mode];
  const step=(mode==='reelchords'||mode==='polka')?1:8/Number(tune.meter.split('/')[1]);
- const guitar=[],eps=1e-7;let cursor=0,waltzRoot=null,waltzPhase=0,waltzChordPhase=0;
+ const guitar=[],eps=1e-7;let cursor=0,waltzRoot=null,waltzPhase=0,waltzChordPhase=0,hornpipePhase=0;
+ const pair=customHornpipePair(mode,tune);
  for(let i=0;i<tune.barStarts.length;i++){
   const bar=tune.barStarts[i],end=(bar.t+bar.d)*seconds,events=[];
+  const full=bar.d>=tune.measure-eps,phase=pair&&full?hornpipePhase:0;
+  if(pair)hornpipePhase=full?(hornpipePhase+2)%4:0;
   while(cursor<base.guitar.length&&base.guitar[cursor].bar===i)events.push(base.guitar[cursor++]);
   if(!events.length)continue;
   const short=events[0].short;
-  // Keep legacy silent pickups and the special short chord-only fragment.
-  if(short||mode!=='hornpipe'&&mode!=='slidechords'&&mode!=='waltzchords'&&bar.d<tune.measure-eps&&tune.barStarts.length===1&&!tune.events.length){guitar.push(...events);continue;}
+  // Keep the legacy pickup grid, including its chord highlighting, but do
+  // not let a pickup chord-fill attack override a deliberately edited Rest.
+  if(short){for(const e of events){const index=Math.round((e.t/seconds-bar.t)/step),stroke=pattern.steps[index%pattern.steps.length];guitar.push(intentionalRhythmRest(mode,index,stroke)?{...e,kind:'rest',stroke}:e);}continue;}
+  // Keep the legacy short chord-only fragment for unchanged factory patterns.
+  if(!pattern.custom&&mode!=='hornpipe'&&mode!=='slidechords'&&mode!=='waltzchords'&&bar.d<tune.measure-eps&&tune.barStarts.length===1&&!tune.events.length){guitar.push(...events);continue;}
   const root=importBassRoot(events[0].button);
   if(mode==='waltz'){waltzPhase=root&&root===waltzRoot?1-waltzPhase:0;waltzRoot=root;}
   let k=0;
@@ -4359,11 +4608,12 @@ function compileImported(tune){
    const e=events[k],button=e.button,explicit=e.initialBass&&Math.abs(e.t-nominal)<eps;
    const at=(bar.t+offsets[j])*seconds,d=Math.min(end-at,(offsets[j+1]-offsets[j])*seconds);
    if(d<=eps)continue;
-   const index=mode==='waltz'?j+3*waltzPhase:mode==='waltzchords'?j+3*waltzChordPhase:j;
+   const index=mode==='waltz'?j+3*waltzPhase:mode==='waltzchords'?j+3*waltzChordPhase:j+phase;
    let stroke=pattern.steps[index%pattern.steps.length];
-   // Fill explicitly declared chords on silent strokes, as in the original compiler.
-   if(button&&explicit&&stroke[0]==='rest'&&(events.filter(v=>v.initialBass).length>1||(k>0&&events[k-1].button&&events[k-1].button!==button)))stroke=['brush',.72];
-   if(mode==='slidechords'&&tune.barStarts.length===1&&!tune.events.length&&button&&stroke[0]==='rest'&&!guitar.some(v=>v.button&&v.stroke[0]!=='rest'))stroke=['down',.90];
+   const deliberateRest=intentionalRhythmRest(mode,index,stroke);
+   // Preserve factory chord filling, but never replace an edited Rest.
+   if(!deliberateRest&&button&&explicit&&stroke[0]==='rest'&&(events.filter(v=>v.initialBass).length>1||(k>0&&events[k-1].button&&events[k-1].button!==button)))stroke=['brush',.72];
+   if(!deliberateRest&&mode==='slidechords'&&tune.barStarts.length===1&&!tune.events.length&&button&&stroke[0]==='rest'&&!guitar.some(v=>v.button&&v.stroke[0]!=='rest'))stroke=['down',.90];
    guitar.push({t:at,d,step:j,button,initialBass:explicit,bar:i,kind:stroke[0],stroke,short:false});
   }
   if(mode==='waltz'&&importBassRoot(events.at(-1).button)!==root){waltzRoot=null;waltzPhase=0;}
@@ -5138,6 +5388,73 @@ if(externalMidiSupported){
  $('midiDialog').addEventListener('close',()=>{if($('midiDialog').open)return;if(externalMidiDraft)cancelExternalMidiDialog();if(settingsDialog.open)$('settingsTitle').focus({preventScroll:true});else document.activeElement?.blur();});
  renderExternalMidiSettings();refreshExternalMidiInputs();
 }
+
+
+// Rhythm editor: all edits, imports and resets operate on a detached working collection.
+let rhythmEditDraft=null,rhythmEditLast='reel',rhythmPreviewRun=null,rhythmPreviewTimer=null,rhythmPreviewHighlightTimer=null,rhythmReadToken=0,rhythmPendingAction=null;
+const rhythmEditor=$('rhythmEditor'),rhythmEditMode=$('rhythmEditMode'),rhythmEditRows=$('rhythmEditRows');
+const rhythmEditorTypes=[['root','Root Bass'],['fifth','Alternate Bass'],['down','Full ↓'],['up','Full ↑'],['upperdown','Upper ↓'],['upperup','Upper ↑'],['brush','Brush'],['rest','Rest']];
+const rhythmFamilyNames={reel:'Reels',hornpipe:'Hornpipes',jig:'Jigs',slipjig:'Slip Jigs',polka:'Polkas',slide:'Slides',waltz:'Waltzes'};
+function rhythmEditorFamily(mode){return Object.keys(abcBackingVariants).find(f=>abcBackingVariants[f].includes(mode));}
+function rhythmEditorName(mode){return [...$('strumMode').options].find(o=>o.value===mode)?.textContent||mode;}
+function rhythmEditorNumber(n){return String(Number((n*100).toFixed(10)));}
+function rhythmEditorStatus(message=''){$('rhythmEditorError').textContent=message;}
+function rhythmEditorGraph(){const graph=$('rhythmGraph'),active=[...graph.children].findIndex(el=>el.classList.contains('active'));graph.replaceChildren();for(const [i,s] of rhythmEditDraft[rhythmEditMode.value].entries()){const cell=document.createElement('div');cell.className='rhythm-graph-cell'+(i===active?' active':'');const value=document.createElement('span'),bar=document.createElement('div'),num=document.createElement('span');const accent=s[0]==='rest'?0:s[1];value.textContent=String(Number((accent*100).toFixed(1)));bar.className='rhythm-graph-bar';bar.style.setProperty('--rhythm-accent',String(accent));num.textContent=String(i+1);cell.append(value,bar,num);graph.append(cell);}}
+function rhythmEditorHighlight(index){[...rhythmEditRows.children].forEach((el,i)=>el.classList.toggle('preview-step',i===index));[...$('rhythmGraph').children].forEach((el,i)=>el.classList.toggle('active',i===index));}
+function renderRhythmEditor(){const mode=rhythmEditMode.value,steps=rhythmEditDraft[mode],family=rhythmEditorFamily(mode);rhythmEditLast=mode;
+ const meter={reel:'4/4',hornpipe:'4/4',jig:'6/8',slipjig:'9/8',polka:'2/4',slide:'12/8',waltz:'3/4'}[family];$('rhythmEditMeter').textContent=meter+' · '+steps.length+' steps · '+(['reelchords','jig','slipjig'].includes(mode)?'Existing swing':'Straight timing');$('rhythmResetFamily').textContent='Restore '+rhythmFamilyNames[family];
+ rhythmEditRows.replaceChildren();steps.forEach((s,i)=>{const row=document.createElement('tr');const cells=Array.from({length:4},()=>document.createElement('td'));cells[0].textContent=String(i+1);const select=document.createElement('select');select.setAttribute('aria-label','Step '+(i+1)+' stroke');for(const [value,label] of rhythmEditorTypes)select.add(new Option(label,value));select.value=s[3]?'upper'+s[0]:s[0];
+ // Sliders display the actual stored values; their thumbs may round to the nearest increment.
+ // Never quantize the working copy until the user actually moves the corresponding slider.
+ function makeStepSlider(label,max,increment,value){const wrap=document.createElement('div'),input=document.createElement('input'),output=document.createElement('output');wrap.className='rhythm-step-slider';input.type='range';input.min='0';input.max=String(max);input.step=String(increment);input.id='rhythmStep'+i+label;input.setAttribute('aria-label','Step '+(i+1)+' '+label.toLowerCase()+' percent');output.htmlFor=input.id;output.dataset.label=label;wrap.append(input,output);
+  function show(v){input.value=v===null?'0':rhythmEditorNumber(v);const display=v===null?'Auto':rhythmEditorNumber(v)+'%';output.value=display;output.title=display;input.setAttribute('aria-valuetext',display);updateRangeAppearance(input);}
+  show(value);return {wrap,input,show};}
+ const emphasis=makeStepSlider('Emphasis',100,1,s[1]),duration=makeStepSlider('Duration',300,5,s[2]);
+ function syncDisabled(){emphasis.input.disabled=duration.input.disabled=s[0]==='rest';}syncDisabled();
+ select.onchange=()=>{const v=select.value,wasRest=s[0]==='rest';s[3]=v.startsWith('upper');s[0]=s[3]?v.slice(5):v;if(wasRest&&s[0]!=='rest'&&s[1]===0){s[1]=.72;emphasis.show(s[1]);}syncDisabled();rhythmEditorGraph();};
+ emphasis.input.oninput=()=>{s[1]=Number(emphasis.input.value)/100;emphasis.show(s[1]);rhythmEditorGraph();};
+ duration.input.oninput=()=>{const v=Number(duration.input.value);s[2]=v===0?null:v/100;duration.show(s[2]);};
+ cells[1].append(select);cells[2].append(emphasis.wrap);cells[3].append(duration.wrap);row.append(...cells);rhythmEditRows.append(row);});rhythmEditorGraph();
+}
+function validateRhythmEditorFields(){try{validateRhythmPatternDocument(rhythmPatternDocument(rhythmEditDraft));rhythmEditorStatus();return true;}catch(e){rhythmEditorStatus(e.message);return false;}}
+function stopRhythmEditorPreview(){const run=rhythmPreviewRun;rhythmPreviewRun=null;clearTimeout(rhythmPreviewTimer);clearTimeout(rhythmPreviewHighlightTimer);if(run&&ctx)for(const v of guitarVoices)if(v.rhythm===run)releaseVoice(v);$('rhythmPreviewPlay').disabled=false;$('rhythmPreviewStop').disabled=true;rhythmEditorHighlight(-1);}
+function rhythmPreviewTick(run){if(rhythmPreviewRun!==run)return;if(!rhythmEditor.open||!rhythmEditDraft||document.hidden||ctx.state!=='running'){stopRhythmEditorPreview();return;}
+ const mode=rhythmEditMode.value,p=factoryRhythmPatterns[mode],steps=rhythmEditDraft[mode],interval=60/run.tempo/p.div,now=ctx.currentTime;
+ if(run.next<now-.03){const cycles=Math.floor((now-run.next)/(steps.length*interval));run.next+=cycles*steps.length*interval;run.step+=cycles*steps.length;while(run.next<now){run.next+=interval*rhythmStepWeight(mode,run.step++);}}
+ while(run.next<=now+.055){const index=run.step%steps.length,d=interval*rhythmStepWeight(mode,run.step),at=Math.max(run.next,now+.004);let stroke=editorRhythmStroke(mode,index,steps[index]);if(mode==='polka'&&run.step===0&&stroke[0]==='rest'&&equalRhythmStep(steps[0],p.steps[0]))stroke=['root',.92];
+  run.button=importChordButton($('rhythmPreviewChord').value);if(run.button)playRhythmStep(run,at,stroke,d);
+  clearTimeout(rhythmPreviewHighlightTimer);rhythmPreviewHighlightTimer=setTimeout(()=>{if(rhythmPreviewRun===run)rhythmEditorHighlight(index);},Math.max(0,(at-now)*1000));run.next+=d;run.step++;
+ }rhythmPreviewTimer=setTimeout(()=>rhythmPreviewTick(run),20);
+}
+async function startRhythmEditorPreview(){if(!rhythmEditDraft||!validateRhythmEditorFields())return;stopRhythmEditorPreview();const run={mode:rhythmEditMode.value,tempo:+$('rhythmPreviewTempo').value,step:0,next:0};rhythmPreviewRun=run;$('rhythmPreviewPlay').disabled=true;$('rhythmPreviewStop').disabled=false;try{await resume();if(rhythmPreviewRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not ready.');run.next=ctx.currentTime+.012;rhythmPreviewTick(run);}catch(e){if(rhythmPreviewRun===run){stopRhythmEditorPreview();rhythmEditorStatus(e.message);}}}
+function setRhythmPreviewTempo(value){const n=Math.max(25,Math.min(200,Math.round(value)));$('rhythmPreviewTempo').value=String(n);$('rhythmPreviewBPM').value=n+' BPM';updateRangeAppearance($('rhythmPreviewTempo'));if(rhythmPreviewRun)rhythmPreviewRun.tempo=n;}
+function openRhythmEditor(){if(!settingsDialog.open||!settingsDraft||rhythmEditor.open||document.querySelector('dialog[open]:not(#settingsDialog)')||iosPending||!$('abcCountdown').hidden||demoSession||loading||startupMelodyLoading||importPlaybackActive())return;stopAll();rhythmEditDraft=Object.fromEntries(Object.entries(settingsDraft.resetRhythms?factoryRhythmCollection():savedRhythmCollection).map(([k,s])=>[k,copyRhythmSteps(s)]));rhythmEditMode.replaceChildren(...[...$('strumMode').options].filter(o=>o.value!=='manual').map(o=>new Option(o.textContent,o.value)));rhythmEditMode.value=[importedTune?importDisplayMode(importedTune):null,$('strumMode').value,rhythmEditLast,'reel'].find(mode=>mode!==null&&Object.hasOwn(factoryRhythmPatterns,mode));
+ $('rhythmPreviewChord').replaceChildren(...Object.keys(guitarChords).map(k=>new Option(displayChordName(k),k)));$('rhythmPreviewChord').value='D';setRhythmPreviewTempo(rhythmDefaultTempos[rhythmEditMode.value]);renderRhythmEditor();rhythmEditorStatus();rhythmEditor.showModal();positionRhythmSubdialogs();settingsDialog.classList.add('rhythm-editor-active');$('rhythmEditScroll').scrollTop=0;$('rhythmEditorTitle').focus({preventScroll:true});}
+$('editRhythmPatterns').onclick=openRhythmEditor;
+function positionRhythmSubdialogs(){
+ if(rhythmEditor.open)rhythmEditor.style.setProperty('--rhythm-subdialog-height',rhythmEditor.offsetHeight+'px');
+ const bounds=rhythmEditor.getBoundingClientRect(),center=rhythmEditor.open?bounds.top+bounds.height/2:innerHeight/2;
+ for(const id of ['rhythmConfirmDialog','rhythmSaveDialog']){const d=$(id);if(d.open){d.style.setProperty('--rhythm-subdialog-height',d.offsetHeight+'px');d.style.setProperty('--rhythm-editor-center',center+'px');}}
+}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionRhythmSubdialogs);for(const id of ['rhythmEditor','rhythmConfirmDialog','rhythmSaveDialog'])observer.observe($(id));}
+window.addEventListener('resize',positionRhythmSubdialogs);
+
+rhythmEditMode.onchange=()=>{const next=rhythmEditMode.value;rhythmEditMode.value=rhythmEditLast;if(!validateRhythmEditorFields())return;const wasPlaying=!!rhythmPreviewRun;stopRhythmEditorPreview();rhythmEditMode.value=next;setRhythmPreviewTempo(rhythmDefaultTempos[next]);renderRhythmEditor();$('rhythmEditScroll').scrollTop=0;if(wasPlaying)void startRhythmEditorPreview();};
+$('rhythmPreviewPlay').onclick=startRhythmEditorPreview;$('rhythmPreviewStop').onclick=stopRhythmEditorPreview;
+$('rhythmPreviewChord').onchange=()=>{if(rhythmPreviewRun)void startRhythmEditorPreview();};
+$('rhythmPreviewTempo').oninput=e=>setRhythmPreviewTempo(+e.target.value);
+function closeRhythmEditor(){stopRhythmEditorPreview();rhythmEditDraft=null;rhythmReadToken++;rhythmPendingAction=null;settingsDialog.classList.remove('rhythm-editor-active');if(rhythmEditor.open)rhythmEditor.close();if(settingsDialog.open&&settingsDraft)$('editRhythmPatterns').focus({preventScroll:true});}
+$('cancelRhythmPatterns').onclick=closeRhythmEditor;rhythmEditor.addEventListener('cancel',e=>{e.preventDefault();closeRhythmEditor();});rhythmEditor.addEventListener('close',()=>{if(!rhythmEditor.open)closeRhythmEditor();});
+$('applyRhythmPatterns').onclick=()=>{if(!rhythmEditDraft||!validateRhythmEditorFields())return;try{const next=validateRhythmPatternDocument(rhythmPatternDocument(rhythmEditDraft)),active=buildRhythmPatterns(next);if(Object.values(active).some(p=>p.custom))localStorage.setItem(rhythmPatternStorage,JSON.stringify(rhythmPatternDocument(next)));else localStorage.removeItem(rhythmPatternStorage);savedRhythmCollection=next;rhythmPatterns=active;if(settingsDraft)settingsDraft.resetRhythms=false;closeRhythmEditor();if(importedTune)refreshPausedImportChord();}catch(e){rhythmEditorStatus('Unable to save rhythm patterns: '+e.message);}};
+function rhythmEditorConfirm(title,messages,label,action){stopRhythmEditorPreview();$('rhythmConfirmCancel').hidden=typeof action!=='function';rhythmPendingAction=action;$('rhythmConfirmTitle').textContent=title;$('rhythmConfirmMessage').replaceChildren(...messages.map(message=>{const p=document.createElement('p');p.textContent=message;return p;}));$('rhythmConfirmOK').textContent=label;$('rhythmConfirmDialog').showModal();positionRhythmSubdialogs();$('rhythmConfirmTitle').focus({preventScroll:true});}
+$('rhythmConfirmCancel').onclick=()=>$('rhythmConfirmDialog').close();$('rhythmConfirmDialog').addEventListener('close',()=>{if(!$('rhythmConfirmDialog').open)rhythmPendingAction=null;});$('rhythmConfirmOK').onclick=()=>{const action=rhythmPendingAction;rhythmPendingAction=null;$('rhythmConfirmDialog').close();if(rhythmEditDraft&&action)action();};
+function resetRhythmEditorPatterns(keys,label){rhythmEditorConfirm('Restore Defaults',['Restore '+label+' to factory settings?','Changes take effect only after Apply.'],'Restore',()=>{for(const k of keys)rhythmEditDraft[k]=copyRhythmSteps(factoryRhythmPatterns[k].steps);renderRhythmEditor();rhythmEditorStatus();});}
+$('rhythmResetOne').onclick=()=>resetRhythmEditorPatterns([rhythmEditMode.value],rhythmEditorName(rhythmEditMode.value));$('rhythmResetFamily').onclick=()=>{const f=rhythmEditorFamily(rhythmEditMode.value);resetRhythmEditorPatterns(abcBackingVariants[f],rhythmFamilyNames[f]);};$('rhythmResetAll').onclick=()=>resetRhythmEditorPatterns(Object.keys(factoryRhythmPatterns),'all 16 patterns');
+$('rhythmSave').onclick=()=>{if(!validateRhythmEditorFields())return;stopRhythmEditorPreview();$('rhythmFilename').value='Guitarccordion-Rhythm-Patterns.txt';$('rhythmSaveError').textContent='';$('rhythmSaveDialog').showModal();positionRhythmSubdialogs();$('rhythmSaveTitle').focus({preventScroll:true});};
+$('rhythmSaveCancel').onclick=()=>$('rhythmSaveDialog').close();$('rhythmSaveDialog').addEventListener('cancel',e=>{if($('rhythmSaveOK').disabled)e.preventDefault();});
+$('rhythmSaveOK').onclick=async()=>{if(!rhythmEditDraft)return;const error=$('rhythmSaveError'),button=$('rhythmSaveOK');let name=$('rhythmFilename').value.trim();if(!name||/[\\/:*?"<>|\u0000-\u001f\u007f]/.test(name)||/^\.+$/.test(name)){error.textContent='Enter a valid filename.';return;}if(!/\.txt$/i.test(name))name+='.txt';const file=new File([JSON.stringify(rhythmPatternDocument(rhythmEditDraft),null,2)+'\n'],name,{type:'text/plain'});button.disabled=$('rhythmSaveCancel').disabled=true;error.textContent='';try{if(IS_IOS){if(typeof navigator.share!=='function'||navigator.canShare&&!navigator.canShare({files:[file]}))throw Error('File sharing is not available in this browser.');await navigator.share({files:[file]});}else{const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}$('rhythmSaveDialog').close();}catch(e){if(e.name!=='AbortError')error.textContent='Unable to save: '+e.message;}finally{button.disabled=$('rhythmSaveCancel').disabled=false;}};
+$('rhythmLoad').onclick=()=>{stopRhythmEditorPreview();const input=$('rhythmFileInput');input.value='';if(IS_IOS)input.removeAttribute('accept');else input.accept='.txt,.json,text/plain,application/json';rhythmReadToken++;input.click();};
+$('rhythmFileInput').onchange=async()=>{const input=$('rhythmFileInput'),file=input.files?.[0],token=++rhythmReadToken;input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (1 MB limit).');const data=validateRhythmPatternDocument(JSON.parse(await file.text()));if(token!==rhythmReadToken||!rhythmEditor.open||!rhythmEditDraft||$('rhythmConfirmDialog').open||$('rhythmSaveDialog').open)return;rhythmEditorConfirm('Load Rhythm Patterns',['Loading “'+file.name+'” will replace all 16 current rhythm pattern definitions, including any unapplied edits.','Your saved patterns will be overridden only when you click Apply.','Continue?'],'Replace',()=>{rhythmEditDraft=data;renderRhythmEditor();rhythmEditorStatus();});}catch(e){if(token===rhythmReadToken&&rhythmEditor.open&&rhythmEditDraft&&!$('rhythmConfirmDialog').open&&!$('rhythmSaveDialog').open){rhythmEditorConfirm('Invalid Rhythm Pattern File',['This file could not be loaded as a Guitarccordion rhythm pattern collection.','No rhythm patterns were changed.'],'OK',null);}}};
 
 restoreChordSets();const restoredSettings=restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
 if(!restoredSettings)save();
