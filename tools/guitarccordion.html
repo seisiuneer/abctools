@@ -110,7 +110,7 @@ body.is-mobile-touch .chord-bank button{touch-action:none}
 #settingsDialog footer button{min-width:88px}
 /* Tool-styled confirmation, displayed above Settings. */
 #restoreTitle:focus{outline:none}
-#restoreConfirm{width:min(390px,calc(100% - 24px));text-align:center}
+#restoreConfirm{width:min(390px,calc(100% - 24px));text-align:center;position:fixed;inset:0 0 auto;margin:0 auto;top:max(12px,calc((100dvh - var(--dialog-height,0px))/2 - 20dvh));max-height:calc(100dvh - 24px)}
 #restoreConfirm footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 #restoreConfirm footer button{min-width:100px;min-height:38px}
 #confirmRestore{background:#5a4830;border-color:#b3925d}
@@ -3829,8 +3829,8 @@ for(const [i,name] of settingsTabs.entries()){
  const button=$('settingsTab'+name);button.onclick=()=>selectSettingsTab(name);
  button.addEventListener('keydown',e=>{let j;if(e.key==='ArrowRight')j=(i+1)%settingsTabs.length;else if(e.key==='ArrowLeft')j=(i+settingsTabs.length-1)%settingsTabs.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=settingsTabs.length-1;else return;e.preventDefault();e.stopPropagation();selectSettingsTab(settingsTabs[j],false);$('settingsTab'+settingsTabs[j]).focus({preventScroll:true});});
 }
-function positionInstrumentDialogs(){for(const d of [settingsDialog,instrumentDialog,midiDialog,tempoDialog])if(d.open)d.style.setProperty('--dialog-height',d.offsetHeight+'px');}
-if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionInstrumentDialogs);for(const d of [settingsDialog,instrumentDialog,midiDialog,tempoDialog])observer.observe(d);}
+function positionInstrumentDialogs(){for(const d of [settingsDialog,instrumentDialog,midiDialog,tempoDialog,$('restoreConfirm')])if(d.open)d.style.setProperty('--dialog-height',d.offsetHeight+'px');}
+if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(positionInstrumentDialogs);for(const d of [settingsDialog,instrumentDialog,midiDialog,tempoDialog,$('restoreConfirm')])observer.observe(d);}
 window.addEventListener('resize',positionInstrumentDialogs);
 for(const f of ABC_MIDI_SOUNDFONTS)$('melodyFont').add(new Option(f.name,f.token));
 ABC_MIDI_PROGRAM_NAMES.forEach((name,i)=>$('melodyProgram').add(new Option(name,String(i-1))));
@@ -4033,7 +4033,7 @@ $('guitarTuning').onchange=()=>{stopAll(true);applySettings();save();};
 $('accordionSystem').onchange=()=>{stopAll(true);applySettings();save();};
 $('accordionColor').onchange=()=>{applyAccordionColor();save();};
 const restoreConfirm=$('restoreConfirm');
-$('defaults').onclick=()=>{if(!restoreConfirm.open)restoreConfirm.showModal();};
+$('defaults').onclick=()=>{if(!restoreConfirm.open){restoreConfirm.showModal();positionInstrumentDialogs();}};
 $('cancelRestore').onclick=()=>restoreConfirm.close();
 $('confirmRestore').onclick=()=>{restoreDefaults();restoreConfirm.close();};
 restoreConfirm.addEventListener('close',()=>{if(!restoreConfirm.open&&$('settingsDialog').open)$('settingsTitle').focus({preventScroll:true});});
@@ -5379,7 +5379,7 @@ function rhythmPreviewTick(run){if(rhythmPreviewRun!==run)return;if(!rhythmEdito
 async function startRhythmEditorPreview(){if(!rhythmEditDraft||!validateRhythmEditorFields())return;stopRhythmEditorPreview();const run={mode:rhythmEditMode.value,tempo:+$('rhythmPreviewTempo').value,step:0,next:0};rhythmPreviewRun=run;$('rhythmPreviewPlay').disabled=true;$('rhythmPreviewStop').disabled=false;try{await resume();if(rhythmPreviewRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not ready.');run.next=ctx.currentTime+.012;rhythmPreviewTick(run);}catch(e){if(rhythmPreviewRun===run){stopRhythmEditorPreview();rhythmEditorStatus(e.message);}}}
 function setRhythmPreviewTempo(value){const n=Math.max(25,Math.min(200,Math.round(value)));$('rhythmPreviewTempo').value=String(n);$('rhythmPreviewBPM').value=n+' BPM';updateRangeAppearance($('rhythmPreviewTempo'));if(rhythmPreviewRun)rhythmPreviewRun.tempo=n;}
 function openRhythmEditor(){if(!settingsDialog.open||!settingsDraft||rhythmEditor.open||document.querySelector('dialog[open]:not(#settingsDialog)')||iosPending||!$('abcCountdown').hidden||demoSession||loading||startupMelodyLoading||importPlaybackActive())return;stopAll();rhythmEditDraft=Object.fromEntries(Object.entries(settingsDraft.resetRhythms?factoryRhythmCollection():savedRhythmCollection).map(([k,s])=>[k,copyRhythmSteps(s)]));rhythmEditMode.replaceChildren(...[...$('strumMode').options].filter(o=>o.value!=='manual').map(o=>new Option(o.textContent,o.value)));rhythmEditMode.value=[importedTune?importDisplayMode(importedTune):null,$('strumMode').value,rhythmEditLast,'reel'].find(mode=>mode!==null&&Object.hasOwn(factoryRhythmPatterns,mode));
- $('rhythmPreviewChord').replaceChildren(...Object.keys(guitarChords).map(k=>new Option(displayChordName(k),k)));$('rhythmPreviewChord').value='D';setRhythmPreviewTempo(rhythmDefaultTempos[rhythmEditMode.value]);renderRhythmEditor();rhythmEditorStatus();rhythmEditor.showModal();positionRhythmSubdialogs();settingsDialog.classList.add('rhythm-editor-active');$('rhythmEditScroll').scrollTop=0;$('rhythmEditorTitle').focus({preventScroll:true});}
+ $('rhythmPreviewChord').replaceChildren(...Object.keys(guitarChords).map(k=>new Option(displayChordName(k),k)));$('rhythmPreviewChord').value='D';setRhythmPreviewTempo(importedTune?importedTune.bpm:+$('tempo').value);renderRhythmEditor();rhythmEditorStatus();rhythmEditor.showModal();positionRhythmSubdialogs();settingsDialog.classList.add('rhythm-editor-active');$('rhythmEditScroll').scrollTop=0;$('rhythmEditorTitle').focus({preventScroll:true});}
 $('editRhythmPatterns').onclick=openRhythmEditor;
 function positionRhythmSubdialogs(){
  if(rhythmEditor.open)rhythmEditor.style.setProperty('--rhythm-subdialog-height',rhythmEditor.offsetHeight+'px');
