@@ -1490,7 +1490,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>If the tune has no chords, the player displays <span class="setting-name">Melody Only</span> and you can play your own guitar accompaniment.</p>
 <h4>Automatic Rhythm Selection</h4>
 <p>By default, imported ABC tunes use measure-based bass and chord rhythms modeled on the ABC Transcription Tools.</p>
-<p>By default, imported slip jigs, waltzes and 2/4 tunes other than hornpipes use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection.</p>
+<p>By default, imported slip jigs, waltzes and 2/4 tunes other than hornpipes and barndances use the basic rhythms of <span class="setting-name">Slip Jig (Alternate Bass + Chords)</span>, <span class="setting-name">Waltz (Root Bass)</span> and <span class="setting-name">Polka (Bass + Chords)</span>, respectively, with adaptive bass selection.</p>
+<p>Imported barndances use the preferred hornpipe backing style.</p>
 <p>For tunes with chords, the <span class="setting-name">Rhythm</span> menu shows the corresponding pattern during ABC playback.</p>
 <p>The <span class="setting-name">Rhythm</span> menu is disabled during countdowns, count-ins, playback and pauses.</p>
 <hr>
@@ -3825,7 +3826,7 @@ $('enable').addEventListener('cancel',e=>e.preventDefault());
 const ABCImport=(()=>{
  const fail=m=>{throw Error(m);};
  const meterMap={'4/4':'reel','2/4':'polka','6/8':'jig','9/8':'slipjig','12/8':'slide','3/4':'waltz'};
- const rhythmMap={'reel':'reel','reels':'reel','pipe reel':'reel','pipe reels':'reel','march':'reel','marches':'reel','barndance':'reel','barndances':'reel','barn dance':'reel','barn dances':'reel','hornpipe':'hornpipe','hornpipes':'hornpipe','jig':'jig','jigs':'jig','double jig':'jig','double jigs':'jig','slip jig':'slipjig','slipjig':'slipjig','slip jigs':'slipjig','polka':'polka','polkas':'polka','slide':'slide','slides':'slide','single jig':'jig','single jigs':'jig','waltz':'waltz','waltzes':'waltz'};
+ const rhythmMap={'reel':'reel','reels':'reel','pipe reel':'reel','pipe reels':'reel','march':'reel','marches':'reel','barndance':'hornpipe','barndances':'hornpipe','barn dance':'hornpipe','barn dances':'hornpipe','hornpipe':'hornpipe','hornpipes':'hornpipe','jig':'jig','jigs':'jig','double jig':'jig','double jigs':'jig','slip jig':'slipjig','slipjig':'slipjig','slip jigs':'slipjig','polka':'polka','polkas':'polka','slide':'slide','slides':'slide','single jig':'jig','single jigs':'jig','waltz':'waltz','waltzes':'waltz'};
  // Canonical names match the precomputed 96-chord guitar library in both tunings.
  // Keep M (major) distinct from m (minor). Aliases are limited to the eight
  // supported interval sets, using the supplied abcjs chord interval definitions.
@@ -3922,7 +3923,9 @@ const ABCImport=(()=>{
   const twoFourReel=meter==='2/4'&&(rhythmText==='reel'||rhythmText==='reels');
   const compatible=namedMode===meterMap[meter]||(namedMode==='hornpipe'&&(meter==='4/4'||meter==='2/4'))||twoFourReel;
   const mode=compatible?namedMode:meterMap[meter];
-  if(mode==='hornpipe'&&!swingSet)swing=.25;
+  // Barndances share hornpipe backing preferences but retain their original melody timing.
+  const barndance=['barndance','barndances','barn dance','barn dances'].includes(rhythmText);
+  if(mode==='hornpipe'&&!barndance&&!swingSet)swing=.25;
   const measure=frac(meter)*8;
   const compound=['jig','slipjig','slide'].includes(mode),swingBeat=compound?3:2;
   // ABC 4/4 tempo is displayed in half notes; swing still follows quarter-note pairs.
