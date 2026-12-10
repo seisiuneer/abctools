@@ -1375,7 +1375,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 15.3 (MIDIWeb)</p>
+<p class="version">Version 15.3.1 (MIDIWeb)</p>
 <div class="help-scroll">
 <nav class="help-toc" aria-labelledby="help-contents"><h3 id="help-contents">Table of Contents</h3>
 <ul>
@@ -3117,6 +3117,57 @@ function makePluck(n){if(pluckBuffers.has(n))return pluckBuffers.get(n);const sr
 function preloadGuitar(){
  for(const n of guitarPreloadNotes)makePluck(n);
 }
+// Optional native-rate guitar assets. The original synthesizer remains the fallback.
+// Checksums identify the verified Float32 WAV files (FNV-1a, not an authentication mechanism).
+const GUITAR_ASSET_ROOT='https://michaeleskin.com/tools/guitarccordion/assets/';
+const GUITAR_ASSET_CHECKSUMS=Object.freeze({"44100":{"38":2749567203,"39":648939047,"40":3985146056,"41":588021668,"42":137210381,"43":2481870310,"44":1324614649,"45":3003290278,"46":3000893774,"47":2745208366,"48":1104358092,"49":71743417,"50":479984327,"51":43797977,"52":793489541,"53":491015917,"54":66605815,"55":3755624031,"56":3072780601,"57":3973162971,"58":4039591675,"59":1077537902,"60":2360807809,"61":906591347,"62":80789518,"63":354788646,"64":1540595177,"65":3164059908,"66":1149847965,"67":3980836608,"68":2073901390,"70":2430125643},"48000":{"38":3475415550,"39":3953858187,"40":2719779348,"41":3887718125,"42":3702359838,"43":2706093489,"44":3981689007,"45":1418935312,"46":3087950495,"47":1658178969,"48":1223723796,"49":2448129287,"50":1973361424,"51":352157324,"52":1979951037,"53":3200871251,"54":4246701113,"55":1545247804,"56":962671453,"57":3082035452,"58":516402146,"59":3960108669,"60":2302909449,"61":863458819,"62":4221953794,"63":2376010228,"64":2112066156,"65":778968293,"66":1637030855,"67":1207797583,"68":3351193405,"70":3665688092}});
+const GUITAR_LOAD_DEADLINE_MS=3500;
+function guitarAssetChecksum(data){
+ let hash=2166136261;
+ const bytes=new Uint8Array(data);
+ for(let i=0;i<bytes.length;i++)hash=Math.imul(hash^bytes[i],16777619);
+ return hash>>>0;
+}
+function validateGuitarAsset(data,rate,checksum){
+ const frames=Math.round(rate*4.2),size=frames*4;
+ if(data.byteLength!==56+size)throw Error('Unexpected guitar WAV size');
+ const v=new DataView(data),tag=(at,t)=>[...t].every((c,i)=>v.getUint8(at+i)===c.charCodeAt(0));
+ if(!tag(0,'RIFF')||v.getUint32(4,true)!==data.byteLength-8||!tag(8,'WAVE')||!tag(12,'fmt ')||v.getUint32(16,true)!==16||v.getUint16(20,true)!==3||v.getUint16(22,true)!==1||v.getUint32(24,true)!==rate||v.getUint32(28,true)!==rate*4||v.getUint16(32,true)!==4||v.getUint16(34,true)!==32||!tag(36,'fact')||v.getUint32(40,true)!==4||v.getUint32(44,true)!==frames||!tag(48,'data')||v.getUint32(52,true)!==size||guitarAssetChecksum(data)!==checksum)throw Error('Invalid guitar WAV asset');
+}
+async function preloadHostedGuitar(){
+ const rate=ctx.sampleRate,bank=GUITAR_ASSET_CHECKSUMS[rate];
+ if(!bank||typeof fetch!=='function'||typeof AbortController!=='function'){preloadGuitar();return;}
+ const queue=guitarPreloadNotes.filter(n=>!pluckBuffers.has(n)&&Object.hasOwn(bank,n));
+ const controller=new AbortController(),signal=controller.signal;
+ let accepting=true,timer;
+ const deadline=performance.now()+GUITAR_LOAD_DEADLINE_MS;
+ // One shared deadline for the entire bank, including decoding. A late response
+ // must never replace a synthesized buffer or restart playback after readiness.
+ async function worker(){
+  while(accepting&&!signal.aborted&&performance.now()<deadline&&queue.length){
+   const n=queue.shift();
+   try{
+    const res=await fetch(GUITAR_ASSET_ROOT+`guitar-${rate}-${n}.wav`,{signal,cache:'default'});
+    if(!accepting||signal.aborted)return;
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const data=await res.arrayBuffer();
+    if(!accepting||signal.aborted||performance.now()>=deadline)return;
+    validateGuitarAsset(data,rate,bank[n]);
+    const b=await ctx.decodeAudioData(data);
+    if(!accepting||signal.aborted||performance.now()>=deadline)return;
+    if(b.sampleRate!==rate||b.numberOfChannels!==1||b.length!==Math.round(rate*4.2))throw Error('Unexpected decoded guitar buffer');
+    const pcm=b.getChannelData(0);
+    for(let i=0;i<pcm.length;i++)if(!Number.isFinite(pcm[i]))throw Error('Invalid decoded guitar sample');
+    pluckBuffers.set(n,b);
+   }catch(e){/* Missing, invalid, unsupported or unavailable: synthesize below. */}
+  }
+ }
+ try{
+  await Promise.race([Promise.all(Array.from({length:Math.min(8,queue.length)},()=>worker())),new Promise(resolve=>{timer=setTimeout(resolve,GUITAR_LOAD_DEADLINE_MS);})]);
+ }finally{accepting=false;clearTimeout(timer);controller.abort();}
+ // makePluck returns cached buffers immediately; only missing pitches are generated.
+ preloadGuitar();
+}
 function makeReed(n){if(fallbackBuffers.has(n))return fallbackBuffers.get(n);const sr=ctx.sampleRate,f=freq(n),cycles=Math.max(1,Math.round(f)),len=Math.round(sr*cycles/f),b=ctx.createBuffer(1,len,sr),a=b.getChannelData(0);for(let i=0;i<len;i++){let p=2*Math.PI*cycles*i/len;let v=0;for(let h=1;h<=Math.min(9,Math.floor(sr/(2.1*f)));h++)v+=Math.sin(h*p+.16*h)/Math.pow(h,1.22)*(h%2?1:.62);a[i]=.48*v;}fallbackBuffers.set(n,b);return b;}
 function flash(i){stringArts[i].classList.add('active');clearTimeout(flashTimers.get(i));flashTimers.set(i,setTimeout(()=>{stringArts[i].classList.remove('active');flashTimers.delete(i);},200));}
 function pluckNow(i,delay=0,baseTime=null,note=stringNotes[i],options=null){
@@ -4085,11 +4136,15 @@ $('confirmRestore').onclick=()=>{restoreDefaults();restoreConfirm.close();};
 restoreConfirm.addEventListener('close',()=>{if(!restoreConfirm.open&&$('settingsDialog').open)$('settingsTitle').focus({preventScroll:true});});
 async function prepareSounds(){
  startupMelodyLoading=melody.source==='soundfont';
+ // The old synthesis was synchronous; keep playing gated during asynchronous guitar preload.
+ iosPending=true;
  $('loadingBanner').hidden=false;updateDemoButtons();
  try{
   // Give the browser a chance to display the banner before synthesizing the guitar.
   await new Promise(resolve=>setTimeout(resolve,60));
-  engine();preloadGuitar();iosPending=false;
+  engine();
+  try{await preloadHostedGuitar();}catch(e){preloadGuitar();}
+  iosPending=false;
   await loadSamples();
   if(melody.source==='soundfont'){
    try{melodyBank=await prepareMelodyBank(melody,new AbortController().signal,(done,total)=>{$('loadingBanner').textContent='Loading '+melodyLabel()+'… '+done+' / '+total;});melodyLoadWarning(melodyBank?.warning);}
