@@ -1319,8 +1319,9 @@ body.performance-view.performance-cropped main > #performanceControls {
                     <p>Moving away from the note playing area stops the note until you return to it.</p>
                     <p>Use multiple fingers to play chords or slide between notes independently.</p>
                     <p>Click or touch and hold either bottom corner below the note buttons to push the bellows.</p>
-                    <p>A touch starting in a bellows corner controls only the bellows until released, even if it moves over a note button.</p>
-                    <p>Sliding a note-playing finger into a bellows corner stops that note without changing the bellows direction.</p>
+                    <p>The invisible bellows touch areas also extend inward below the lowest note buttons toward the Controls (i) button, except in mobile landscape Performance Mode.</p>
+                    <p>A touch starting in a bellows touch area controls only the bellows until released, even if it moves over a note button.</p>
+                    <p>Sliding a note-playing finger into a bellows touch area stops that note without changing the bellows direction.</p>
                     <p>Release all bellows touches or mouse presses to draw unless Space is still held.</p>
                     <hr>
                     <h3>Settings</h3>
@@ -1351,10 +1352,11 @@ body.performance-view.performance-cropped main > #performanceControls {
                     <h3>iOS and Android</h3>
                     <p>On iPhone, you may sometimes need to rotate the phone to portrait orientation to enter or exit Performance Mode, then rotate it back to landscape orientation.</p>
                     <p>Anglo Concertina is designed primarily for use with a physical computer keyboard, including an external keyboard connected to an iOS or Android device.</p>
-                    <p>To play without a keyboard, touch and hold either bottom corner of the concertina below the note buttons to push the bellows, and release to draw.</p>
-                    <p>Use another finger to play notes while holding a corner, or play several notes at once using multiple fingers.</p>
+                    <p>To play without a keyboard, touch and hold either bottom corner or its inward extension below the note buttons to push the bellows, and release to draw.</p>
+                    <p>In the enlarged landscape Performance Mode, use the dedicated Draw/Push buttons instead.</p>
+                    <p>Use another finger to play notes while holding a bellows touch area, or play several notes at once using multiple fingers.</p>
                     <p>Slide a finger between note buttons without lifting it to play different notes.</p>
-                    <p>Both corner areas work the same way, so you can use either thumb.</p>
+                    <p>Both bellows touch areas work the same way, so you can use either thumb.</p>
                     <p>On iPhone and iPad, tap Enable Playback after the note samples have loaded.</p>
                     <hr>
                     <h3>Try the English Concertina Version</h3>
@@ -2218,6 +2220,7 @@ window.addEventListener('keyup', e => {
     }
 }, true);
 // Each corner is 250 x 150 in the original 1024 x 768 artwork coordinates.
+// In full-artwork modes, extend inward with a shallower strip below the note hit targets.
 function inBellowsCorner(e) {
     if (document.body.classList.contains('performance-cropped')) {
         const hit = document.elementFromPoint(e.clientX, e.clientY);
@@ -2227,7 +2230,22 @@ function inBellowsCorner(e) {
     if (!r.width || !r.height)
         return false;
     const x = (e.clientX - r.left) * 1024 / r.width, y = (e.clientY - r.top) * 768 / r.height;
-    return y >= 618 && y <= 768 && ((x >= 0 && x <= 250) || (x >= 774 && x <= 1024));
+    if (y >= 618 && y <= 768 && ((x >= 0 && x <= 250) || (x >= 774 && x <= 1024)))
+        return true;
+    // Keep the original corner-only behavior in mobile landscape Performance Mode
+    // if an unusually short viewport has fallen back to the full artwork.
+    if (mobilePerformanceTouch && document.body.classList.contains('performance-view')) {
+        const area = $('instrument').parentElement.getBoundingClientRect();
+        if (area.width > area.height) return false;
+    }
+    // The lowest note center is y=587.5 and its hit radius is 59.5 native pixels.
+    // Starting at y=672 leaves at least 25 native pixels of clearance.
+    if (y < 672 || y > 768) return false;
+    // Preserve a central gap and at least 8 CSS pixels beside the actual Settings
+    // button, which has a minimum physical display size on small screens.
+    const settingsRect = $('settings').getBoundingClientRect();
+    return (x > 250 && x <= 452 && e.clientX <= settingsRect.left - 8) ||
+           (x >= 572 && x < 774 && e.clientX >= settingsRect.right + 8);
 }
 const instrument = $('instrument');
 // Capture each playing pointer independently; hit-test its actual position while sliding.
