@@ -1089,12 +1089,72 @@ body.performance-view header {
 body.performance-view header > :not(#performanceToggle),
 body.performance-view main > :not(#instrument) { display: none !important; }
 body.performance-view header #performanceToggle { top: var(--performance-top); transform: none; pointer-events: auto; }
+/* iPhone landscape: keep the exit control inside a real header hit-test box.
+   The transparent header must not intercept playing touches. */
+@media (orientation: landscape) {
+    body.iphone-performance-touch.performance-view header {
+        height: calc(var(--performance-top) + 44px);
+    }
+}
+
 body.performance-view main {
     flex: 0 0 auto; width: 100%; height: 100dvh; min-height: 0; gap: 0;
     padding: var(--performance-layout-top) var(--performance-side) var(--performance-bottom);
 }
 body.performance-view #instrument {
     width: min(100%, calc(max(1px, 100dvh - var(--performance-layout-top) - var(--performance-bottom)) * 4 / 3));
+}
+
+#performanceToggle, #settings { touch-action: none; }
+
+/* Landscape Performance Mode: crop decorative artwork, never stretch the playing coordinates. */
+#performanceControls { display: none; }
+body.performance-view.performance-cropped main { position: relative; overflow: hidden; }
+body.performance-view.performance-cropped #instrument {
+    position: absolute; left: var(--crop-board-left); top: var(--crop-board-top);
+    width: var(--crop-board-width); height: auto; aspect-ratio: 4/3;
+}
+body.performance-view.performance-cropped main > #performanceControls {
+    display: grid !important; position: absolute; z-index: 2;
+    left: var(--crop-controls-left); top: var(--crop-controls-top);
+    width: var(--crop-controls-width); height: var(--crop-controls-height);
+    align-items: center; justify-items: center; pointer-events: none; touch-action: none;
+}
+body.performance-view.performance-cropped #performanceControls #settings {
+    position: static; transform: none; width: 48px; height: 48px;
+    font-size: 30px; pointer-events: auto; touch-action: none;
+}
+/* The visible Anglo board spans native y=312..630; all 30 button faces fit inside it. */
+#performanceDirection { display: none; }
+body.performance-view.performance-cropped #instrument { clip-path: inset(40.625% 0 17.96875% 0); }
+body.performance-view.performance-cropped #directionArt,
+body.performance-view.performance-cropped #instrument .bellows-label { display: none; }
+body.performance-view.performance-cropped main > #performanceDirection {
+    display: grid !important; place-items: center; position: absolute; z-index: 2;
+    left: 50%; top: var(--crop-indicator-top); transform: translateX(-50%);
+    width: max-content; height: 44px; border: 0;
+    background: transparent; color: #fff; font: 600 clamp(28px, 4vw, 42px)/1 system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    pointer-events: none;
+}
+#performanceDirection .push, #performanceDirection .draw { display: none; }
+#instrument[data-bellows="push"] ~ #performanceDirection .push,
+#instrument[data-bellows="draw"] ~ #performanceDirection .draw { display: block; }
+body.performance-view.performance-cropped main > #performanceControls {
+    grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); gap: 8px;
+}
+.performance-bellows {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; gap: 2px; border: 1px solid #9e8660;
+    border-radius: 9px; background: #3c3428; color: #e4be75; pointer-events: auto;
+    touch-action: none; user-select: none; -webkit-user-select: none; font-size: clamp(18px, 2.4vw, 26px);
+    font-weight: 600; line-height: 1.15; text-align: center;
+}
+.performance-bellows span { pointer-events: none; }
+.performance-bellows .push { display: none; }
+#instrument[data-bellows="push"] ~ #performanceControls .performance-bellows .push { display: block; }
+#instrument[data-bellows="push"] ~ #performanceControls .performance-bellows .draw { display: none; }
+#instrument[data-bellows="push"] ~ #performanceControls .performance-bellows {
+    background: #665133; border-color: #e4be75;
 }
 </style>
     </head>
@@ -1113,6 +1173,11 @@ body.performance-view #instrument {
                 <img id="skin-info" src="concertina_assets/skin_info_pull.png" alt="">
                 <svg id="generatedLabels" viewBox="0 0 1024 768" aria-hidden="true" hidden></svg>
                 <button id="settings" aria-label="Settings" title="Settings">i</button>
+            </div>
+            <div id="performanceDirection" aria-hidden="true"><span class="push">Push</span><span class="draw">Draw</span></div>
+            <div id="performanceControls">
+                <div class="performance-bellows" aria-hidden="true"><span class="draw">Draw</span><span class="push">Push</span></div>
+                <div class="performance-bellows" aria-hidden="true"><span class="draw">Draw</span><span class="push">Push</span></div>
             </div>
             <div id="status" class="status" role="status" hidden>
             </div>
@@ -1211,7 +1276,7 @@ body.performance-view #instrument {
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 2.1</p>
+                <p class="version">Version 2.2</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>Anglo Concertina</b> is a web-based port of ConcertinaXL for iOS and simulates a 30-button C/G Anglo concertina using the original sampled concertina sounds.</p>
@@ -1222,7 +1287,12 @@ body.performance-view #instrument {
                     <p>The note buttons and touch bellows controls remain available in Performance Mode.</p>
                     <p>The Controls (i) button remains available in Performance Mode so you can change settings without leaving the performance view.</p>
                     <p>Tap the same button again to return to the normal view.</p>
-                    <p>The instrument uses the full available height whenever possible and moves below the Performance Mode button only when needed to avoid overlap.</p>
+                    <p>On iOS and Android in landscape orientation, Performance Mode enlarges the note buttons as much as possible by cropping the decorative artwork above and below the playing area.</p>
+                    <p>In this enlarged view, hold either of the large bellows touch areas below the note buttons to push, and release both to draw.</p>
+                    <p>The current bellows direction is shown in large white text above the note buttons and on both bellows touch areas.</p>
+                    <p>The Controls (i) button is centered between the two touch areas.</p>
+                    <p>On particularly short screens, Performance Mode uses the original full instrument artwork if it provides larger note buttons.</p>
+                    <p>On desktop computers and in portrait orientation, the full instrument artwork is displayed as before.</p>
                     <p>Performance Mode changes the page layout without entering the browser's native fullscreen mode.</p>
                     <hr>
                     <h3>Computer Keyboard to Buttons Map</h3>
@@ -1276,6 +1346,7 @@ body.performance-view #instrument {
                     <p>Settings are saved automatically in your browser.</p>
                     <hr>
                     <h3>iOS and Android</h3>
+                    <p>On iPhone, you may sometimes need to rotate the phone to portrait orientation to enter or exit Performance Mode, then rotate it back to landscape orientation.</p>
                     <p>Anglo Concertina is designed primarily for use with a physical computer keyboard, including an external keyboard connected to an iOS or Android device.</p>
                     <p>To play without a keyboard, touch and hold either bottom corner of the concertina below the note buttons to push the bellows, and release to draw.</p>
                     <p>Use another finger to play notes while holding a corner, or play several notes at once using multiple fingers.</p>
@@ -1351,6 +1422,8 @@ const names = [
 ]), missingSamples = new Set(), A = 'concertina_assets/', IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let ctx, master, dry, wet, bus, convolver, activeReverbRoom, ready = false, loading = false, push = false, iosPending = IS_IOS, spaceDown = false;
 const bellowsPointers = new Set(), notePointers = new Set();
+// Cropped bellows pads capture their own pointers, independently of note touches.
+const performanceBellowsCaptures = new Map();
 function updateBellows() {
     const next = spaceDown || bellowsPointers.size > 0;
     if (push !== next) {
@@ -1715,6 +1788,7 @@ function clear() {
     held.clear();
     bellowsPointers.clear();
     notePointers.clear();
+    for (const pointerId of [...performanceBellowsCaptures.keys()]) releasePerformanceBellowsCapture(pointerId);
     spaceDown = false;
     push = false;
     for (const i of [
@@ -1753,9 +1827,8 @@ function closePanel(id) {
 }
 $('settings').onclick = () => openPanel('settingsOverlay');
 $('help').onclick = () => openPanel('helpOverlay');
-// Test the hypothetical full-height, centered layout, not the current reduced layout.
-// This prevents repeated switching when the viewport is near the collision boundary.
-function updatePerformanceLayout() {
+// The original full-artwork layout remains in use on desktop, in portrait and in normal mode.
+function updateFullArtworkPerformanceLayout() {
     const body = document.body;
     if (!body.classList.contains('performance-view')) return;
     const main = instrument.parentElement;
@@ -1775,6 +1848,75 @@ function updatePerformanceLayout() {
         y + height > button.top - gap && y < button.bottom + gap;
     body.classList.toggle('performance-controls-above', collides);
 }
+// Only layout geometry changes; the underlying instrument remains a 1024 x 768 coordinate plane.
+function calculateCroppedPerformanceLayout(width, height, left, top, exit) {
+    // Reserve a compact indicator row and dedicated thumb-control row around the board.
+    const cropTop = 312, cropBottom = 630, indicatorRow = 44, controlsHeight = 56, gap = 8;
+    const scale = Math.min(width / 1024, Math.max(1, height - indicatorRow - controlsHeight - 2 * gap) / (cropBottom - cropTop));
+    const boardWidth = 1024 * scale, boardHeight = (cropBottom - cropTop) * scale;
+    const groupHeight = indicatorRow + gap + boardHeight + gap + controlsHeight;
+    const groupTop = top + (height - groupHeight) / 2;
+    const boardTop = groupTop + indicatorRow + gap - cropTop * scale;
+    return {boardWidth, boardLeft: left + (width - boardWidth) / 2, boardTop,
+        controlsLeft: left, controlsWidth: width, controlsTop: boardTop + cropBottom * scale + gap,
+        controlsHeight, indicatorTop: top + (groupTop + indicatorRow + gap - top - 44) / 2};
+}
+function releasePerformancePointers() {
+    for (const pointerId of new Set([...notePointers, ...bellowsPointers])) {
+        releasePointer({pointerId});
+        try { if (instrument.hasPointerCapture(pointerId)) instrument.releasePointerCapture(pointerId); } catch (_) {}
+    }
+}
+function setCroppedPerformanceLayout(on) {
+    const body = document.body, settings = $('settings');
+    if (body.classList.contains('performance-cropped') === on) return;
+    resetMobileControlTaps();
+    releasePerformancePointers();
+    body.classList.toggle('performance-cropped', on);
+    if (on) {
+        body.classList.remove('performance-controls-above');
+        $('performanceControls').insertBefore(settings, $('performanceControls').lastElementChild);
+    } else {
+        instrument.insertBefore(settings, buttons[0] || null);
+    }
+}
+// Match the original full-artwork fit, including the exit button clearance row.
+function calculateFullArtworkPerformanceWidth(width, height, left, top, exit) {
+    const boardWidth = Math.min(width, height * 4 / 3);
+    const boardHeight = boardWidth * 3 / 4;
+    const x = left + (width - boardWidth) / 2;
+    const y = top + (height - boardHeight) / 2;
+    const gap = 8;
+    const collides = x + boardWidth > exit.left - gap && x < exit.right + gap &&
+        y + boardHeight > exit.top - gap && y < exit.bottom + gap;
+    return collides ? Math.min(width, Math.max(1, height - Math.max(0, exit.bottom + gap - top)) * 4 / 3) : boardWidth;
+}
+function updatePerformanceLayout() {
+    const body = document.body;
+    if (!body.classList.contains('performance-view')) return;
+    const main = instrument.parentElement, area = main.getBoundingClientRect();
+    const button = $('performanceToggle').getBoundingClientRect(), style = getComputedStyle(main);
+    const left = parseFloat(style.paddingLeft), right = parseFloat(style.paddingRight);
+    const top = Math.max(8, button.top - area.top), bottom = parseFloat(style.paddingBottom);
+    const width = Math.max(0, area.width - left - right), height = Math.max(0, area.height - top - bottom);
+    // Crop only on iOS/iPadOS and Android in landscape; preserve the original desktop and portrait layouts.
+    // For an unusually short embedded window, fall back to the original complete board.
+    const exit = {left: button.left - area.left, right: button.right - area.left,
+        top: button.top - area.top, bottom: button.bottom - area.top};
+    const layout = calculateCroppedPerformanceLayout(width, height, left, top, exit);
+    const fullWidth = calculateFullArtworkPerformanceWidth(width, height, left, top, exit);
+    // Prefer the complete artwork whenever cropping would actually shrink the buttons.
+    const crop = (IS_IOS || /Android/i.test(navigator.userAgent)) &&
+        area.width > area.height && height >= 150 && width >= 180 && layout.boardWidth >= fullWidth;
+    setCroppedPerformanceLayout(crop);
+    if (!crop) { updateFullArtworkPerformanceLayout(); return; }
+    for (const [name, value] of Object.entries(layout)) {
+        if (name === 'scale') continue;
+        const property = '--crop-' + name.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
+        const pixels = value.toFixed(3) + 'px';
+        if (main.style.getPropertyValue(property) !== pixels) main.style.setProperty(property, pixels);
+    }
+}
 window.addEventListener('resize', updatePerformanceLayout);
 // Dynamic browser chrome and safe-area changes can resize the viewport independently.
 if (typeof ResizeObserver !== 'undefined') {
@@ -1787,23 +1929,97 @@ function setPerformanceView(on) {
     if (blocked() || !$('loadOverlay').hidden || !$('enableOverlay').hidden || !$('resetOverlay').hidden || !$('restartOverlay').hidden)
         return;
     // End only pointer-driven notes/bellows before moving their playing surface.
-    for (const pointerId of new Set([...notePointers, ...bellowsPointers])) {
-        releasePointer({pointerId});
-        try { if (instrument.hasPointerCapture(pointerId)) instrument.releasePointerCapture(pointerId); } catch (_) {}
-    }
+    resetMobileControlTaps();
+    releasePerformancePointers();
     document.body.classList.toggle('performance-view', on);
     if (on) updatePerformanceLayout();
-    else document.body.classList.remove('performance-controls-above');
+    else {
+        setCroppedPerformanceLayout(false);
+        document.body.classList.remove('performance-controls-above');
+    }
     const button = $('performanceToggle');
     const label = on ? 'Exit Performance Mode' : 'Enter Performance Mode';
     button.setAttribute('aria-pressed', String(on));
     button.setAttribute('aria-label', label);
     button.title = label;
 }
-$('performanceToggle').onclick = e => {
-    setPerformanceView(!document.body.classList.contains('performance-view'));
-    if (e.detail > 0) $('performanceToggle').blur();
-};
+// Mobile UI taps are independent of browser click synthesis during multitouch playing.
+const performanceToggleButton = $('performanceToggle');
+const mobilePerformanceTouch = IS_IOS || /Android/i.test(navigator.userAgent);
+if (/iPhone/i.test(navigator.userAgent)) document.body.classList.add('iphone-performance-touch');
+const mobileControlTaps = new Map();
+function resetMobileControlTaps() {
+    for (const state of mobileControlTaps.values()) {
+        if (state.touch !== null) state.ignoreClickUntil = Date.now() + 800;
+        state.touch = null;
+    }
+}
+function installMobileControlTap(button, action) {
+    const state = {touch: null, ignoreClickUntil: 0};
+    mobileControlTaps.set(button, state);
+    function activate(e) {
+        if (blocked() || !$('loadOverlay').hidden || !$('enableOverlay').hidden ||
+            !$('resetOverlay').hidden || !$('restartOverlay').hidden) return;
+        // Blur before the action, so a Settings dialog retains its own focus.
+        if (e.type !== 'click' || e.detail > 0) button.blur();
+        action();
+    }
+    button.onclick = e => {
+        if (mobilePerformanceTouch && Date.now() < state.ignoreClickUntil) {
+            if (e.cancelable) e.preventDefault();
+            return;
+        }
+        activate(e);
+    };
+    if (!mobilePerformanceTouch) return;
+    button.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'touch') { state.touch = null; state.ignoreClickUntil = 0; }
+    });
+    button.addEventListener('keydown', () => { state.touch = null; state.ignoreClickUntil = 0; });
+    button.addEventListener('touchstart', e => {
+        if (e.cancelable) e.preventDefault();
+        // A new gesture replaces stale state even if Safari lost touchend/touchcancel.
+        const changed = Array.from(e.changedTouches);
+        if (!changed.length) return;
+        const previousStillDown = Array.from(e.touches).some(t => t.identifier === state.touch) &&
+            !changed.some(t => t.identifier === state.touch);
+        if (state.touch === null || !previousStillDown) state.touch = changed[0].identifier;
+        state.ignoreClickUntil = Date.now() + 800;
+    }, {passive: false});
+    button.addEventListener('touchmove', e => {
+        if (e.cancelable) e.preventDefault();
+    }, {passive: false});
+    button.addEventListener('touchend', e => {
+        if (e.cancelable) e.preventDefault();
+        const touch = Array.from(e.changedTouches).find(t => t.identifier === state.touch);
+        if (!touch) return;
+        state.touch = null;
+        state.ignoreClickUntil = Date.now() + 800;
+        const rect = button.getBoundingClientRect();
+        if (!rect.width || !rect.height || touch.clientX < rect.left || touch.clientX > rect.right ||
+            touch.clientY < rect.top || touch.clientY > rect.bottom) return;
+        activate(e);
+    }, {passive: false});
+    button.addEventListener('touchcancel', e => {
+        if (Array.from(e.changedTouches).some(t => t.identifier === state.touch)) {
+            state.touch = null;
+            state.ignoreClickUntil = Date.now() + 800;
+        }
+    });
+}
+installMobileControlTap(performanceToggleButton, () => setPerformanceView(!document.body.classList.contains('performance-view')));
+const settingsControl = $('settings');
+const openSettingsFromControl = settingsControl.onclick;
+installMobileControlTap(settingsControl, openSettingsFromControl);
+if (mobilePerformanceTouch) {
+    window.addEventListener('blur', resetMobileControlTaps);
+    window.addEventListener('pagehide', resetMobileControlTaps);
+    window.addEventListener('orientationchange', resetMobileControlTaps);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) resetMobileControlTaps(); });
+    const orientationQuery = window.matchMedia('(orientation: landscape)');
+    if (orientationQuery.addEventListener) orientationQuery.addEventListener('change', resetMobileControlTaps);
+    else if (orientationQuery.addListener) orientationQuery.addListener(resetMobileControlTaps);
+}
 
 $('closeSettings').onclick = () => closePanel('settingsOverlay');
 
@@ -1981,6 +2197,10 @@ window.addEventListener('keyup', e => {
 }, true);
 // Each corner is 250 x 150 in the original 1024 x 768 artwork coordinates.
 function inBellowsCorner(e) {
+    if (document.body.classList.contains('performance-cropped')) {
+        const hit = document.elementFromPoint(e.clientX, e.clientY);
+        return !!(hit && hit.closest('#performanceControls .performance-bellows'));
+    }
     const r = $('instrument').getBoundingClientRect();
     if (!r.width || !r.height)
         return false;
@@ -2016,21 +2236,31 @@ function pointerNote(e) {
     }
     return nearest;
 }
+function releasePerformanceBellowsCapture(pointerId) {
+    const target = performanceBellowsCaptures.get(pointerId);
+    performanceBellowsCaptures.delete(pointerId);
+    try { if (target && target.hasPointerCapture(pointerId)) target.releasePointerCapture(pointerId); } catch (_) {}
+}
 function releasePointer(e) {
     const p = e.pointerId;
+    releasePerformanceBellowsCapture(p);
     if (bellowsPointers.delete(p))
         updateBellows();
     if (notePointers.delete(p))
         end('pointer:' + p);
 }
-instrument.addEventListener('pointerdown', e => {
+function beginPlayingPointer(e) {
     if (blocked() || e.button !== 0 || e.target.closest('#settings'))
         return;
     const corner = inBellowsCorner(e), i = corner ? null : pointerNote(e);
     if (i === null && !corner)
         return;
     e.preventDefault();
-    instrument.setPointerCapture(e.pointerId);
+    if (corner && document.body.classList.contains('performance-cropped')) {
+        // Use the actual touch target to avoid transferring an implicit touch capture.
+        e.target.setPointerCapture(e.pointerId);
+        performanceBellowsCaptures.set(e.pointerId, e.target);
+    } else instrument.setPointerCapture(e.pointerId);
     if (corner) {
         bellowsPointers.add(e.pointerId);
         updateBellows();
@@ -2040,8 +2270,10 @@ instrument.addEventListener('pointerdown', e => {
         notePointers.add(e.pointerId);
         start('pointer:' + e.pointerId, i);
     }
-});
-instrument.addEventListener('pointermove', e => {
+}
+instrument.addEventListener('pointerdown', beginPlayingPointer);
+$('performanceControls').addEventListener('pointerdown', beginPlayingPointer);
+function movePlayingPointer(e) {
     if (!notePointers.has(e.pointerId) && !bellowsPointers.has(e.pointerId))
         return;
     if (e.pointerType === 'mouse' && !(e.buttons & 1)) {
@@ -2058,11 +2290,16 @@ instrument.addEventListener('pointermove', e => {
     }
     else if (held.get(id) !== i)
         start(id, i);
-});
+}
+instrument.addEventListener('pointermove', movePlayingPointer);
+$('performanceControls').addEventListener('pointermove', movePlayingPointer);
 for (const event of [
     'pointerup', 'pointercancel', 'lostpointercapture'
 ])
-    instrument.addEventListener(event, releasePointer);
+    {
+        instrument.addEventListener(event, releasePointer);
+        $('performanceControls').addEventListener(event, releasePointer);
+    }
 // Suppress native selection and callouts across the main screen, including header links.
 // Leave modal content, scrolling and native settings controls unaffected.
 for (const type of [
@@ -2098,6 +2335,8 @@ for (const type of [
 function preventPlayingTouch(e) {
     if (!onPlayingScreen(e) || !e.cancelable)
         return;
+    // These mobile controls cancel native touch synthesis themselves, even with other fingers down.
+    if (mobilePerformanceTouch && e.target instanceof Element && e.target.closest('#performanceToggle,#settings')) return;
     const control = e.target instanceof Element && e.target.closest('header a,header button,#settings');
     if (e.type === 'touchstart' && e.touches.length === 1 && control)
         return;
