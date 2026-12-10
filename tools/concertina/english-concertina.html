@@ -932,7 +932,8 @@ select {
     background-image: url(concertina_assets/english_skin_info.png);
 }
 
-#instrument[data-labels="off"] {
+#instrument[data-labels="off"],
+#instrument[data-labels="transposed"] {
     background-image: url(concertina_assets/english_skin.png);
 }
 
@@ -940,6 +941,26 @@ select {
     width: 5.85%;
     font-size: clamp(9px,2.3cqw,23px);
     text-shadow: none;
+}
+
+/* Match the original white, black-edged note faces; keep range dimming above them. */
+#instrument[data-labels="transposed"] .note {
+    background: #fff;
+    color: #000;
+    border: max(1px, .30cqw) solid #000;
+    font: normal 3.8cqw/1 "Times New Roman", Times, serif;
+    white-space: nowrap;
+    text-shadow: none;
+}
+#instrument[data-labels="transposed"] .note .pitch-label {
+    pointer-events: none;
+}
+#instrument[data-labels="transposed"] .note .pitch-accidental {
+    font-size: .72em;
+    vertical-align: -.28em;
+}
+#instrument[data-labels="transposed"] .note.active {
+    background: linear-gradient(#e7b95c99, #e7b95c99), #fff;
 }
 
 .note.active {
@@ -1251,7 +1272,8 @@ body.performance-view #instrument {
                     <label for="labels">Labels:</label>
                     <select id="labels">
                         <option value="off">Off</option>
-                        <option value="notes" selected>On</option>
+                        <option value="notes" selected>Original Notes</option>
+                        <option value="transposed">Transposed Notes</option>
                     </select>
                     <label for="showRanges">Show Ranges:</label>
                     <select id="showRanges">
@@ -1305,7 +1327,7 @@ body.performance-view #instrument {
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 2.0</p>
+                <p class="version">Version 2.1</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>English Concertina</b> is a web-based port of Englitina XL for iOS, simulating a 48-button English concertina using the original sampled instrument sounds.</p>
@@ -1537,7 +1559,12 @@ body.performance-view #instrument {
                     <p>The Display tab contains Labels and Show Ranges.</p>
                     <p>The MIDI tab contains the MIDI connection and playback settings.</p>
                     <p>Use Restore Defaults in the Defaults tab to reset all sound, display and MIDI settings, return to the Middle keyboard range, and disconnect MIDI.</p>
-                    <p>Transposition changes only the playback pitch; the original note labels and keyboard mappings remain unchanged.</p>
+                    <p>Transposition changes the playback pitch without changing the fingering or computer keyboard mappings.</p>
+                    <p>Set Labels to Off to hide the note labels, Original Notes to show the original instrument notes, or Transposed Notes to show the sounding notes after applying transposition.</p>
+                    <p>Original Notes is the default.</p>
+                    <p>Transposed Notes updates automatically when you change transposition and works in all three keyboard ranges and in Performance Mode.</p>
+                    <p>For example, with transposition set to +2 semitones, a C button sounds two semitones higher and is labeled D in Transposed Notes mode.</p>
+                    <p>MIDI pitch bend does not change the displayed note labels.</p>
                     <p>Set Show Ranges to Disabled to remove the range dimming, which may be useful when playing on a touchscreen.</p>
                     <p>This setting affects only the visual appearance, not the keyboard range or the highlighting of sounding notes.</p>
                     <p>All settings are saved automatically in your browser.</p>
@@ -1721,11 +1748,11 @@ const notePointers = new Set();
 for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
 try {
-    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v2') || '{}');
+    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v3') || '{}');
     $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
     $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
     if ([
-        'off', 'notes'
+        'off', 'notes', 'transposed'
     ].includes(s.labels))
         $('labels').value = s.labels;
     if ([
@@ -1751,7 +1778,7 @@ const audioOptions = {
 const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('EnglishConcertina.settings.v2', JSON.stringify({
+        localStorage.setItem('EnglishConcertina.settings.v3', JSON.stringify({
             labels: $('labels').value, showRanges: $('showRanges').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, ...audioOptions
         }));
         return true;
@@ -1760,22 +1787,50 @@ function save() {
         return false;
     }
 }
-try { if (localStorage.getItem('EnglishConcertina.settings.v2') === null) save(); } catch (_) {}
+try { if (localStorage.getItem('EnglishConcertina.settings.v3') === null) save(); } catch (_) {}
 function note(i) {
     return notes[i];
 }
-function label(n) {
+function label(n, transpose = 0) {
     let m = n.match(/^([A-G])(s?)(\d)$/), names = [
         'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'
     ], v = 12 * (+m[3] + 1) + ({
         C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11
-    }[m[1]]) + (m[2] ? 1 : 0);
+    }[m[1]]) + (m[2] ? 1 : 0) + transpose;
     return names[v % 12] + (Math.floor(v / 12) - 1);
 }
+// Only regenerate labels when their display mode or effective pitch changes.
+let renderedLabelKey = '';
+function renderNoteLabels() {
+    const mode = $('labels').value;
+    const transpose = mode === 'transposed' ? +$('transpose').value : 0;
+    const key = mode + ':' + transpose;
+    if (key === renderedLabelKey) return;
+    const generated = mode === 'transposed' && transpose !== 0;
+    $('instrument').dataset.labels = mode === 'off' ? 'off' : generated ? 'transposed' : 'notes';
+    buttons.forEach((b, i) => {
+        const text = label(note(i), transpose);
+        b.textContent = '';
+        if (generated) {
+            const pitch = document.createElement('span');
+            pitch.className = 'pitch-label';
+            pitch.setAttribute('aria-hidden', 'true');
+            pitch.textContent = text[0];
+            if (text[1] === '♯' || text[1] === '♭') {
+                const accidental = document.createElement('span');
+                accidental.className = 'pitch-accidental';
+                accidental.textContent = text[1];
+                pitch.append(accidental);
+            }
+            b.append(pitch);
+        }
+        b.setAttribute('aria-label', text);
+    });
+    renderedLabelKey = key;
+}
 function render() {
-    const labels = $('labels').value === 'notes';
+    renderNoteLabels();
     const board = $('instrument');
-    board.dataset.labels = labels ? 'notes' : 'off';
     board.dataset.showRanges = $('showRanges').value;
     const rangeButtons = new Set(Object.values(rangeMaps[keyboardRange]));
     const manual = new Set(held.values());
@@ -1783,7 +1838,6 @@ function render() {
     buttons.forEach((b, i) => {
         b.classList.toggle('active', manual.has(i) || midi.has(noteToMidi(note(i))));
         b.classList.toggle('range-extra', rangeButtons.has(i));
-        b.setAttribute('aria-label', label(note(i)));
     });
     $('volumeValue').textContent = $('volume').value + '%';
     $('reverbValue').textContent = Math.round(100 * Number($('reverb').value)) + '%';
@@ -2417,7 +2471,7 @@ function noteToMidi(n) {
 }
 const midiPitchNames = new Map(names.map(n => [noteToMidi(n),n]));
 const midiDefaults = Object.freeze({inputId:'', channel:0, expression:'velocity', bend:2});
-const midiStorageKey = 'EnglishConcertina.web.midi.settings.v2';
+const midiStorageKey = 'EnglishConcertina.web.midi.settings.v3';
 const midiModes = new Set(['velocity','max','cc2','cc11','cc7','cc74','aftertouch']);
 let midiSettings = {...midiDefaults};
 try {
@@ -2430,6 +2484,7 @@ try {
   }
 } catch (_) {}
 function saveMidi() { try { localStorage.setItem(midiStorageKey, JSON.stringify(midiSettings)); } catch (_) {} }
+try { if (localStorage.getItem(midiStorageKey) === null) saveMidi(); } catch (_) {}
 let midiAccess = null, midiInput = null, midiConnecting = false, midiEpoch = 0, midiError = '';
 const midiVoices = new Map(), midiReleasing = new Set();
 const newMidiChannel = () => ({bend:8192, cc2:0, cc7:127, cc11:127, cc74:127, aftertouch:0});
