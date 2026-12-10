@@ -1117,7 +1117,7 @@ body.performance-view.performance-cropped #instrument {
 body.performance-view.performance-cropped main > #performanceControls {
     display: grid !important; position: absolute; z-index: 2;
     left: var(--crop-controls-left); top: var(--crop-controls-top);
-    width: var(--crop-controls-width); height: var(--crop-controls-height);
+    width: var(--crop-controls-width); height: var(--crop-bellows-height, var(--crop-controls-height));
     align-items: center; justify-items: center; pointer-events: none; touch-action: none;
 }
 body.performance-view.performance-cropped #performanceControls #settings {
@@ -1140,10 +1140,12 @@ body.performance-view.performance-cropped main > #performanceDirection {
 #instrument[data-bellows="push"] ~ #performanceDirection .push,
 #instrument[data-bellows="draw"] ~ #performanceDirection .draw { display: block; }
 body.performance-view.performance-cropped main > #performanceControls {
-    grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr); gap: 8px;
+    grid-template-columns: minmax(0,1fr) 56px minmax(0,1fr);
+    grid-template-rows: var(--crop-bellows-height, var(--crop-controls-height)); gap: 8px;
 }
 .performance-bellows {
-    width: 100%; height: 100%; display: flex; flex-direction: column;
+    width: 100%; height: var(--crop-bellows-height, 100%); align-self: start;
+    display: flex; flex-direction: column;
     justify-content: center; align-items: center; gap: 2px; border: 1px solid #9e8660;
     border-radius: 9px; background: #3c3428; color: #e4be75; pointer-events: auto;
     touch-action: none; user-select: none; -webkit-user-select: none; font-size: clamp(18px, 2.4vw, 26px);
@@ -1291,6 +1293,7 @@ body.performance-view.performance-cropped main > #performanceControls {
                     <p>In this enlarged view, hold either of the large bellows touch areas below the note buttons to push, and release both to draw.</p>
                     <p>The current bellows direction is shown in large white text above the note buttons and on both bellows touch areas.</p>
                     <p>The Controls (i) button is centered between the two touch areas.</p>
+                    <p>On phones and tablets, the bellows touch areas extend downward as space permits for a more comfortable thumb position.</p>
                     <p>On particularly short screens, Performance Mode uses the original full instrument artwork if it provides larger note buttons.</p>
                     <p>On desktop computers and in portrait orientation, the full instrument artwork is displayed as before.</p>
                     <p>Performance Mode changes the page layout without entering the browser's native fullscreen mode.</p>
@@ -1852,13 +1855,16 @@ function updateFullArtworkPerformanceLayout() {
 function calculateCroppedPerformanceLayout(width, height, left, top, exit) {
     // Reserve a compact indicator row and dedicated thumb-control row around the board.
     const cropTop = 312, cropBottom = 630, indicatorRow = 44, controlsHeight = 56, gap = 8;
-    const scale = Math.min(width / 1024, Math.max(1, height - indicatorRow - controlsHeight - 2 * gap) / (cropBottom - cropTop));
+    const controlsGap = 24; // Half of the 48px Settings button diameter.
+    const scale = Math.min(width / 1024, Math.max(1, height - indicatorRow - controlsHeight - gap - controlsGap) / (cropBottom - cropTop));
     const boardWidth = 1024 * scale, boardHeight = (cropBottom - cropTop) * scale;
-    const groupHeight = indicatorRow + gap + boardHeight + gap + controlsHeight;
-    const groupTop = top + (height - groupHeight) / 2;
+    const groupHeight = indicatorRow + gap + boardHeight + controlsGap + controlsHeight;
+    // Preserve the previous board position when there is room below the controls.
+    const spare = height - groupHeight;
+    const groupTop = top + Math.max(0, Math.min(spare, (spare + controlsGap - gap) / 2));
     const boardTop = groupTop + indicatorRow + gap - cropTop * scale;
     return {boardWidth, boardLeft: left + (width - boardWidth) / 2, boardTop,
-        controlsLeft: left, controlsWidth: width, controlsTop: boardTop + cropBottom * scale + gap,
+        controlsLeft: left, controlsWidth: width, controlsTop: boardTop + cropBottom * scale + controlsGap,
         controlsHeight, indicatorTop: top + (groupTop + indicatorRow + gap - top - 44) / 2};
 }
 function releasePerformancePointers() {
@@ -1910,6 +1916,22 @@ function updatePerformanceLayout() {
         area.width > area.height && height >= 150 && width >= 180 && layout.boardWidth >= fullWidth;
     setCroppedPerformanceLayout(crop);
     if (!crop) { updateFullArtworkPerformanceLayout(); return; }
+    // Keep the control row top fixed; the pads grow downward and Settings centers in the row.
+    // Use the physical screen's short dimension, not the resizable browser viewport,
+    // to distinguish Android tablets from phones, including tablets with a Mobile UA.
+    const tablet = /iPad/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
+        (/Android/i.test(navigator.userAgent) && Math.min(screen.width, screen.height) >= 600);
+    // Phones grow to at most twice the base height, leaving an extra 12px
+    // beyond the existing bottom safe-area padding whenever space permits.
+    // Never shrink the base row or move the note board to gain thumb space.
+    // Phones use a 16px board-to-controls gap; keep the board and indicator
+    // geometry calculated with the original 24px gap to avoid shifting them.
+    if (!tablet) layout.controlsTop -= 8;
+    const maxBellowsHeight = (tablet ? 3 : 2) * layout.controlsHeight;
+    const extraBottomClearance = tablet ? 0 : 12;
+    layout.bellowsHeight = Math.max(layout.controlsHeight, Math.min(maxBellowsHeight,
+        top + height - layout.controlsTop - extraBottomClearance));
     for (const [name, value] of Object.entries(layout)) {
         if (name === 'scale') continue;
         const property = '--crop-' + name.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
