@@ -1099,6 +1099,10 @@ main { padding-top: 14px; }
 }
 #settingsOverlay .panel { width: min(680px,100%); display: flex; flex-direction: column; overflow: hidden; }
 #settingsOverlay .panel h2, #settingsOverlay .panel footer { flex-shrink: 0; }
+/* Keep the Settings frame stationary across tabs; only the content scrolls. */
+#settingsOverlay .panel { height: 675px; }
+#settingsOverlay .settings-scroll { flex: 1 1 0; }
+#settingsOverlay .settings-scroll[hidden] { display: none; }
 #settingsOverlay .settings-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 5px 7px 5px 5px; margin: -5px 0 -5px -5px; }
 #settingsOverlay .settings-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); flex-shrink: 0; margin: 0 0 18px; border: 1px solid #806d54; border-radius: 8px; overflow: hidden; }
 #settingsOverlay .settings-tabs button { appearance: none; -webkit-appearance: none; background: #3b3329; color: #e1d4c0; border: 0; padding: 12px 6px; min-height: 44px; font: inherit; text-align: center; }
@@ -1366,7 +1370,7 @@ body.performance-view.performance-cropped main > #performanceControls { grid-tem
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 2.2</p>
+                <p class="version">Version 2.3</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>English Concertina</b> is a web-based port of Englitina XL for iOS, simulating a 48-button English concertina using the original sampled instrument sounds.</p>
