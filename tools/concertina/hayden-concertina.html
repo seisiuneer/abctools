@@ -16,15 +16,15 @@
 <meta content="Hayden Concertina" property="og:title"/>
 <meta content="Play a virtual 53-button Hayden duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." property="og:description"/>
 <meta content="https://michaeleskin.com/tools/concertina/hayden-concertina.html" property="og:url"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" property="og:image"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" property="og:image:secure_url"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" property="og:image"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" property="og:image:secure_url"/>
 <meta content="image/jpeg" property="og:image:type"/><meta content="1024" property="og:image:height"/><meta content="1536" property="og:image:width"/>
 <meta content="Hayden Concertina — virtual 53-button Hayden duet concertina" property="og:image:alt"/>
 <!-- Social media sharing -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Hayden Concertina" name="twitter:title"/>
 <meta content="Play a virtual 53-button Hayden duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." name="twitter:description"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" name="twitter:image"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" name="twitter:image"/>
 <meta content="Hayden Concertina — virtual 53-button Hayden duet concertina" name="twitter:image:alt"/>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
 <script>
@@ -712,7 +712,7 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
 <div class="overlay" hidden="" id="helpOverlay">
 <section aria-labelledby="helpTitle" aria-modal="true" class="panel" role="dialog">
 <h2 id="helpTitle">Instructions</h2>
-<p class="version">Version 1.4</p>
+<p class="version">Version 1.5</p>
 <div class="help-scroll"><h3>Overview</h3>
 <p><b>Hayden Concertina</b> is a virual 53-button Hayden duet concertina with 24 bass buttons on the left and 29 treble buttons on the right that can be played using the mouse or on a touch screen.</p>
 <hr/>
@@ -803,7 +803,7 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
 <script>
 'use strict';
 let demoRun = null, demoButton = null;
-// Hayden Concertina 1.3 — original Duettina button geometry shifted up 100 units.
+// Hayden Concertina 1.5 — original Duettina button geometry shifted up 100 units.
 const layout = [
     {
         "side": "left",
@@ -880,6 +880,7 @@ const layout = [
     {
         "side": "left",
         "note": "Ds3",
+        "displayName": "D♯",
         "x": 427.5,
         "y": 611.5
     },
@@ -1030,6 +1031,7 @@ const layout = [
     {
         "side": "right",
         "note": "Ds4",
+        "displayName": "D♯",
         "x": 979.5,
         "y": 241.5
     },
@@ -1227,14 +1229,16 @@ try { if (localStorage.getItem('HaydenConcertina.settings.v3') === null) save();
 function note(i) {
     return notes[i];
 }
-function label(n, transpose = 0) {
+function label(n, transpose = 0, displayName) {
     let m = n.match(/^([A-G])(s?)(\d)$/), names = [
         'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'
     ], v = 12 * (+m[3] + 1) + ({
         C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11
     }[m[1]]) + (m[2] ? 1 : 0) + transpose;
     // Sample identifiers use an octave convention one below the displayed pitch.
-    return names[v % 12] + Math.floor(v / 12);
+    // Preserve button-specific iOS spellings for original and octave-only labels.
+    const name = displayName && transpose % 12 === 0 ? displayName : names[v % 12];
+    return name + Math.floor(v / 12);
 }
 
 // Regenerate only when display mode, effective transposition or octave visibility changes.
@@ -1246,7 +1250,7 @@ function renderNoteLabels() {
     if (key === renderedLabelKey) return;
     $('instrument').dataset.labels = mode;
     buttons.forEach((b,i)=>{
-        const text = label(note(i),transpose);
+        const text = label(note(i),transpose,layout[i].displayName);
         b.textContent = '';
         if (mode !== 'off') {
             const pitch = document.createElement('span');
