@@ -1201,6 +1201,11 @@ body.performance-view.performance-cropped main > #performanceControls {
     #settingsOverlay .settings-tabs button { font-size: 13px; padding-inline: 3px; }
 }
 
+/* Balance the bellows guidance on narrow portrait screens. */
+@media (max-width:600px) and (orientation:portrait) {
+    #bellowsHelp { text-wrap: balance; }
+}
+
 </style>
     </head>
     <body>
