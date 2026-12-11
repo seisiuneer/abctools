@@ -11,29 +11,29 @@ gtag('js', new Date());
 gtag('config', 'G-VM0N9HL3MK');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
-<title>Guitarccordion</title>
-<link rel="icon" type="image/png" sizes="64x64" href="https://michaeleskin.com/tools/img/guitarccordion_favicon.png">
-<link rel="canonical" href="https://michaeleskin.com/tools/guitarccordion.html">
+<meta name="description" content="Strumcordion lets you play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
+<title>Strumcordion</title>
+<link rel="icon" type="image/png" sizes="64x64" href="https://michaeleskin.com/tools/img/strumcordion_favicon.png">
+<link rel="canonical" href="https://michaeleskin.com/tools/strumcordion.html">
 <!-- Open Graph metadata -->
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Guitarccordion">
-<meta property="og:title" content="Guitarccordion">
-<meta property="og:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
-<meta property="og:url" content="https://michaeleskin.com/tools/guitarccordion.html">
-<meta property="og:image" content="https://michaeleskin.com/tools/img/guitarccordion-og8.jpg">
-<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/guitarccordion-og8.jpg">
+<meta property="og:site_name" content="Strumcordion">
+<meta property="og:title" content="Strumcordion">
+<meta property="og:description" content="Strumcordion lets you play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
+<meta property="og:url" content="https://michaeleskin.com/tools/strumcordion.html">
+<meta property="og:image" content="https://michaeleskin.com/tools/img/strumcordion-og1.jpg">
+<meta property="og:image:secure_url" content="https://michaeleskin.com/tools/img/strumcordion-og1.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1536">
 <meta property="og:image:height" content="1024">
-<meta property="og:image:alt" content="Guitarccordion — a guitar and accordion hybrid.">
+<meta property="og:image:alt" content="Strumcordion — a guitar and accordion hybrid.">
 <!-- Social media sharing -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Guitarccordion">
-<meta name="twitter:description" content="Play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
-<meta name="twitter:image" content="https://michaeleskin.com/tools/img/guitarccordion-og8.jpg">
-<meta name="twitter:image:alt" content="Guitarccordion — a guitar and accordion hybrid.">
+<meta name="twitter:title" content="Strumcordion">
+<meta name="twitter:description" content="Strumcordion lets you play acoustic guitar and a C-system or B-system chromatic button accordion or piano accordion in your browser, with 16 Irish dance accompaniment patterns, ABC tune import and playback with selectable backing styles, WebMIDI control, and three demos.">
+<meta name="twitter:image" content="https://michaeleskin.com/tools/img/strumcordion-og1.jpg">
+<meta name="twitter:image:alt" content="Strumcordion — a guitar and accordion hybrid.">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
 html{color-scheme:dark} body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 35%,#35312a,#181613 75%);color:#f5ecdc;font:15px/1.4 system-ui,-apple-system,sans-serif}
@@ -272,7 +272,7 @@ body.upright-layout #status:not([hidden]){position:fixed;bottom:50px;left:50%;tr
 #settingsDialog{width:min(560px,calc(100% - 24px))}
 #settingsDialog .setting select{min-width:0;width:100%}
 @media(max-width:470px){#settingsDialog .configuration-setting{grid-template-columns:1fr}#settingsDialog .configuration-setting select{grid-column:1}}
-/* Give the full Guitarccordion a little more room on larger screens only. */
+/* Give the full Strumcordion a little more room on larger screens only. */
 @media(min-width:1100px) and (min-height:800px){
  .playing-row:not(.upright):not(.chords-only):not(.guitar-only){--play-height:clamp(460px,calc(95dvh - 175.75px),1064px);max-width:1216px;gap:clamp(12px,1.9vw,27px)}
  .playing-row:not(.upright):not(.chords-only):not(.guitar-only) #instrument{width:min(68%,calc(var(--play-height)*500/680),784px)}
@@ -1094,7 +1094,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <body>
 <header>
  <a id="donate" class="corner-control" href="https://michaeleskin.com/tipjars.html" target="_blank" rel="noopener noreferrer">Donate</a>
- <div id="titleWrap"><h1>Guitarccordion</h1><button id="midiDot" type="button" hidden aria-label="MIDI connected — open MIDI settings" title="MIDI connected — open MIDI settings"></button></div>
+ <div id="titleWrap"><h1>Strumcordion</h1><button id="midiDot" type="button" hidden aria-label="MIDI connected — open MIDI settings" title="MIDI connected — open MIDI settings"></button></div>
  <button id="importABC" class="corner-control" type="button" title="Import an ABC tune">Import ABC</button>
  <button id="help" class="corner-control" type="button" aria-label="Instructions" title="Instructions"><span class="help-long">Instructions</span><span class="help-short" aria-hidden="true">?</span></button>
  <button id="fullscreenToggle" class="corner-control" type="button" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false" hidden>⛶</button>
@@ -1207,14 +1207,14 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 </g>
 <!-- Pearloid accordion buttonboard; transformed according to the configuration. -->
 <g id="accordionBoard" transform="translate(309 362) rotate(-8) translate(57 119) scale(1.35 1.42) translate(-57 -119)"><rect x="-6" y="-8" width="126" height="254" rx="8" fill="#000" opacity=".27" transform="translate(3 5)"/><rect x="-6" y="-8" width="126" height="254" rx="7" id="accordionFace" fill="url(#accordionFinish)" stroke="#b2d5c5" stroke-width="2"/><rect x="-3" y="-5" width="120" height="248" rx="4" fill="url(#mottle)"/><g id="reedButtons"></g><g id="pianoKeys" hidden></g></g>
-<g id="guitarBrand" font-family="Georgia,serif" text-anchor="middle" fill="#d4b48c"><text x="224" y="44" font-size="6.6" font-weight="bold">Guitarccordion</text><text x="224" y="55" font-size="8" letter-spacing="1">Co.</text></g>
+<g id="guitarBrand" font-family="Georgia,serif" text-anchor="middle" fill="#d4b48c"><text x="224" y="44" font-size="6.6" font-weight="bold">Strumcordion</text><text x="224" y="55" font-size="8" letter-spacing="1">Co.</text></g>
 </svg>
 </div>
 <p class="status" id="status" role="alert" hidden></p>
 </main>
-<dialog id="enable" aria-labelledby="enableTitle" aria-describedby="enableDescription"><h2 id="enableTitle" tabindex="-1" autofocus>🔊 Enable Playback</h2><p id="enableDescription">Enable audio to play the Guitarccordion.</p><button id="enableButton">Enable Playback</button><p id="enableError" role="alert"></p></dialog>
+<dialog id="enable" aria-labelledby="enableTitle" aria-describedby="enableDescription"><h2 id="enableTitle" tabindex="-1" autofocus>🔊 Enable Playback</h2><p id="enableDescription">Enable audio to play the Strumcordion.</p><button id="enableButton">Enable Playback</button><p id="enableError" role="alert"></p></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle" tabindex="-1" autofocus>Settings</h2>
-<select hidden aria-hidden="true" tabindex="-1" id="configuration"><option value="full" selected>Chords + Guitarccordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select>
+<select hidden aria-hidden="true" tabindex="-1" id="configuration"><option value="full" selected>Chords + Strumcordion</option><option value="chords-guitar">Chords + Guitar</option><option value="chords-accordion">Chords + Accordion</option><option value="chords-only">Chords Only</option><option value="accordion-only">Accordion Only</option></select>
 <div class="settings-tabs" role="tablist" aria-label="Settings tabs">
 <button id="settingsTabInstrument" type="button" role="tab" aria-controls="settingsPaneInstrument" aria-selected="true" tabindex="0">Instrument</button>
 <button id="settingsTabSound" type="button" role="tab" aria-controls="settingsPaneSound" aria-selected="false" tabindex="-1">Sound</button>
@@ -1284,7 +1284,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 </dialog>
 <dialog id="latencyRestartConfirm" role="alertdialog" aria-labelledby="latencyRestartTitle" aria-describedby="latencyRestartMessage">
 <h2 id="latencyRestartTitle" tabindex="-1" autofocus>Restart Required</h2>
-<p id="latencyRestartMessage">Changing the Minimum Audio Latency setting requires restarting the Guitarccordion.</p>
+<p id="latencyRestartMessage">Changing the Minimum Audio Latency setting requires restarting the Strumcordion.</p>
 <p>Any currently loaded ABC tunes will need to be reloaded.</p>
 <p id="latencyRestartError" role="alert"></p>
 <footer><button id="cancelLatencyRestart" type="button">Cancel</button><button id="confirmLatencyRestart" type="button">Restart</button></footer>
@@ -1376,7 +1376,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <li><a href="#help-topic-introduction" data-help-jump="help-topic-introduction">Introduction</a></li>
 <li><a href="#help-topic-listen-to-a-demo" data-help-jump="help-topic-listen-to-a-demo">Listen to a Demo</a></li>
 <li><a href="#help-topic-getting-started" data-help-jump="help-topic-getting-started">Getting Started</a></li>
-<li><a href="#help-topic-playing-the-guitarccordion-on-your-lap" data-help-jump="help-topic-playing-the-guitarccordion-on-your-lap">Playing the Guitarccordion on Your Lap</a></li>
+<li><a href="#help-topic-playing-the-strumcordion-on-your-lap" data-help-jump="help-topic-playing-the-strumcordion-on-your-lap">Playing the Strumcordion on Your Lap</a></li>
 <li><a href="#help-topic-playing-the-guitar" data-help-jump="help-topic-playing-the-guitar">Playing the Guitar</a></li>
 <li><a href="#help-topic-free-strum-chord-playing" data-help-jump="help-topic-free-strum-chord-playing">Free Strum Chord Playing</a></li>
 <li><a href="#help-topic-automatic-accompaniment" data-help-jump="help-topic-automatic-accompaniment">Automatic Accompaniment</a></li>
@@ -1409,7 +1409,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <hr>
 <h3 id="help-topic-introduction">Introduction</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
-<p>Guitarccordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
+<p>Strumcordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
 <p>Play the melody on the accordion while accompanying it with guitar chords, either by strumming the strings yourself or using the automatic rhythms.</p>
 <p>Import ABC tunes to hear the melody, guitar accompaniment, or both.</p>
 <p style="text-align:center"><a href="https://michaeleskin.com/documents/Guitarccordion-Instructions.pdf" target="_blank" rel="noopener noreferrer">View or download the instructions (PDF)</a></p>
@@ -1434,7 +1434,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Tap the <span class="setting-name">focus icon</span> again to return to the normal view.</p>
 <p>After importing ABC tunes, tap the <span class="setting-name">ABC</span> button at the top of the screen to hide, show or reopen the <span class="setting-name">ABC Player</span> in either view.</p>
 <hr>
-<h3 id="help-topic-playing-the-guitarccordion-on-your-lap">Playing the Guitarccordion on Your Lap</h3>
+<h3 id="help-topic-playing-the-strumcordion-on-your-lap">Playing the Strumcordion on Your Lap</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>For a more natural playing position on a tablet or phone, try placing the device upside down on your lap, with the screen facing up and the instrument facing away from you.</p>
 <p>Lock the screen orientation before turning the device around so the instrument does not rotate automatically.</p>
@@ -1450,7 +1450,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Use the <span class="setting-name">← Mode</span> and <span class="setting-name">Mode →</span> buttons to select <span class="setting-name">Chords + Guitar</span> for a dedicated guitar playing layout without the accordion.</p>
 <p>On the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>, use <span class="setting-name">Guitar Handedness</span> to choose right-handed or left-handed playing.</p>
 <p>In <span class="setting-name">Chords + Guitar</span>, the left-handed layout moves the guitar to the left and the chord grid to the right, with the lowest string still at the bottom.</p>
-<p>In <span class="setting-name">Chords + Guitarccordion</span>, left-handed playing reverses the guitar string order without moving the instruments.</p>
+<p>In <span class="setting-name">Chords + Strumcordion</span>, left-handed playing reverses the guitar string order without moving the instruments.</p>
 <p>Use <span class="setting-name">Guitar Zoom</span> on the same tab to enlarge the guitar from 100% to 400% in the <span class="setting-name">Chords + Guitar</span> layout for easier fingerpicking.</p>
 <p>As you zoom in, the guitar also grows taller up to the height of the entire chord panel, providing more room to start strumming above and below the strings when space is available.</p>
 <p>The chord grid stays the same size, and the zoom has no effect on other playing layouts.</p>
@@ -1458,7 +1458,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Start a stroke anywhere within the horizontal guitar playing area.</p>
 <p>Tap individual strings to pluck them.</p>
 <p>Use multiple fingers to pluck individual strings.</p>
-<p>In the combined Guitarccordion view, the lowest string is on the left in <span class="setting-name">Right Handed</span> mode and on the right in <span class="setting-name">Left Handed</span> mode.</p>
+<p>In the combined Strumcordion view, the lowest string is on the left in <span class="setting-name">Right Handed</span> mode and on the right in <span class="setting-name">Left Handed</span> mode.</p>
 <p>Use keys <span class="setting-name">1–6</span> to pluck the strings from lowest to highest.</p>
 <hr>
 <h3 id="help-topic-free-strum-chord-playing">Free Strum Chord Playing</h3>
@@ -1759,7 +1759,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>ABC MIDI and other %% directives, including multiline directive blocks, and inline [I:...] instructions are ignored.</p>
 <p>Swing directives are supported.</p>
-<p>Playback uses the Guitarccordion sounds and volume settings.</p>
+<p>Playback uses the Strumcordion sounds and volume settings.</p>
 <p>ABC accompaniment supports all 12 chromatic roots with <span class="setting-name">Major</span>, <span class="setting-name">Minor</span>, <span class="setting-name">Power (5)</span>, <span class="setting-name">Dominant 7th</span>, <span class="setting-name">Major 7th</span>, <span class="setting-name">Minor 7th</span>, <span class="setting-name">Suspended 2nd</span> and <span class="setting-name">Suspended 4th</span> chords.</p>
 <p>Equivalent spellings such as Db and C#, Dmaj7 and DM7, and Dm7 and D-7 are recognized.</p>
 <p>Slash chords such as D/F# still use the chord before the slash (D), without the specified bass inversion.</p>
@@ -1772,7 +1772,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen.</p>
 <p>Opening <span class="setting-name">Settings</span> stops ABC playback and guitar accompaniment.</p>
 <p>The four tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span>, <span class="setting-name">Playing</span> and <span class="setting-name">Custom</span>.</p>
-<p>The five playing configurations are <span class="setting-name">Chords + Guitarccordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
+<p>The five playing configurations are <span class="setting-name">Chords + Strumcordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
 <p>In <span class="setting-name">Performance View</span>, use the left and right arrow buttons in the upper-right corner instead.</p>
 <p>Press <span class="setting-name">[</span> for the previous mode or <span class="setting-name">]</span> for the next mode.</p>
@@ -1825,7 +1825,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <h4>Playing Tab</h4>
 <p>Use <span class="setting-name">Guitar Handedness</span> to choose <span class="setting-name">Right Handed</span> (default) or <span class="setting-name">Left Handed</span>.</p>
 <p>In <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Left Handed</span> places the horizontal guitar on the left, rotates it 180 degrees, keeps the lowest string at the bottom and keeps the chord grid upright on the right.</p>
-<p>In <span class="setting-name">Chords + Guitarccordion</span>, only the guitar string order reverses, putting the bass string on the right.</p>
+<p>In <span class="setting-name">Chords + Strumcordion</span>, only the guitar string order reverses, putting the bass string on the right.</p>
 <p>Other playing layouts are unchanged.</p>
 <p>Use <span class="setting-name">Guitar Zoom</span> to enlarge the guitar in the <span class="setting-name">Chords + Guitar</span> layout for easier fingerpicking on smaller screens.</p>
 <p>The zoom ranges from 100% (the default) to 400% without changing the size of the chord grid.</p>
@@ -1913,7 +1913,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <hr>
 <h3 id="help-topic-forcing-or-disabling-the-fullscreen-option">Forcing or Disabling the Fullscreen Option</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
-<p>If you are willing to work around the potential fullscreen gesture limitations on your device, you can force the fullscreen option to be available by adding the following parameter to the Guitarccordion URL:</p>
+<p>If you are willing to work around the potential fullscreen gesture limitations on your device, you can force the fullscreen option to be available by adding the following parameter to the Strumcordion URL:</p>
 <p><span class="setting-name">?allow-fullscreen=1</span></p>
 <p>To disable the fullscreen option on any device, add:</p>
 <p><span class="setting-name">?allow-fullscreen=0</span></p>
@@ -1928,8 +1928,8 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Google Chrome is recommended for the best MIDI and audio performance.</p>
 <p>Firefox also supports WebMIDI, but Chrome is preferred.</p>
 <p>Safari does not support WebMIDI.</p>
-<p>Neither Safari nor Chrome on iPhone or iPad supports MIDI input in this version of the Guitarccordion.</p>
-<p>A special version of the Guitarccordion is available for the iOS MIDIWeb browser app.</p>
+<p>Neither Safari nor Chrome on iPhone or iPad supports MIDI input in this version of the Strumcordion.</p>
+<p>A special version of the Strumcordion is available for the iOS MIDIWeb browser app.</p>
 <p>Please contact me if you are interested in using it.</p>
 <section id="midiInstructions" hidden>
 <p>Connect a MIDI keyboard or wind controller.</p>
@@ -1968,16 +1968,16 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>On iPhone or iPad, tap <span class="setting-name">Enable Playback</span> before playing.</p>
 <p>If the sound stops working after switching to another app and returning to Safari, force-quit Safari using the app switcher, then relaunch Safari and tap <span class="setting-name">Enable Playback</span> again if prompted.</p>
 <p>This should restore the sound and is a workaround for a well-known bug in Safari on iOS and iPadOS that affects browser-based musical instruments and other tools that use Web Audio.</p>
-<p>If the instrument becomes sluggish or there is a noticeable delay between touching the playing surface and hearing a note, completely quit Safari using the app switcher, then reopen Safari and return to the Guitarccordion.</p>
+<p>If the instrument becomes sluggish or there is a noticeable delay between touching the playing surface and hearing a note, completely quit Safari using the app switcher, then reopen Safari and return to the Strumcordion.</p>
 <p>Simply reloading the page may not resolve the issue.</p>
 <hr>
 <h3 id="help-topic-abc-transcription-tools-integration">ABC Tools Integration</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
-<p>You can send a single ABC tune or an entire ABC tunebook directly from the ABC Transcription Tools to the Guitarccordion without having to save and import an ABC file.</p>
-<p>To send a single tune, use <span class="setting-name">Open Tune in...</span> in the <span class="setting-name">Player</span> or <span class="setting-name">Tune Trainer</span> and choose <span class="setting-name">Guitarccordion</span>.</p>
+<p>You can send a single ABC tune or an entire ABC tunebook directly from the ABC Transcription Tools to the Strumcordion without having to save and import an ABC file.</p>
+<p>To send a single tune, use <span class="setting-name">Open Tune in...</span> in the <span class="setting-name">Player</span> or <span class="setting-name">Tune Trainer</span> and choose <span class="setting-name">Strumcordion</span>.</p>
 <p>To send all the tunes in the ABC editor, open the <span class="setting-name">More ABC Tools</span> dialog, select the <span class="setting-name">Other Tools</span> tab, and use <span class="setting-name">Open Tune in Another Tool</span>.</p>
-<p>Choose <span class="setting-name">Guitarccordion</span> to transfer the entire tunebook.</p>
-<p>Once the tunes have been transferred, use the <span class="setting-name">ABC Player</span> in the Guitarccordion to play them.</p>
+<p>Choose <span class="setting-name">Strumcordion</span> to transfer the entire tunebook.</p>
+<p>Once the tunes have been transferred, use the <span class="setting-name">ABC Player</span> in the Strumcordion to play them.</p>
 <p>Use <span class="setting-name">Choose Tune</span> to select another tune from the tunebook.</p>
 <p>To enable the optional editor link, check <span class="setting-name">Show "Open in ABC Transcription Tools" on Choose Tune dialog</span> on the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>.</p>
 <p>In the <span class="setting-name">Choose Tune</span> dialog, select a tune and click <span class="setting-name">Open in ABC Transcription Tools</span> below the selector to open its original ABC notation and file-level headers in the ABC Transcription Tools editor in a new browser tab.</p>
@@ -1985,14 +1985,14 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Select a tune and click <span class="setting-name">Open in ABC Tunebook Viewer</span> below the selector to open its original ABC notation and file-level headers in the Viewer in a new browser tab.</p>
 <p>Both options are unchecked by default and can be enabled independently.</p>
 <p>You do not need to click <span class="setting-name">Choose</span> first.</p>
-<p>The dialog stays open, and the tune already loaded in Guitarccordion is not changed.</p>
+<p>The dialog stays open, and the tune already loaded in Strumcordion is not changed.</p>
 <p style="text-align:center;overflow-wrap:anywhere"><a href="https://michaeleskin.com/abctools/abctools.html" target="_blank" rel="noopener noreferrer">https://michaeleskin.com/abctools/abctools.html</a></p>
 <p style="text-align:center;overflow-wrap:anywhere"><a href="https://michaeleskin.com/tools/abc-tunebook-viewer.html" target="_blank" rel="noopener noreferrer">https://michaeleskin.com/tools/abc-tunebook-viewer.html</a></p>
 <hr>
 <div class="about" style="overflow-wrap:anywhere">
 <h3 id="help-topic-credits">Credits</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
-<p style="text-wrap:balance">The Guitarccordion was inspired by a real "Guitardion" instrument<br>created by Eric Coquin Poirier.</p>
+<p style="text-wrap:balance">The Strumcordion was inspired by a real "Guitardion" instrument<br>created by Eric Coquin Poirier.</p>
 <p>Here is a link to a YouTube video of the instrument prototype:</p>
 <p><a href="https://www.youtube.com/watch?v=kKETcfpzegg" target="_blank" rel="noopener noreferrer">https://www.youtube.com/watch?v=kKETcfpzegg</a></p>
 <br>
@@ -3083,7 +3083,7 @@ async function loadSample(n){
    }
    sync();
    return;
-  }catch(e){console.warn('Guitarccordion sample load failed:',url,e);}
+  }catch(e){console.warn('Strumcordion sample load failed:',url,e);}
   finally{clearTimeout(timer);}
  }
 }
@@ -3103,7 +3103,7 @@ function preloadGuitar(){
 }
 // Optional native-rate guitar assets. The original synthesizer remains the fallback.
 // Checksums identify the verified Float32 WAV files (FNV-1a, not an authentication mechanism).
-const GUITAR_ASSET_ROOT='https://michaeleskin.com/tools/guitarccordion/assets/';
+const GUITAR_ASSET_ROOT='https://michaeleskin.com/tools/strumcordion/assets/';
 const GUITAR_ASSET_CHECKSUMS=Object.freeze({"44100":{"38":2749567203,"39":648939047,"40":3985146056,"41":588021668,"42":137210381,"43":2481870310,"44":1324614649,"45":3003290278,"46":3000893774,"47":2745208366,"48":1104358092,"49":71743417,"50":479984327,"51":43797977,"52":793489541,"53":491015917,"54":66605815,"55":3755624031,"56":3072780601,"57":3973162971,"58":4039591675,"59":1077537902,"60":2360807809,"61":906591347,"62":80789518,"63":354788646,"64":1540595177,"65":3164059908,"66":1149847965,"67":3980836608,"68":2073901390,"70":2430125643},"48000":{"38":3475415550,"39":3953858187,"40":2719779348,"41":3887718125,"42":3702359838,"43":2706093489,"44":3981689007,"45":1418935312,"46":3087950495,"47":1658178969,"48":1223723796,"49":2448129287,"50":1973361424,"51":352157324,"52":1979951037,"53":3200871251,"54":4246701113,"55":1545247804,"56":962671453,"57":3082035452,"58":516402146,"59":3960108669,"60":2302909449,"61":863458819,"62":4221953794,"63":2376010228,"64":2112066156,"65":778968293,"66":1637030855,"67":1207797583,"68":3351193405,"70":3665688092}});
 const GUITAR_LOAD_DEADLINE_MS=3500;
 function guitarAssetChecksum(data){
@@ -5280,7 +5280,7 @@ $('cancelStackEdit').onclick=()=>$('chordStackEditor').close();$('chordStackEdit
 $('commitStackEdit').onclick=()=>{if(!stackDraft)return;const name=$('stackName').value.trim(),error=$('stackEditError');if(!validStackName(name)){error.textContent='Enter a name of 1–80 characters.';return;}if(chordStacks.some(s=>s.id!==stackDraft.id&&stackNameKey(s.name)===stackNameKey(name))){error.textContent='A chord set with that name already exists.';return;}if(!stackDraft.chords.length||stackDraft.chords.length>10)return;
  const stack={id:stackDraft.id||stackId(),name,chords:[...stackDraft.chords]},i=chordStacks.findIndex(s=>s.id===stack.id);if(i<0){if(chordStacks.length>=chordSetLimit)return;chordStacks.push(stack);clearStackSearch();}else chordStacks[i]=stack;refreshChordSetMenu();selectChordSet(stack.id);renderStackLibrary();if(i<0)$('stackList').lastElementChild?.scrollIntoView({block:'nearest'});$('chordStackEditor').close();};
 $('cancelStackDelete').onclick=()=>$('stackDeleteDialog').close();$('confirmStackDelete').onclick=()=>{if(!stackDeleteId)return;chordStacks=chordStacks.filter(s=>s.id!==stackDeleteId);refreshChordSetMenu();selectChordSet(selectedChordSet);renderStackLibrary();$('stackDeleteDialog').close();};$('stackDeleteDialog').addEventListener('close',()=>{stackDeleteId=null;});
-$('saveStackCollection').onclick=()=>{$('stackFilename').value='Guitarccordion-Chord-Sets.txt';$('stackSaveError').textContent='';openStackDialog('stackSaveDialog','stackSaveTitle');};
+$('saveStackCollection').onclick=()=>{$('stackFilename').value='Strumcordion-Chord-Sets.txt';$('stackSaveError').textContent='';openStackDialog('stackSaveDialog','stackSaveTitle');};
 $('cancelStackSave').onclick=()=>$('stackSaveDialog').close();
 $('confirmStackSave').onclick=async()=>{const field=$('stackFilename'),error=$('stackSaveError'),button=$('confirmStackSave');let name=field.value.trim();if(!name||/[\\/:*?"<>|\u0000-\u001f\u007f]/.test(name)||/^\.+$/.test(name)){error.textContent='Enter a valid filename without path or reserved characters.';return;}if(!/\.txt$/i.test(name))name+='.txt';const text=JSON.stringify(stackCollection(),null,2)+'\n',file=new File([text],name,{type:'text/plain'});
  button.disabled=true;$('cancelStackSave').disabled=true;error.textContent='';try{
@@ -5571,11 +5571,11 @@ function rhythmEditorConfirm(title,messages,label,action){stopRhythmEditorPrevie
 $('rhythmConfirmCancel').onclick=()=>$('rhythmConfirmDialog').close();$('rhythmConfirmDialog').addEventListener('close',()=>{if(!$('rhythmConfirmDialog').open)rhythmPendingAction=null;});$('rhythmConfirmOK').onclick=()=>{const action=rhythmPendingAction;rhythmPendingAction=null;$('rhythmConfirmDialog').close();if(rhythmEditDraft&&action)action();};
 function resetRhythmEditorPatterns(keys,label){rhythmEditorConfirm('Restore Defaults',['Restore '+label+' to factory settings?','Changes take effect only after Apply.'],'Restore',()=>{for(const k of keys)rhythmEditDraft[k]=copyRhythmSteps(factoryRhythmPatterns[k].steps);renderRhythmEditor();rhythmEditorStatus();});}
 $('rhythmResetOne').onclick=()=>resetRhythmEditorPatterns([rhythmEditMode.value],rhythmEditorName(rhythmEditMode.value));$('rhythmResetFamily').onclick=()=>{const f=rhythmEditorFamily(rhythmEditMode.value);resetRhythmEditorPatterns(abcBackingVariants[f],rhythmFamilyNames[f]);};$('rhythmResetAll').onclick=()=>resetRhythmEditorPatterns(Object.keys(factoryRhythmPatterns),'all 16 patterns');
-$('rhythmSave').onclick=()=>{if(!validateRhythmEditorFields())return;stopRhythmEditorPreview();$('rhythmFilename').value='Guitarccordion-Rhythm-Patterns.txt';$('rhythmSaveError').textContent='';$('rhythmSaveDialog').showModal();positionRhythmSubdialogs();$('rhythmSaveTitle').focus({preventScroll:true});};
+$('rhythmSave').onclick=()=>{if(!validateRhythmEditorFields())return;stopRhythmEditorPreview();$('rhythmFilename').value='Strumcordion-Rhythm-Patterns.txt';$('rhythmSaveError').textContent='';$('rhythmSaveDialog').showModal();positionRhythmSubdialogs();$('rhythmSaveTitle').focus({preventScroll:true});};
 $('rhythmSaveCancel').onclick=()=>$('rhythmSaveDialog').close();$('rhythmSaveDialog').addEventListener('cancel',e=>{if($('rhythmSaveOK').disabled)e.preventDefault();});
 $('rhythmSaveOK').onclick=async()=>{if(!rhythmEditDraft)return;const error=$('rhythmSaveError'),button=$('rhythmSaveOK');let name=$('rhythmFilename').value.trim();if(!name||/[\\/:*?"<>|\u0000-\u001f\u007f]/.test(name)||/^\.+$/.test(name)){error.textContent='Enter a valid filename.';return;}if(!/\.txt$/i.test(name))name+='.txt';const file=new File([JSON.stringify(rhythmPatternDocument(rhythmEditDraft),null,2)+'\n'],name,{type:'text/plain'});button.disabled=$('rhythmSaveCancel').disabled=true;error.textContent='';try{if(IS_IOS){if(typeof navigator.share!=='function'||navigator.canShare&&!navigator.canShare({files:[file]}))throw Error('File sharing is not available in this browser.');await navigator.share({files:[file]});}else{const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}$('rhythmSaveDialog').close();}catch(e){if(e.name!=='AbortError')error.textContent='Unable to save: '+e.message;}finally{button.disabled=$('rhythmSaveCancel').disabled=false;}};
 $('rhythmLoad').onclick=()=>{stopRhythmEditorPreview();const input=$('rhythmFileInput');input.value='';if(IS_IOS)input.removeAttribute('accept');else input.accept='.txt,.json,text/plain,application/json';rhythmReadToken++;input.click();};
-$('rhythmFileInput').onchange=async()=>{const input=$('rhythmFileInput'),file=input.files?.[0],token=++rhythmReadToken;input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (1 MB limit).');const data=validateRhythmPatternDocument(JSON.parse(await file.text()));if(token!==rhythmReadToken||!rhythmEditor.open||!rhythmEditDraft||$('rhythmConfirmDialog').open||$('rhythmSaveDialog').open)return;rhythmEditorConfirm('Load Rhythm Patterns',['Loading “'+file.name+'” will replace all 16 current rhythm pattern definitions, including any unapplied edits.','Your saved patterns will be overridden only when you click Apply.','Continue?'],'Replace',()=>{rhythmEditDraft=data;renderRhythmEditor();rhythmEditorStatus();});}catch(e){if(token===rhythmReadToken&&rhythmEditor.open&&rhythmEditDraft&&!$('rhythmConfirmDialog').open&&!$('rhythmSaveDialog').open){rhythmEditorConfirm('Invalid Rhythm Pattern File',['This file could not be loaded as a Guitarccordion rhythm pattern collection.','No rhythm patterns were changed.'],'OK',null);}}};
+$('rhythmFileInput').onchange=async()=>{const input=$('rhythmFileInput'),file=input.files?.[0],token=++rhythmReadToken;input.value='';if(!file)return;try{if(file.size>1024*1024)throw Error('File is too large (1 MB limit).');const data=validateRhythmPatternDocument(JSON.parse(await file.text()));if(token!==rhythmReadToken||!rhythmEditor.open||!rhythmEditDraft||$('rhythmConfirmDialog').open||$('rhythmSaveDialog').open)return;rhythmEditorConfirm('Load Rhythm Patterns',['Loading “'+file.name+'” will replace all 16 current rhythm pattern definitions, including any unapplied edits.','Your saved patterns will be overridden only when you click Apply.','Continue?'],'Replace',()=>{rhythmEditDraft=data;renderRhythmEditor();rhythmEditorStatus();});}catch(e){if(token===rhythmReadToken&&rhythmEditor.open&&rhythmEditDraft&&!$('rhythmConfirmDialog').open&&!$('rhythmSaveDialog').open){rhythmEditorConfirm('Invalid Rhythm Pattern File',['This file could not be loaded as a Strumcordion rhythm pattern collection.','No rhythm patterns were changed.'],'OK',null);}}};
 
 restoreChordSets();const restoredSettings=restore();updateMelodyLabel();applySettings();updateAccompaniment();updateImportUI();sizeUprightBoard();updateDemoButtons();
 if(!restoredSettings)save();

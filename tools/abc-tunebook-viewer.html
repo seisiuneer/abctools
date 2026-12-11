@@ -4219,7 +4219,7 @@ function ViewerExternal_Open(scope){
         toolCard('external_mountain_dulcimer_player', 'img/tool-abc-mountain-dulcimer-player-1.jpg', 'Open the ABC in the ABC Mountain Dulcimer Player', 'ABC Mountain Dulcimer Player', 'ABC Mountain Dulcimer Player') +
         toolCard('external_comhaltas_player', 'img/tool-abc-comhaltas-player-1.jpg', 'Open the ABC in the ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player', 'ABC Comhaltas Note Names Player') +
         toolCard('external_takadimi_player', 'img/tool-abc-takadimi-player-1.jpg', 'Open the ABC in the ABC Takadimi Player', 'ABC Takadimi Player', 'ABC Takadimi Player') +
-        toolCard('external_guitarccordion', 'img/tool-guitarccordion-1.jpg', 'Open the ABC in the Guitarccordion', 'Guitarccordion', 'Guitarccordion') +
+        toolCard('external_guitarccordion', 'img/tool-strumcordion-1.jpg', 'Open the ABC in the Strumcordion', 'Strumcordion', 'Strumcordion') +
       '</div>' +
       '<div id="external_tools_panel_other" class="external-tools-grid" style="display:none;grid-template-columns:310px 310px;grid-template-rows:196px 196px 196px;column-gap:32px;row-gap:8px;justify-content:center;">' +
         toolCard('external_abc_encoder', 'img/abcencoderlogo.jpg', 'Export the tunes to Anton Zille\'s ABC Encoder for auto-formatting headers and sorting sets of tunes or ABC collections', 'N.S.S.S. ABC Encoder', 'N.S.S.S. ABC Encoder') +
@@ -4296,7 +4296,7 @@ const VIEWER_EXTERNAL_TOOLS={
   external_mountain_dulcimer_player:['abc-mountain-dulcimer-player.html','ABC Mountain Dulcimer Player'],
   external_comhaltas_player:['abc-comhaltas-note-names-player.html','ABC Comhaltas Note Names Player'],
   external_takadimi_player:['abc-takadimi-player.html','ABC Takadimi Player'],
-  external_guitarccordion:['guitarccordion.html','Guitarccordion'],
+  external_guitarccordion:['strumcordion.html','Strumcordion'],
   external_abc_encoder:['https://ns.tunebook.app/abc-encoder.html','N.S.S.S. ABC Encoder'],
   external_pureocarinas:['https://pureocarinas.com/phrase-by-phrase-abc-tune-tool','Pure Ocarinas Phrase-by-phrase Practice'],
   external_abcjs:['https://editor.drawthedots.com/','abcjs Quick Editor']
@@ -4317,14 +4317,14 @@ function ViewerExternal_Transfer(id,abc,scope){
   const [path,name]=tool;
   const dest=path.startsWith('http')?path:VIEWER_EXTERNAL_BASE+path;
   ViewerExternal_Analytics('action','OpenInToolFromTunebookViewer');
-  // Guitarccordion 15.3.1 limits incoming ABC to 8 MiB. Its bulk receiver
+  // Strumcordion 15.3.1 limits incoming ABC to 8 MiB. Its bulk receiver
   // accepts the canonical HTTPS origin, not the www/HTTP variants.
   if(id==='external_guitarccordion'){
     if(abc.length>8*1024*1024||new TextEncoder().encode(abc).byteLength>8*1024*1024){
-      ViewerExternal_Message('The ABC is too large for the Guitarccordion (8 MB limit). Please send a smaller collection.');return;
+      ViewerExternal_Message('The ABC is too large for the Strumcordion (8 MB limit). Please send a smaller collection.');return;
     }
     if(scope!=='current'&&location.origin!==new URL(dest).origin){
-      ViewerExternal_Message('Direct all-tune transfer to the Guitarccordion requires the official online Viewer at https://michaeleskin.com. Save the ABC file and open it manually in the Guitarccordion when using a local copy.');return;
+      ViewerExternal_Message('Direct all-tune transfer to the Strumcordion requires the official online Viewer at https://michaeleskin.com. Save the ABC file and open it manually in the Strumcordion when using a local copy.');return;
     }
   }
   // abcjs uses an uncompressed ?t= link; the other third-party tools use ?def=.
