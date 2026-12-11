@@ -411,6 +411,12 @@ header .tip:focus-visible {
     outline-offset: 2px;
 }
 
+
+/* Subtle instruction emphasis, matching the Guitarccordion. */
+#helpOverlay .setting-name {
+    color: #c4e0f5;
+}
+
 #helpOverlay a {
     color: #8ed6ff;
 }
@@ -1323,6 +1329,10 @@ body.performance-view.performance-cropped main > #performanceControls { grid-tem
                         <option value="enabled" selected>Enabled</option>
                         <option value="disabled">Disabled</option>
                     </select>
+                    <div class="audio-options">
+                        <label><input id="allowZoomedPerformance" type="checkbox" aria-describedby="zoomPerformanceHelp"> Allow Tablet-style Zoomed Performance Mode</label>
+                        <p id="zoomPerformanceHelp">Enlarges the playing buttons in landscape Performance Mode on any device.</p>
+                    </div>
                 </div>
                 </div>
     <div id="midiPane" class="settings-scroll" role="tabpanel" aria-labelledby="midiTab" hidden>
@@ -1370,27 +1380,27 @@ body.performance-view.performance-cropped main > #performanceControls { grid-tem
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 2.3</p>
+                <p class="version">Version 2.4</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>English Concertina</b> is a web-based port of Englitina XL for iOS, simulating a 48-button English concertina using the original sampled instrument sounds.</p>
                     <p>Play using a computer keyboard, mouse, touchscreen, or MIDI keyboard or wind controller.</p>
                     <hr>
                     <h3>Performance Mode</h3>
-                    <p>Tap the Performance Mode button in the upper-right corner to maximize the instrument and hide the title, Instructions, and other non-playing controls and text.</p>
-                    <p>The note buttons, keyboard range selection, and MIDI playing remain available in Performance Mode.</p>
-                    <p>The Controls (i) button remains available in Performance Mode so you can change settings without leaving the performance view.</p>
+                    <p>Tap the <span class="setting-name">Performance Mode</span> button in the upper-right corner to maximize the instrument and hide the title, <span class="setting-name">Instructions</span>, and other non-playing controls and text.</p>
+                    <p>The note buttons, keyboard range selection, and MIDI playing remain available in <span class="setting-name">Performance Mode</span>.</p>
+                    <p>The <span class="setting-name">Controls (i)</span> button remains available in <span class="setting-name">Performance Mode</span> so you can change settings without leaving the performance view.</p>
                     <p>Tap the same button again to return to the normal view.</p>
-                    <p>On iOS and Android in landscape orientation, Performance Mode enlarges and vertically centers the playing buttons rather than the entire instrument artwork, cropping decorative artwork as needed.</p>
-                    <p>In this enlarged view, the Controls (i) button remains centered near the bottom of the screen.</p>
+                    <p>When <span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> is enabled, landscape <span class="setting-name">Performance Mode</span> enlarges and vertically centers the playing buttons rather than the entire instrument artwork, cropping decorative artwork as needed.</p>
+                    <p>In this enlarged view, the <span class="setting-name">Controls (i)</span> button remains centered near the bottom of the screen.</p>
                     <p>On particularly short screens, the instrument is scaled to keep every note button accessible without stretching the artwork.</p>
-                    <p>On desktop computers and in portrait orientation, the full instrument artwork is displayed as before.</p>
-                    <p>Performance Mode changes the page layout without entering the browser's native fullscreen mode.</p>
+                    <p>In portrait orientation or when zoom is disabled, <span class="setting-name">Performance Mode</span> displays the full instrument artwork.</p>
+                    <p><span class="setting-name">Performance Mode</span> changes the page layout without entering the browser's native fullscreen mode.</p>
                     <hr>
                     <h3>Computer Keyboard</h3>
                     <p>Each hand uses four computer keys per row to match the four buttons in each instrument row.</p>
-                    <p>Low covers the lowest four rows, Middle covers the middle four rows, and High covers the highest four rows.</p>
-                    <p>The instrument starts in the Middle range each time it is opened.</p>
+                    <p><span class="setting-name">Low</span> covers the lowest four rows, <span class="setting-name">Middle</span> covers the middle four rows, and <span class="setting-name">High</span> covers the highest four rows.</p>
+                    <p>The instrument starts in the <span class="setting-name">Middle</span> range each time it is opened.</p>
                     <p>Select a range instantly using either hand:</p>
                     <table class="keyboard-map" aria-label="Keyboard range selection">
                         <thead>
@@ -1418,7 +1428,7 @@ body.performance-view.performance-cropped main > #performanceControls { grid-tem
                             </tr>
                         </tbody>
                     </table>
-                    <p>Press Space to cycle from Low to Middle to High and back to Low.</p>
+                    <p>Press <span class="setting-name">Space</span> to cycle from <span class="setting-name">Low</span> to <span class="setting-name">Middle</span> to <span class="setting-name">High</span> and back to <span class="setting-name">Low</span>.</p>
                     <p>The selected range stays active until you select another range.</p>
                     <p>The charts below show the fixed note assignments, regardless of the transposition setting.</p>
                     <h3>Low range</h3>
@@ -1590,59 +1600,65 @@ body.performance-view.performance-cropped main > #performanceControls { grid-tem
                     <p>For best results playing chords, use a keyboard with full N-key rollover (NKRO).</p>
                     <hr>
                     <h3>Settings</h3>
-                    <p>Click the information (i) button to open the tabbed Settings dialog.</p>
-                    <p>The Sounds tab contains transposition, volume, reverb amount, reverb room, and audio latency options.</p>
-                    <p>Adjust Reverb from 0% (dry sound) to 100% (reverberated sound only).</p>
-                    <p>Choose Small Room, Large Room, Chamber, Hall, or Church to change the character of the reverb.</p>
-                    <p>Chamber is the default and matches the original concertina reverb.</p>
-                    <p>Enable Minimum Audio Latency (Chrome) to request the smallest available audio buffer in Chrome and other Chromium browsers.</p>
+                    <p>Click the <span class="setting-name">information (i)</span> button to open the tabbed <span class="setting-name">Settings</span> dialog.</p>
+                    <p>The <span class="setting-name">Sounds</span> tab contains <span class="setting-name">transposition</span>, <span class="setting-name">volume</span>, <span class="setting-name">reverb amount</span>, <span class="setting-name">reverb room</span>, and audio latency options.</p>
+                    <p>Adjust <span class="setting-name">Reverb</span> from 0% (dry sound) to 100% (reverberated sound only).</p>
+                    <p>Choose <span class="setting-name">Small Room</span>, <span class="setting-name">Large Room</span>, <span class="setting-name">Chamber</span>, <span class="setting-name">Hall</span>, or <span class="setting-name">Church</span> to change the character of the reverb.</p>
+                    <p><span class="setting-name">Chamber</span> is the default and matches the original concertina reverb.</p>
+                    <p>Enable <span class="setting-name">Minimum Audio Latency (Chrome)</span> to request the smallest available audio buffer in Chrome and other Chromium browsers.</p>
                     <p>Turn this option off if you hear audio glitches or dropouts.</p>
-                    <p>Enable Disable Audio Compressor to bypass the compressor and reduce its processing latency.</p>
-                    <p>Bypassing the compressor may change the playing volume, so reduce Volume if you hear distortion.</p>
+                    <p>Enable <span class="setting-name">Disable Audio Compressor</span> to bypass the compressor and reduce its processing latency.</p>
+                    <p>Bypassing the compressor may change the playing volume, so reduce <span class="setting-name">Volume</span> if you hear distortion.</p>
                     <p>Both options are off by default.</p>
-                    <p>Changing either option requires restarting the tool when you close Settings, and Cancel leaves the audio options unchanged.</p>
+                    <p>Changing either option requires restarting the tool when you close <span class="setting-name">Settings</span>, and <span class="setting-name">Cancel</span> leaves the audio options unchanged.</p>
                     <p>Restoring defaults also restarts the tool if either audio option was enabled.</p>
-                    <p>The Display tab contains Labels and Show Ranges.</p>
-                    <p>The MIDI tab contains the MIDI connection and playback settings.</p>
-                    <p>Use Restore Defaults in the Defaults tab to reset all sound, display and MIDI settings, return to the Middle keyboard range, and disconnect MIDI.</p>
+                    <p>The <span class="setting-name">Display</span> tab contains <span class="setting-name">Labels</span>, <span class="setting-name">Show Ranges</span>, and <span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span>.</p>
+                    <p>The <span class="setting-name">MIDI</span> tab contains the MIDI connection and playback settings.</p>
+                    <p>Use <span class="setting-name">Restore Defaults</span> in the <span class="setting-name">Defaults</span> tab to reset all sound, display and MIDI settings, return to the <span class="setting-name">Middle</span> keyboard range, and disconnect MIDI.</p>
                     <p>Transposition changes the playback pitch without changing the fingering or computer keyboard mappings.</p>
-                    <p>Set Labels to Off to hide the note labels, Original Notes to show the original instrument notes, or Transposed Notes to show the sounding notes after applying transposition.</p>
-                    <p>Original Notes is the default.</p>
-                    <p>Transposed Notes updates automatically when you change transposition and works in all three keyboard ranges and in Performance Mode.</p>
-                    <p>For example, with transposition set to +2 semitones, a C button sounds two semitones higher and is labeled D in Transposed Notes mode.</p>
+                    <p>Set <span class="setting-name">Labels</span> to <span class="setting-name">Off</span> to hide the note labels, <span class="setting-name">Original Notes</span> to show the original instrument notes, or <span class="setting-name">Transposed Notes</span> to show the sounding notes after applying transposition.</p>
+                    <p><span class="setting-name">Original Notes</span> is the default.</p>
+                    <p><span class="setting-name">Transposed Notes</span> updates automatically when you change transposition and works in all three keyboard ranges and in <span class="setting-name">Performance Mode</span>.</p>
+                    <p>For example, with transposition set to +2 semitones, a C button sounds two semitones higher and is labeled D in <span class="setting-name">Transposed Notes</span> mode.</p>
                     <p>MIDI pitch bend does not change the displayed note labels.</p>
-                    <p>Set Show Ranges to Disabled to remove the range dimming, which may be useful when playing on a touchscreen.</p>
+                    <p>Set <span class="setting-name">Show Ranges</span> to <span class="setting-name">Disabled</span> to remove the range dimming, which may be useful when playing on a touchscreen.</p>
                     <p>This setting affects only the visual appearance, not the keyboard range or the highlighting of sounding notes.</p>
+                    <p>Enable <span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> on the <span class="setting-name">Display</span> tab to enlarge the playing buttons in landscape <span class="setting-name">Performance Mode</span>.</p>
+                    <p>This option is enabled by default on detected iOS and Android devices.</p>
+                    <p>Enable this option manually if your browser does not correctly identify your phone or tablet.</p>
+                    <p>This option can also be enabled on desktop computers.</p>
+                    <p>Disable this option to use the original full instrument artwork in <span class="setting-name">Performance Mode</span>.</p>
+                    <p>Version 2.4 introduces new defaults, so settings from earlier versions need to be reapplied.</p>
                     <p>All settings are saved automatically in your browser.</p>
                     <hr>
       <h3>Playing with a MIDI Controller</h3>
-      <p>In a browser that supports WebMIDI, connect a MIDI keyboard or wind controller, open the MIDI tab in Settings, and click Connect MIDI.</p>
-      <p>Allow MIDI access if prompted, then select the MIDI input and input channel.</p>
-      <p>You can play your MIDI controller while any Settings tab is displayed to hear the effect of volume, transposition and reverb changes as you make them.</p>
-      <p>Opening or closing Settings and switching between tabs does not stop sounding MIDI notes, but changing the MIDI input or channel does stop them.</p>
-      <p>Computer keyboard and touch playing remain disabled while Settings is open.</p>
+      <p>In a browser that supports WebMIDI, connect a MIDI keyboard or wind controller, open the <span class="setting-name">MIDI</span> tab in <span class="setting-name">Settings</span>, and click <span class="setting-name">Connect MIDI</span>.</p>
+      <p>Allow MIDI access if prompted, then select the <span class="setting-name">MIDI input</span> and <span class="setting-name">input channel</span>.</p>
+      <p>You can play your MIDI controller while any <span class="setting-name">Settings</span> tab is displayed to hear the effect of volume, transposition and reverb changes as you make them.</p>
+      <p>Opening or closing <span class="setting-name">Settings</span> and switching between tabs does not stop sounding MIDI notes, but changing the MIDI input or channel does stop them.</p>
+      <p>Computer keyboard and touch playing remain disabled while <span class="setting-name">Settings</span> is open.</p>
       <p>All 42 pitches from G3 through C7 (MIDI notes 55 through 96) are available simultaneously, regardless of the selected computer keyboard range.</p>
       <p>Notes outside that range are ignored.</p>
       <p>All buttons matching an incoming MIDI pitch are highlighted, including duplicate buttons, even outside the selected keyboard range.</p>
       <p>Only one MIDI voice is played for each incoming note, even if two buttons are highlighted.</p>
-      <p>Note Velocity is the default expression source and adjusts each note independently according to how hard you press the key.</p>
-      <p>Fixed Full Volume ignores velocity, while Breath (CC2), Expression (CC11), Volume (CC7), Timbre (CC74) and Channel Pressure control the volume of sounding MIDI notes on their respective channels.</p>
-      <p>Breath and Channel Pressure start at zero until a controller value is received; the other continuous sources start at full level.</p>
-      <p>Pitch Bend Range controls how far MIDI notes bend up or down, from Off to 12 semitones.</p>
-      <p>Volume, audio transposition, reverb amount and reverb room also apply to MIDI playback.</p>
+      <p><span class="setting-name">Note Velocity</span> is the default <span class="setting-name">expression source</span> and adjusts each note independently according to how hard you press the key.</p>
+      <p><span class="setting-name">Fixed Full Volume</span> ignores velocity, while <span class="setting-name">Breath (CC2)</span>, <span class="setting-name">Expression (CC11)</span>, <span class="setting-name">Volume (CC7)</span>, <span class="setting-name">Timbre (CC74)</span> and <span class="setting-name">Channel Pressure</span> control the volume of sounding MIDI notes on their respective channels.</p>
+      <p><span class="setting-name">Breath</span> and <span class="setting-name">Channel Pressure</span> start at zero until a controller value is received; the other continuous sources start at full level.</p>
+      <p><span class="setting-name">Pitch Bend Range</span> controls how far MIDI notes bend up or down, from <span class="setting-name">Off</span> to 12 semitones.</p>
+      <p><span class="setting-name">Volume</span>, audio transposition, reverb amount and reverb room also apply to MIDI playback.</p>
       <p>Audio transposition and pitch bend do not change the incoming MIDI note or which buttons are highlighted.</p>
       <p>MIDI expression and pitch bend do not change manually played notes.</p>
-      <p>MIDI and manual notes can be played together, but very large chords may overload the audio output, so reduce Volume if needed.</p>
-      <p>While a MIDI device is connected, click or tap Stop All Sounds at the bottom of the main screen to stop any stuck notes.</p>
-      <p>Click Disconnect MIDI in the MIDI tab to stop sounding MIDI notes and disconnect the MIDI input.</p>
+      <p>MIDI and manual notes can be played together, but very large chords may overload the audio output, so reduce <span class="setting-name">Volume</span> if needed.</p>
+      <p>While a MIDI device is connected, click or tap <span class="setting-name">Stop All Sounds</span> at the bottom of the main screen to stop any stuck notes.</p>
+      <p>Click <span class="setting-name">Disconnect MIDI</span> in the <span class="setting-name">MIDI</span> tab to stop sounding MIDI notes and disconnect the MIDI input.</p>
       <p>MIDI preferences are saved, but you must explicitly connect MIDI each time the page loads.</p>
-      <p>If WebMIDI is unavailable, the MIDI tab explains this and all other playing methods remain available.</p>
+      <p>If WebMIDI is unavailable, the <span class="setting-name">MIDI</span> tab explains this and all other playing methods remain available.</p>
       <hr>
                     <h3>iOS and Android</h3>
-                    <p>On iPhone, you may sometimes need to rotate the phone to portrait orientation to enter or exit Performance Mode, then rotate it back to landscape orientation.</p>
+                    <p>On iPhone, you may sometimes need to rotate the phone to portrait orientation to enter or exit <span class="setting-name">Performance Mode</span>, then rotate it back to landscape orientation.</p>
                     <p>All 48 buttons can be played directly on the touchscreen, without a physical keyboard.</p>
                     <p>You can also use a physical keyboard connected to your device.</p>
-                    <p>On iPhone and iPad, tap Enable Playback after the samples have loaded.</p>
+                    <p>On iPhone and iPad, tap <span class="setting-name">Enable Playback</span> after the samples have loaded.</p>
                     <hr>
                     <h3>Try the Anglo Concertina Version</h3>
                     <p>Try the 30-button C/G Anglo Concertina, which plays different notes on the push and draw of the bellows.</p>
@@ -1790,12 +1806,15 @@ const $ = id => document.getElementById(id), buttons = [], held = new Map(), voi
 const names = [
     ...new Set(notes)
 ], A = 'concertina_assets/', IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const defaultZoomedPerformance = IS_IOS || /Android/i.test(navigator.userAgent);
 let ctx, master, dry, wet, bus, convolver, activeReverbRoom, ready = false, loading = false, iosPending = IS_IOS, keyboardRange = 1;
 const notePointers = new Set();
 for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
+$('allowZoomedPerformance').checked = defaultZoomedPerformance;
 try {
-    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v3') || '{}');
+    const s = JSON.parse(localStorage.getItem('EnglishConcertina.settings.v4') || '{}');
+    if (typeof s.allowZoomedPerformance === 'boolean') $('allowZoomedPerformance').checked = s.allowZoomedPerformance;
     $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
     $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
     if ([
@@ -1825,8 +1844,8 @@ const audioOptions = {
 const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('EnglishConcertina.settings.v3', JSON.stringify({
-            labels: $('labels').value, showRanges: $('showRanges').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, ...audioOptions
+        localStorage.setItem('EnglishConcertina.settings.v4', JSON.stringify({
+            labels: $('labels').value, showRanges: $('showRanges').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
         }));
         return true;
     }
@@ -1834,7 +1853,7 @@ function save() {
         return false;
     }
 }
-try { if (localStorage.getItem('EnglishConcertina.settings.v3') === null) save(); } catch (_) {}
+try { if (localStorage.getItem('EnglishConcertina.settings.v4') === null) save(); } catch (_) {}
 function note(i) {
     return notes[i];
 }
@@ -2184,7 +2203,7 @@ for (const name of settingsTabs) {
 }
 $('settings').onclick = () => { openPanel('settingsOverlay'); activateTab(activeSettingsTab,true); };
 $('help').onclick = () => openPanel('helpOverlay');
-// The original full-artwork layout remains in use on desktop, in portrait and in normal mode.
+// Full artwork is used when zoom is disabled, in portrait, and in normal mode.
 function updateFullArtworkPerformanceLayout() {
     const body = document.body;
     if (!body.classList.contains('performance-view')) return;
@@ -2258,23 +2277,26 @@ function updatePerformanceLayout() {
     const left = parseFloat(style.paddingLeft), right = parseFloat(style.paddingRight);
     const top = Math.max(8, button.top - area.top), bottom = parseFloat(style.paddingBottom);
     const width = Math.max(0, area.width - left - right), height = Math.max(0, area.height - top - bottom);
-    // Crop only on iOS/iPadOS and Android in landscape; preserve the original desktop and portrait layouts.
+    // The saved preference controls landscape zoom independently of operating system detection.
     // For an unusually short embedded window, fall back to the original complete board.
-    const crop = (IS_IOS || /Android/i.test(navigator.userAgent)) &&
+    const crop = $('allowZoomedPerformance').checked &&
         area.width > area.height && height >= 150 && width >= 180;
     setCroppedPerformanceLayout(crop);
     if (!crop) { updateFullArtworkPerformanceLayout(); return; }
     const exit = {left: button.left - area.left, right: button.right - area.left,
         top: button.top - area.top, bottom: button.bottom - area.top};
     const layout = calculateCroppedPerformanceLayout(width, height, left, top, exit);
-    for (const [name, value] of Object.entries(layout)) {
-        if (name === 'scale') continue;
-        const property = '--crop-' + name.replace(/[A-Z]/g, c => '-' + c.toLowerCase());
-        const pixels = value.toFixed(3) + 'px';
-        if (main.style.getPropertyValue(property) !== pixels) main.style.setProperty(property, pixels);
+    const changes = Object.entries(layout).filter(([name]) => name !== 'scale').map(([name, value]) =>
+        ['--crop-' + name.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), value.toFixed(3) + 'px'])
+        .filter(([property, pixels]) => main.style.getPropertyValue(property) !== pixels);
+    if (changes.length) {
+        releasePerformancePointers();
+        for (const [property, pixels] of changes) main.style.setProperty(property, pixels);
     }
 }
 window.addEventListener('resize', updatePerformanceLayout);
+window.addEventListener('orientationchange', updatePerformanceLayout);
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', updatePerformanceLayout);
 // Dynamic browser chrome and safe-area changes can resize the viewport independently.
 if (typeof ResizeObserver !== 'undefined') {
     const performanceLayoutObserver = new ResizeObserver(updatePerformanceLayout);
@@ -2302,7 +2324,7 @@ function setPerformanceView(on) {
 }
 // Mobile UI taps are independent of browser click synthesis during multitouch playing.
 const performanceToggleButton = $('performanceToggle');
-const mobilePerformanceTouch = IS_IOS || /Android/i.test(navigator.userAgent);
+const mobilePerformanceTouch = defaultZoomedPerformance || navigator.maxTouchPoints > 0;
 if (/iPhone/i.test(navigator.userAgent)) document.body.classList.add('iphone-performance-touch');
 const mobileControlTaps = new Map();
 function resetMobileControlTaps() {
@@ -2448,6 +2470,7 @@ $('confirmReset').onclick = () => {
     $('reverb').value = '0.10';
     $('reverbRoom').value = 'chamber';
     $('labels').value = 'notes';
+    $('allowZoomedPerformance').checked = defaultZoomedPerformance;
     $('showRanges').value = 'enabled';
     const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
     const previousAudioOptions = {...audioOptions};
@@ -2460,6 +2483,7 @@ $('confirmReset').onclick = () => {
     applyReverb();
     const saved = save();
     render();
+    updatePerformanceLayout();
     closeReset();
     if (restartNeeded) {
         if (saved) location.reload();
@@ -2471,6 +2495,10 @@ $('confirmReset').onclick = () => {
     }
 };
 $('closeHelp').onclick = () => closePanel('helpOverlay');
+$('allowZoomedPerformance').onchange = () => {
+    save();
+    updatePerformanceLayout();
+};
 $('labels').onchange = $('showRanges').onchange = () => {
     save();
     render();
@@ -2675,7 +2703,7 @@ function noteToMidi(n) {
 }
 const midiPitchNames = new Map(names.map(n => [noteToMidi(n),n]));
 const midiDefaults = Object.freeze({inputId:'', channel:0, expression:'velocity', bend:2});
-const midiStorageKey = 'EnglishConcertina.web.midi.settings.v3';
+const midiStorageKey = 'EnglishConcertina.web.midi.settings.v4';
 const midiModes = new Set(['velocity','max','cc2','cc11','cc7','cc74','aftertouch']);
 let midiSettings = {...midiDefaults};
 try {
