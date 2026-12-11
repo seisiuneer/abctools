@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="Play a virtual 46-button MacCann duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." name="description"/>
+<meta content="Michael Eskin" name="author"/>
+<title>MacCann Concertina</title>
+<link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABmJLR0QA/wD/AP+gvaeTAAAIyklEQVR4nO2be1BU1x3HP+fu8hQQEF8IyBtEhCgSfJAGzRhDA5I0aazW1OnU0LSTiXFqTCVja9TR1Dw0yVRjRttJNRnbjkljRYMaHxPj26oERVAERRCR54I8d/f2j4UryGN3L2FZM3z+O2d/v3PP+e2953zPvb8j6IXg1MQAYdSnCSGeliFQgB8wpDefAUdQK2RugHxZFtJOJ+fafZf+famlZ/NuCE1O8EMjvQUsBDT91VcbcUeGZQV7TmwH5Ad/7BKAkNSpzwiZ7YCbLXpnKwR849jKC5eyTlR1rJc6FsJSpi4WMrv4kQ0eQIYnmrV8G5IW79+xXrkD2v75XTwQFEuQEDwV7Yuro9WuqmhoMfJ1TinGrne0WWTIk5taEq4fPFcLoIW2Z95026sawaLEENJi/dS4qiZomCt/PXrVaj8BEcLZYRvwPLRNcN6R/htBJKjpyIsJQTw/KUCNa58IG+GBRgiyS2pUeIso74iAC1X5xXkiODUxQJIN11Ex26fF+pGeGKqUz10qoeBWtYoOWU6Inxdx48co5U+OXeOri7fUNHXFr95pglaD8RlZxeBnRIxkUWKIUj6VXcyqzYcxGIxqOmMxGkmQkZ7E9EljAXhpeiiNLQb25962tqnIEo/GGRrvCL+VQKg5644kBPnwxqwoJGGaQy8X3OWtTd/Q2mqwthNWI8tw6mIx48NGMnKYG0JAfKAPN6vuUVzdYGVjUrPGO9x/JeBtqU+MnycrkqPRakzzZeGtajI2ZtHQ1GrdxfuAwSjz3f9uEhfli7enK5KAqcE+5N/RcVvXZHE7ArQSMMpSh2AfN95MjsZRaxp8aXkdGRv3U9/Qo9LsNxqaWnjzwwMUl9UCoJUkMpKjCRvubnEbsmCshIWix9fTlVWpMbg5agGoqGlg+YYsqnWN1vf+B6K2ronlG7Ior6oHwMVBw6o5MQR4WbhdkRkqQlOmmlUTPm5OvPOziYxwdwZAV9/M0vV70Tq7kzA5BoBTZ7O5XtT9bBwc6Nevdk2NOt57PRkvDxcAKu81s3TXecrrzD8OZgMw1MWB9c9OxM/LFYDGplaWvZfFzJkz+f1v5qLRmhYQg97Apm3/ZMvf/9XJ/7e/fsEmdgcOHmD90mTcXBwBKK1tZNkX56k283j2qvxcHbWsSo1RBq83GFnz8WE0Tu68kj5P6QSARqvhlfR5RIYHKXWR4UE2s3N08WTVpkO0tK1EvkNdWD0nBjcnrboAOGkk/vz0BELbJhWDUebtrUc5d7mUhMmxCNF1Jy2EICEuRinb2i47r4y1W45gbNMiQcPcWJkSg5NDzzKn2wBoNILlT40n2ncoYFp7P9xxnGPnbqBUWMIA2J3MLubdT7/D2GY7bpQHK5LHo5W6/6+71AoBryaFEx84TKnbuussWcfubzxOnr2I3E1nZFnmxJkLA2536GQBm3eeVsoT/b1Z8kQEUjfvf9qFkELKhDHMjRurlD/fc5Gde7M7OVVW1dCq1xM/MRqpLbIGvYEPtnzGwcMnBtwOIL+oAkkIJoSbZE7gMDdqm1rJL6/rZNdlFfjlo4HMjw8E4OjZItZ9cqRL1NoJHDtGeUZPncum6EaJXdkBLE9P4vHJpvF8fqaIz04Xdfq91ymy+HbvW82iGyW9Xnyg7cD8GGzzCseO6X2RNEN/K7y+2lmC6gDYSuGptbMUVY+ALRWeGjtrUBUAe1WCalA3CdqxErQWVQGwdyVoDaoCkHe1iA8+3oFBf/8doEFvYOPmHeRfuzHgdtagehXY+ukuDh45aVaRDZSdpfRJBzwMStAcg0qwL86DSnBQCQ4qwU4MKkF7sbOCQSWoxmlQCTKoBIFBJfijoNc7wH+0Z6/OD4MSNDeGLgGobbyf6fH45EBKyibyj93nuzg+DErwV3MmKt8EHhxbO10egcycEg7klinl+SmxPPdkdCebh0EJzpkZyfyUWKV8JP8Oe78vNR8AWYaPDl/heMFdpW7Rc5OZnRimlO1dCc6cEsLLc++nPZ4uquT9Q1e6zSztdhI0yPDugVy+L61puwC8umAaiZMCTQZ2rASnxPqzdOF0JYMtt0zH2/svYzB079vjKtBsMLIqM4drbR8TNZLgjy/9hLgoX7tVgrGRo8lIT0Jqz2CrrGflnmyae0nf6/J1uCOtBiMnCitICPTBw8UBSRJMeySA/cdyKavQ2dXX4cJreaxePAsXJwfAlCKT8Z+L6Myk76lOknr9nX0IxyF28XW4pamu/5Kk2vH1dGX9s4/g5WpKQqqoaeAPf9nLncp6S9z7DR8vV95/46eM8DZl++maWln2xXmLs0YlBLWWGJbWNLDivxepb9GbLuzpyrols5WoDwRD3Z1Zt2S2MvjGVgN/2p1tTcqsTkKm2FLrwop7rNmbQ4velITkO8Kdta89iVvbXWFLXJ0dWbN4Fv6jTHlMeqORtftyuHq3zoxnJ0o13mH+cQgmWepRXtdEUeU9HgsdjhACLw8XosNGcfRsIfp+zhRvx8lBw+rFsxgXPBwwLdvr91/idFGVGc/OCOTTGu9w/2YEC6xxLKlpoKyuiSnBPggEw72HEB7ow9EzhUp2Vn+h0Uis+N0MJo3zBdqFWx5H8sutb0xmg0hKStIWuzXnCIiw1v/BAxMns4u5fPWO9R2xgqiwkUyJuX/uqQ8HJvQYjEEClANTX6pp5cVHg/hF/Fjzhv3AzjM32H66UJWvLLOlIPPEyxqA6vxbV7wi/GMEjLO2oeySGoY4aYhsm4xsRWZOKduOF6h11znqtT+vKLhZr2yHnZ2dFjY3NkcA461tbdux61TVt+DhYpvVQNfYwpcXVH8NMoK8IDfr29vwwMnRkLR4f6HXfo0gqq+dtFOMsiy/VpB58qP2ik6boYKvzhQ76XlMhoO271u/oxOCtI6Dhx4OTwMiNHXaAmR5PVYcqbFT9ELwN22LdmX7bd+RngIAQFxcnEPtKIdkIZgnmw5Wjgac+6unPxD1wC2BfF0WUiZ6w+5r+071OGH8H9jTMjCl/yjlAAAAAElFTkSuQmCC" rel="icon" sizes="64x64" type="image/png"/>
+<link href="https://michaeleskin.com/tools/concertina/maccann-concertina.html" rel="canonical"/>
+<!-- Open Graph metadata -->
+<meta content="en_US" property="og:locale"/>
+<meta content="website" property="og:type"/>
+<meta content="MacCann Concertina" property="og:site_name"/>
+<meta content="MacCann Concertina" property="og:title"/>
+<meta content="Play a virtual 46-button MacCann duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." property="og:description"/>
+<meta content="https://michaeleskin.com/tools/concertina/maccann-concertina.html" property="og:url"/>
+<meta content="https://michaeleskin.com/tools/img/maccann-concertina-og1.jpg" property="og:image"/>
+<meta content="https://michaeleskin.com/tools/img/maccann-concertina-og1.jpg" property="og:image:secure_url"/>
+<meta content="image/jpeg" property="og:image:type"/><meta content="630" property="og:image:height"/><meta content="1200" property="og:image:width"/>
+<meta content="MacCann Concertina — virtual 46-button MacCann duet concertina" property="og:image:alt"/>
+<!-- Social media sharing -->
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="MacCann Concertina" name="twitter:title"/>
+<meta content="Play a virtual 46-button MacCann duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." name="twitter:description"/>
+<meta content="https://michaeleskin.com/tools/img/maccann-concertina-og1.jpg" name="twitter:image"/>
+<meta content="MacCann Concertina — virtual 46-button MacCann duet concertina" name="twitter:image:alt"/>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+    dataLayer.push(arguments);
+}
+gtag('js', new Date());
+gtag('config', 'G-VM0N9HL3MK');
+</script>
+<style>* {
+    box-sizing: border-box;
+}html {
+    color-scheme: dark;
+}body {
+    margin: 0;
+    background: #171512;
+    color: #f5ecdc;
+    font: 16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    min-height: 100dvh;
+}button,input,select {
+    font: inherit;
+}button {
+    cursor: pointer;
+    color: inherit;
+}button:focus-visible,input:focus-visible,select:focus-visible {
+    outline: 3px solid #e8ca86;
+    outline-offset: 2px;
+}header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 48px;
+    padding: 6px 90px;
+    text-align: center;
+}h1 {
+    font-size: 22px;
+    margin: 0;
+}header button {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+}button.standard,a.standard {
+    background: #3b3329;
+    border: 1px solid #8a7659;
+    border-radius: 7px;
+    padding: 7px 12px;
+}main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 8px max(8px,env(safe-area-inset-bottom));
+    gap: 6px;
+}.status {
+    font-size: 13px;
+    color: #dacdb8;
+    text-align: center;
+    min-height: 19px;
+}.overlay {
+    position: fixed;
+    inset: 0;
+    background: #000a;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow: auto;
+}.overlay[hidden] {
+    display: none;
+}.panel {
+    background: #29251f;
+    border: 1px solid #806d54;
+    border-radius: 12px;
+    padding: 20px;
+    width: min(440px,100%);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+    box-shadow: 0 10px 50px #0008;
+}.panel h2 {
+    font-size: 22px;
+    margin: 0 0 15px;
+    text-align: center;
+}.panel p {
+    margin: 0 0 12px;
+}.settings-grid {
+    display: grid;
+    grid-template-columns: 90px minmax(0,1fr);
+    align-items: center;
+    gap: 13px 10px;
+}.settings-grid input[type=range] {
+    width: 100%;
+    min-width: 0;
+    accent-color: #e4be75;
+    margin: 0;
+}.segments {
+    display: flex;
+    gap: 2px;
+}.segments button {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 3px;
+    border: 1px solid #8a7659;
+    background: #3b3329;
+    border-radius: 5px;
+}.segments button[aria-pressed=true] {
+    background: #e4be75;
+    color: #211a12;
+    font-weight: 700;
+}.sliderline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}.sliderline output {
+    min-width: 40px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+}.sliderline input {
+    flex: 1;
+}.panel footer {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 22px;
+}.mode-help {
+    font-size: 12px;
+    text-align: center;
+    color: #d8c8b2;
+}.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}@media(orientation:landscape) and (max-height:550px) {header {
+        min-height: 38px;
+        padding: 3px 90px;
+    }h1 {
+        font-size: 18px;
+    }header button {
+        top: 3px;
+        padding: 4px 10px;
+    }.mode-help {
+        display: none;
+    }.settings-grid {
+        gap: 8px 10px;
+    }.panel {
+        padding: 14px;
+    }.panel h2 {
+        margin-bottom: 8px;
+    }}@media(max-width:360px) {header {
+        padding-inline: 75px;
+    }h1 {
+        font-size: 19px;
+    }.panel {
+        padding: 14px;
+    }.settings-grid {
+        grid-template-columns: 75px minmax(0,1fr);
+        gap: 10px 8px;
+    }}#helpOverlay {
+    align-items: center;
+    justify-content: center;
+}#helpOverlay .panel {
+    max-height: 60vh;
+    max-height: 60dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}/* Widen Instructions on tablet-sized viewports and larger desktop screens, without widening phone dialogs. */
+@media (min-width:768px) and (min-height:500px), (min-width:900px) and (hover:hover) and (pointer:fine) {#helpOverlay .panel {
+        width: min(640px,100%);
+    }}#helpOverlay .help-scroll {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 8px;
+}#helpOverlay .panel h2,#helpOverlay .panel footer {
+    flex: 0 0 auto;
+}#helpOverlay .panel h2 {
+    margin-bottom: 3px;
+}#helpOverlay .version {
+    flex: 0 0 auto;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #a99c89;
+    margin: 0 0 12px;
+}#helpOverlay .panel {
+    --help-footer-gap: 20px;
+    padding-bottom: var(--help-footer-gap);
+}#helpOverlay .panel footer {
+    margin-top: var(--help-footer-gap);
+}#helpOverlay #closeHelp,
+#settingsOverlay #closeSettings {
+    min-width: 120px;
+}@media (max-width:360px), (orientation:landscape) and (max-height:550px) {#helpOverlay .panel {
+        --help-footer-gap: 14px;
+    }}#helpOverlay h3 {
+    font-size: 17px;
+    margin: 0 0 10px;
+}#helpOverlay .about {
+    text-align: center;
+}main {
+    padding-top: 12px;
+}header .tip {
+    position: absolute;
+    left: max(10px,env(safe-area-inset-left));
+    top: 8px;
+    text-decoration: none;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}header .tip:focus-visible {
+    outline: 3px solid #e8ca86;
+    outline-offset: 2px;
+}#helpOverlay .setting-name {
+    color: #c4e0f5;
+}#helpOverlay a {
+    color: #8ed6ff;
+}#helpOverlay hr {
+    border: 0;
+    border-top: 1px solid rgba(127,127,127,.4);
+    margin: 18px 0;
+}#settingsOverlay {
+    align-items: center;
+    justify-content: center;
+}#settingsOverlay .panel {
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+}#settingsOverlay [data-setting="orientation"] button {
+    font-size: 14px;
+    white-space: nowrap;
+}@media(max-width:400px) {header .tip {
+        left: max(8px,env(safe-area-inset-left));
+    }header #help {
+        right: max(8px,env(safe-area-inset-right));
+    }header .tip,header #help {
+        font-size: 13px;
+        padding: 7px 8px;
+    }header h1 {
+        font-size: 19px;
+    }}@media(orientation:landscape) and (max-height:550px) {header .tip {
+        top: 3px;
+        padding: 4px 10px;
+    }header #help {
+        right: max(10px,env(safe-area-inset-right));
+        padding: 4px 10px;
+    }}body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}header {
+    flex: 0 0 auto;
+    min-height: 54px;
+}header .tip,header #help {
+    top: 50%;
+    transform: translateY(-50%);
+}header .tip,header #help {
+    width: 120px;
+    text-align: center;
+    white-space: nowrap;
+}@media(max-width:400px) {header .tip,header #help {
+        width: 96px;
+        padding-inline: 4px;
+    }}@media(orientation:landscape) and (max-height:550px) and (min-width:401px) {header .tip,header #help {
+        width: 116px;
+    }}@media(orientation:landscape) and (max-height:550px) {header {
+        min-height: 38px;
+    }}main {
+    flex: 1 0 auto;
+    justify-content: center;
+    gap: 9px;
+}main .status,main .mode-help,main .footer {
+    margin: 0;
+    color: #dacdb8;
+    font-size: 14px;
+    line-height: 19px;
+}main .footer {
+    text-align: center;
+    font-size: 14px;
+}@media(orientation:landscape) and (max-height:550px) {main {
+        gap: 7px;
+    }}#enableOverlay {
+    z-index: 20;
+}#enableOverlay .panel {
+    text-align: center;
+    max-width: 380px;
+}#enableOverlay button {
+    width: 100%;
+    background: #e4be75;
+    color: #211a12;
+    font-weight: 700;
+    min-height: 48px;
+}#enableOverlay button:disabled {
+    opacity: .65;
+    cursor: wait;
+}#enableError {
+    margin: 10px 0 0;
+    color: #f4ba9c;
+}#enableError:empty {
+    display: none;
+}main {
+    flex: 1;
+    min-height: 0;
+    padding: 8px;
+    justify-content: center;
+}#instrument {
+    position: relative;
+    width: min(100%,1024px,calc((100dvh - 145px)*4/3));
+    aspect-ratio: 4/3;
+    
+    user-select: none;
+    overflow: hidden;
+    flex-shrink: 0;
+}.note {
+    position: absolute;
+    transform: translate(-50%,-50%);
+    width: 6.8359375%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    font-size: clamp(9px,1.5vw,18px);
+    text-shadow: 0 1px 3px black;
+    display: grid;
+    place-items: center;
+}.note.active {
+    background: #e7b95c66;
+    box-shadow: 0 0 0 2px #ffda80 inset;
+}.note small {
+    background: #171717db;
+    border-radius: 4px;
+    padding: 1px 3px;
+}#settings {
+    position: absolute;
+    left: 50%;
+    top: 94.1%;
+    transform: translate(-50%, -50%);
+    -webkit-appearance: none;
+    appearance: none;
+    width: max(26px, 4.8%);
+    height: max(26px, 6.4%);
+    min-width: 0;
+    min-height: 0;
+    background: #29251f;
+    border: 1px solid #b89a68;
+    border-radius: 50%;
+    padding: 0;
+    color: #e4be75;
+    font: bold 20px/1 Georgia, serif;
+    font-size: max(18px, 3.1cqw);
+    display: grid;
+    place-items: center;
+}#loadOverlay {
+    z-index: 30;
+}#loadOverlay .panel {
+    text-align: center;
+}progress {
+    width: 100%;
+    accent-color: #e4be75;
+}#loadError,#enableError {
+    color: #f4ba9c;
+}select {
+    background: #3b3329;
+    color: inherit;
+    border: 1px solid #8a7659;
+    padding: 6px;
+    border-radius: 5px;
+}#status {
+    min-height: 19px;
+}#enableOverlay .panel {
+    text-align: center;
+}@media(max-height:450px) {#instrument {
+        width: min(100%,calc((100dvh - 95px)*4/3));
+    }}@media(max-width:500px) {header h1 {
+        font-size: 16px;
+    }header .tip,header #help {
+        width: 88px;
+        font-size: 12px;
+        padding-inline: 4px;
+    }}#status[hidden] {
+    display: none;
+}#settingsOverlay .panel {
+    width: min(560px,100%);
+}#settingsOverlay .settings-grid {
+    grid-template-columns: max-content minmax(0,1fr);
+}#settingsOverlay .settings-grid {
+    row-gap: 19px;
+}#settingsOverlay .panel h2 {
+    margin-bottom: 19px;
+}#settingsOverlay .panel footer {
+    margin-top: 26px;
+}@media(max-height:420px) {#settingsOverlay .settings-grid {
+        row-gap: 11px;
+    }#settingsOverlay .panel h2 {
+        margin-bottom: 11px;
+    }#settingsOverlay .panel footer {
+        margin-top: 18px;
+    }}#settingsOverlay .settings-grid>label {
+    white-space: nowrap;
+}#settingsOverlay select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    font: inherit;
+    color: inherit;
+    background: #3b3329 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23f5ecdc' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/14px 14px;
+    border: 1px solid #8a7659;
+    border-radius: 6px;
+    padding: 9px 36px 9px 14px;
+    min-width: 0;
+    width: 100%;
+    min-height: 40px;
+    box-shadow: none;
+    cursor: pointer;
+}#settingsOverlay select:focus {
+    outline: 3px solid #e8ca86;
+    outline-offset: 2px;
+}@media(max-height:420px) {#settingsOverlay select {
+        min-height: 34px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }}@media(max-width:420px) {#settingsOverlay .settings-grid {
+        font-size: 13px;
+        column-gap: 8px;
+    }#settingsOverlay .panel {
+        padding: 12px;
+    }#settingsOverlay .sliderline {
+        gap: 4px;
+    }#settingsOverlay .sliderline output {
+        min-width: 30px;
+    }}#instrument {
+    container-type: inline-size;
+}#instrument {
+    
+}.note {
+    width: 5.85%;
+    font-size: clamp(9px,2.3cqw,23px);
+    text-shadow: none;
+}.note.active {
+    background: #e7b95c99;
+    box-shadow: 0 0 0 2px #ffda80 inset;
+}.note-map {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(10px,2.5vw,14px);
+    text-align: center;
+    margin: 10px 0 15px;
+    table-layout: fixed;
+}.note-map td,.note-map th {
+    border: 1px solid #806d54;
+    padding: 4px 1px;
+}.note-map th {
+    color: #e4be75;
+}#instrument {
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+}html,body,header,header *,main,main * {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}header,main,#instrument,.note {
+    touch-action: none;
+}#instrument img {
+    -webkit-user-drag: none;
+}html,body {
+    overscroll-behavior: none;
+}.overlay,.overlay * {
+    -webkit-user-select: auto;
+    user-select: auto;
+    -webkit-touch-callout: default;
+}.overlay button,.overlay select,.overlay input {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}[hidden] { display: none !important; }main { padding-top: 14px; }#instrument { width: min(100%,1024px,calc(max(100px,100dvh - 169px)*4/3)); }@media(max-height:450px) {#instrument { width: min(100%,1024px,calc(max(100px,100dvh - 143px)*4/3)); }}#settingsOverlay .panel { width: min(680px,100%); display: flex; flex-direction: column; overflow: hidden; }#settingsOverlay .panel h2, #settingsOverlay .panel footer { flex-shrink: 0; }#settingsOverlay .panel { height: 675px; }#settingsOverlay .settings-scroll { flex: 1 1 0; }#settingsOverlay .settings-scroll[hidden] { display: none; }#settingsOverlay .settings-scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: 5px 7px 5px 5px; margin: -5px 0 -5px -5px; }#settingsOverlay .settings-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); flex-shrink: 0; margin: 0 0 18px; border: 1px solid #806d54; border-radius: 8px; overflow: hidden; }#settingsOverlay .settings-tabs button { appearance: none; -webkit-appearance: none; background: #3b3329; color: #e1d4c0; border: 0; padding: 12px 6px; min-height: 44px; font: inherit; text-align: center; }#settingsOverlay .settings-tabs button+button { border-left: 1px solid #806d54; }#settingsOverlay .settings-tabs button[aria-selected="true"] { background: #e4be75; color: #211a12; font-weight: 600; }#settingsOverlay .settings-tabs button:focus-visible { outline-offset: -5px; }#settingsOverlay .setting { display: grid; gap: 6px; margin: 0 0 18px; }#settingsOverlay .setting label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #e1d4c0; }#settingsOverlay .setting output { color: #f3d69d; font-variant-numeric: tabular-nums; white-space: nowrap; }#settingsOverlay .setting input[type=range] { width: 100%; margin: 0; accent-color: #e4be75; touch-action: pan-y; }#settingsOverlay .setting-note { font-size: 13px; color: #d7c9b4; margin: 0 0 12px; }#defaultsPane .reset-box { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 12px 0 18px; }#defaultsPane .reset-box p { margin: 0; }#defaultsPane .reset-box .standard { min-width: 180px; }#resetOverlay { z-index: 20; text-align: center; }#resetOverlay .panel { width: min(440px,100%); }#resetOverlay #confirmReset { background: #e4be75; color: #211a12; font-weight: 600; }@media(max-height:420px) {#settingsOverlay .settings-tabs { margin-bottom: 12px; }#settingsOverlay .settings-tabs button { padding-block: 7px; min-height: 34px; }#settingsOverlay .setting { margin-bottom: 12px; }}#settingsOverlay .audio-options { grid-column: 1 / -1; display: grid; gap: 9px; min-width: 0; }#settingsOverlay .audio-options label { display: flex; align-items: center; gap: 10px; min-height: 32px; font-size: 15px; white-space: normal; cursor: pointer; }#settingsOverlay .audio-options input { flex: 0 0 auto; width: 19px; height: 19px; margin: 0; accent-color: #e4be75; }#settingsOverlay .audio-options p { font-size: 13px; color: #d7c9b4; margin: 0 0 4px; }#settingsOverlay .sound-heading { grid-column: 1 / -1; margin: 0; font-size: 16px; }#restartOverlay { z-index: 20; text-align: center; }#restartOverlay .panel { width: min(440px,100%); }#restartOverlay #confirmRestart { background: #e4be75; color: #211a12; font-weight: 600; }#restartError { color: #f4ba9c; }#restartError:empty { display: none; }body {
+    --performance-button-width: 57px;
+    --performance-button-right: max(10px, env(safe-area-inset-right, 0px));
+    --performance-button-gap: 8px;
+    --performance-top: max(6px, env(safe-area-inset-top, 0px));
+    --performance-side: max(8px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+    --performance-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    --normal-header-extra: 4px;
+}header { min-height: 58px; padding-inline: calc(var(--performance-button-right) + var(--performance-button-width) + var(--performance-button-gap) + 128px); }header #help { right: calc(var(--performance-button-right) + var(--performance-button-width) + var(--performance-button-gap)); }header #performanceToggle {
+    position: absolute; top: 50%; right: var(--performance-button-right); transform: translateY(-50%);
+    width: var(--performance-button-width); height: 44px; min-height: 44px; padding: 0;
+    display: grid; place-items: center; background: #393229; color: #f5ecdc;
+    border: 1px solid #89755a; border-radius: 7px; -webkit-tap-highlight-color: transparent;
+}#performanceToggle svg { width: 23px; height: 23px; pointer-events: none; }@media (hover:hover) {#performanceToggle:hover { background: #4e4335; }}#instrument { width: min(100%, 1024px, calc(max(100px, 100dvh - 169px - var(--normal-header-extra)) * 4 / 3)); }@media (orientation:landscape) and (max-height:550px) {body { --normal-header-extra: 16px; }header { min-height: 54px; }}@media (max-height:450px) {#instrument { width: min(100%, 1024px, calc(max(100px, 100dvh - 143px - var(--normal-header-extra)) * 4 / 3)); }}@media (max-width:660px) {body { --performance-button-width: 44px; --performance-button-gap: 6px; --normal-header-extra: 34px; }header { min-height: 88px; padding: calc(var(--performance-top) + 48px) 8px 4px; }header .tip, header #help, header #performanceToggle { top: var(--performance-top); transform: none; }header .tip, header #help { height: 44px; display: grid; place-items: center; padding: 4px; }}@media (max-width:660px) and (orientation:landscape) and (max-height:550px) {body { --normal-header-extra: 50px; }}body.performance-view {
+    --performance-layout-top: max(8px, var(--performance-top));
+}body.performance-view.performance-controls-above {
+    --performance-layout-top: calc(var(--performance-top) + 44px + 8px);
+}body.performance-view header {
+    position: fixed; inset: 0 0 auto; z-index: 4;
+    min-height: 0; height: 0; padding: 0; background: transparent; pointer-events: none;
+}body.performance-view header > :not(#performanceToggle),
+body.performance-view main > :not(#instrument) { display: none !important; }body.performance-view header #performanceToggle { top: var(--performance-top); transform: none; pointer-events: auto; }@media (orientation: landscape) {body.iphone-performance-touch.performance-view header {
+        height: calc(var(--performance-top) + 44px);
+    }}body.performance-view main {
+    flex: 0 0 auto; width: 100%; height: 100dvh; min-height: 0; gap: 0;
+    padding: var(--performance-layout-top) var(--performance-side) var(--performance-bottom);
+}body.performance-view #instrument {
+    width: min(100%, calc(max(1px, 100dvh - var(--performance-layout-top) - var(--performance-bottom)) * 4 / 3));
+}#performanceToggle, #settings { touch-action: none; }#performanceControls { display: none; }body.performance-view.performance-cropped main { position: relative; overflow: hidden; }body.performance-view.performance-cropped #instrument {
+    position: absolute; left: var(--crop-board-left); top: var(--crop-board-top);
+    width: var(--crop-board-width); height: auto; aspect-ratio: 4/3;
+}body.performance-view.performance-cropped main > #performanceControls {
+    display: grid !important; position: absolute; z-index: 2;
+    left: var(--crop-controls-left); top: var(--crop-controls-top);
+    width: var(--crop-controls-width); height: var(--crop-controls-height);
+    align-items: center; justify-items: center; pointer-events: none; touch-action: none;
+}body.performance-view.performance-cropped #performanceControls #settings {
+    position: static; transform: none; width: 48px; height: 48px;
+    font-size: 30px; pointer-events: auto; touch-action: none;
+}body.performance-view.performance-cropped main > #performanceControls { grid-template-columns: 1fr; }
+/* MacCann-specific playing artwork and dynamically drawn button faces. */
+#instrument {background: url('concertina_assets/maccann_skin.jpg') center/100% 100% no-repeat;container-type:inline-size;touch-action:none;position:relative;aspect-ratio:4/3;overflow:hidden;flex-shrink:0;}
+#instrument .note {width:4.8342541436%;aspect-ratio:1;border:max(1px,.19cqw) solid #111;border-radius:50%;background:#fffef8;color:#111;font:normal 2.4cqw/1 'Times New Roman',Times,serif;text-shadow:none;white-space:nowrap;box-shadow:0 .14cqw .28cqw #0009;display:grid;place-items:center;letter-spacing:-.04em;touch-action:none;outline:none;-webkit-tap-highlight-color:transparent;}
+#instrument .note .pitch-label {display:inline-block;white-space:nowrap;pointer-events:none;letter-spacing:0;font-size:2.55cqw;line-height:1;}
+#instrument .note .pitch-label.has-octave {font-size:2.0cqw;}
+#instrument .note .pitch-accidental {display:inline-block;width:.40em;height:.76em;margin-left:.025em;margin-right:.025em;vertical-align:-.12em;overflow:visible;pointer-events:none;}
+#instrument .note.active {background:#e7b95c;box-shadow:0 0 0 max(1px,.18cqw) #ffda80 inset,0 .14cqw .28cqw #0009;}
+/* Raised ivory button faces only when Labels is Off. */
+#instrument[data-labels="off"] .note:not(.active) {
+    background: radial-gradient(ellipse at 36% 26%, #fffefa 0%, #fff9eb 25%, #f0e4cd 57%, #d7c4a3 83%, #a38e6e 100%);
+    box-shadow: inset 0 .13cqw .17cqw #fff9, inset 0 -.19cqw .25cqw #725b3e55, 0 .22cqw .36cqw #000b;
+}
+#instrument[data-labels="off"] .note.active {
+    background: radial-gradient(ellipse at 36% 26%, #fff1bd 0%, #f5d788 28%, #e7b95c 59%, #c6953e 85%, #9b702d 100%);
+    box-shadow: 0 0 0 max(1px,.18cqw) #ffda80 inset, inset 0 -.14cqw .2cqw #805b3155, 0 .10cqw .19cqw #0009;
+}
+#instrument .note:focus-visible {outline:2px solid #e8ca86;outline-offset:1px;}
+#settingsOverlay .settings-tabs {grid-template-columns:repeat(3,minmax(0,1fr));}
+#settingsOverlay .panel {height:620px;}
+header h1 {font-size:22px;}
+@media(max-width:500px){header h1{font-size:18px;}}
+main .footer {margin:0;text-align:center;color:#dacdb8;font-size:14px;line-height:19px;}
+main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
+@media(max-width:420px){main .mode-help{font-size:11px;}}
+#settingsOverlay #displayPane .audio-options {gap:9px;}
+.note-map th,.note-map td {padding:5px 2px;white-space:nowrap;}
+#helpOverlay .panel {max-height:80dvh;}
+#settings,#performanceToggle { -webkit-tap-highlight-color:transparent; }
+</style>
+</head>
+<body>
+<header>
+<a class="tip standard" href="https://michaeleskin.com/tipjars.html" rel="noopener noreferrer" target="_blank">Donate</a>
+<h1>MacCann Concertina</h1>
+<button class="standard" id="help">Instructions</button>
+<button aria-label="Enter Performance Mode" aria-pressed="false" class="standard" id="performanceToggle" title="Enter Performance Mode" type="button"><svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M8 3H3v5 M16 3h5v5 M21 16v5h-5 M8 21H3v-5"></path><circle cx="12" cy="12" r="3.5"></circle></svg></button>
+</header>
+<main>
+<div aria-label="46-button MacCann duet concertina" data-labels="notes" id="instrument">
+<button aria-label="Settings" id="settings" title="Settings">i</button>
+</div>
+<div id="performanceControls"></div>
+<div class="status" hidden="" id="status" role="status">
+</div>
+<div class="mode-help" id="playingHelp">46-button MacCann duet concertina</div>
+<p class="footer">© 2026 Michael Eskin</p>
+</main>
+<div class="overlay" id="loadOverlay">
+<section aria-labelledby="loadTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="loadTitle">Loading Samples</h2>
+<p>Preparing the concertina sounds.</p>
+<progress id="progress" max="37" value="0">
+</progress>
+<p id="loadCount" role="status">0 of 37 samples</p>
+<p id="loadError" role="alert"></p>
+<button class="standard" hidden="" id="retry">Retry</button>
+</section>
+</div>
+<div class="overlay" hidden="" id="enableOverlay">
+<section aria-labelledby="enableTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="enableTitle">🔊 Enable Playback</h2>
+<p>Enable audio to play the concertina.</p>
+<button class="standard" id="enable">Enable Playback</button>
+<p id="enableError" role="alert"></p>
+</section>
+</div>
+<div class="overlay" hidden="" id="settingsOverlay">
+<section aria-labelledby="settingsTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="settingsTitle">Settings</h2>
+<div aria-label="Settings" class="settings-tabs" role="tablist">
+<button aria-controls="soundsPane" aria-selected="true" id="soundsTab" role="tab" type="button">Sounds</button>
+<button aria-controls="displayPane" aria-selected="false" id="displayTab" role="tab" tabindex="-1" type="button">Display</button>
+<button aria-controls="defaultsPane" aria-selected="false" id="defaultsTab" role="tab" tabindex="-1" type="button">Defaults</button>
+</div>
+<div aria-labelledby="soundsTab" class="settings-scroll" id="soundsPane" role="tabpanel">
+<div class="settings-grid">
+<label for="transpose">Transpose (semitones):</label>
+<select id="transpose">
+</select>
+<label for="volume">Volume:</label>
+<div class="sliderline">
+<input id="volume" max="100" min="0" type="range" value="75"/>
+<output id="volumeValue">75%</output>
+</div>
+<label for="reverb">Reverb:</label>
+<div class="sliderline">
+<input id="reverb" max="1" min="0" step="0.001" type="range" value="0.10"/>
+<output id="reverbValue">10%</output>
+</div>
+<label for="reverbRoom">Reverb Room:</label>
+<select id="reverbRoom"><option value="small-room">Small Room</option><option value="large-room">Large Room</option><option selected="" value="chamber">Chamber</option><option value="hall">Hall</option><option value="church">Church</option></select>
+<div class="audio-options">
+<label><input id="minimumAudioLatency" type="checkbox"/> Minimum Audio Latency (Chrome)</label>
+<p>Requests the smallest audio buffer in Chrome and other Chromium browsers, which may reduce latency but can cause audio glitches on some devices.</p>
+<label><input id="disableAudioCompressor" type="checkbox"/> Disable Audio Compressor</label>
+<p>Bypasses the audio compressor to reduce processing latency, which may change the volume and increase the risk of distortion.</p>
+<p>Changing either option requires restarting the tool when you close Settings.</p>
+</div>
+</div>
+</div>
+<div aria-labelledby="displayTab" class="settings-scroll" hidden="" id="displayPane" role="tabpanel">
+<div class="settings-grid">
+<label for="labels">Labels:</label>
+<select id="labels">
+<option value="off">Off</option>
+<option selected="" value="notes">Original Notes</option>
+<option value="transposed">Transposed Notes</option>
+</select>
+<div class="audio-options">
+<label><input id="showOctaveNumbers" type="checkbox"/> Show Octave Numbers</label>
+<label><input aria-describedby="zoomPerformanceHelp" id="allowZoomedPerformance" type="checkbox"/> Allow Tablet-style Zoomed Performance Mode</label>
+<p id="zoomPerformanceHelp">Enlarges the playing buttons in landscape Performance Mode on any device.</p>
+</div>
+</div>
+</div>
+<div aria-labelledby="defaultsTab" class="settings-scroll" hidden="" id="defaultsPane" role="tabpanel">
+<div class="reset-box">
+<p>Restore all settings to their original defaults.</p>
+<button class="standard" id="restoreDefaults" type="button">Restore Defaults</button>
+</div>
+</div>
+<footer>
+<button class="standard" id="closeSettings">OK</button>
+</footer>
+</section>
+</div>
+<div class="overlay" hidden="" id="resetOverlay">
+<section aria-labelledby="resetTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="resetTitle">Restore Defaults?</h2>
+<p>This will restore all sound and display settings to their original defaults.</p>
+<p>If either audio latency option is enabled, the tool will also restart.</p>
+<footer>
+<button class="standard" id="confirmReset" type="button">Reset</button>
+<button class="standard" id="cancelReset" type="button">Cancel</button>
+</footer>
+</section>
+</div>
+<div class="overlay" hidden="" id="restartOverlay">
+<section aria-describedby="restartMessage" aria-labelledby="restartTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="restartTitle">Restart Required</h2>
+<p id="restartMessage">The tool must restart to apply the audio setting change.</p>
+<p id="restartError" role="alert"></p>
+<footer>
+<button class="standard" id="confirmRestart" type="button">Restart</button>
+<button class="standard" id="cancelRestart" type="button">Cancel</button>
+</footer>
+</section>
+</div>
+<div class="overlay" hidden="" id="helpOverlay">
+<section aria-labelledby="helpTitle" aria-modal="true" class="panel" role="dialog">
+<h2 id="helpTitle">Instructions</h2>
+<p class="version">Version 1.5</p>
+<div class="help-scroll"><h3>Overview</h3>
+<p><b>MacCann Concertina</b> is a virtual 46-button MacCann duet concertina with 21 bass buttons on the left and 25 treble buttons on the right.</p>
+<p>The button geometry is based on photographs of a real 46-button instrument, with the left button group rotated three degrees clockwise and the right group 8.25 degrees counterclockwise for comfortable touchscreen playing.</p>
+<p>The instrument is unisonoric, so each button plays the same note regardless of bellows direction.</p>
+<p>All 46 buttons are available at all times.</p>
+<p>The tool uses the sampled English Concertina sounds, with the four lowest notes temporarily derived by pitch-shifting the G3 sample.</p>
+<p>Play using your mouse or touchscreen.</p>
+<hr/>
+<h3>Performance Mode</h3>
+<p>Tap the <span class="setting-name">Performance Mode</span> button in the upper-right corner to enlarge the playing area and hide the title, instructions and other non-playing text.</p>
+<p>The <span class="setting-name">Settings (i)</span> button remains accessible in both normal and performance views.</p>
+<p>Tap the same <span class="setting-name">Performance Mode</span> button again to return to the normal view.</p>
+<p>When <span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> is enabled, landscape Performance Mode enlarges and vertically centers the button groups, cropping decorative artwork as needed.</p>
+<p>The button positions, proportions and note labels remain unchanged when the playing area is enlarged.</p>
+<p>In portrait orientation or when zoom is disabled, Performance Mode shows the complete instrument artwork.</p>
+<p>Performance Mode changes the page layout without using the browser’s native fullscreen mode.</p>
+<hr/>
+<h3>Mouse and Touchscreen</h3>
+<p>Click or touch on or near a button to play the closest note.</p>
+<p>Hold the button to sustain its note.</p>
+<p>Slide between buttons without lifting your finger or releasing the mouse button to change notes.</p>
+<p>Moving away from the playing area stops the note until you return to it.</p>
+<p>On a touchscreen, use multiple fingers to play chords or slide independently between notes.</p>
+<p>Opening a dialog, leaving the page or losing browser focus releases held notes.</p>
+<p>The same pitch on opposite sides can be played independently.</p>
+<hr/>
+<h3>MacCann Button Layout</h3>
+<p>The left hand covers C3 through C5 and the right hand covers G4 through G6.</p>
+<p>The two sides share five pitches: G4, G♯4, A4, B4 and C5.</p>
+<p>The note charts use scientific pitch notation, where C4 is middle C.</p>
+<p>Octave numbers on the playing buttons are hidden by default.</p>
+<p>The following tables show the six physical columns of each hand, reading from left to right and top to bottom.</p>
+<h3>Left hand</h3><table aria-label="Left hand note layout" class="note-map"><thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody>
+<tr><td>G♯4</td><td>G4</td><td>B4</td><td>A4</td><td>C5</td><td>F♯4</td></tr>
+<tr><td>C♯4</td><td>C4</td><td>E4</td><td>D4</td><td>F4</td><td>B♭3</td></tr>
+<tr><td>G♯3</td><td>G3</td><td>A3</td><td>E♭4</td><td>B3</td><td>F♯3</td></tr>
+<tr><td></td><td>C3</td><td>E3</td><td></td><td>F3</td><td></td></tr>
+</tbody></table>
+<h3>Right hand</h3><table aria-label="Right hand note layout" class="note-map"><thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody>
+<tr><td>E♭6</td><td>D6</td><td>E6</td><td>G6</td><td>F6</td><td>F♯6</td></tr>
+<tr><td>G♯5</td><td>G5</td><td>B5</td><td>B♭5</td><td>C6</td><td>C♯6</td></tr>
+<tr><td>C♯5</td><td>C5</td><td>E5</td><td>A5</td><td>F5</td><td>F♯5</td></tr>
+<tr><td>G♯4</td><td>G4</td><td>A4</td><td>D5</td><td>B4</td><td>B♭4</td></tr>
+<tr><td></td><td></td><td></td><td>E♭5</td><td></td><td></td></tr>
+</tbody></table>
+<hr/>
+<h3>Sound Settings</h3>
+<p>Click or tap the <span class="setting-name">Settings (i)</span> button and select the <span class="setting-name">Sounds</span> tab.</p>
+<p>Use <span class="setting-name">Transpose (semitones)</span> to change the sounding pitch from −12 to +12 semitones without changing the physical fingering.</p>
+<p>Adjust <span class="setting-name">Volume</span> to control the overall sound level.</p>
+<p>Adjust <span class="setting-name">Reverb</span> from 0% for dry sound to 100% for reverberated sound only.</p>
+<p>Choose <span class="setting-name">Small Room</span>, <span class="setting-name">Large Room</span>, <span class="setting-name">Chamber</span>, <span class="setting-name">Hall</span>, or <span class="setting-name">Church</span> to change the character of the reverb.</p>
+<p>Chamber is the default reverb room.</p>
+<p>Enable <span class="setting-name">Minimum Audio Latency (Chrome)</span> to request the smallest available audio buffer in Chrome and other Chromium browsers.</p>
+<p>Turn this option off if you hear audio clicks or dropouts.</p>
+<p>Enable <span class="setting-name">Disable Audio Compressor</span> to bypass the compressor and reduce its processing latency.</p>
+<p>Bypassing the compressor may change the playing volume, so reduce <span class="setting-name">Volume</span> if you hear distortion.</p>
+<p>Both audio options are off by default.</p>
+<p>Changing either audio option requires restarting the tool when you close <span class="setting-name">Settings</span>, and <span class="setting-name">Cancel</span> leaves the audio options unchanged.</p>
+<hr/>
+<h3>Display Settings</h3>
+<p>Select <span class="setting-name">Off</span> to show blank, shaded ivory-style buttons, <span class="setting-name">Original Notes</span> to show the original pitches, or <span class="setting-name">Transposed Notes</span> to show the actual sounding pitches.</p>
+<p>Changing the labels does not change the sounding pitch.</p>
+<p>Original Notes is the default.</p>
+<p>Enable <span class="setting-name">Show Octave Numbers</span> to display the octave number alongside each original or transposed note name.</p>
+<p>This setting is off by default and has no effect when labels are off.</p>
+<p><span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> is enabled by default on detected iOS and Android devices and disabled by default on other devices.</p>
+<p>Enable this setting manually if your browser does not identify itself as an iOS or Android device or if you want zoomed landscape playing on another device.</p>
+<p>Sound and display settings are saved independently from the English and Anglo Concertina tools.</p>
+<hr/>
+<h3>Restoring Defaults</h3>
+<p>Use <span class="setting-name">Restore Defaults</span> in the <span class="setting-name">Defaults</span> tab to reset sound and display settings.</p>
+<p>The tool restarts if either audio option was enabled.</p>
+<hr/>
+<h3>Playing on Phones and Tablets</h3>
+<p>On iPhone and iPad, tap <span class="setting-name">Enable Playback</span> after the samples have loaded.</p>
+<p>Landscape orientation is recommended for two-handed playing, especially in zoomed Performance Mode.</p>
+<p>Use your device’s orientation lock if you want to play with the device flat on your lap.</p>
+<p>On iPhone, you may sometimes need to rotate to portrait to enter or exit Performance Mode, then rotate back to landscape.</p>
+<hr/>
+<h3>Try the English and Anglo Concertinas</h3>
+<p>Try the <a href="english-concertina.html" rel="noopener noreferrer" target="_blank">English Concertina</a>, a 48-button unisonoric instrument.</p>
+<p>Try the <a href="anglo-concertina.html" rel="noopener noreferrer" target="_blank">Anglo Concertina</a>, a 30-button C/G instrument that plays different notes on the push and draw.</p>
+<hr/><div class="about"><h3>About</h3><p>This tool was created by <a href="https://michaeleskin.com" rel="noopener noreferrer" target="_blank">Michael Eskin</a>.</p><p>If you find it useful, please consider a contribution via <a href="https://michaeleskin.com/tipjars.html" rel="noopener noreferrer" target="_blank">Support Michael Eskin’s Music Tools</a>.</p></div></div>
+<footer>
+<button class="standard" id="closeHelp">OK</button>
+</footer>
+</section>
+</div>
+<script>
+'use strict';
+// MacCann Concertina 1.5. Photo-derived layout: left 3 degrees clockwise, right 8.25 degrees counterclockwise.
+const layout = [
+  {
+    "side": "left",
+    "note": "Gs4",
+    "label": "G♯4",
+    "x": 59.60373,
+    "y": 337.626733
+  },
+  {
+    "side": "left",
+    "note": "Cs4",
+    "label": "C♯4",
+    "x": 57.13828,
+    "y": 403.865653
+  },
+  {
+    "side": "left",
+    "note": "Gs3",
+    "label": "G♯3",
+    "x": 54.882482,
+    "y": 466.092629
+  },
+  {
+    "side": "left",
+    "note": "G4",
+    "label": "G4",
+    "x": 144.309478,
+    "y": 313.909733
+  },
+  {
+    "side": "left",
+    "note": "C4",
+    "label": "C4",
+    "x": 138.888237,
+    "y": 378.987772
+  },
+  {
+    "side": "left",
+    "note": "G3",
+    "label": "G3",
+    "x": 135.576991,
+    "y": 442.166028
+  },
+  {
+    "side": "left",
+    "note": "C3",
+    "label": "C3",
+    "x": 132.21338,
+    "y": 506.346563
+  },
+  {
+    "side": "left",
+    "note": "B4",
+    "label": "B4",
+    "x": 225.271273,
+    "y": 304.074378
+  },
+  {
+    "side": "left",
+    "note": "E4",
+    "label": "E4",
+    "x": 217.896424,
+    "y": 368.045312
+  },
+  {
+    "side": "left",
+    "note": "A3",
+    "label": "A3",
+    "x": 210.521625,
+    "y": 432.01554
+  },
+  {
+    "side": "left",
+    "note": "E3",
+    "label": "E3",
+    "x": 205.152748,
+    "y": 496.091299
+  },
+  {
+    "side": "left",
+    "note": "A4",
+    "label": "A4",
+    "x": 299.965982,
+    "y": 356.257103
+  },
+  {
+    "side": "left",
+    "note": "D4",
+    "label": "D4",
+    "x": 294.386798,
+    "y": 424.344052
+  },
+  {
+    "side": "left",
+    "note": "Ds4",
+    "label": "E♭4",
+    "x": 277.088474,
+    "y": 485.782867
+  },
+  {
+    "side": "left",
+    "note": "C5",
+    "label": "C5",
+    "x": 383.191954,
+    "y": 322.406273
+  },
+  {
+    "side": "left",
+    "note": "F4",
+    "label": "F4",
+    "x": 377.822371,
+    "y": 386.481982
+  },
+  {
+    "side": "left",
+    "note": "B3",
+    "label": "B3",
+    "x": 370.447573,
+    "y": 450.45221
+  },
+  {
+    "side": "left",
+    "note": "F3",
+    "label": "F3",
+    "x": 366.186458,
+    "y": 512.575116
+  },
+  {
+    "side": "left",
+    "note": "Fs4",
+    "label": "F♯4",
+    "x": 457.522978,
+    "y": 400.714517
+  },
+  {
+    "side": "left",
+    "note": "As3",
+    "label": "B♭3",
+    "x": 453.261864,
+    "y": 462.837422
+  },
+  {
+    "side": "left",
+    "note": "Fs3",
+    "label": "F♯3",
+    "x": 447.892281,
+    "y": 526.913133
+  },
+  {
+    "side": "right",
+    "note": "Ds6",
+    "label": "E♭6",
+    "x": 566.230785,
+    "y": 338.209379
+  },
+  {
+    "side": "right",
+    "note": "Gs5",
+    "label": "G♯5",
+    "x": 571.333935,
+    "y": 401.396068
+  },
+  {
+    "side": "right",
+    "note": "Cs5",
+    "label": "C♯5",
+    "x": 577.430256,
+    "y": 464.438206
+  },
+  {
+    "side": "right",
+    "note": "Gs4",
+    "label": "G♯4",
+    "x": 585.514429,
+    "y": 527.191709
+  },
+  {
+    "side": "right",
+    "note": "D6",
+    "label": "D6",
+    "x": 644.120739,
+    "y": 301.548691
+  },
+  {
+    "side": "right",
+    "note": "G5",
+    "label": "G5",
+    "x": 648.229792,
+    "y": 364.87865
+  },
+  {
+    "side": "right",
+    "note": "C5",
+    "label": "C5",
+    "x": 654.326112,
+    "y": 427.920787
+  },
+  {
+    "side": "right",
+    "note": "G4",
+    "label": "G4",
+    "x": 661.849018,
+    "y": 493.80079
+  },
+  {
+    "side": "right",
+    "note": "E6",
+    "label": "E6",
+    "x": 718.626291,
+    "y": 276.539913
+  },
+  {
+    "side": "right",
+    "note": "B5",
+    "label": "B5",
+    "x": 724.72331,
+    "y": 339.581937
+  },
+  {
+    "side": "right",
+    "note": "E5",
+    "label": "E5",
+    "x": 730.81963,
+    "y": 402.624073
+  },
+  {
+    "side": "right",
+    "note": "A4",
+    "label": "A4",
+    "x": 736.066635,
+    "y": 466.804047
+  },
+  {
+    "side": "right",
+    "note": "G6",
+    "label": "G6",
+    "x": 792.411534,
+    "y": 246.562732
+  },
+  {
+    "side": "right",
+    "note": "As5",
+    "label": "B♭5",
+    "x": 797.658538,
+    "y": 310.742706
+  },
+  {
+    "side": "right",
+    "note": "A5",
+    "label": "A5",
+    "x": 802.905542,
+    "y": 374.92268
+  },
+  {
+    "side": "right",
+    "note": "D5",
+    "label": "D5",
+    "x": 808.152546,
+    "y": 439.102653
+  },
+  {
+    "side": "right",
+    "note": "Ds5",
+    "label": "E♭5",
+    "x": 803.317381,
+    "y": 503.729492
+  },
+  {
+    "side": "right",
+    "note": "F6",
+    "label": "F6",
+    "x": 876.830182,
+    "y": 275.92462
+  },
+  {
+    "side": "right",
+    "note": "C6",
+    "label": "C6",
+    "x": 881.933331,
+    "y": 339.111309
+  },
+  {
+    "side": "right",
+    "note": "F5",
+    "label": "F5",
+    "x": 887.035671,
+    "y": 402.297414
+  },
+  {
+    "side": "right",
+    "note": "B4",
+    "label": "B4",
+    "x": 891.433358,
+    "y": 467.615224
+  },
+  {
+    "side": "right",
+    "note": "Fs6",
+    "label": "F♯6",
+    "x": 954.938549,
+    "y": 275.761232
+  },
+  {
+    "side": "right",
+    "note": "Cs6",
+    "label": "C♯6",
+    "x": 960.329522,
+    "y": 340.935189
+  },
+  {
+    "side": "right",
+    "note": "Fs5",
+    "label": "F♯5",
+    "x": 965.288006,
+    "y": 403.128009
+  },
+  {
+    "side": "right",
+    "note": "As4",
+    "label": "B♭4",
+    "x": 969.541028,
+    "y": 467.45195
+  }
+];
+const notes = layout.map(b=>b.note), coords = layout.map(b=>[b.x,b.y]);
+const BUTTON_WIDTH = 70 / 1448;
+const sampleFiles = {
+  "A3": "english_A3.wav",
+  "A4": "english_A4.wav",
+  "A5": "english_A5.wav",
+  "As3": "english_As3.wav",
+  "As4": "english_As4.wav",
+  "As5": "english_As5.wav",
+  "B3": "english_B3.wav",
+  "B4": "english_B4.wav",
+  "B5": "english_B5.wav",
+  "C4": "english_C4.wav",
+  "C5": "english_C5.wav",
+  "C6": "english_C6.wav",
+  "Cs4": "english_Cs4.wav",
+  "Cs5": "english_Cs5.wav",
+  "Cs6": "english_Cs6.wav",
+  "D4": "english_D4.wav",
+  "D5": "english_D5.wav",
+  "D6": "english_D6.wav",
+  "Ds4": "english_Ds4.wav",
+  "Ds5": "english_Ds5.wav",
+  "Ds6": "english_Ds6.wav",
+  "E4": "english_E4.wav",
+  "E5": "english_E5.wav",
+  "E6": "english_E6.wav",
+  "F4": "english_F4.wav",
+  "F5": "english_F5.wav",
+  "F6": "english_F6.wav",
+  "Fs4": "english_Fs4.wav",
+  "Fs5": "english_Fs5.wav",
+  "Fs6": "english_Fs6.wav",
+  "G3": "english_G3.wav",
+  "G4": "english_G4.wav",
+  "G5": "english_G5.wav",
+  "G6": "english_G6.wav",
+  "Gs3": "english_Gs3.wav",
+  "Gs4": "english_Gs4.wav",
+  "Gs5": "english_Gs5.wav"
+};
+// To use a native lower sample, add its filename above and remove its fallback here.
+const lowNoteFallback = {
+  "C3": {
+    "sample": "G3",
+    "semitones": -7
+  },
+  "E3": {
+    "sample": "G3",
+    "semitones": -3
+  },
+  "F3": {
+    "sample": "G3",
+    "semitones": -2
+  },
+  "Fs3": {
+    "sample": "G3",
+    "semitones": -1
+  }
+};
+function sampleFor(n) { return lowNoteFallback[n] || {sample:n,semitones:0}; }
+const REVERB_ROOMS = Object.freeze({
+  'small-room': Object.freeze([0.48,16,180]),
+  'large-room': Object.freeze([0.90,9,140]),
+  chamber: Object.freeze([1.65,4.8,100]),
+  hall: Object.freeze([2.45,3.2,80]),
+  church: Object.freeze([3.5,2.2,65])
+});
+const $ = id => document.getElementById(id), buttons = [], held = new Map(), voices = new Map(), buffers = new Map();
+const names = [
+    ...new Set(notes.map(n=>sampleFor(n).sample))
+], A = 'concertina_assets/', IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const defaultZoomedPerformance = IS_IOS || /Android/i.test(navigator.userAgent);
+let ctx, master, dry, wet, bus, convolver, activeReverbRoom, ready = false, loading = false, iosPending = IS_IOS;
+const notePointers = new Set();
+for (let i = 12; i >= -12; i--)
+    $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
+$('allowZoomedPerformance').checked = defaultZoomedPerformance;
+try {
+    const s = JSON.parse(localStorage.getItem('MacCannConcertina.settings.v2') || '{}');
+    if (typeof s.allowZoomedPerformance === 'boolean') $('allowZoomedPerformance').checked = s.allowZoomedPerformance;
+    $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
+    $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
+    if ([
+        'off', 'notes', 'transposed'
+    ].includes(s.labels))
+        $('labels').value = s.labels;
+    $('showOctaveNumbers').checked = s.showOctaveNumbers === true;
+    if (Number.isInteger(s.transpose) && Math.abs(s.transpose) <= 12)
+        $('transpose').value = s.transpose;
+    if (Number.isFinite(s.volume) && s.volume >= 0 && s.volume <= 100)
+        $('volume').value = s.volume;
+    if (Number.isFinite(s.reverb) && s.reverb >= 0 && s.reverb <= 1)
+        $('reverb').value = s.reverb;
+    if (typeof s.reverbRoom === 'string' && Object.hasOwn(REVERB_ROOMS, s.reverbRoom))
+        $('reverbRoom').value = s.reverbRoom;
+}
+catch (e) {
+}
+// Keep committed engine settings separate from the pending checkbox edit.
+const audioOptions = {
+    minimumAudioLatency: $('minimumAudioLatency').checked,
+    disableAudioCompressor: $('disableAudioCompressor').checked
+};
+const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
+function save() {
+    try {
+        localStorage.setItem('MacCannConcertina.settings.v2', JSON.stringify({
+            labels: $('labels').value, showOctaveNumbers: $('showOctaveNumbers').checked, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
+        }));
+        return true;
+    }
+    catch (e) {
+        return false;
+    }
+}
+try { if (localStorage.getItem('MacCannConcertina.settings.v2') === null) save(); } catch (_) {}
+function note(i) {
+    return notes[i];
+}
+function label(n, transpose = 0) {
+    let m = n.match(/^([A-G])(s?)(\d)$/), names = [
+        'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'
+    ], v = 12 * (+m[3] + 1) + ({
+        C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11
+    }[m[1]]) + (m[2] ? 1 : 0) + transpose;
+    return names[v % 12] + (Math.floor(v / 12) - 1);
+}
+
+// Regenerate only when display mode, effective transposition or octave visibility changes.
+let renderedLabelKey = '';
+function renderNoteLabels() {
+    const mode = $('labels').value, transpose = mode === 'transposed' ? +$('transpose').value : 0;
+    const showOctaves = $('showOctaveNumbers').checked;
+    const key = mode + ':' + transpose + ':' + showOctaves;
+    if (key === renderedLabelKey) return;
+    $('instrument').dataset.labels = mode;
+    buttons.forEach((b,i)=>{
+        const text = label(note(i),transpose);
+        b.textContent = '';
+        if (mode !== 'off') {
+            const pitch = document.createElement('span');
+            pitch.className = 'pitch-label' + (showOctaves ? ' has-octave' : '');
+            pitch.setAttribute('aria-hidden', 'true');
+            pitch.textContent = text[0];
+            if (text[1] === '♯' || text[1] === '♭') {
+                const ns = 'http://www.w3.org/2000/svg';
+                const accidental = document.createElementNS(ns, 'svg');
+                accidental.setAttribute('class', 'pitch-accidental');
+                accidental.setAttribute('viewBox', '0 0 12 24');
+                accidental.setAttribute('aria-hidden', 'true');
+                accidental.setAttribute('focusable', 'false');
+                const glyph = document.createElementNS(ns, 'path');
+                glyph.setAttribute('fill', 'currentColor');
+                // Compact music-symbol outlines, with no font-dependent side bearings.
+                glyph.setAttribute('d', text[1] === '♯'
+                    ? 'M3 1H4.5V23H3Z M8 0H9.5V22H8Z M0 9L12 6V9L0 12Z M0 16L12 13V16L0 19Z'
+                    : 'M1 0H2.6V13C5 10.2 11.5 10.4 11.5 15C11.5 19 5.8 21.8 1 24Z M2.6 21C6.7 18.6 8.7 16.9 8.7 14.7C8.7 12.2 5.6 12.2 2.6 15.2Z');
+                glyph.setAttribute('fill-rule', 'evenodd');
+                // Sharp strokes overlap intentionally; nonzero fill keeps intersections solid.
+                if (text[1] === '♯') glyph.setAttribute('fill-rule', 'nonzero');
+                accidental.append(glyph);
+                pitch.append(accidental);
+            }
+            if (showOctaves) {
+                const octave = document.createElement('span');
+                octave.className = 'pitch-octave';
+                octave.textContent = text.slice(text[1] === '♯' || text[1] === '♭' ? 2 : 1);
+                pitch.append(octave);
+            }
+            b.append(pitch);
+        }
+        b.setAttribute('aria-label', (layout[i].side === 'left' ? 'Left' : 'Right')+' '+text);
+    });
+    renderedLabelKey = key;
+}
+function render() {
+    renderNoteLabels();
+    const manual = new Set(held.values());
+    buttons.forEach((b,i)=>b.classList.toggle('active',manual.has(i)));
+    $('volumeValue').textContent=$('volume').value+'%';
+    $('reverbValue').textContent=Math.round(100*Number($('reverb').value))+'%';
+}
+for (let i=0;i<layout.length;i++) {
+    const b=document.createElement('button');
+    b.type='button'; b.className='note'; b.style.left=coords[i][0]/1024*100+'%'; b.style.top=coords[i][1]/768*100+'%'; b.dataset.index=i; b.tabIndex=-1;
+    $('instrument').append(b); buttons.push(b);
+}
+function configureSession() {
+    if (IS_IOS)
+        try {
+            if (navigator.audioSession)
+                navigator.audioSession.type = 'playback';
+        }
+        catch (e) {
+        }
+}
+function normalizeRoom(value) { return Object.hasOwn(REVERB_ROOMS, value) ? value : 'chamber'; }
+function makeRoomImpulse(room) {
+  const [duration, decay, onset] = REVERB_ROOMS[normalizeRoom(room)];
+  const ir = ctx.createBuffer(2, Math.round(ctx.sampleRate * duration), ctx.sampleRate);
+  let seed = 123456;
+  for (let ch = 0; ch < 2; ch++) {
+    const data = ir.getChannelData(ch);
+    for (let i = 0; i < data.length; i++) {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const t = i / ctx.sampleRate;
+      data[i] = (seed / 4294967296 * 2 - 1) * Math.exp(-decay * t) * (1 - Math.exp(-t * onset));
+    }
+  }
+  return ir;
+}
+function applyReverbRoom() {
+  const room = normalizeRoom($('reverbRoom').value);
+  if (convolver && activeReverbRoom === room) return;
+  const next = ctx.createConvolver();
+  next.buffer = makeRoomImpulse(room);
+  if (convolver) { bus.disconnect(convolver); convolver.disconnect(); }
+  bus.connect(next); next.connect(wet); convolver = next; activeReverbRoom = room;
+}
+function engine() {
+    if (ctx)
+        return;
+    const C = window.AudioContext || window.webkitAudioContext;
+    if (!C)
+        throw Error('Web Audio is not supported.');
+    const useMinimumLatency = chromiumAudio && audioOptions.minimumAudioLatency;
+    try {
+        ctx = new C({ latencyHint: useMinimumLatency ? 0 : 'interactive' });
+    } catch (error) {
+        if (!useMinimumLatency) throw error;
+        ctx = new C({ latencyHint: 'interactive' });
+    }
+    master = ctx.createGain();
+    master.gain.value = +$('volume').value / 100 * .42;
+    dry = ctx.createGain();
+    wet = ctx.createGain();
+    bus = ctx.createGain();
+    bus.connect(dry);
+    dry.connect(master);
+    wet.connect(master);
+    applyReverbRoom();
+    applyReverb();
+    if (audioOptions.disableAudioCompressor)
+        master.connect(ctx.destination);
+    else
+        master.connect(ctx.createDynamicsCompressor()).connect(ctx.destination);
+    ctx.addEventListener('statechange', () => {
+        if (ctx.state !== 'running') clear();
+    });
+}
+function applyReverb() {
+    if (!ctx)
+        return;
+    const amount = +$('reverb').value;
+    dry.gain.setTargetAtTime(1 - amount, ctx.currentTime, .012);
+    wet.gain.setTargetAtTime(amount, ctx.currentTime, .012);
+}
+function blocked() {
+    return !ready || iosPending || !$('settingsOverlay').hidden || !$('helpOverlay').hidden || !$('loadOverlay').hidden || !$('enableOverlay').hidden || !$('resetOverlay').hidden || !$('restartOverlay').hidden;
+}
+function inert(on) {
+    document.querySelector('header').inert = on;
+    document.querySelector('main').inert = on;
+}
+async function preload() {
+    if (loading)
+        return;
+    loading = true;
+    ready = false;
+    inert(true);
+    $('loadOverlay').hidden = false;
+    $('retry').hidden = true;
+    $('loadError').textContent = '';
+    let done = buffers.size;
+    $('progress').max = names.length;
+    $('progress').value = done;
+    $('loadCount').textContent = `${done} of ${names.length} samples`;
+    try {
+        engine();
+        let queue = names.filter(n => !buffers.has(n)), errors = [];
+        await Promise.all(Array.from({
+            length: 6
+        }, async () => {
+            while (queue.length) {
+                const n = queue.shift();
+                try {
+                    const res = await fetch(A + sampleFiles[n], {
+                        cache: 'default'
+                    });
+                    if (!res.ok)
+                        throw Error(n + ' (' + res.status + ')');
+                    buffers.set(n, await ctx.decodeAudioData(await res.arrayBuffer()));
+                    $('progress').value = ++done;
+                    $('loadCount').textContent = `${done} of ${names.length} samples`;
+                }
+                catch (e) {
+                    errors.push(e);
+                }
+            }
+        }));
+        if (errors.length)
+            throw errors[0];
+        ready = true;
+        $('loadOverlay').hidden = true;
+        $('enableOverlay').hidden = !iosPending;
+        inert(iosPending);
+        render();
+    }
+    catch (e) {
+        $('loadError').textContent = 'Unable to load samples: ' + e.message + '. Open the tool from a web server and check the assets directory.';
+        $('retry').hidden = false;
+    }
+    finally {
+        loading = false;
+    }
+}
+function resume() {
+    configureSession();
+    if (ctx.state === 'running')
+        return Promise.resolve();
+    return ctx.resume();
+}
+$('enable').onclick = async () => {
+    $('enable').disabled = true;
+    try {
+        await resume();
+        if (ctx.state !== 'running')
+            throw Error('Audio is not running.');
+        iosPending = false;
+        $('enableOverlay').hidden = true;
+        inert(false);
+    }
+    catch (e) {
+        $('enableError').textContent = e.message;
+    }
+    finally {
+        $('enable').disabled = false;
+    }
+};
+$('retry').onclick = preload;
+function stop(i) {
+    const v = voices.get(i);
+    if (!v)
+        return;
+    voices.delete(i);
+    const t = ctx.currentTime;
+    v.g.gain.cancelScheduledValues(t);
+    v.g.gain.setTargetAtTime(0, t, .006);
+    v.s.stop(t + .045);
+}
+function sync() {
+    render();
+    if (!ready || ctx.state !== 'running')
+        return;
+    const active = new Set(held.values());
+    for (const [i, v] of voices)
+        if (!active.has(i) || v.n !== note(i))
+            stop(i);
+    for (const i of active)
+        if (!voices.has(i)) {
+            const n = note(i), s = ctx.createBufferSource(), g = ctx.createGain();
+            const sample = sampleFor(n);
+            s.buffer = buffers.get(sample.sample);
+            s.loop = true;
+            s.playbackRate.value = 2 ** ((sample.semitones + +$('transpose').value) / 12);
+            g.gain.value = 0;
+            s.connect(g);
+            g.connect(bus);
+            s.onended = () => {
+                s.disconnect();
+                g.disconnect();
+            };
+            g.gain.setTargetAtTime(1, ctx.currentTime, .003);
+            s.start();
+            voices.set(i, {
+                s, g, n
+            });
+        }
+}
+function clear() {
+    held.clear();
+    const captures = [
+        ...notePointers
+    ];
+    notePointers.clear();
+    for (const p of captures) {
+        try { if (instrument.hasPointerCapture(p)) instrument.releasePointerCapture(p); } catch (_) {}
+    }
+    for (const i of [
+        ...voices.keys()
+    ])
+        stop(i);
+    render();
+}
+function start(id, i) {
+    if (blocked())
+        return;
+    $('status').hidden = true;
+    held.set(id, i);
+    resume().then(() => sync()).catch(e => {
+        $('status').hidden = false;
+        $('status').textContent = e.message;
+        clear();
+    });
+    sync();
+}
+function end(id) {
+    held.delete(id);
+    sync();
+}
+function openPanel(id) {
+    clear();
+    $(id).hidden = false;
+    inert(true);
+    $(id).querySelector('button').focus();
+}
+function closePanel(id) {
+    if (id === 'settingsOverlay' && audioOptionsChanged()) { showRestart(); return; }
+    $(id).hidden = true;
+    inert(false);
+    document.activeElement.blur();
+}
+const settingsTabs = ['sounds', 'display', 'defaults'];
+let activeSettingsTab = 'sounds';
+function activateTab(tab, focus = false) {
+    if (!settingsTabs.includes(tab)) return;
+    activeSettingsTab = tab;
+    for (const name of settingsTabs) {
+        const selected = name === tab;
+        $(name+'Tab').setAttribute('aria-selected', String(selected));
+        $(name+'Tab').tabIndex = selected ? 0 : -1;
+        $(name+'Pane').hidden = !selected;
+    }
+    if (focus) $(tab+'Tab').focus();
+}
+for (const name of settingsTabs) {
+    $(name+'Tab').onclick = () => activateTab(name);
+    $(name+'Tab').addEventListener('keydown', e => {
+        const i = settingsTabs.indexOf(name);
+        let target;
+        if (e.key === 'ArrowRight') target = settingsTabs[(i+1)%settingsTabs.length];
+        else if (e.key === 'ArrowLeft') target = settingsTabs[(i+settingsTabs.length-1)%settingsTabs.length];
+        else if (e.key === 'Home') target = settingsTabs[0];
+        else if (e.key === 'End') target = settingsTabs[settingsTabs.length-1];
+        else return;
+        e.preventDefault(); activateTab(target,true);
+    });
+}
+$('settings').onclick = () => { openPanel('settingsOverlay'); activateTab(activeSettingsTab,true); };
+$('help').onclick = () => openPanel('helpOverlay');
+// Full artwork is used when zoom is disabled, in portrait, and in normal mode.
+function updateFullArtworkPerformanceLayout() {
+    const body = document.body;
+    if (!body.classList.contains('performance-view')) return;
+    const main = instrument.parentElement;
+    const area = main.getBoundingClientRect();
+    const button = $('performanceToggle').getBoundingClientRect();
+    const style = getComputedStyle(main);
+    const left = parseFloat(style.paddingLeft);
+    const right = parseFloat(style.paddingRight);
+    const bottom = parseFloat(style.paddingBottom);
+    const top = Math.max(8, button.top - area.top);
+    const width = Math.min(Math.max(0, area.width - left - right), Math.max(0, area.height - top - bottom) * 4 / 3);
+    const height = width * 3 / 4;
+    const x = area.left + left + (area.width - left - right - width) / 2;
+    const y = area.top + top + (area.height - top - bottom - height) / 2;
+    const gap = 8;
+    const collides = x + width > button.left - gap && x < button.right + gap &&
+        y + height > button.top - gap && y < button.bottom + gap;
+    body.classList.toggle('performance-controls-above', collides);
+}
+// Only layout geometry changes; the underlying instrument remains a 1024 x 768 coordinate plane.
+function calculateCroppedPerformanceLayout(width, height, left, top, exit) {
+    // Center the actual 46-button band, not the original 768-unit image.
+    const radius = 1024 * BUTTON_WIDTH / 2;
+    const cropTop = Math.min(...coords.map(c => c[1])) - radius;
+    const cropBottom = Math.max(...coords.map(c => c[1])) + radius;
+    function fit(t,bottomReserve=0) {
+        const h = Math.max(1, height - (t - top) - bottomReserve);
+        const scale = Math.min(width / 1024, h / (cropBottom - cropTop));
+        const boardWidth = 1024 * scale;
+        return {scale, boardWidth, boardLeft: left + (width - boardWidth) / 2,
+            boardTop: t + (h - (cropBottom - cropTop) * scale) / 2 - cropTop * scale};
+    }
+    function overlaps(result, rect, gap=8) {
+        return coords.some(([x,y]) => {
+            const cx=result.boardLeft+x*result.scale, cy=result.boardTop+y*result.scale;
+            const r=radius*result.scale+gap;
+            const dx=Math.max(rect.left-cx,0,cx-rect.right), dy=Math.max(rect.top-cy,0,cy-rect.bottom);
+            return dx*dx+dy*dy<r*r;
+        });
+    }
+    const controlsTop=top+height-48;
+    const center=left+width/2;
+    const settingsRect={left:center-24,right:center+24,top:controlsTop,bottom:controlsTop+48};
+    let t=top, reserve=0, result=fit(t);
+    // Re-evaluate both controls after each geometry change.
+    for (let pass=0;pass<3;pass++) {
+        let changed=false;
+        if (t===top && overlaps(result,exit)) { t=Math.max(top,exit.bottom+8); changed=true; }
+        if (!reserve && overlaps(result,settingsRect)) { reserve=56; changed=true; }
+        if (!changed) break;
+        result=fit(t,reserve);
+    }
+    return {...result, controlsLeft:left, controlsWidth:width,controlsTop,controlsHeight:48};
+}
+function releasePerformancePointers() {
+    for (const pointerId of new Set([...notePointers])) {
+        releasePointer({pointerId});
+        try { if (instrument.hasPointerCapture(pointerId)) instrument.releasePointerCapture(pointerId); } catch (_) {}
+    }
+}
+function setCroppedPerformanceLayout(on) {
+    const body = document.body, settings = $('settings');
+    if (body.classList.contains('performance-cropped') === on) return;
+    resetMobileControlTaps();
+    releasePerformancePointers();
+    body.classList.toggle('performance-cropped', on);
+    if (on) {
+        body.classList.remove('performance-controls-above');
+        $('performanceControls').append(settings);
+    } else {
+        instrument.insertBefore(settings, buttons[0] || null);
+    }
+}
+function updatePerformanceLayout() {
+    const body = document.body;
+    if (!body.classList.contains('performance-view')) return;
+    const main = instrument.parentElement, area = main.getBoundingClientRect();
+    const button = $('performanceToggle').getBoundingClientRect(), style = getComputedStyle(main);
+    const left = parseFloat(style.paddingLeft), right = parseFloat(style.paddingRight);
+    const top = Math.max(8, button.top - area.top), bottom = parseFloat(style.paddingBottom);
+    const width = Math.max(0, area.width - left - right), height = Math.max(0, area.height - top - bottom);
+    // The saved preference controls landscape zoom independently of operating system detection.
+    // For an unusually short embedded window, fall back to the original complete board.
+    const crop = $('allowZoomedPerformance').checked &&
+        area.width > area.height && height >= 150 && width >= 180;
+    setCroppedPerformanceLayout(crop);
+    if (!crop) { updateFullArtworkPerformanceLayout(); return; }
+    const exit = {left: button.left - area.left, right: button.right - area.left,
+        top: button.top - area.top, bottom: button.bottom - area.top};
+    const layout = calculateCroppedPerformanceLayout(width, height, left, top, exit);
+    const changes = Object.entries(layout).filter(([name]) => name !== 'scale').map(([name, value]) =>
+        ['--crop-' + name.replace(/[A-Z]/g, c => '-' + c.toLowerCase()), value.toFixed(3) + 'px'])
+        .filter(([property, pixels]) => main.style.getPropertyValue(property) !== pixels);
+    if (changes.length) {
+        releasePerformancePointers();
+        for (const [property, pixels] of changes) main.style.setProperty(property, pixels);
+    }
+}
+window.addEventListener('resize', updatePerformanceLayout);
+window.addEventListener('orientationchange', updatePerformanceLayout);
+if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', updatePerformanceLayout);
+// Dynamic browser chrome and safe-area changes can resize the viewport independently.
+if (typeof ResizeObserver !== 'undefined') {
+    const performanceLayoutObserver = new ResizeObserver(updatePerformanceLayout);
+    performanceLayoutObserver.observe($('instrument').parentElement);
+    performanceLayoutObserver.observe($('performanceToggle'));
+}
+// Switch layout without changing audio settings.
+function setPerformanceView(on) {
+    if (blocked() || !$('loadOverlay').hidden || !$('enableOverlay').hidden || !$('resetOverlay').hidden || !$('restartOverlay').hidden)
+        return;
+    // End only pointer-driven notes before moving their playing surface.
+    resetMobileControlTaps();
+    releasePerformancePointers();
+    document.body.classList.toggle('performance-view', on);
+    if (on) updatePerformanceLayout();
+    else {
+        setCroppedPerformanceLayout(false);
+        document.body.classList.remove('performance-controls-above');
+    }
+    const button = $('performanceToggle');
+    const label = on ? 'Exit Performance Mode' : 'Enter Performance Mode';
+    button.setAttribute('aria-pressed', String(on));
+    button.setAttribute('aria-label', label);
+    button.title = label;
+}
+// Mobile UI taps are independent of browser click synthesis during multitouch playing.
+const performanceToggleButton = $('performanceToggle');
+const mobilePerformanceTouch = defaultZoomedPerformance || navigator.maxTouchPoints > 0;
+if (/iPhone/i.test(navigator.userAgent)) document.body.classList.add('iphone-performance-touch');
+const mobileControlTaps = new Map();
+function resetMobileControlTaps() {
+    for (const state of mobileControlTaps.values()) {
+        if (state.touch !== null) state.ignoreClickUntil = Date.now() + 800;
+        state.touch = null;
+    }
+}
+function installMobileControlTap(button, action) {
+    const state = {touch: null, ignoreClickUntil: 0};
+    mobileControlTaps.set(button, state);
+    function activate(e) {
+        if (blocked() || !$('loadOverlay').hidden || !$('enableOverlay').hidden ||
+            !$('resetOverlay').hidden || !$('restartOverlay').hidden) return;
+        // Blur before the action, so a Settings dialog retains its own focus.
+        if (e.type !== 'click' || e.detail > 0) button.blur();
+        action();
+    }
+    button.onclick = e => {
+        if (mobilePerformanceTouch && Date.now() < state.ignoreClickUntil) {
+            if (e.cancelable) e.preventDefault();
+            return;
+        }
+        activate(e);
+    };
+    if (!mobilePerformanceTouch) return;
+    button.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'touch') { state.touch = null; state.ignoreClickUntil = 0; }
+    });
+    button.addEventListener('keydown', () => { state.touch = null; state.ignoreClickUntil = 0; });
+    button.addEventListener('touchstart', e => {
+        if (e.cancelable) e.preventDefault();
+        // A new gesture replaces stale state even if Safari lost touchend/touchcancel.
+        const changed = Array.from(e.changedTouches);
+        if (!changed.length) return;
+        const previousStillDown = Array.from(e.touches).some(t => t.identifier === state.touch) &&
+            !changed.some(t => t.identifier === state.touch);
+        if (state.touch === null || !previousStillDown) state.touch = changed[0].identifier;
+        state.ignoreClickUntil = Date.now() + 800;
+    }, {passive: false});
+    button.addEventListener('touchmove', e => {
+        if (e.cancelable) e.preventDefault();
+    }, {passive: false});
+    button.addEventListener('touchend', e => {
+        if (e.cancelable) e.preventDefault();
+        const touch = Array.from(e.changedTouches).find(t => t.identifier === state.touch);
+        if (!touch) return;
+        state.touch = null;
+        state.ignoreClickUntil = Date.now() + 800;
+        const rect = button.getBoundingClientRect();
+        if (!rect.width || !rect.height || touch.clientX < rect.left || touch.clientX > rect.right ||
+            touch.clientY < rect.top || touch.clientY > rect.bottom) return;
+        activate(e);
+    }, {passive: false});
+    button.addEventListener('touchcancel', e => {
+        if (Array.from(e.changedTouches).some(t => t.identifier === state.touch)) {
+            state.touch = null;
+            state.ignoreClickUntil = Date.now() + 800;
+        }
+    });
+}
+installMobileControlTap(performanceToggleButton, () => setPerformanceView(!document.body.classList.contains('performance-view')));
+const settingsControl = $('settings');
+const openSettingsFromControl = settingsControl.onclick;
+installMobileControlTap(settingsControl, openSettingsFromControl);
+if (mobilePerformanceTouch) {
+    window.addEventListener('blur', resetMobileControlTaps);
+    window.addEventListener('pagehide', resetMobileControlTaps);
+    window.addEventListener('orientationchange', resetMobileControlTaps);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) resetMobileControlTaps(); });
+    const orientationQuery = window.matchMedia('(orientation: landscape)');
+    if (orientationQuery.addEventListener) orientationQuery.addEventListener('change', resetMobileControlTaps);
+    else if (orientationQuery.addListener) orientationQuery.addListener(resetMobileControlTaps);
+}
+
+$('closeSettings').onclick = () => closePanel('settingsOverlay');
+
+function audioOptionsChanged() {
+    return Object.keys(audioOptions).some(key => $(key).checked !== audioOptions[key]);
+}
+function showRestart() {
+    $('restartError').textContent = '';
+    $('settingsOverlay').inert = true;
+    $('restartOverlay').hidden = false;
+    $('cancelRestart').focus();
+}
+function closeRestart() {
+    for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+    $('restartOverlay').hidden = true;
+    $('settingsOverlay').inert = false;
+    $('closeSettings').focus();
+}
+$('cancelRestart').onclick = closeRestart;
+$('restartOverlay').addEventListener('click', e => {
+    if (e.target === $('restartOverlay')) closeRestart();
+});
+$('restartOverlay').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    (document.activeElement === $('confirmRestart') ? $('cancelRestart') : $('confirmRestart')).focus();
+});
+$('confirmRestart').onclick = () => {
+    if ($('restartOverlay').hidden || !audioOptionsChanged()) return;
+    const previous = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) audioOptions[key] = $(key).checked;
+    if (!save()) {
+        Object.assign(audioOptions, previous);
+        $('restartError').textContent = 'Unable to save settings in this browser. Cancel and check your browser storage settings.';
+        return;
+    }
+    clear();
+    location.reload();
+};
+function closeReset() {
+    $('resetOverlay').hidden = true;
+    $('settingsOverlay').inert = false;
+    $('restoreDefaults').focus();
+}
+$('restoreDefaults').onclick = () => {
+    clear();
+    $('settingsOverlay').inert = true;
+    $('resetOverlay').hidden = false;
+    $('cancelReset').focus();
+};
+$('cancelReset').onclick = closeReset;
+$('resetOverlay').addEventListener('click', e => { if (e.target === $('resetOverlay')) closeReset(); });
+$('resetOverlay').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    e.preventDefault();
+    (document.activeElement === $('confirmReset') ? $('cancelReset') : $('confirmReset')).focus();
+});
+$('confirmReset').onclick = () => {
+    clear();
+    $('transpose').value = '0';
+    $('volume').value = '75';
+    $('reverb').value = '0.10';
+    $('reverbRoom').value = 'chamber';
+    $('labels').value = 'notes';
+    $('showOctaveNumbers').checked = false;
+    $('allowZoomedPerformance').checked = defaultZoomedPerformance;
+    const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
+    const previousAudioOptions = {...audioOptions};
+    for (const key of Object.keys(audioOptions)) {
+        audioOptions[key] = false;
+        $(key).checked = false;
+    }
+    if (master) master.gain.setTargetAtTime(.75 * .42, ctx.currentTime, .015);
+    if (ctx) applyReverbRoom();
+    applyReverb();
+    const saved = save();
+    render();
+    updatePerformanceLayout();
+    closeReset();
+    if (restartNeeded) {
+        if (saved) location.reload();
+        else {
+            Object.assign(audioOptions, previousAudioOptions);
+            for (const key of Object.keys(audioOptions)) $(key).checked = audioOptions[key];
+            alert('Unable to save audio defaults in this browser. The previous audio options remain active.');
+        }
+    }
+};
+$('closeHelp').onclick = () => closePanel('helpOverlay');
+$('allowZoomedPerformance').onchange = () => {
+    save();
+    updatePerformanceLayout();
+};
+$('labels').onchange = () => {
+    save();
+    render();
+};
+$('showOctaveNumbers').onchange = () => {
+    save();
+    render();
+};
+$('transpose').onchange = () => {
+    save();
+    for (const i of voices.keys())
+        stop(i);
+    sync();
+};
+$('volume').oninput = () => {
+    save();
+    render();
+    if (master)
+        master.gain.setTargetAtTime(+$('volume').value / 100 * .42, ctx.currentTime, .015);
+};
+$('reverb').oninput = () => {
+    save();
+    render();
+    applyReverb();
+};
+$('reverbRoom').onchange = () => { save(); if (ctx) applyReverbRoom(); };
+
+// Standard dialog dismissal only; instrument notes are played through pointer events.
+window.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (!$('restartOverlay').hidden) closeRestart();
+    else if (!$('resetOverlay').hidden) closeReset();
+    else if (!$('helpOverlay').hidden) closePanel('helpOverlay');
+    else if (!$('settingsOverlay').hidden) closePanel('settingsOverlay');
+    else return;
+    e.preventDefault();
+}, true);
+const instrument = $('instrument');
+// Track each mouse, touch or pen pointer independently, including while sliding.
+// Nearest button center in the original artwork coordinate system.
+// Bound the invisible playing area to keep decorative areas silent.
+const NOTE_HIT_RADIUS = 1024 * BUTTON_WIDTH / 2 * 1.7;
+function pointerNote(e) {
+    const hit = document.elementFromPoint(e.clientX, e.clientY);
+    if (!hit || !instrument.contains(hit) || hit.closest('#settings'))
+        return null;
+    const r = instrument.getBoundingClientRect();
+    if (!r.width || !r.height)
+        return null;
+    const x = (e.clientX - r.left) * 1024 / r.width;
+    const y = (e.clientY - r.top) * 768 / r.height;
+    if (x < 0 || x > 1024 || y < 0 || y > 768)
+        return null;
+    let nearest = null, best = NOTE_HIT_RADIUS * NOTE_HIT_RADIUS;
+    for (let i = 0; i < buttons.length; i++) {
+        const dx = x - coords[i][0], dy = y - coords[i][1];
+        const distance = dx * dx + dy * dy;
+        if (distance <= best && (nearest === null || distance < best)) {
+            nearest = i;
+            best = distance;
+        }
+    }
+    return nearest;
+}
+function releasePointer(e) {
+    if (notePointers.delete(e.pointerId))
+        end('pointer:' + e.pointerId);
+}
+instrument.addEventListener('pointerdown', e => {
+    if (blocked() || e.button !== 0 || e.target.closest('#settings'))
+        return;
+    const i = pointerNote(e);
+    if (i === null)
+        return;
+    e.preventDefault();
+    try { instrument.setPointerCapture(e.pointerId); } catch (_) { return; }
+    notePointers.add(e.pointerId);
+    start('pointer:' + e.pointerId, i);
+});
+instrument.addEventListener('pointermove', e => {
+    if (!notePointers.has(e.pointerId))
+        return;
+    if (e.pointerType === 'mouse' && !(e.buttons & 1)) {
+        releasePointer(e);
+        return;
+    }
+    e.preventDefault();
+    const id = 'pointer:' + e.pointerId, i = pointerNote(e);
+    if (i === null) {
+        if (held.has(id))
+            end(id);
+    }
+    else if (held.get(id) !== i)
+        start(id, i);
+});
+for (const event of [
+    'pointerup', 'pointercancel', 'lostpointercapture'
+])
+    instrument.addEventListener(event, releasePointer);
+// Suppress native selection and callouts across the main screen, including header links.
+// Leave modal content, scrolling and native settings controls unaffected.
+for (const type of [
+    'contextmenu', 'selectstart', 'dragstart'
+])
+    document.addEventListener(type, e => {
+        if (e.target instanceof Element && e.target.closest('.overlay'))
+            return;
+        if (e.cancelable)
+            e.preventDefault();
+    }, true);
+// iPad Safari can still recognize native pinch gestures across multiple elements.
+// Cancel them explicitly, without interfering with single taps or modal controls.
+function onPlayingScreen(e) {
+    return !(e.target instanceof Element && e.target.closest('.overlay')) &&
+        $('loadOverlay').hidden && $('enableOverlay').hidden &&
+        $('settingsOverlay').hidden && $('helpOverlay').hidden;
+}
+function preventNativeGesture(e) {
+    if (onPlayingScreen(e) && e.cancelable)
+        e.preventDefault();
+}
+for (const type of [
+    'gesturestart', 'gesturechange', 'gestureend'
+])
+    document.addEventListener(type, preventNativeGesture, {
+        capture: true, passive: false
+    });
+// Safari's Touch Events can trigger native magnification even when Pointer
+// Events are captured. Cancel native touch gestures on the performance surface.
+// Pointer Events still drive the notes; allow ordinary single taps
+// on the non-playing UI controls, including the Performance Mode button.
+function preventPlayingTouch(e) {
+    if (!onPlayingScreen(e) || !e.cancelable)
+        return;
+    // These mobile controls cancel native touch synthesis themselves, even with other fingers down.
+    if (mobilePerformanceTouch && e.target instanceof Element && e.target.closest('#performanceToggle,#settings')) return;
+    const control = e.target instanceof Element && e.target.closest('header a,header button,#settings');
+    if (e.type === 'touchstart' && e.touches.length === 1 && control)
+        return;
+    e.preventDefault();
+}
+for (const type of [
+    'touchstart', 'touchmove'
+])
+    document.addEventListener(type, preventPlayingTouch, {
+        capture: true, passive: false
+    });
+window.addEventListener('blur', () => { clear(); });
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { clear(); }
+});
+window.addEventListener('pagehide', () => { clear(); });
+
+configureSession();
+render();
+preload();
+</script></body>
+</html>
