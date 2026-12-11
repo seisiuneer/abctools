@@ -9,7 +9,11 @@
 //
 //
 //
-// Updated 7 December 2026 1400
+//
+//
+// Updated 10 December 2026 1900
+//
+//
 //
 //
 //
@@ -19,7 +23,7 @@
 //
 //
 
-const cacheName = 'abctoolscache-3399';
+const cacheName = 'abctoolscache-3400';
 
 const contentToCache = [
     'abctools.html',
@@ -118,7 +122,7 @@ const contentToCache = [
     'img/tool-abc-irish-fiddle-player-1.jpg',
     'img/tool-bagpipes-1.jpg',
     'img/tool-tunebook-viewer-1.jpg',
-    'img/tool-guitarccordion-1.jpg',
+    'img/tool-strumcordion-1.jpg',
     'img/abc-android-icon-144x144.png',
     'img/abc-android-icon-192x192.png',
     'img/abc-android-icon-36x36.png',
