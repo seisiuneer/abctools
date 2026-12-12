@@ -40,7 +40,7 @@ html{color-scheme:dark} body{margin:0;min-height:100vh;min-height:100dvh;backgro
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:800px;margin:auto;padding:12px 14px 0} h1{font-size:clamp(23px,5vw,32px);line-height:1.1;margin:0;text-align:center;letter-spacing:-.04em}
 button,select,input{font:inherit} button,select{color:inherit;background:#393229;border:1px solid #89755a;border-radius:7px;padding:8px 13px;cursor:pointer} button{appearance:none;-webkit-appearance:none;-moz-appearance:none;box-shadow:none;-webkit-text-fill-color:currentColor} button:hover{background:#4e4335} button:disabled{opacity:.5;cursor:default} button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #e4be75;outline-offset:3px} header button{font-size:13px;min-width:76px} main{display:flex;align-items:center;flex-direction:column;padding:6px 10px 12px;gap:7px}
 #instrument{display:block;width:min(100%,520px,calc(max(240px,100dvh - 110px)*500/680));height:auto;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;filter:drop-shadow(0 8px 12px #0006)}
-.string-hit{stroke:transparent;stroke-width:13;cursor:pointer;pointer-events:stroke} .string-art{pointer-events:none;transition:stroke .12s;stroke-linecap:round} .string-art.active{stroke:#fff7c9!important;stroke-width:2.5;filter:drop-shadow(0 0 3.5px #ffcc63)} .reed{cursor:pointer;outline:none} .reed .button-face{fill:url(#pearl);stroke:#153e36;stroke-width:1.2} .reed.accidental .button-face{fill:url(#blackPearl);stroke:#0f1716} .reed .reference-texture{fill:url(#pearlRef);pointer-events:none} .reed.active .reference-texture{visibility:hidden} .reed.active .button-face{fill:#ffc76c;stroke:#ffecb1;stroke-width:2.2} .reed:focus-visible .button-face{stroke:#ffdf8c;stroke-width:3} .reed text{pointer-events:none;font-weight:700;fill:#18342d;text-anchor:middle;font-size:9px} .reed.accidental text{fill:#f6f4ea} .reed.active text{fill:#3a2914} .key-label{fill:#e9e1c9;font-size:10px;text-anchor:middle;font-weight:650;pointer-events:none} #instrument.hide-labels .key-label,#instrument.hide-labels .reed text{visibility:hidden} #bellows{transition:filter .15s} #bellows.sounding{filter:brightness(1.23)}
+.string-hit{stroke:transparent;stroke-width:13;cursor:pointer;pointer-events:stroke} .string-art{pointer-events:none;transition:stroke .12s;stroke-linecap:round} .string-art.active{stroke:#fff7c9!important;stroke-width:2.5;filter:drop-shadow(0 0 3.5px #ffcc63)} .reed{cursor:pointer;outline:none} .reed .button-face{fill:url(#pearl);stroke:#153e36;stroke-width:1.2} .reed.accidental .button-face{fill:url(#blackPearl);stroke:#0f1716} .reed .reference-texture{fill:url(#pearlRef);pointer-events:none} .reed.active .reference-texture{visibility:hidden} .reed.active .button-face{fill:#ffc76c;stroke:#ffecb1;stroke-width:2.2} .reed:focus-visible .button-face{stroke:#ffdf8c;stroke-width:3} .reed text{pointer-events:none;font-weight:700;fill:#18342d;text-anchor:middle;font-size:9px} .reed.accidental text{fill:#f6f4ea} .reed.active text{fill:#3a2914} .key-label{fill:#e9e1c9;font-size:10px;text-anchor:middle;font-weight:650;pointer-events:none} #instrument.hide-key-mapping .key-label,#instrument.hide-note-names .reed text{visibility:hidden} #bellows{transition:filter .15s} #bellows.sounding{filter:brightness(1.23)}
 .status{font-size:12px;color:#c9bba6;text-align:center;margin:0;max-width:580px} .status{min-height:17px;color:#a9c8ae;pointer-events:none} .status.warn{color:#e0b58c} .footer{font-size:11px;color:#9d9180;text-align:center;margin:0}
 dialog{width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:#29251f;color:#f5ecdc;border:1px solid #806d54;border-radius:12px;padding:20px;box-shadow:0 12px 50px #0008} dialog::backdrop{background:#0009} dialog h2{margin:0 0 12px;text-align:center;font-size:22px} dialog p{margin:0 0 12px} dialog h3{font-size:16px;color:#e4be75;margin:16px 0 6px} dialog footer{text-align:center;margin-top:18px} .setting{display:grid;grid-template-columns:1fr 1fr 42px;align-items:center;gap:9px;margin:14px 0} .setting input{width:100%;accent-color:#e4be75} .setting output{text-align:right;font-size:12px} .setting select{grid-column:2/4} .setting input[type=checkbox]{width:auto;justify-self:start} .keys{font-family:ui-monospace,monospace;color:#f1cf8b;font-size:13px;line-height:1.8} /* Match the English Concertina audio enable dialog. */
 #enable{width:min(380px,calc(100% - 24px));max-height:calc(100dvh - 24px);text-align:center;font-size:16px;padding:20px;box-shadow:0 10px 50px #0008}
@@ -56,7 +56,7 @@ dialog{width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 @media(max-width:400px){header{padding-inline:8px;gap:4px} header button{min-width:62px;padding:7px;font-size:12px}}
 @media(orientation:landscape) and (max-height:550px){#instrument{width:min(100%,400px,calc(max(190px,100dvh - 80px)*500/680))} header{padding-top:5px} main{gap:3px}}
 
-/* Piano accordion: the same reed hit targets and active-note color, with no visible labels. */
+/* Piano accordion: use the same reed hit targets and optional note names. */
 .piano-key .button-face{fill:url(#pianoWhite);stroke:#252924;stroke-width:.65}
 .piano-key.accidental .button-face{fill:url(#pianoBlack);stroke:#101216;stroke-width:.85}
 .piano-key:focus-visible .button-face{stroke:#ffdf8c;stroke-width:1.5}
@@ -64,6 +64,8 @@ dialog{width:min(470px,calc(100% - 24px));max-height:85dvh;overflow:auto;backgro
 .piano-key.active .button-face{fill:#ffc76c;stroke:#252924;stroke-width:.65}
 .piano-key.accidental.active .button-face{stroke:#101216;stroke-width:.85}
 .piano-key .key-shine{pointer-events:none}
+.piano-key .piano-note-name{pointer-events:none;font-size:9px}
+.piano-key.accidental .piano-note-name{font-size:7.5px}
 /* Three-column chord set and controls alongside the instrument. */
 .playing-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,16px);width:100%;max-width:810px}
 .playing-row #instrument{min-width:0;flex:0 1 auto;width:min(100%,520px,calc(max(240px,100dvh - 110px)*500/680))}
@@ -802,10 +804,10 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
 #midiDialog .midi-note{color:#c9bba6;font-size:13px}
 #midiDialog .midi-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
 @media(max-width:470px){#settingsDialog .midi-setting{grid-template-columns:1fr}#settingsDialog .midi-setting button,#midiSettingsSummary{grid-column:1}#midiDialog{padding:16px}}
-/* Four settings tabs share one scrollable content area and a fixed footer. */
+/* Five settings tabs share one scrollable content area and a fixed footer. */
 #settingsDialog[open]{display:flex;flex-direction:column;overflow:hidden;height:min(510px,calc(100dvh - 24px));max-height:calc(100dvh - 24px)}
 #settingsDialog h2{flex:none;margin:0 0 14px}
-#settingsDialog .settings-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:none;border:1px solid #89755a;border-radius:8px;overflow:hidden;margin:0 0 16px}
+#settingsDialog .settings-tabs{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));flex:none;border:1px solid #89755a;border-radius:8px;overflow:hidden;margin:0 0 16px}
 #settingsDialog .settings-tabs button{min-width:0;min-height:44px;border:0;border-radius:0;padding:8px 4px;background:#393229;color:#f5ecdc}
 #settingsDialog .settings-tabs button+button{border-left:1px solid #89755a}
 #settingsDialog .settings-tabs button[aria-selected="true"]{background:#e4be75;color:#211a12;font-weight:650}
@@ -887,21 +889,85 @@ body.file-drag-fallback dialog[open]::backdrop{background:rgba(18,15,11,.78)}
  #settingsDialog #settingsPaneInstrument .setting{margin-bottom:20px}
  #settingsDialog #settingsPaneInstrument .setting:last-child{margin-bottom:8px}
 }
-/* Playing tab: balance the gaps below the handedness and zoom controls in stacked layouts. */
-@media(min-height:801px),(max-width:479px) and (min-height:701px){
- #settingsDialog #settingsPanePlaying .setting:has(> :is(#guitarHandedness,#guitarZoom)){margin-bottom:18px}
+/* Labels selector: keep the complete option readable and the settings panes compact. */
+#settingsDialog[open]{height:min(740px,calc(100dvh - 24px))}
+@media(max-width:479px){#settingsDialog[open]{height:min(748px,calc(100dvh - 24px))}}
+@media(max-height:800px) and (min-width:480px){
+ #settingsDialog[open]{height:min(600px,calc(100dvh - 24px))}
+ #settingsDialog .settings-pane .label-mode-setting{grid-template-columns:auto minmax(0,1fr)}
+ #settingsDialog .settings-pane .label-mode-setting>select{grid-column:2;grid-row:1}
 }
-@media(max-width:479px) and (min-height:621px) and (max-height:700px){
- #settingsDialog #settingsPanePlaying .setting:has(> :is(#guitarHandedness,#guitarZoom)){margin-bottom:10px}
+@media(max-height:540px) and (min-width:480px){
+ #settingsDialog .settings-pane .label-mode-setting{grid-column:1/-1;grid-template-columns:auto minmax(0,1fr)}
+ #settingsDialog #labelMode{padding-block:6px}
 }
-/* Keep the new checkbox compact, with a readable full-row label on narrow layouts. */
+@media(max-width:479px) and (max-height:700px){
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 34px;gap:4px;margin:2px auto;font-size:13px}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting>label{grid-column:1;grid-row:1}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting>input[type=range]{grid-column:2;grid-row:1}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting>output{grid-column:3;grid-row:1}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting>select{grid-column:2/4;grid-row:1}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting:has(input[type=checkbox]){grid-template-columns:auto minmax(0,1fr)}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting:has(input[type=checkbox])>label{grid-column:2;grid-row:1}
+ #settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting>input[type=checkbox]{grid-column:1;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .label-mode-setting{grid-template-columns:minmax(0,1fr);gap:2px}
+ #settingsDialog #settingsPaneDisplay .label-mode-setting>label{grid-column:1;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .label-mode-setting>select{grid-column:1;grid-row:2;padding-block:6px}
+}
+@media(max-width:350px){#settingsDialog #labelMode{font-size:12px;padding-inline:8px 22px;background-position:right 5px center}}
+@media(max-width:350px) and (max-height:700px){#settingsDialog :is(#settingsPanePlaying,#settingsPaneDisplay) .setting{margin-block:1px}}
+/* Display tab: five tabs must fit even on narrow phones, with room for the long label option. */
+@media(max-width:470px){#settingsDialog .settings-tabs button{font-size:clamp(11px,3.1vw,14px);padding-inline:1px}}
+@media(max-height:540px) and (min-width:480px){
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting{grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting>select{grid-column:2;grid-row:1}
+}
+@media(max-width:479px) and (max-height:700px){
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:4px}
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting>select{grid-column:2;grid-row:1;padding-inline:8px 22px;background-position:right 5px center}
+}
 #settingsDialog .minimum-latency-setting .latency-hint{display:block;font-size:.9em;color:#c9bba6;line-height:1.35;margin-top:2px}
 #settingsDialog .settings-pane .minimum-latency-setting{align-items:start}
 #settingsDialog #minimumAudioLatency{align-self:start}
 #settingsDialog .minimum-latency-setting>label{cursor:pointer}
-#settingsDialog :is(#labels,#minimumAudioLatency,#showOpenInABCTools,#showOpenInABCViewer){width:18px;height:18px;margin:2px 0 0;cursor:pointer}
+#settingsDialog :is(#minimumAudioLatency,#accordionNoteNamingMatchABC,#showOpenInABCTools,#showOpenInABCViewer){width:18px;height:18px;margin:2px 0 0;cursor:pointer}
 @media(max-height:540px) and (min-width:480px){#settingsDialog :is(.minimum-latency-setting,.abc-tools-setting){grid-column:1/-1}}
 #settingsDialog .abc-tools-setting>label{cursor:pointer}
+/* Pair the optional transfer-link controls in short landscape layouts. */
+@media(max-height:540px) and (min-width:480px){
+ #settingsDialog #settingsPaneDisplay .abc-tools-setting:has(:is(#showOpenInABCTools,#showOpenInABCViewer)){grid-column:auto}
+}
+/* Display tab: distribute spare vertical space without forcing the pane to scroll. */
+@media(min-height:801px){
+ #settingsDialog #settingsPaneDisplay:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-content:space-between;row-gap:7px}
+ #settingsDialog #settingsPaneDisplay .setting{margin:0 auto;gap:3px 8px}
+ #settingsDialog #settingsPaneDisplay .setting:first-child{margin-top:6px}
+ #settingsDialog #settingsPaneDisplay .setting:last-child{margin-bottom:8px}
+ #settingsDialog #settingsPaneDisplay .abc-tools-setting:has(#showOpenInABCTools){margin-top:5px}
+}
+/* Use the existing compact field arrangement on shorter portrait screens. */
+@media(max-width:479px) and (min-height:701px) and (max-height:800px){
+ #settingsDialog #settingsPaneDisplay .setting{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) 34px;gap:4px;margin:2px auto;font-size:13px}
+ #settingsDialog #settingsPaneDisplay .setting>label{grid-column:1;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .setting>input[type=range]{grid-column:2;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .setting>output{grid-column:3;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .setting>select{grid-column:2/4;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .setting:has(input[type=checkbox]){grid-template-columns:auto minmax(0,1fr)}
+ #settingsDialog #settingsPaneDisplay .setting:has(input[type=checkbox])>label{grid-column:2;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .setting:has(input[type=checkbox])>input[type=checkbox]{grid-column:1;grid-row:1}
+ #settingsDialog #settingsPaneDisplay .label-mode-setting{grid-template-columns:minmax(0,1fr);gap:2px}
+ #settingsDialog #settingsPaneDisplay .label-mode-setting>select{grid-column:1;grid-row:2;padding-block:6px}
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:4px}
+ #settingsDialog #settingsPaneDisplay .accordion-naming-setting>select{grid-column:2;grid-row:1;padding-inline:8px 22px;background-position:right 5px center}
+}
+/* Keep the full computer keyboard map option visible on narrow screens. */
+@media(max-width:479px){
+ #settingsDialog #labelMode{font-size:clamp(9.5px,calc((100vw - 95px)*.042),15px);min-height:34px;padding-inline:6px 20px;background-position:right 4px center}
+}
+@media(max-height:800px) and (min-width:480px){
+ #settingsDialog #settingsPaneDisplay .label-mode-setting{grid-template-columns:auto minmax(0,1fr)}
+ #settingsDialog #labelMode{font-size:13px;padding-inline:8px 22px;background-position:right 5px center}
+}
 #latencyRestartTitle:focus{outline:none;box-shadow:none}
 #latencyRestartConfirm{width:min(420px,calc(100% - 24px));text-align:center;max-height:calc(100dvh - 24px)}
 #latencyRestartConfirm footer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
@@ -1225,6 +1291,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <button id="settingsTabInstrument" type="button" role="tab" aria-controls="settingsPaneInstrument" aria-selected="true" tabindex="0">Instrument</button>
 <button id="settingsTabSound" type="button" role="tab" aria-controls="settingsPaneSound" aria-selected="false" tabindex="-1">Sound</button>
 <button id="settingsTabPlaying" type="button" role="tab" aria-controls="settingsPanePlaying" aria-selected="false" tabindex="-1">Playing</button>
+<button id="settingsTabDisplay" type="button" role="tab" aria-controls="settingsPaneDisplay" aria-selected="false" tabindex="-1">Display</button>
 <button id="settingsTabCustom" type="button" role="tab" aria-controls="settingsPaneCustom" aria-selected="false" tabindex="-1">Custom</button>
 </div>
 <div id="settingsPaneInstrument" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabInstrument">
@@ -1232,7 +1299,6 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div class="setting melody-setting"><label for="openInstrument">Melody Instrument</label><button id="openInstrument" type="button">Instrument…</button><span id="melodyInstrumentName" aria-live="polite">Built-in Accordion</span></div>
 <div class="setting"><label for="guitarTuning">Guitar Tuning</label><select id="guitarTuning"><option value="standard">Standard</option><option value="dropd" selected>Drop-D</option></select></div>
 <div class="setting"><label for="accordionSystem">Accordion Style</label><select id="accordionSystem"><option value="piano">Piano</option><option value="c" selected>C-System Chromatic</option><option value="b">B-System Chromatic</option></select></div>
-<div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
 </div>
 <div id="settingsPaneSound" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabSound" hidden>
 <div class="setting"><label for="volume">Master Volume</label><input id="volume" type="range" min="0" max="125" value="75"><output id="volumeValue"></output></div>
@@ -1243,12 +1309,17 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div class="setting"><label for="reverb">Reverb</label><input id="reverb" type="range" min="0" max="100" value="30"><output id="reverbValue"></output></div>
 </div>
 <div id="settingsPanePlaying" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabPlaying" hidden>
-<div class="setting"><label for="guitarHandedness">Guitar Handedness</label><select id="guitarHandedness"><option value="right" selected>Right Handed</option><option value="left">Left Handed</option></select></div>
-<div class="setting"><label for="guitarZoom">Guitar Zoom</label><input id="guitarZoom" type="range" min="100" max="400" step="5" value="100"><output id="guitarZoomValue" for="guitarZoom">100%</output></div>
 <div class="setting"><label for="upstrokeVolume">Free Strum Upstroke Volume</label><input id="upstrokeVolume" type="range" min="0" max="100" step="1" value="60"><output id="upstrokeVolumeValue" for="upstrokeVolume">60%</output></div>
 <div class="setting"><label for="chordAnticipation">Chord Anticipation</label><input id="chordAnticipation" type="range" min="0" max="300" step="10" value="150"><output id="chordAnticipationValue" for="chordAnticipation">150 ms</output></div>
-<div class="setting"><label for="labels">Show Labels</label><input id="labels" type="checkbox" checked></div>
 <div class="setting minimum-latency-setting"><label for="minimumAudioLatency">Minimum Audio Latency <span class="latency-hint">(uncheck if you hear audio clicks or dropouts)</span></label><input id="minimumAudioLatency" type="checkbox"></div>
+</div>
+<div id="settingsPaneDisplay" class="settings-pane" role="tabpanel" aria-labelledby="settingsTabDisplay" hidden>
+<div class="setting"><label for="guitarHandedness">Guitar Handedness</label><select id="guitarHandedness"><option value="right" selected>Right Handed</option><option value="left">Left Handed</option></select></div>
+<div class="setting"><label for="guitarZoom">Guitar Zoom</label><input id="guitarZoom" type="range" min="100" max="400" step="5" value="100"><output id="guitarZoomValue" for="guitarZoom">100%</output></div>
+<div class="setting"><label for="accordionColor">Accordion Color</label><select id="accordionColor"><option value="green" selected>Green</option><option value="red">Red</option><option value="blue">Blue</option><option value="grey">Grey</option></select></div>
+<div class="setting label-mode-setting"><label for="labelMode">Labels</label><select id="labelMode"><option value="none">No Labels</option><option value="notes">Show Note Names</option><option value="keys">Show Computer Keyboard Map</option><option value="both" selected>Show Note Names and Computer Keyboard Map</option></select></div>
+<div class="setting accordion-naming-setting"><label for="accordionNoteNaming">Accordion Sharp/Flat Note Names</label><select id="accordionNoteNaming"><option value="default" selected>Default</option><option value="sharps">Always Use Sharps</option><option value="flats">Always Use Flats</option></select></div>
+<div class="setting abc-tools-setting"><label for="accordionNoteNamingMatchABC">Accordion Sharp/Flat Note Names Match ABC Tune Key/Mode</label><input id="accordionNoteNamingMatchABC" type="checkbox" checked></div>
 <div class="setting abc-tools-setting"><label for="showOpenInABCTools">Show "Open in ABC Transcription Tools" on Choose Tune dialog</label><input id="showOpenInABCTools" type="checkbox"></div>
 <div class="setting abc-tools-setting"><label for="showOpenInABCViewer">Show "Open in ABC Tunebook Viewer" on Choose Tune dialog</label><input id="showOpenInABCViewer" type="checkbox"></div>
 </div>
@@ -1375,7 +1446,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <div id="abcCountdown" role="status" aria-live="polite" aria-atomic="true" hidden><span id="abcCountdownNumber"></span></div>
 <dialog id="helpDialog" aria-labelledby="helpTitle">
 <h2 id="helpTitle" tabindex="-1" autofocus>Instructions</h2>
-<p class="version">Version 15.3.1 (MIDIWeb)</p>
+<p class="version">Version 15.3.4 (MIDIWeb)</p>
 <div class="help-scroll">
 <nav class="help-toc" aria-labelledby="help-contents"><h3 id="help-contents">Table of Contents</h3>
 <ul>
@@ -1418,7 +1489,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Strumcordion combines a playable guitar with a chromatic button accordion or piano accordion in one web-based virtual instrument.</p>
 <p>Play the melody on the accordion while accompanying it with guitar chords, either by strumming the strings yourself or using the automatic rhythms.</p>
 <p>Import ABC tunes to hear the melody, guitar accompaniment, or both.</p>
-<p style="text-align:center"><a href="https://michaeleskin.com/documents/Guitarccordion-Instructions.pdf" target="_blank" rel="noopener noreferrer">View or download the instructions (PDF)</a></p>
+<p style="text-align:center"><a href="https://michaeleskin.com/documents/Strumcordion-Instructions.pdf" target="_blank" rel="noopener noreferrer">View or download the instructions (PDF)</a></p>
 <hr>
 <h3 id="help-topic-listen-to-a-demo">Listen to a Demo</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
@@ -1454,7 +1525,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Click or touch individual strings to pluck them, or swipe across the strings to strum.</p>
 <p>Start your swipe well outside the outermost strings to make it easier to strum all six strings; in the combined view, touching an accordion button or piano key still plays that note.</p>
 <p>Use the <span class="setting-name">← Mode</span> and <span class="setting-name">Mode →</span> buttons to select <span class="setting-name">Chords + Guitar</span> for a dedicated guitar playing layout without the accordion.</p>
-<p>On the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>, use <span class="setting-name">Guitar Handedness</span> to choose right-handed or left-handed playing.</p>
+<p>On the <span class="setting-name">Display</span> tab of <span class="setting-name">Settings</span>, use <span class="setting-name">Guitar Handedness</span> to choose right-handed or left-handed playing.</p>
 <p>In <span class="setting-name">Chords + Guitar</span>, the left-handed layout moves the guitar to the left and the chord grid to the right, with the lowest string still at the bottom.</p>
 <p>In <span class="setting-name">Chords + Strumcordion</span>, left-handed playing reverses the guitar string order without moving the instruments.</p>
 <p>Use <span class="setting-name">Guitar Zoom</span> on the same tab to enlarge the guitar from 100% to 400% in the <span class="setting-name">Chords + Guitar</span> layout for easier fingerpicking.</p>
@@ -1597,7 +1668,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Only keys for occupied set positions play chords; the original chord shortcuts are disabled while a custom set is selected.</p>
 <p>Reordering, adding or removing chords automatically updates these assignments.</p>
 <p>Switching back to a built-in layout restores the original keyboard assignments.</p>
-<p>Turn on <span class="setting-name">Show Labels</span> in the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons.</p>
+<p>Choose <span class="setting-name">Show Computer Keyboard Map</span> or <span class="setting-name">Show Note Names and Computer Keyboard Map</span> in the <span class="setting-name">Labels</span> selector on the <span class="setting-name">Display</span> tab of <span class="setting-name">Settings</span> to display the assigned keys on the chord buttons.</p>
 <p>The keys work even when the labels are hidden.</p>
 <hr>
 <h3 id="help-topic-playing-the-accordion">Playing the Accordion</h3>
@@ -1606,13 +1677,13 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Release it to stop the note.</p>
 <p>Slide between buttons or keys to change notes, or use multiple fingers to play several notes together.</p>
 <p><strong><span class="setting-name">Piano</span></strong> — A two-octave piano keyboard from C4 at the bottom to B5 at the top.</p>
-<p>Piano keys are always unlabeled.</p>
+<p>Piano keys display note names when note names are enabled in the <span class="setting-name">Labels</span> selector on the <span class="setting-name">Display</span> tab of <span class="setting-name">Settings</span>.</p>
 <p>The accordion supports the three primary rows of both <span class="setting-name">C-System Chromatic</span> and <span class="setting-name">B-System Chromatic</span> button accordions, covering B3–C6 with 26 buttons in either system.</p>
 <p>In the chromatic styles, notes ascend from bottom to top, with each column ascending in minor thirds.</p>
 <p><strong><span class="setting-name">C-System Chromatic</span> (default)</strong> — The outer (right) column plays C, E♭, F♯ and A; the middle column plays C♯, E, G and B♭; and the inner (left) column plays B, D, F and G♯.</p>
 <p><strong><span class="setting-name">B-System Chromatic</span></strong> — The outer (right) column plays B, D, F and G♯; the middle column plays C♯, E, G and B♭; and the inner (left) column plays C, E♭, F♯ and A.</p>
 <p>The B-System mirrors the C-System button arrangement horizontally, with B3 at the bottom of the outer column and C6 at the top of the inner column.</p>
-<p>On the button accordions, natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when <span class="setting-name">Show Labels</span> is off.</p>
+<p>On the button accordions, natural notes use cream buttons, accidentals use dark buttons, and the C and F buttons have textured tops as reference markers even when note names are hidden.</p>
 <p>Play the accordion using a mouse or touchscreen, not the computer keyboard.</p>
 <hr>
 <h3 id="help-topic-importing-abc-tunes">Importing ABC Tunes</h3>
@@ -1651,6 +1722,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <hr>
 <h3 id="help-topic-abc-playback-modes">ABC Playback Modes</h3>
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
+<p>To match the accordion note names to the starting key of the ABC tune during playback, use <span class="setting-name">Accordion Sharp/Flat Note Names Match ABC Tune Key/Mode</span> on the <span class="setting-name">Display</span> tab.</p>
 <p>For tunes with both melody and chords, choose one of the following playback modes:</p>
 <p><span class="setting-name">Melody + Chords</span> plays both the melody and the automatic guitar accompaniment.</p>
 <p><span class="setting-name">Melody Only</span> plays the melody without automatic guitar accompaniment.</p>
@@ -1777,7 +1849,7 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p class="help-topic-back"><a href="#help-contents" data-help-jump="help-contents">Back to Table of Contents</a></p>
 <p>Click or tap <span class="setting-name">Settings</span> at the bottom center of the screen.</p>
 <p>Opening <span class="setting-name">Settings</span> stops ABC playback and guitar accompaniment.</p>
-<p>The four tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span>, <span class="setting-name">Playing</span> and <span class="setting-name">Custom</span>.</p>
+<p>The five tabs are <span class="setting-name">Instrument</span>, <span class="setting-name">Sound</span>, <span class="setting-name">Playing</span>, <span class="setting-name">Display</span> and <span class="setting-name">Custom</span>.</p>
 <p>The five playing configurations are <span class="setting-name">Chords + Strumcordion</span> (the default), <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Chords + Accordion</span>, <span class="setting-name">Chords Only</span> and <span class="setting-name">Accordion Only</span>.</p>
 <p>Click or tap <span class="setting-name">← Mode</span> or <span class="setting-name">Mode →</span> at the bottom of the screen to move backward or forward through these five configurations, wrapping around at either end.</p>
 <p>In <span class="setting-name">Performance View</span>, use the left and right arrow buttons in the upper-right corner instead.</p>
@@ -1813,8 +1885,6 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Use <span class="setting-name">Accordion Style</span> to choose <span class="setting-name">Piano</span>, <span class="setting-name">C-System Chromatic</span> (the default) or <span class="setting-name">B-System Chromatic</span> in all three display modes that show the accordion.</p>
 <p>Changing the accordion style stops manual and ABC playback.</p>
 <p>ABC playback and the demos highlight notes within the displayed range; notes outside that range still sound.</p>
-<p>Use <span class="setting-name">Accordion Color</span> to choose <span class="setting-name">Green</span> (default), <span class="setting-name">Red</span>, <span class="setting-name">Blue</span> or <span class="setting-name">Grey</span> for the accordion’s pearloid finish.</p>
-<p>This changes only the appearance, not the sound or playing layout.</p>
 <h4>Sound Tab</h4>
 <p>Use <span class="setting-name">Master Volume</span> to adjust the overall level and <span class="setting-name">Guitar Volume</span> and <span class="setting-name">Melody Volume</span> to balance the instruments.</p>
 <p>Master Volume can be increased to 125% if additional volume is needed.</p>
@@ -1829,19 +1899,10 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>The shortcuts also work during ABC playback and demos.</p>
 <p>Use <span class="setting-name">Reverb Room</span> and <span class="setting-name">Reverb</span> to adjust the type and amount of reverberation.</p>
 <h4>Playing Tab</h4>
-<p>Use <span class="setting-name">Guitar Handedness</span> to choose <span class="setting-name">Right Handed</span> (default) or <span class="setting-name">Left Handed</span>.</p>
-<p>In <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Left Handed</span> places the horizontal guitar on the left, rotates it 180 degrees, keeps the lowest string at the bottom and keeps the chord grid upright on the right.</p>
-<p>In <span class="setting-name">Chords + Strumcordion</span>, only the guitar string order reverses, putting the bass string on the right.</p>
-<p>Other playing layouts are unchanged.</p>
-<p>Use <span class="setting-name">Guitar Zoom</span> to enlarge the guitar in the <span class="setting-name">Chords + Guitar</span> layout for easier fingerpicking on smaller screens.</p>
-<p>The zoom ranges from 100% (the default) to 400% without changing the size of the chord grid.</p>
-<p>This setting has no effect on the other playing layouts.</p>
 <p>Use <span class="setting-name">Free Strum Upstroke Volume</span> to set the loudness of <span class="setting-name">Free Strum</span> upstrokes from the strum button or keyboard relative to downstrokes, from 0% (silent) to 100% (equal volume), with a default of 60%.</p>
 <p>Use <span class="setting-name">Chord Anticipation</span> to adjust how early chords change when playing along with an ABC tune in <span class="setting-name">Melody Only</span> mode.</p>
 <p>The range is 0 to 300 ms, with a default of 150 ms.</p>
 <p>See the <span class="setting-name">Chord Anticipation</span> section above for details.</p>
-<p><span class="setting-name">Show Labels</span> toggles the chromatic accordion note names and the keyboard assignments in the lower-right corners of the chord buttons and strum buttons in <span class="setting-name">Free Strum</span> mode, as well as the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span>.</p>
-<p>Piano keys are always unlabeled.</p>
 <p><span class="setting-name">Minimum Audio Latency</span> requests the lowest audio latency supported by your browser and device.</p>
 <p>This may improve responsiveness when playing the guitar, accordion, or an external MIDI controller.</p>
 <p>Google Chrome, particularly on desktop computers, is most likely to benefit from this option based on latency testing.</p>
@@ -1849,6 +1910,29 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Uncheck this option if you experience audio clicks or dropouts.</p>
 <p>Changing this setting requires restarting the tool after you confirm the change.</p>
 <p>This option is unchecked by default.</p>
+<h4>Display Tab</h4>
+<p>Use <span class="setting-name">Guitar Handedness</span> to choose <span class="setting-name">Right Handed</span> (default) or <span class="setting-name">Left Handed</span>.</p>
+<p>In <span class="setting-name">Chords + Guitar</span>, <span class="setting-name">Left Handed</span> places the horizontal guitar on the left, rotates it 180 degrees, keeps the lowest string at the bottom and keeps the chord grid upright on the right.</p>
+<p>In <span class="setting-name">Chords + Strumcordion</span>, only the guitar string order reverses, putting the bass string on the right.</p>
+<p>Other playing layouts are unchanged.</p>
+<p>Use <span class="setting-name">Guitar Zoom</span> to enlarge the guitar in the <span class="setting-name">Chords + Guitar</span> layout for easier fingerpicking on smaller screens.</p>
+<p>The zoom ranges from 100% (the default) to 400% without changing the size of the chord grid.</p>
+<p>This setting has no effect on the other playing layouts.</p>
+<p>Use <span class="setting-name">Accordion Color</span> to choose <span class="setting-name">Green</span> (default), <span class="setting-name">Red</span>, <span class="setting-name">Blue</span> or <span class="setting-name">Grey</span> for the accordion’s pearloid finish.</p>
+<p>This changes only the appearance, not the sound or playing layout.</p>
+<p>The <span class="setting-name">Labels</span> selector lets you choose <span class="setting-name">No Labels</span>, <span class="setting-name">Show Note Names</span>, <span class="setting-name">Show Computer Keyboard Map</span>, or <span class="setting-name">Show Note Names and Computer Keyboard Map</span> (the default).</p>
+<p>Note names are shown on the chromatic accordion buttons and piano keys, and the computer keyboard map shows the computer keyboard assignments on the chord buttons, the strum buttons in <span class="setting-name">Free Strum</span> mode, and the <span class="setting-name">Space</span> label on <span class="setting-name">Stop</span> when available.</p>
+<p>Chord names remain visible and all keyboard assignments work regardless of the selected label option.</p>
+<p>Use <span class="setting-name">Accordion Sharp/Flat Note Names</span> to select <span class="setting-name">Default</span>, <span class="setting-name">Always Use Sharps</span> or <span class="setting-name">Always Use Flats</span>.</p>
+<p><span class="setting-name">Default</span> uses the original mixed sharp and flat note names.</p>
+<p><span class="setting-name">Always Use Sharps</span> shows all accidentals as sharps, and <span class="setting-name">Always Use Flats</span> shows all accidentals as flats.</p>
+<p>This setting applies to note names on both chromatic accordion styles and the piano accordion, without changing the sounding pitches, chord names or computer keyboard map.</p>
+<p>Check <span class="setting-name">Accordion Sharp/Flat Note Names Match ABC Tune Key/Mode</span> (checked by default) to automatically use sharp or flat accordion note names based on the ABC tune's starting key and mode during playback.</p>
+<p>Tunes in major, minor, dorian and mixolydian use flats if the key signature contains flats and sharps otherwise.</p>
+<p>If the key or mode is not recognized, or the mode is other than major, minor, dorian or mixolydian, the tool uses the <span class="setting-name">Accordion Sharp/Flat Note Names</span> setting.</p>
+<p>The note names stay the same throughout playback, even if the tune changes key.</p>
+<p>When playback stops, the note names return to the <span class="setting-name">Accordion Sharp/Flat Note Names</span> setting.</p>
+<p>Note names are shown only if the <span class="setting-name">Labels</span> setting includes note names.</p>
 <p><span class="setting-name">Show "Open in ABC Transcription Tools" on Choose Tune dialog</span> shows or hides the link below the tune selector and is unchecked by default.</p>
 <p><span class="setting-name">Show "Open in ABC Tunebook Viewer" on Choose Tune dialog</span> shows or hides the link below the tune selector and is unchecked by default.</p>
 <h4>Custom Tab</h4>
@@ -1985,9 +2069,9 @@ body.is-phone .chord-panel :is(#stopPlaying,#manualControls #manualStrums button
 <p>Choose <span class="setting-name">Strumcordion</span> to transfer the entire tunebook.</p>
 <p>Once the tunes have been transferred, use the <span class="setting-name">ABC Player</span> in the Strumcordion to play them.</p>
 <p>Use <span class="setting-name">Choose Tune</span> to select another tune from the tunebook.</p>
-<p>To enable the optional editor link, check <span class="setting-name">Show "Open in ABC Transcription Tools" on Choose Tune dialog</span> on the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>.</p>
+<p>To enable the optional editor link, check <span class="setting-name">Show "Open in ABC Transcription Tools" on Choose Tune dialog</span> on the <span class="setting-name">Display</span> tab of <span class="setting-name">Settings</span>.</p>
 <p>In the <span class="setting-name">Choose Tune</span> dialog, select a tune and click <span class="setting-name">Open in ABC Transcription Tools</span> below the selector to open its original ABC notation and file-level headers in the ABC Transcription Tools editor in a new browser tab.</p>
-<p>To enable the optional Viewer link, check <span class="setting-name">Show "Open in ABC Tunebook Viewer" on Choose Tune dialog</span> on the <span class="setting-name">Playing</span> tab of <span class="setting-name">Settings</span>.</p>
+<p>To enable the optional Viewer link, check <span class="setting-name">Show "Open in ABC Tunebook Viewer" on Choose Tune dialog</span> on the <span class="setting-name">Display</span> tab of <span class="setting-name">Settings</span>.</p>
 <p>Select a tune and click <span class="setting-name">Open in ABC Tunebook Viewer</span> below the selector to open its original ABC notation and file-level headers in the Viewer in a new browser tab.</p>
 <p>Both options are unchecked by default and can be enabled independently.</p>
 <p>You do not need to click <span class="setting-name">Choose</span> first.</p>
@@ -2086,7 +2170,8 @@ const guitarKeys=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6'];
 // Each column ascends in minor thirds from bottom to top, B3–C6 overall.
 const reedColumns=[59,61,60].map((start,c)=>Array.from({length:c===1?8:9},(_,r)=>start+3*r));
 const reedNotes=reedColumns.flat();
-const noteName=n=>['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'][n%12]+(Math.floor(n/12)-1);
+const accordionNoteNames=Object.freeze({default:['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'],sharps:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],flats:['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B']});
+const noteName=(n,mode='default')=>(Object.hasOwn(accordionNoteNames,mode)?accordionNoteNames[mode]:accordionNoteNames.default)[n%12]+(Math.floor(n/12)-1);
 // The middle column is staggered by half a row pitch. D4 is level with E-flat4,
 // and B is level with the C immediately above it, as on a C-system board.
 // The added B3 fills the bottom left and C6 fills the top right; existing buttons stay put.
@@ -2395,6 +2480,7 @@ function addPianoKey(n,y,black){
  const g=el('g',{class:`reed piano-key ${black?'accidental':'natural'}`,'data-reed':i,role:'button','aria-label':noteName(n),tabindex:'-1'},pianoKeys);
  el('rect',{x,y,width:w,height:h,rx:black?1.8:1.4,class:'button-face'},g);
  el('path',{d:`M${x+2} ${y+1.5} H${x+w-2}`,stroke:black?'#8b8e96':'#fff','stroke-width':.65,'stroke-opacity':black?.45:.8,class:'key-shine','aria-hidden':'true'},g);
+ el('text',{x:x+w-(black?12:13),y:y+h/2+(black?2.5:3.2),class:'piano-note-name','aria-hidden':'true'},g,noteName(n));
  pianoButtons.set(i,g);
 }
 pianoWhiteNotes.forEach((n,i)=>addPianoKey(n,i*pianoKeyHeight,false));
@@ -2403,6 +2489,19 @@ for(let i=1;i<pianoWhiteNotes.length;i++){
 }
 // B-Griff is the horizontal mirror of the three primary C-Griff rows.
 // Keep the note indices, sample pitches, labels and DOM identities fixed.
+let activeAccordionNoteNaming='default';
+// Null outside a playback session; otherwise a fixed display-only preference.
+let importAccordionNaming=null;
+function chooseImportAccordionNaming(tune){
+ return ($('accordionNoteNamingMatchABC').checked?tune?.accordionNaming:null)??$('accordionNoteNaming').value;
+}
+function applyAccordionNoteNaming(){
+ const mode=importAccordionNaming??$('accordionNoteNaming').value;
+ if(mode===activeAccordionNoteNaming)return;
+ const update=(button,i)=>{const name=noteName(reedNotes[i],mode);button.querySelector('text').textContent=name;button.setAttribute('aria-label',name);};
+ reedButtons.forEach(update);for(const [i,button] of pianoButtons)update(button,i);
+ activeAccordionNoteNaming=mode;
+}
 let activeAccordionSystem='c';
 function applyAccordionSystem(){
  const value=$('accordionSystem').value,system=['c','b','piano'].includes(value)?value:'c';
@@ -2874,16 +2973,16 @@ const rhythmDefaultTempos=Object.freeze({reelchords:100,reel:100,hornpipe:110,ho
 const abcBackingVariants=Object.freeze({reel:['reel','reelchords'],hornpipe:['hornpipebass','hornpipe'],jig:['jigbass','jig'],slipjig:['slipjigalt','slipjig','slipjigbass'],polka:['polkabass','polka'],slide:['slide','slidechords'],waltz:['waltzroot','waltz','waltzchords']});
 function sanitizeABCBacking(value){return Object.fromEntries(Object.entries(abcBackingVariants).map(([family,options])=>[family,options.includes(value?.[family])?value[family]:options[0]]));}
 let abcBackingPreferences=sanitizeABCBacking(null);
-const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarZoom:100,guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:67,reedVolume:65,countInVolume:60,upstrokeVolume:60,chordAnticipation:150,reverb:30,reverbRoom:'chamber',labels:true,minimumAudioLatency:false,showOpenInABCTools:false,showOpenInABCViewer:false,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
+const defaultSettings=Object.freeze({configuration:"full",guitarHandedness:"right",guitarZoom:100,guitarTuning:"dropd",accordionSystem:"c",accordionColor:"green",volume:75,guitarVolume:67,reedVolume:65,countInVolume:60,upstrokeVolume:60,chordAnticipation:150,reverb:30,reverbRoom:'chamber',labelMode:"both",accordionNoteNaming:"default",accordionNoteNamingMatchABC:true,minimumAudioLatency:false,showOpenInABCTools:false,showOpenInABCViewer:false,strumMode:'reel',tempo:rhythmDefaultTempos.reel,abcLoop:false,abcPlaybackDelay:0,abcCountIn:0});
 function restore(){
  // Explicitly initialize the controls before reading the current settings key.
  for(const k of ['configuration','guitarHandedness','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom','strumMode','tempo'])$(k).value=defaultSettings[k];
- $('labels').checked=defaultSettings.labels;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;$('showOpenInABCTools').checked=defaultSettings.showOpenInABCTools;$('showOpenInABCViewer').checked=defaultSettings.showOpenInABCViewer;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};abcBackingPreferences=sanitizeABCBacking(null);
- try{const raw=localStorage.getItem('Guitarccordion.settings.v35');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=+$(k).min&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(typeof s.labels==='boolean')$('labels').checked=s.labels;if(typeof s.minimumAudioLatency==='boolean')$('minimumAudioLatency').checked=s.minimumAudioLatency;if(typeof s.showOpenInABCTools==='boolean')$('showOpenInABCTools').checked=s.showOpenInABCTools;if(typeof s.showOpenInABCViewer==='boolean')$('showOpenInABCViewer').checked=s.showOpenInABCViewer;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slidechords','slide','waltzchords','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=25&&s.tempo<=200)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;abcBackingPreferences=sanitizeABCBacking(s.abcBacking);melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
+ $('labelMode').value=defaultSettings.labelMode;$('accordionNoteNaming').value=defaultSettings.accordionNoteNaming;$('accordionNoteNamingMatchABC').checked=defaultSettings.accordionNoteNamingMatchABC;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;$('showOpenInABCTools').checked=defaultSettings.showOpenInABCTools;$('showOpenInABCViewer').checked=defaultSettings.showOpenInABCViewer;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;melody={...defaultMelody};abcBackingPreferences=sanitizeABCBacking(null);
+ try{const raw=localStorage.getItem('Guitarccordion.settings.v38');if(raw===null)return false;const s=JSON.parse(raw);if(!s||typeof s!=='object'||Array.isArray(s))return false;if(Object.hasOwn(guitarTunings,s.guitarTuning))$('guitarTuning').value=s.guitarTuning;if(['c','b','piano'].includes(s.accordionSystem))$('accordionSystem').value=s.accordionSystem;if(Object.hasOwn(accordionColors,s.accordionColor))$('accordionColor').value=s.accordionColor;for(const k of sliderIds)if(Number.isFinite(s[k])&&s[k]>=+$(k).min&&s[k]<=+$(k).max)$(k).value=s[k];if(Object.hasOwn(REVERB_ROOMS,s.reverbRoom))$('reverbRoom').value=s.reverbRoom;if(configurationModes.includes(s.configuration))$('configuration').value=s.configuration;if(['right','left'].includes(s.guitarHandedness))$('guitarHandedness').value=s.guitarHandedness;if(['none','notes','keys','both'].includes(s.labelMode))$('labelMode').value=s.labelMode;if(Object.hasOwn(accordionNoteNames,s.accordionNoteNaming))$('accordionNoteNaming').value=s.accordionNoteNaming;if(typeof s.accordionNoteNamingMatchABC==='boolean')$('accordionNoteNamingMatchABC').checked=s.accordionNoteNamingMatchABC;if(typeof s.minimumAudioLatency==='boolean')$('minimumAudioLatency').checked=s.minimumAudioLatency;if(typeof s.showOpenInABCTools==='boolean')$('showOpenInABCTools').checked=s.showOpenInABCTools;if(typeof s.showOpenInABCViewer==='boolean')$('showOpenInABCViewer').checked=s.showOpenInABCViewer;if(['manual','reelchords','reel','hornpipe','hornpipebass','jig','jigbass','slipjig','slipjigbass','slipjigalt','polka','polkabass','slidechords','slide','waltzchords','waltzroot','waltz'].includes(s.strumMode))$('strumMode').value=s.strumMode;if(Number.isInteger(s.tempo)&&s.tempo>=25&&s.tempo<=200)$('tempo').value=s.tempo;else $('tempo').value=rhythmDefaultTempos[$('strumMode').value]??defaultSettings.tempo;if(typeof s.abcLoop==='boolean')importLoop=s.abcLoop;if([0,3,5,-3,-5].includes(s.abcPlaybackDelay))importDelay=s.abcPlaybackDelay;if([0,1,2,3,4,-1,-2,-3,-4].includes(s.abcCountIn))importCountIn=s.abcCountIn;abcBackingPreferences=sanitizeABCBacking(s.abcBacking);melody=sanitizeMelody(s.melody);return true;}catch(e){return false;}
 }
 let settingsDraft=null,abcVolumeDraft=null;
-function currentSettings(){return {configuration:$('configuration').value,guitarHandedness:$('guitarHandedness').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labels:$('labels').checked,minimumAudioLatency:$('minimumAudioLatency').checked,showOpenInABCTools:$('showOpenInABCTools').checked,showOpenInABCViewer:$('showOpenInABCViewer').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,abcBacking:{...abcBackingPreferences},melody:{...melody}};}
-function writeSettings(){try{localStorage.setItem('Guitarccordion.settings.v35',JSON.stringify({...currentSettings(),...abcVolumeDraft,melody:{...(fallbackMelodyPreference??melody)}}));return true;}catch(e){return false;}}
+function currentSettings(){return {configuration:$('configuration').value,guitarHandedness:$('guitarHandedness').value,guitarTuning:$('guitarTuning').value,accordionSystem:$('accordionSystem').value,accordionColor:$('accordionColor').value,...Object.fromEntries(sliderIds.map(k=>[k,+$(k).value])),reverbRoom:$('reverbRoom').value,labelMode:$('labelMode').value,accordionNoteNaming:$('accordionNoteNaming').value,accordionNoteNamingMatchABC:$('accordionNoteNamingMatchABC').checked,minimumAudioLatency:$('minimumAudioLatency').checked,showOpenInABCTools:$('showOpenInABCTools').checked,showOpenInABCViewer:$('showOpenInABCViewer').checked,strumMode:importNormalSettings?.mode??$('strumMode').value,tempo:importNormalSettings?.tempo??+$('tempo').value,abcLoop:importLoop,abcPlaybackDelay:importDelay,abcCountIn:importCountIn,abcBacking:{...abcBackingPreferences},melody:{...melody}};}
+function writeSettings(){try{localStorage.setItem('Guitarccordion.settings.v38',JSON.stringify({...currentSettings(),...abcVolumeDraft,melody:{...(fallbackMelodyPreference??melody)}}));return true;}catch(e){return false;}}
 function save(){if(settingsDraft)return;return writeSettings();}
 function restoreDefaults(){
  stopAll();
@@ -2897,7 +2996,7 @@ function restoreDefaults(){
  $('accordionSystem').value=defaultSettings.accordionSystem;
  $('accordionColor').value=defaultSettings.accordionColor;
  for(const k of sliderIds)$(k).value=defaultSettings[k];
- $('reverbRoom').value=defaultSettings.reverbRoom;$('labels').checked=defaultSettings.labels;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;$('showOpenInABCTools').checked=defaultSettings.showOpenInABCTools;$('showOpenInABCViewer').checked=defaultSettings.showOpenInABCViewer;
+ $('reverbRoom').value=defaultSettings.reverbRoom;$('labelMode').value=defaultSettings.labelMode;$('accordionNoteNaming').value=defaultSettings.accordionNoteNaming;$('accordionNoteNamingMatchABC').checked=defaultSettings.accordionNoteNamingMatchABC;$('minimumAudioLatency').checked=defaultSettings.minimumAudioLatency;$('showOpenInABCTools').checked=defaultSettings.showOpenInABCTools;$('showOpenInABCViewer').checked=defaultSettings.showOpenInABCViewer;
  $('strumMode').value=defaultSettings.strumMode;$('tempo').value=defaultSettings.tempo;importLoop=defaultSettings.abcLoop;importDelay=defaultSettings.abcPlaybackDelay;importCountIn=defaultSettings.abcCountIn;abcBackingPreferences=sanitizeABCBacking(null);
  if(importedTune)importNormalSettings={mode:defaultSettings.strumMode,tempo:defaultSettings.tempo,manualChord:null};
  applySettings();updateAccompaniment();updateImportUI();applyChordSet("full");if(!settingsDraft)persistChordSets();save();
@@ -3051,7 +3150,7 @@ function updateRangeAppearance(input){
  input.style.setProperty('--range-fill',`${fraction*100}%`);
  input.style.setProperty('--range-offset',`${15-30*fraction}px`);
 }
-function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+(k==='chordAnticipation'?' ms':'%');updateRangeAppearance($(k));}applyConfiguration();svg.classList.toggle('hide-labels',!$('labels').checked);chordBank.classList.toggle('hide-labels',!$('labels').checked);updateManualControls();if(!ctx)return;const masterLevel=.42*$('volume').value/100;const values=[[master,masterLevel],[clickMaster,masterLevel],[guitarBus,MAX_GUITAR_GAIN*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
+function applySettings(initial=false){applyGuitarTuning();applyAccordionSystem();applyAccordionColor();applyAccordionNoteNaming();for(const k of sliderIds){$(k+'Value').textContent=$(k).value+(k==='chordAnticipation'?' ms':'%');updateRangeAppearance($(k));}applyConfiguration();const labelMode=$('labelMode').value,showNotes=labelMode==='notes'||labelMode==='both',showKeys=labelMode==='keys'||labelMode==='both';svg.classList.toggle('hide-note-names',!showNotes);svg.classList.toggle('hide-key-mapping',!showKeys);chordBank.classList.toggle('hide-labels',!showKeys);updateManualControls();if(!ctx)return;const masterLevel=.42*$('volume').value/100;const values=[[master,masterLevel],[clickMaster,masterLevel],[guitarBus,MAX_GUITAR_GAIN*$('guitarVolume').value/100],[reedBus,(melody.source==='accordion'?7.5:4)*$('reedVolume').value/100],[dry,1-$('reverb').value/100],[wet,$('reverb').value/100]];for(const [node,v] of values){if(initial)node.gain.value=v;else node.gain.setTargetAtTime(v,ctx.currentTime,.012);}applyReverbRoom();}
 async function resume(){configureSession();engine();if(ctx.state!=='running')await ctx.resume();}
 function status(message,warn=false,source=''){$('status').textContent=message;$('status').classList.toggle('warn',warn);$('status').hidden=!message;$('status').dataset.source=message?source:'';}
 function melodyLoadWarning(message){if(message)status(message,true,'melody-load');}
@@ -3912,7 +4011,7 @@ $('confirmTempo').onclick=()=>{
 tempoDialog.addEventListener('close',()=>{if(!tempoDialog.open){clearTempoPreview();restoreABCVolumeDraft();restoreImportTempoDraft();previewRhythmTempo(Number($('tempo').value));$('tempoValue').textContent=$('tempo').value+' BPM';}});
 tempoText.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('confirmTempo').click();}});
 const settingsDialog=$('settingsDialog'),instrumentDialog=$('instrumentDialog'),midiDialog=$('midiDialog');
-const settingsTabs=['Instrument','Sound','Playing','Custom'];
+const settingsTabs=['Instrument','Sound','Playing','Display','Custom'];
 let activeSettingsTab='Instrument';
 function selectSettingsTab(name,focusHeading=true){
  if(!settingsTabs.includes(name))return;
@@ -3987,7 +4086,7 @@ function abandonSettings(){
  clearMelodyLoadWarning();if(!$('status').textContent)melodyLoadWarning(draft.melodyLoadWarning);
  applyChordSet(draft.chordSet);
  for(const k of ['configuration','guitarHandedness','guitarTuning','accordionSystem','accordionColor',...sliderIds,'reverbRoom'])$(k).value=s[k];
- $('labels').checked=s.labels;$('minimumAudioLatency').checked=s.minimumAudioLatency;$('showOpenInABCTools').checked=s.showOpenInABCTools;$('showOpenInABCViewer').checked=s.showOpenInABCViewer;importLoop=s.abcLoop;importDelay=s.abcPlaybackDelay;importCountIn=s.abcCountIn;abcBackingPreferences=sanitizeABCBacking(s.abcBacking);
+ $('labelMode').value=s.labelMode;$('accordionNoteNaming').value=s.accordionNoteNaming;$('accordionNoteNamingMatchABC').checked=s.accordionNoteNamingMatchABC;$('minimumAudioLatency').checked=s.minimumAudioLatency;$('showOpenInABCTools').checked=s.showOpenInABCTools;$('showOpenInABCViewer').checked=s.showOpenInABCViewer;importLoop=s.abcLoop;importDelay=s.abcPlaybackDelay;importCountIn=s.abcCountIn;abcBackingPreferences=sanitizeABCBacking(s.abcBacking);
  if(importedTune)importNormalSettings={mode:s.strumMode,tempo:s.tempo,manualChord:draft.normalManualChord};
  else{$('strumMode').value=s.strumMode;$('tempo').value=s.tempo;}
  applySettings();updateImportUI();selectManualChord(draft.manualChord);
@@ -4034,7 +4133,7 @@ for(const d of document.querySelectorAll('dialog:not(#restoreConfirm):not(#laten
  if(active?.closest('#abcSelectDialog[open],#chooseChordSetDialog[open],#dropWarningDialog[open]'))return;
  active?.blur();
 });
-for(const k of sliderIds)$(k).oninput=()=>{applySettings();save();};for(const k of ['reverbRoom','labels'])$(k).onchange=()=>{applySettings();save();};
+for(const k of sliderIds)$(k).oninput=()=>{applySettings();save();};for(const k of ['reverbRoom','labelMode'])$(k).onchange=()=>{applySettings();save();};
 for(const id of ['showOpenInABCTools','showOpenInABCViewer'])$(id).onchange=()=>{updateChooseTuneVisibility();clampImportPanel();save();};
 $('configuration').onchange=()=>{stopAll();selectManualChord(null);applySettings();save();};
 // A display-only transition must not reset the rhythm, its timer, or guitar voices.
@@ -4129,6 +4228,8 @@ $('guitarHandedness').onchange=()=>{applySettings();save();};
 $('guitarTuning').onchange=()=>{stopAll(true);applySettings();save();};
 $('accordionSystem').onchange=()=>{stopAll(true);applySettings();save();};
 $('accordionColor').onchange=()=>{applyAccordionColor();save();};
+$('accordionNoteNaming').onchange=()=>{applyAccordionNoteNaming();save();};
+$('accordionNoteNamingMatchABC').onchange=()=>{save();};
 const restoreConfirm=$('restoreConfirm');
 $('defaults').onclick=()=>{if(!restoreConfirm.open){restoreConfirm.showModal();positionInstrumentDialogs();}};
 $('cancelRestore').onclick=()=>restoreConfirm.close();
@@ -4277,7 +4378,12 @@ const ABCImport=(()=>{
   if(fields.Q){const q=fields.Q.replace(/"[^"]*"/g,'').trim();let m=/^(\d+\s*\/\s*\d+)\s*=\s*(\d+(?:\.\d+)?)$/.exec(q);if(m){bpm=+m[2]*frac(m[1])*8/beat;tempoSpecified=true;}else if((m=/^(?:C\s*=\s*)?(\d+(?:\.\d+)?)$/i.exec(q))){bpm=+m[1]*unit/beat;tempoSpecified=true;}else fail('Unsupported tempo: '+fields.Q);}
   if(!Number.isFinite(bpm)||bpm<20||bpm>400)fail('Tempo outside supported range: '+bpm);
   if(!fields.K)fail('Missing key signature.');
-  let signature=key(fields.K),acc={},s=body.join(' ').replace(/\\\s*/g,' '),i=0;
+  const headerSignature=key(fields.K),headerKey=matchKey(fields.K),headerMode=(headerKey?.[3]||'maj').toLowerCase();
+  // Derive a display preference only from the initial validated signature.
+  // Other modes and an unspecified key (K:none) use the normal selector.
+  const accordionNaming=headerKey&&/^(?:maj(?:or)?|min(?:or)?|m|dor(?:ian)?|mix(?:olydian)?)$/.test(headerMode)
+   ?(Object.values(headerSignature).some(n=>n<0)?'flats':'sharps'):null;
+  let signature=headerSignature,acc={},s=body.join(' ').replace(/\\\s*/g,' '),i=0;
   let bars=[],bar={events:[],duration:0,start:false,end:false,ending:0},pendingChord=null,tuple=null,broken=1,previous=null,pendingGrace=[],tie=false;
   const makeBar=()=>({events:[],duration:0,start:false,end:false,ending:0});
   function flush(){if(tuple||broken!==1||pendingGrace.length)fail('Incomplete tuplet, broken rhythm or grace notes.');if(bar.duration>1e-8||bar.events.length){bars.push(bar);bar=makeBar();}acc={};previous=null;}
@@ -4357,7 +4463,7 @@ const ABCImport=(()=>{
   // pickup and ending fragments join; reject otherwise rather than invent beats.
   // Retain actual measure boundaries, including partial measures.
   if(events.length>100000||t>100000)fail('Tune is too long.');
-  return {title:entry.title,mode,meter,beat,bpm,tempoSpecified,pickup,length:t,events,chords,barStarts,measure,swing,swingPairs};
+  return {title:entry.title,mode,meter,beat,bpm,tempoSpecified,pickup,length:t,events,chords,barStarts,measure,swing,swingPairs,accordionNaming};
  }
  return {split,parse};
 })();
@@ -4649,7 +4755,7 @@ function stopImported(reset=true,keepChordDisplay=false){
   run.reeds.clear();importNote=null;render();
  }
  if(reset)importPosition=0;
- if(!importPlaybackPaused){importManualChord=null;showImportChord(null);}
+ if(!importPlaybackPaused){importAccordionNaming=null;applyAccordionNoteNaming();importManualChord=null;showImportChord(null);}
  if(importedTune)updateImportUI();
 }
 // ABC playback has its own meter-relative grid, based on abcjs's default
@@ -4853,7 +4959,7 @@ function importedTick(run){
  if(n!==importNote){importNote=n;render();}
  if(run.practiceChords)syncPracticeChord(run,elapsed);
  else while(run.ci<run.chordTimeline.length&&run.chordTimeline[run.ci].t<=elapsed)showImportChord(run.chordTimeline[run.ci++].button);
- run.timer=setTimeout(()=>importedTick(run),15);
+ run.timer=setTimeout(()=>{try{importedTick(run);}catch(e){if(importRun===run){stopImported(true);status(e.message,true);}}},15);
 }
 // Countdown belongs only to an explicit press of Play, never internal restarts.
 function cancelImportCountdown(){
@@ -4873,7 +4979,9 @@ function requestImportedPlay(){
  }
  // Do the ordinary playback cleanup now, rather than releasing the player's
  // newly held notes at the end of the extra preparation period.
+ const naming=importAccordionNaming??chooseImportAccordionNaming(importedTune);
  const position=importPosition,live=importManualChord??(importNormalControls()&&importNormalSettings.mode==='manual'?manualChord:null),previousChord=importCurrentChord;stopAll();importPosition=position;importManualChord=live;
+ importAccordionNaming=naming;applyAccordionNoteNaming();
  if(position>0)showImportChord(importChordButton(previousChord));
  const pending={tune:importedTune,end:performance.now()+delay*1000,timer:null};
  importPendingStart=pending;if(hide)importPlayerHidden=true;
@@ -4905,21 +5013,24 @@ function requestImportedPlay(){
 for(const type of ['keydown','keypress','keyup','pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','click','dblclick','contextmenu','wheel','dragenter','dragover','drop']){
  window.addEventListener(type,e=>{if(!$('abcCountdown').hidden){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{capture:true,passive:false});
 }
-async function startImported(tempoPreview=false,prepared=false,internalRestart=false,countIn=0){
+async function startImported(tempoPreview=false,prepared=false,internalRestart=false,countIn=0,retainedNaming=null){
  // Only internal retiming may restart an already-playing tune in the Tempo dialog.
  const allowPreview=tempoPreview&&!iosPending&&tempoDialog.open;
- if(!importedTune||importRun||importPendingStart||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden){if(importPlaybackPaused&&(tempoPreview||internalRestart))stopImported(true);return;}
+ if(!importedTune||importRun||importPendingStart||demoSession||(blocked()&&!allowPreview)||loading||!$('loadingBanner').hidden){if((importPlaybackPaused&&(tempoPreview||internalRestart))||(prepared&&!importRun&&!importPendingStart))stopImported(true);return;}
+ const naming=retainedNaming??importAccordionNaming??chooseImportAccordionNaming(importedTune);
  if(prepared){cancelRhythm();}else{const position=importPosition,live=importManualChord??(importNormalControls()&&importNormalSettings.mode==='manual'?manualChord:null);stopAll(tempoPreview||internalRestart);importPosition=position;importManualChord=live;}
- const tune=importedTune,compiled=compileImported(tune);
+ const tune=importedTune;
+ let run=null;
+ try{const compiled=compileImported(tune);
  // Keep the original chord timeline for manual playing and visual feedback.
  const chordTimeline=tune.chords.length?(compiled.chordTimeline||compiled.guitar):[];
  // Automatic accompaniment modes always follow the exact musical beat.
  const practiceChords=tune.chords.length?makePracticeChords(chordTimeline,compiled.duration,importPlaybackMode==='melody'?practiceMargin():0):null;
  // Filter only the scheduled tracks; retain the original musical clock and duration.
  if(tune.chords.length){if(importPlaybackMode==='melody')compiled.guitar=[];if(importPlaybackMode==='chords')compiled.melody=[];}
- const offset=Math.min(importPosition,compiled.duration);const run={...compiled,chordTimeline,practiceChords,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,countInActive:!!countIn,clicks:new Set()};
- importPlaybackPaused=false;importRun=run;updateImportUI();
- try{await resume();if(importRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
+ const offset=Math.min(importPosition,compiled.duration);run={...compiled,chordTimeline,practiceChords,mode:compiled.backupMode,gainScale:.5*Math.pow(10,3/20),reeds:new Set(),timer:null,start:null,mi:0,gi:0,vi:0,ci:0,currentNote:null,countInActive:!!countIn,clicks:new Set()};
+ importPlaybackPaused=false;importRun=run;importAccordionNaming=naming;applyAccordionNoteNaming();updateImportUI();
+ await resume();if(importRun!==run)return;if(ctx.state!=='running')throw Error('Audio is not running.');
   const plan=planImportCountIn(tune,countIn);
   // Prepare the tiny cached buffers before choosing the common time origin.
   if(plan.clicks.length){
@@ -4989,7 +5100,7 @@ function installImport(){
  $('abcCountIn').onchange=()=>{const choice=+$('abcCountIn').value;if([0,1,2,3,4,-1,-2,-3,-4].includes(choice)){importCountIn=choice;save();}$('abcCountIn').blur();};
  $('abcStop').onclick=()=>{stopImported(true);$('abcStop').blur();};
  $('abcLoop').onclick=()=>{importLoop=!importLoop;updateImportUI();save();$('abcLoop').blur();};
- $('abcRewind').onclick=()=>{if(importCountingIn()){stopImported(true);$('abcRewind').blur();return;}const playing=!!importRun,manual=importManualActive(),live=importManualChord;if(manual){stopImported(false,true);importPosition=0;importManualChord=live;}else stopImported(true);if(playing)startImported(false,false,true);else updateImportUI();$('abcRewind').blur();};
+ $('abcRewind').onclick=()=>{if(importCountingIn()){stopImported(true);$('abcRewind').blur();return;}const playing=!!importRun,manual=importManualActive(),live=importManualChord,naming=importAccordionNaming;if(manual||importPlaybackPaused){stopImported(false,true);importPosition=0;importManualChord=live;}else stopImported(true);if(playing)startImported(false,false,true,0,naming);else updateImportUI();$('abcRewind').blur();};
  $('abcChooseTune').onclick=()=>{if(!canChooseImportedTune()||blocked()||demoSession)return;importReadToken++;stopImported(false);resetRhythm();showImportDialog(loadedImportEntries,'',loadedImportIndex);};
  $('abcPlaybackMode').onchange=()=>{const mode=$('abcPlaybackMode').value;if(!importedTune?.chords.length||!importedTune.events.length||!['both','melody','chords'].includes(mode))return;if(importCountingIn())stopImported(true);const playing=!!importRun;if(playing)stopImported(false,true);const previousMode=importPlaybackMode;importPlaybackMode=mode;if(!playing&&previousMode!==mode&&(previousMode==='melody'||mode==='melody'))refreshPausedImportChord();updateImportUI();$('abcPlaybackMode').blur();if(playing)startImported(false,false,true);};
  for(const d of abcTransferDestinations){
