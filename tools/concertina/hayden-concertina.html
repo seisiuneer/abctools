@@ -16,15 +16,15 @@
 <meta content="Hayden Concertina" property="og:title"/>
 <meta content="Play a virtual 53-button Hayden duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." property="og:description"/>
 <meta content="https://michaeleskin.com/tools/concertina/hayden-concertina.html" property="og:url"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" property="og:image"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" property="og:image:secure_url"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" property="og:image"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" property="og:image:secure_url"/>
 <meta content="image/jpeg" property="og:image:type"/><meta content="1024" property="og:image:height"/><meta content="1536" property="og:image:width"/>
 <meta content="Hayden Concertina — virtual 53-button Hayden duet concertina" property="og:image:alt"/>
 <!-- Social media sharing -->
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Hayden Concertina" name="twitter:title"/>
 <meta content="Play a virtual 53-button Hayden duet concertina using your mouse or touchscreen, with sampled concertina sounds, polyphonic playing, audio transposition, five reverb rooms, optional note labels, and zoomed Performance Mode for phones and tablets." name="twitter:description"/>
-<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og2.jpg" name="twitter:image"/>
+<meta content="https://michaeleskin.com/tools/img/hayden-concertina-og1.jpg" name="twitter:image"/>
 <meta content="Hayden Concertina — virtual 53-button Hayden duet concertina" name="twitter:image:alt"/>
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-VM0N9HL3MK"></script>
 <script>
@@ -586,6 +586,12 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
     #demoNotice { padding:4px 10px; }
     #demoNotice strong { display:inline; margin-right:.5em; }
 }
+
+/* Keep the new Display selector readable on narrow phones. */
+@media (max-width: 420px) {
+    #settingsOverlay label[for="noteSpelling"] { grid-column: 1 / -1; white-space: normal; margin-bottom: -8px; }
+    #settingsOverlay #noteSpelling { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -669,6 +675,12 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
 <option selected="" value="notes">Original Notes</option>
 <option value="transposed">Transposed Notes</option>
 </select>
+<label for="noteSpelling">Sharp/Flat Note Names</label>
+<select id="noteSpelling">
+    <option value="default" selected>Default</option>
+    <option value="flats">Always use Flats</option>
+    <option value="sharps">Always use Sharps</option>
+</select>
 <div class="audio-options">
 <label><input id="showOctaveNumbers" type="checkbox"/> Show Octave Numbers</label>
 <label><input aria-describedby="zoomPerformanceHelp" id="allowZoomedPerformance" type="checkbox"/> Allow Tablet-style Zoomed Performance Mode</label>
@@ -712,7 +724,7 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
 <div class="overlay" hidden="" id="helpOverlay">
 <section aria-labelledby="helpTitle" aria-modal="true" class="panel" role="dialog">
 <h2 id="helpTitle">Instructions</h2>
-<p class="version">Version 1.5</p>
+<p class="version">Version 1.6</p>
 <div class="help-scroll"><h3>Overview</h3>
 <p><b>Hayden Concertina</b> is a virual 53-button Hayden duet concertina with 24 bass buttons on the left and 29 treble buttons on the right that can be played using the mouse or on a touch screen.</p>
 <hr/>
@@ -769,11 +781,16 @@ main .mode-help {margin:0;text-align:center;font-size:13px;line-height:19px;}
 <p>Select <span class="setting-name">Off</span> to show blank, shaded ivory-style buttons, <span class="setting-name">Original Notes</span> to show the original pitches or <span class="setting-name">Transposed Notes</span> to show the actual sounding pitches.</p>
 <p>Changing the labels does not change the sounding pitch.</p>
 <p>Original Notes is the default.</p>
+<p>Use <span class="setting-name">Sharp/Flat Note Names</span> on the <span class="setting-name">Display</span> tab to choose <span class="setting-name">Default</span>, <span class="setting-name">Always use Flats</span>, or <span class="setting-name">Always use Sharps</span>.</p>
+<p>Default preserves the existing instrument-specific note names.</p>
+<p>The other options force accidental note names to use flats or sharps for both original and transposed labels, without changing the sounding pitches.</p>
+<p>This setting has no effect on blank buttons.</p>
 <p>Enable <span class="setting-name">Show Octave Numbers</span> to display the octave number alongside each original or transposed note name.</p>
 <p>This setting is off by default and has no effect on blank buttons.</p>
 <p><span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> is enabled by default on detected iOS and Android devices and disabled by default on other devices.</p>
 <p>Enable this setting manually if your browser does not identify itself as an iOS or Android device or if you want zoomed landscape playing on another device.</p>
 <p>Sound and display settings are saved independently from the other concertina tools.</p>
+<p>Version 1.6 introduces fresh sound and display defaults, so earlier settings need to be reapplied.</p>
 <hr/>
 <h3>Restoring Defaults</h3>
 <p>Use <span class="setting-name">Restore Defaults</span> in the <span class="setting-name">Defaults</span> tab to reset sound and display settings.</p>
@@ -1188,7 +1205,7 @@ for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
 $('allowZoomedPerformance').checked = defaultZoomedPerformance;
 try {
-    const s = JSON.parse(localStorage.getItem('HaydenConcertina.settings.v3') || '{}');
+    const s = JSON.parse(localStorage.getItem('HaydenConcertina.settings.v4') || '{}');
     if (typeof s.allowZoomedPerformance === 'boolean') $('allowZoomedPerformance').checked = s.allowZoomedPerformance;
     $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
     $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
@@ -1197,6 +1214,7 @@ try {
     ].includes(s.labels))
         $('labels').value = s.labels;
     $('showOctaveNumbers').checked = s.showOctaveNumbers === true;
+    if (['default', 'flats', 'sharps'].includes(s.noteSpelling)) $('noteSpelling').value = s.noteSpelling;
     if (Number.isInteger(s.transpose) && Math.abs(s.transpose) <= 12)
         $('transpose').value = s.transpose;
     if (Number.isFinite(s.volume) && s.volume >= 0 && s.volume <= 100)
@@ -1216,8 +1234,8 @@ const audioOptions = {
 const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('HaydenConcertina.settings.v3', JSON.stringify({
-            labels: $('labels').value, showOctaveNumbers: $('showOctaveNumbers').checked, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
+        localStorage.setItem('HaydenConcertina.settings.v4', JSON.stringify({
+            labels: $('labels').value, showOctaveNumbers: $('showOctaveNumbers').checked, noteSpelling: $('noteSpelling').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
         }));
         return true;
     }
@@ -1225,9 +1243,18 @@ function save() {
         return false;
     }
 }
-try { if (localStorage.getItem('HaydenConcertina.settings.v3') === null) save(); } catch (_) {}
+try { if (localStorage.getItem('HaydenConcertina.settings.v4') === null) save(); } catch (_) {}
 function note(i) {
     return notes[i];
+}
+// Display-only enharmonic preference: never alter sample names or pitch calculations.
+const forcedFlatNames = {'C♯':'D♭','D♯':'E♭','F♯':'G♭','G♯':'A♭','A♯':'B♭'};
+const forcedSharpNames = {'D♭':'C♯','E♭':'D♯','G♭':'F♯','A♭':'G♯','B♭':'A♯'};
+function respellNoteName(text, preference) {
+    const table = preference === 'flats' ? forcedFlatNames : preference === 'sharps' ? forcedSharpNames : null;
+    if (!table) return text;
+    const alternate = table[text.slice(0, 2)];
+    return alternate ? alternate + text.slice(2) : text;
 }
 function label(n, transpose = 0, displayName) {
     let m = n.match(/^([A-G])(s?)(\d)$/), names = [
@@ -1246,11 +1273,12 @@ let renderedLabelKey = '';
 function renderNoteLabels() {
     const mode = $('labels').value, transpose = mode === 'transposed' ? +$('transpose').value : 0;
     const showOctaves = $('showOctaveNumbers').checked;
-    const key = mode + ':' + transpose + ':' + showOctaves;
+    const spelling = $('noteSpelling').value;
+    const key = mode + ':' + transpose + ':' + showOctaves + ':' + spelling;
     if (key === renderedLabelKey) return;
     $('instrument').dataset.labels = mode;
     buttons.forEach((b,i)=>{
-        const text = label(note(i),transpose,layout[i].displayName);
+        const text = respellNoteName(label(note(i),transpose,layout[i].displayName), spelling);
         b.textContent = '';
         if (mode !== 'off') {
             const pitch = document.createElement('span');
@@ -1962,6 +1990,7 @@ $('confirmReset').onclick = () => {
     $('reverbRoom').value = 'chamber';
     $('labels').value = 'notes';
     $('showOctaveNumbers').checked = false;
+    $('noteSpelling').value = 'default';
     $('allowZoomedPerformance').checked = defaultZoomedPerformance;
     const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
     const previousAudioOptions = {...audioOptions};
@@ -1994,7 +2023,7 @@ $('labels').onchange = () => {
     save();
     render();
 };
-$('showOctaveNumbers').onchange = () => {
+$('noteSpelling').onchange = $('showOctaveNumbers').onchange = () => {
     save();
     render();
 };

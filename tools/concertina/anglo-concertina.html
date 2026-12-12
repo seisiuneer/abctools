@@ -1223,6 +1223,12 @@ body.performance-view.performance-cropped main > #performanceControls {
     #demoNotice { padding:4px 10px; }
     #demoNotice strong { display:inline; margin-right:.5em; }
 }
+
+/* Keep the new Display selector readable on narrow phones. */
+@media (max-width: 420px) {
+    #settingsOverlay label[for="noteSpelling"] { grid-column: 1 / -1; white-space: normal; margin-bottom: -8px; }
+    #settingsOverlay #noteSpelling { grid-column: 1 / -1; }
+}
 </style>
     </head>
     <body>
@@ -1337,6 +1343,12 @@ body.performance-view.performance-cropped main > #performanceControls {
                         <option value="notes" selected>Original Notes</option>
                         <option value="transposed">Transposed Notes</option>
                     </select>
+                    <label for="noteSpelling">Sharp/Flat Note Names</label>
+                    <select id="noteSpelling">
+                        <option value="default" selected>Default</option>
+                        <option value="flats">Always use Flats</option>
+                        <option value="sharps">Always use Sharps</option>
+                    </select>
                     <div class="audio-options">
                         <label><input id="showOctaveNumbers" type="checkbox"> Show Octave Numbers</label>
                         <label><input id="allowZoomedPerformance" type="checkbox" aria-describedby="zoomPerformanceHelp"> Allow Tablet-style Zoomed Performance Mode</label>
@@ -1381,7 +1393,7 @@ body.performance-view.performance-cropped main > #performanceControls {
         <div id="helpOverlay" class="overlay" hidden>
             <section class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
                 <h2 id="helpTitle">Instructions</h2>
-                <p class="version">Version 2.9</p>
+                <p class="version">Version 2.10</p>
                 <div class="help-scroll">
                     <h3>Overview</h3>
                     <p><b>Anglo Concertina</b> is a virtual 30-button C/G Anglo concertina that can be played from a computer keyboard, using a mouse, or a touch screen.</p>
@@ -1467,6 +1479,10 @@ body.performance-view.performance-cropped main > #performanceControls {
                     <p><span class="setting-name">Original Notes</span> is the default.</p>
                     <p>For example, with transposition set to +2 semitones and <span class="setting-name">Transposed Notes</span> selected, the instrument displays the notes of a D/A Anglo concertina.</p>
                     <p><span class="setting-name">Labels</span> update automatically for the selected instrument style and bellows direction, and octave-only transposition changes the displayed octave numbers in <span class="setting-name">Transposed Notes</span> mode when octave numbers are shown.</p>
+                    <p>Use <span class="setting-name">Sharp/Flat Note Names</span> on the <span class="setting-name">Display</span> tab to choose <span class="setting-name">Default</span>, <span class="setting-name">Always use Flats</span>, or <span class="setting-name">Always use Sharps</span>.</p>
+                    <p>Default preserves the existing instrument-specific note names.</p>
+                    <p>The other options force accidental note names to use flats or sharps for both original and transposed labels, without changing the sounding pitches.</p>
+                    <p>This setting has no effect on blank buttons.</p>
                     <p>Enable <span class="setting-name">Show Octave Numbers</span> to display the octave number alongside each original or transposed note name, using C4 for middle C.</p>
                     <p>This option is off by default and has no effect when <span class="setting-name">Labels</span> is set to <span class="setting-name">Off</span>.</p>
                     <p>Enable <span class="setting-name">Allow Tablet-style Zoomed Performance Mode</span> on the <span class="setting-name">Display</span> tab to enlarge the playing buttons in landscape <span class="setting-name">Performance Mode</span>.</p>
@@ -1476,7 +1492,7 @@ body.performance-view.performance-cropped main > #performanceControls {
                     <p>Disable this option to use the original full instrument artwork in <span class="setting-name">Performance Mode</span>.</p>
                     <p>Click <span class="setting-name">Restore Defaults</span> on the <span class="setting-name">Defaults</span> tab to restore all settings, including <span class="setting-name">Touch to Push</span>.</p>
                     <p><span class="setting-name">Settings</span> are saved automatically in your browser.</p>
-                    <p>Version 2.6 introduces new defaults, so settings from earlier versions need to be reapplied.</p>
+                    <p>Version 2.10 introduces fresh settings defaults, so earlier settings need to be reapplied.</p>
                     <hr>
                     <h3>iOS and Android</h3>
                     <p>On iPhone, you may sometimes need to rotate the phone to portrait orientation to enter or exit <span class="setting-name">Performance Mode</span>, then rotate it back to landscape orientation.</p>
@@ -1586,9 +1602,10 @@ for (let i = 12; i >= -12; i--)
     $('transpose').add(new Option(i > 0 ? '+' + i : String(i), i, i === 0, i === 0));
 $('allowZoomedPerformance').checked = defaultZoomedPerformance;
 try {
-    const s = JSON.parse(localStorage.getItem('Concertina.settings.v7') || '{}');
+    const s = JSON.parse(localStorage.getItem('Concertina.settings.v8') || '{}');
     if (['push', 'draw'].includes(s.bellowsControl)) $('bellowsControl').value = s.bellowsControl;
     $('showOctaveNumbers').checked = s.showOctaveNumbers === true;
+    if (['default', 'flats', 'sharps'].includes(s.noteSpelling)) $('noteSpelling').value = s.noteSpelling;
     if (typeof s.allowZoomedPerformance === 'boolean') $('allowZoomedPerformance').checked = s.allowZoomedPerformance;
     $('minimumAudioLatency').checked = s.minimumAudioLatency === true;
     $('disableAudioCompressor').checked = s.disableAudioCompressor === true;
@@ -1618,8 +1635,8 @@ const audioOptions = {
 const chromiumAudio = !IS_IOS && /(?:Chrome|Chromium)\//.test(navigator.userAgent);
 function save() {
     try {
-        localStorage.setItem('Concertina.settings.v7', JSON.stringify({
-            instrumentStyle: $('instrumentStyle').value, bellowsControl: $('bellowsControl').value, labels: $('labels').value, showOctaveNumbers: $('showOctaveNumbers').checked, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
+        localStorage.setItem('Concertina.settings.v8', JSON.stringify({
+            instrumentStyle: $('instrumentStyle').value, bellowsControl: $('bellowsControl').value, labels: $('labels').value, showOctaveNumbers: $('showOctaveNumbers').checked, noteSpelling: $('noteSpelling').value, transpose: +$('transpose').value, volume: +$('volume').value, reverb: +$('reverb').value, reverbRoom: $('reverbRoom').value, allowZoomedPerformance: $('allowZoomedPerformance').checked, ...audioOptions
         }));
         return true;
     }
@@ -1627,9 +1644,18 @@ function save() {
         return false;
     }
 }
-try { if (localStorage.getItem('Concertina.settings.v7') === null) save(); } catch (_) {}
+try { if (localStorage.getItem('Concertina.settings.v8') === null) save(); } catch (_) {}
 function note(i) {
     return layouts[$('instrumentStyle').value][push ? 'Push' : 'Pull'][i];
+}
+// Display-only enharmonic preference: never alter sample names or pitch calculations.
+const forcedFlatNames = {'C♯':'D♭','D♯':'E♭','F♯':'G♭','G♯':'A♭','A♯':'B♭'};
+const forcedSharpNames = {'D♭':'C♯','E♭':'D♯','G♭':'F♯','A♭':'G♯','B♭':'A♯'};
+function respellNoteName(text, preference) {
+    const table = preference === 'flats' ? forcedFlatNames : preference === 'sharps' ? forcedSharpNames : null;
+    if (!table) return text;
+    const alternate = table[text.slice(0, 2)];
+    return alternate ? alternate + text.slice(2) : text;
 }
 function label(n, transpose = 0) {
     let m = n.match(/^([A-G])(s?)(\d)$/), names = [
@@ -1643,14 +1669,14 @@ function label(n, transpose = 0) {
 let generatedKey = '', generatedSettingsKey = '';
 const generatedDirectionCache = new Map();
 // Match the original Anglo artwork's D-sharp spelling and B-flat spelling.
-function displayLabel(n, transpose = 0) { return label(n, transpose).replace('E♭', 'D♯'); }
+function displayLabel(n, transpose = 0) { return respellNoteName(label(n, transpose).replace('E♭', 'D♯'), $('noteSpelling').value); }
 // Render vector labels at native artwork coordinates, underneath the active-note tint.
 const pitchGlyphPaths = {
     '♯': 'M3 1H4.5V23H3Z M8 0H9.5V22H8Z M0 9L12 6V9L0 12Z M0 16L12 13V16L0 19Z',
     '♭': 'M1 0H2.6V13C5 10.2 11.5 10.4 11.5 15C11.5 19 5.8 21.8 1 24Z M2.6 21C6.7 18.6 8.7 16.9 8.7 14.7C8.7 12.2 5.6 12.2 2.6 15.2Z'
 };
 function renderGeneratedLabels(semitones, showOctaves) {
-    const settingsKey = $('instrumentStyle').value + ':' + semitones + ':' + showOctaves;
+    const settingsKey = $('instrumentStyle').value + ':' + semitones + ':' + showOctaves + ':' + $('noteSpelling').value;
     const key = settingsKey + ':' + push;
     if (key === generatedKey) return;
     const svg = $('generatedLabels'), ns = 'http://www.w3.org/2000/svg';
@@ -2448,6 +2474,7 @@ $('confirmReset').onclick = () => {
     $('reverbRoom').value = 'chamber';
     $('labels').value = 'notes';
     $('showOctaveNumbers').checked = false;
+    $('noteSpelling').value = 'default';
     $('allowZoomedPerformance').checked = defaultZoomedPerformance;
     const restartNeeded = audioOptions.minimumAudioLatency || audioOptions.disableAudioCompressor;
     const previousAudioOptions = {...audioOptions};
@@ -2485,7 +2512,7 @@ $('bellowsControl').onchange = () => {
     clear();
     save();
 };
-$('showOctaveNumbers').onchange = $('labels').onchange = () => {
+$('noteSpelling').onchange = $('showOctaveNumbers').onchange = $('labels').onchange = () => {
     save();
     render();
 };
